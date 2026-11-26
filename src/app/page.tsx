@@ -1,101 +1,166 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import ServicesGrid from "@/components/ServicesGrid";
+import PassportTypesSection from "@/components/PassportTypesSection";
+import TestimonialsAndTrust from "@/components/TestimonialsAndTrust";
+import FaqSection from "@/components/FaqSection";
+import Footer from "@/components/Footer";
+
+import ApplicationWizard from "@/components/ApplicationWizard";
+import TatkaalCheckerModal from "@/components/TatkaalCheckerModal";
+import ClientPortalModal from "@/components/ClientPortalModal";
+import AeroPassAI from "@/components/AeroPassAI";
+import LoadingScreen from "@/components/LoadingScreen";
+import { UserSession } from "@/types/auth";
+
+import { Sparkles, MessageCircle } from "lucide-react";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [showLoadingScreen, setShowLoadingScreen] = useState(true);
+  const [isWizardOpen, setIsWizardOpen] = useState(false);
+  const [wizardInitialService, setWizardInitialService] = useState("Fresh Passport");
+  const [isPortalOpen, setIsPortalOpen] = useState(false);
+  const [isTatkaalCheckerOpen, setIsTatkaalCheckerOpen] = useState(false);
+  const [isAIOpen, setIsAIOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
+  // Restore authenticated session from localStorage if present
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("tpe_user_session");
+      if (saved) {
+        setCurrentUser(JSON.parse(saved));
+      }
+    } catch {}
+  }, []);
+
+  const handleLogin = (user: UserSession) => {
+    setCurrentUser(user);
+    try {
+      localStorage.setItem("tpe_user_session", JSON.stringify(user));
+    } catch {}
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    try {
+      localStorage.removeItem("tpe_user_session");
+    } catch {}
+  };
+
+  const openWizardWithService = (serviceName?: string) => {
+    if (serviceName) setWizardInitialService(serviceName);
+    setIsWizardOpen(true);
+  };
+
+  return (
+    <main className="min-h-screen bg-[#FAF7F2] text-black flex flex-col relative guilloche-pattern selection:bg-black selection:text-white overflow-x-hidden w-full max-w-full">
+      {/* 0. Cinematic Welcome Loading Screen (User's Exact Keyframed Animation) */}
+      {showLoadingScreen && (
+        <LoadingScreen onComplete={() => setShowLoadingScreen(false)} />
+      )}
+
+      {/* 1. Header & Utility Strip */}
+      <Navbar
+        onOpenPortal={() => setIsPortalOpen(true)}
+        onOpenWizard={openWizardWithService}
+        onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
+        onOpenAI={() => setIsAIOpen(true)}
+        currentUser={currentUser}
+        onLogout={handleLogout}
+      />
+
+      {/* 2. Hero Section with 3D Passport & Split-Flap Board */}
+      <HeroSection
+        onOpenWizard={openWizardWithService}
+        onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
+        onOpenAI={() => setIsAIOpen(true)}
+      />
+
+      {/* 3. Definitive Services Catalog */}
+      <ServicesGrid
+        onSelectService={openWizardWithService}
+        onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
+      />
+
+      {/* 4. Understanding Official Passport Types (Regular Blue, Official White, Diplomatic Maroon) */}
+      <PassportTypesSection />
+
+      {/* 5. Trust, Reviews & Sonipat POPSK Landmark Details */}
+      <TestimonialsAndTrust />
+
+      {/* 6. Frequently Asked Questions with Slide Animation (9 Document Topics) */}
+      <FaqSection onOpenWizard={openWizardWithService} />
+
+      {/* 7. Footer & Legal Disclaimers */}
+      <Footer
+        onOpenPortal={() => setIsPortalOpen(true)}
+        onOpenWizard={openWizardWithService}
+        onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
+        onOpenAI={() => setIsAIOpen(true)}
+      />
+
+      {/* 7. Floating Quick Triggers: Passport Exp. AI & WhatsApp */}
+      {/* Floating AI Button (Bottom Right) - Black Background = White Text */}
+      <div className="fixed bottom-4 sm:bottom-6 right-3 sm:right-6 z-40">
+        <button
+          onClick={() => setIsAIOpen(true)}
+          className="group relative flex items-center justify-center gap-2.5 min-h-[44px] min-w-[44px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-black hover:bg-neutral-800 active:scale-95 text-white font-bold shadow-2xl border border-black hover:scale-105 transition-all text-xs"
+        >
+          <div className="relative">
+            <Sparkles className="w-4 h-4 text-white animate-spin-slow" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          </div>
+          <span className="hidden sm:inline">Ask Passport Exp. AI</span>
+        </button>
+      </div>
+
+      {/* Floating WhatsApp Quick Consultation (Bottom Left) */}
+      <div className="fixed bottom-4 sm:bottom-6 left-3 sm:left-6 z-40">
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+          href="https://wa.me/917082942901?text=Hello%2C%20I%20need%20urgent%20guidance%20with%20my%20passport%20application."
           target="_blank"
           rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs shadow-2xl shadow-emerald-950 transition-all hover:scale-105"
+          title="Chat directly on WhatsApp"
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          <MessageCircle className="w-4 h-4" />
+          <span className="hidden sm:inline">WhatsApp Help</span>
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+
+      {/* Modals & Dialogs */}
+      <ApplicationWizard
+        isOpen={isWizardOpen}
+        onClose={() => setIsWizardOpen(false)}
+        initialService={wizardInitialService}
+      />
+
+      <TatkaalCheckerModal
+        isOpen={isTatkaalCheckerOpen}
+        onClose={() => setIsTatkaalCheckerOpen(false)}
+        onProceedToApply={() => {
+          setIsTatkaalCheckerOpen(false);
+          openWizardWithService("Tatkaal Fast-Track Passport");
+        }}
+      />
+
+      <ClientPortalModal
+        isOpen={isPortalOpen}
+        onClose={() => setIsPortalOpen(false)}
+        currentUser={currentUser}
+        onLogin={handleLogin}
+        onLogout={handleLogout}
+      />
+
+      <AeroPassAI
+        isOpen={isAIOpen}
+        onClose={() => setIsAIOpen(false)}
+        onOpenWizard={openWizardWithService}
+      />
+    </main>
   );
 }
