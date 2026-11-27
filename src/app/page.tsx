@@ -15,10 +15,12 @@ import ClientPortalModal from "@/components/ClientPortalModal";
 import AeroPassAI from "@/components/AeroPassAI";
 import LoadingScreen from "@/components/LoadingScreen";
 import { UserSession } from "@/types/auth";
+import { getHomepageJsonLd } from "@/lib/jsonLd";
 
 import { Sparkles, MessageCircle } from "lucide-react";
 
 export default function Home() {
+  const homepageJsonLd = getHomepageJsonLd();
   const [showLoadingScreen, setShowLoadingScreen] = useState(true);
   const [isWizardOpen, setIsWizardOpen] = useState(false);
   const [wizardInitialService, setWizardInitialService] = useState("Fresh Passport");
@@ -58,6 +60,12 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#FAF7F2] text-black flex flex-col relative guilloche-pattern selection:bg-black selection:text-white overflow-x-hidden w-full max-w-full">
+      {/* 0. Global Homepage JSON-LD Structured Data (Server-Rendered Initial HTML) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
+      />
+
       {/* 0. Cinematic Welcome Loading Screen (User's Exact Keyframed Animation) */}
       {showLoadingScreen && (
         <LoadingScreen onComplete={() => setShowLoadingScreen(false)} />

@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import CityPageTemplate from "@/components/CityPageTemplate";
+import { getMetroCityJsonLd, getFaqJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Hyderabad | 100% Digital Services",
@@ -30,9 +31,27 @@ const HYDERABAD_FAQS = [
   }
 ];
 
+const hyderabadServiceSchema = getMetroCityJsonLd({
+  slug: "passport-agent-hyderabad",
+  cityName: "Hyderabad",
+  stateOrRegion: "Telangana",
+  description: "100% Online passport assistance for Hyderabad and Secunderabad residents. Expedited appointments for PSK Ameerpet, Begumpet, and Tolichowki."
+});
+
+const hyderabadFaqSchema = getFaqJsonLd(HYDERABAD_FAQS);
+
 export default function HyderabadPassportPage() {
   return (
-    <CityPageTemplate
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hyderabadServiceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hyderabadFaqSchema) }}
+      />
+      <CityPageTemplate
       cityName="Hyderabad"
       stateOrRegion="Telangana"
       isPhysicalHub={false}
@@ -48,5 +67,6 @@ export default function HyderabadPassportPage() {
       heroDescription="Fast-track passport assistance in Hyderabad and Secunderabad. 100% online document audit, form filing, and Tatkaal appointment booking for PSK Ameerpet, Begumpet, and Tolichowki."
       faqs={HYDERABAD_FAQS}
     />
+    </>
   );
 }

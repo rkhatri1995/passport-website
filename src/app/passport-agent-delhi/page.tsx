@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import CityPageTemplate from "@/components/CityPageTemplate";
+import { getHubCityJsonLd, getFaqJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
   title: "Trusted Passport Agent in Delhi NCR | Tatkaal & Normal Passport Consultant",
@@ -30,9 +31,44 @@ const DELHI_FAQS = [
   }
 ];
 
+const delhiHubSchema = getHubCityJsonLd({
+  slug: "passport-agent-delhi",
+  cityName: "Delhi NCR",
+  stateOrRegion: "National Capital Region",
+  description: "Fast-track passport assistance in Delhi NCR. Serving RPO Delhi, PSK ITO Herald House, PSK Shalimar Place, and Gurugram. 100% error-free Tatkaal filings.",
+  streetAddress: "Serving Central Delhi, South Delhi, West Delhi, North Delhi, Gurugram, Noida & NCR",
+  addressLocality: "Delhi NCR",
+  addressRegion: "Delhi",
+  postalCode: "110001",
+  latitude: "28.6139",
+  longitude: "77.2090",
+  localities: [
+    "Delhi NCR",
+    "Central Delhi",
+    "South Delhi",
+    "West Delhi",
+    "North Delhi",
+    "ITO",
+    "Shalimar Place",
+    "Gurugram",
+    "Noida"
+  ]
+});
+
+const delhiFaqSchema = getFaqJsonLd(DELHI_FAQS);
+
 export default function DelhiPassportPage() {
   return (
-    <CityPageTemplate
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(delhiHubSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(delhiFaqSchema) }}
+      />
+      <CityPageTemplate
       cityName="Delhi NCR"
       stateOrRegion="National Capital Region"
       isPhysicalHub={true}
@@ -49,5 +85,6 @@ export default function DelhiPassportPage() {
       heroDescription="Fast-track assistance for Passport Renewal, New Applications, Tatkaal Appointments, and Lost Passports. Simple, secure, and hassle-free document guidance across Delhi, Gurugram, Noida, and NCR."
       faqs={DELHI_FAQS}
     />
+    </>
   );
 }

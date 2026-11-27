@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import CityPageTemplate from "@/components/CityPageTemplate";
+import { getHubCityJsonLd, getFaqJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
   title: "Trusted Passport Agent in Sonipat | Beside POPSK Model Town",
@@ -30,9 +31,43 @@ const SONIPAT_FAQS = [
   }
 ];
 
+const sonipatHubSchema = getHubCityJsonLd({
+  slug: "passport-agent-sonipat",
+  cityName: "Sonipat",
+  stateOrRegion: "Haryana",
+  description: "Walk-in passport consultancy directly adjacent to Post Office Passport Seva Kendra (POPSK) Sonipat. Same-day document audit, Tatkaal fast-track, and affidavit drafting.",
+  streetAddress: "SCO 2, Model Town, Old DC Road, Beside Post Office & POPSK",
+  addressLocality: "Sonipat",
+  addressRegion: "Haryana",
+  postalCode: "131001",
+  latitude: "28.9868965",
+  longitude: "77.0260556",
+  localities: [
+    "Sonipat",
+    "Model Town",
+    "Old DC Road",
+    "Kundli",
+    "Rai",
+    "Ganaur",
+    "Panipat",
+    "Haryana"
+  ]
+});
+
+const sonipatFaqSchema = getFaqJsonLd(SONIPAT_FAQS);
+
 export default function SonipatPassportPage() {
   return (
-    <CityPageTemplate
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(sonipatHubSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(sonipatFaqSchema) }}
+      />
+      <CityPageTemplate
       cityName="Sonipat"
       stateOrRegion="Haryana"
       isPhysicalHub={true}
@@ -49,5 +84,6 @@ export default function SonipatPassportPage() {
       heroDescription="Headquarters located right beside the Sonipat POPSK in Model Town. Fast-track assistance for Passport Renewal, New Applications, Tatkaal Appointments, and Complex Document Clearances."
       faqs={SONIPAT_FAQS}
     />
+    </>
   );
 }

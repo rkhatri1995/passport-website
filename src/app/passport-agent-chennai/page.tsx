@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import CityPageTemplate from "@/components/CityPageTemplate";
+import { getMetroCityJsonLd, getFaqJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Chennai | 100% Digital Services",
@@ -30,9 +31,27 @@ const CHENNAI_FAQS = [
   }
 ];
 
+const chennaiServiceSchema = getMetroCityJsonLd({
+  slug: "passport-agent-chennai",
+  cityName: "Chennai",
+  stateOrRegion: "Tamil Nadu",
+  description: "100% Online passport assistance for Chennai and Tamil Nadu residents. Expedited appointments for PSK Saligramam, Aminjikarai, and Tambaram."
+});
+
+const chennaiFaqSchema = getFaqJsonLd(CHENNAI_FAQS);
+
 export default function ChennaiPassportPage() {
   return (
-    <CityPageTemplate
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(chennaiServiceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(chennaiFaqSchema) }}
+      />
+      <CityPageTemplate
       cityName="Chennai"
       stateOrRegion="Tamil Nadu"
       isPhysicalHub={false}
@@ -48,5 +67,6 @@ export default function ChennaiPassportPage() {
       heroDescription="Fast-track passport assistance in Chennai without stepping out. 100% online document audit, form filing, and Tatkaal appointment booking for PSK Saligramam, Aminjikarai, and Tambaram."
       faqs={CHENNAI_FAQS}
     />
+    </>
   );
 }

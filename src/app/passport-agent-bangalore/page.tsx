@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import CityPageTemplate from "@/components/CityPageTemplate";
+import { getMetroCityJsonLd, getFaqJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Bangalore | 100% Digital Assistance",
@@ -30,9 +31,27 @@ const BANGALORE_FAQS = [
   }
 ];
 
+const bangaloreServiceSchema = getMetroCityJsonLd({
+  slug: "passport-agent-bangalore",
+  cityName: "Bangalore",
+  stateOrRegion: "Karnataka",
+  description: "100% Online passport assistance for Bangalore IT professionals and residents. Fast-track appointments for PSK Lalbagh, Sai Arcade Marathahalli, and Devarabeesanahalli."
+});
+
+const bangaloreFaqSchema = getFaqJsonLd(BANGALORE_FAQS);
+
 export default function BangalorePassportPage() {
   return (
-    <CityPageTemplate
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(bangaloreServiceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(bangaloreFaqSchema) }}
+      />
+      <CityPageTemplate
       cityName="Bangalore"
       stateOrRegion="Karnataka"
       isPhysicalHub={false}
@@ -48,5 +67,6 @@ export default function BangalorePassportPage() {
       heroDescription="Fast-track passport assistance in Bengaluru without leaving your desk. 100% online document vetting, error-free form filing, and Tatkaal slots for PSK Lalbagh, Marathahalli, and Devarabeesanahalli."
       faqs={BANGALORE_FAQS}
     />
+    </>
   );
 }
