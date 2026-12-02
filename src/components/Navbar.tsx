@@ -76,7 +76,7 @@ export default function Navbar({
         <Link href="/" className="flex items-center gap-1.5 sm:gap-3 group shrink min-w-0">
           <img 
             src="/logo.png" 
-            alt="The Passport &amp; Documents Expert" 
+            alt="The Passports Experts" 
             className="h-9 sm:h-12 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
           />
           <div className="min-w-0">
