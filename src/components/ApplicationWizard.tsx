@@ -172,7 +172,7 @@ export default function ApplicationWizard({
     email: "",
     city: "Sonipat Hub (POPSK Walk-in)",
     age: "adult_18_60",
-    vettingPreference: "vault_upload",
+    vettingPreference: "digital_upload",
   });
 
   // Validation States
@@ -882,9 +882,9 @@ export default function ApplicationWizard({
             <div className="space-y-2.5 pt-1">
               {[
                 {
-                  id: "vault_upload",
-                  title: "Direct Encrypted Vault Upload (Fastest)",
-                  desc: "Upload soft copies of Aadhaar, 10th marksheet, or old passport into your secure encrypted client portal.",
+                  id: "digital_upload",
+                  title: "Secure Online Document Intake (Fastest)",
+                  desc: "Share soft copies of Aadhaar, 10th marksheet, or old passport securely for our officer's pre-audit.",
                   icon: Upload,
                   badge: "RECOMMENDED",
                 },

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ServicesGrid from "@/components/ServicesGrid";
@@ -11,10 +11,8 @@ import Footer from "@/components/Footer";
 
 import ApplicationWizard from "@/components/ApplicationWizard";
 import TatkaalCheckerModal from "@/components/TatkaalCheckerModal";
-import ClientPortalModal from "@/components/ClientPortalModal";
 import AeroPassAI from "@/components/AeroPassAI";
 import LoadingScreen from "@/components/LoadingScreen";
-import { UserSession } from "@/types/auth";
 import { getHomepageJsonLd } from "@/lib/jsonLd";
 
 import { Sparkles, MessageCircle } from "lucide-react";
@@ -24,34 +22,8 @@ export default function Home() {
   const [showLoadingScreen, setShowLoadingScreen] = useState(true);
   const [isWizardOpen, setIsWizardOpen] = useState(false);
   const [wizardInitialService, setWizardInitialService] = useState("Fresh Passport");
-  const [isPortalOpen, setIsPortalOpen] = useState(false);
   const [isTatkaalCheckerOpen, setIsTatkaalCheckerOpen] = useState(false);
   const [isAIOpen, setIsAIOpen] = useState(false);
-  const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
-
-  // Restore authenticated session from localStorage if present
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("tpe_user_session");
-      if (saved) {
-        setCurrentUser(JSON.parse(saved));
-      }
-    } catch {}
-  }, []);
-
-  const handleLogin = (user: UserSession) => {
-    setCurrentUser(user);
-    try {
-      localStorage.setItem("tpe_user_session", JSON.stringify(user));
-    } catch {}
-  };
-
-  const handleLogout = () => {
-    setCurrentUser(null);
-    try {
-      localStorage.removeItem("tpe_user_session");
-    } catch {}
-  };
 
   const openWizardWithService = (serviceName?: string) => {
     if (serviceName) setWizardInitialService(serviceName);
@@ -73,12 +45,9 @@ export default function Home() {
 
       {/* 1. Header & Utility Strip */}
       <Navbar
-        onOpenPortal={() => setIsPortalOpen(true)}
         onOpenWizard={openWizardWithService}
         onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
         onOpenAI={() => setIsAIOpen(true)}
-        currentUser={currentUser}
-        onLogout={handleLogout}
       />
 
       {/* 2. Hero Section with 3D Passport & Split-Flap Board */}
@@ -105,7 +74,6 @@ export default function Home() {
 
       {/* 7. Footer & Legal Disclaimers */}
       <Footer
-        onOpenPortal={() => setIsPortalOpen(true)}
         onOpenWizard={openWizardWithService}
         onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
         onOpenAI={() => setIsAIOpen(true)}
@@ -154,14 +122,6 @@ export default function Home() {
           setIsTatkaalCheckerOpen(false);
           openWizardWithService("Tatkaal Fast-Track Passport");
         }}
-      />
-
-      <ClientPortalModal
-        isOpen={isPortalOpen}
-        onClose={() => setIsPortalOpen(false)}
-        currentUser={currentUser}
-        onLogin={handleLogin}
-        onLogout={handleLogout}
       />
 
       <AeroPassAI

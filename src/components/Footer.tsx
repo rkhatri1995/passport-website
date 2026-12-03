@@ -30,7 +30,6 @@ import {
 } from "lucide-react";
 
 interface FooterProps {
-  onOpenPortal: () => void;
   onOpenWizard: (service?: string) => void;
   onOpenTatkaalChecker: () => void;
   onOpenAI: () => void;
@@ -64,7 +63,6 @@ const GoogleMapsAppIcon = ({ className = "w-4 h-4" }: { className?: string }) =>
 );
 
 export default function Footer({
-  onOpenPortal,
   onOpenWizard,
   onOpenTatkaalChecker,
   onOpenAI,
@@ -541,31 +539,7 @@ export default function Footer({
               </div>
             </button>
 
-            {/* App Card 3: Client Application Portal */}
-            <button 
-              type="button"
-              onClick={onOpenPortal}
-              className="w-full p-3 rounded-2xl bg-white border border-neutral-200 hover:border-black shadow-xs hover:shadow-md transition-all text-left flex items-start gap-3 group"
-            >
-              <div className="w-9 h-9 rounded-xl bg-neutral-100 border border-neutral-300 text-black flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Lock className="w-4 h-4 text-black" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="font-black text-black text-xs block leading-tight">
-                    Client Portal
-                  </span>
-                  <span className="shrink-0 px-1.5 py-0.5 rounded bg-black text-white text-[9px] font-mono font-bold whitespace-nowrap">
-                    SECURE
-                  </span>
-                </div>
-                <span className="text-[10px] text-neutral-600 block mt-0.5 leading-snug">
-                  Track Status &amp; OTP Login
-                </span>
-              </div>
-            </button>
-
-            {/* App Card 4: Google Reviews */}
+            {/* App Card 3: Google Reviews */}
             <a 
               href={GOOGLE_REVIEWS_URL}
               target="_blank"
@@ -624,6 +598,128 @@ export default function Footer({
             </Link>
 
             <Link 
+              href="/passport-services-in-haryana"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Haryana (22 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-punjab"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Punjab (23 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-uttar-pradesh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Uttar Pradesh (75 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-maharashtra"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Maharashtra (36 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-gujarat"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Gujarat (33 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-karnataka"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Karnataka (31 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-tamil-nadu"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Tamil Nadu (38 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-kerala"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Kerala (14 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-delhi"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Delhi (11 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-telangana"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Telangana (33 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link
+              href="/apostille-services-india"
+              className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold transition-colors text-[11px]"
+            >
+              MEA Apostille
+            </Link>
+
+            <Link
+              href="/passport-annexure-j"
+              className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold transition-colors text-[11px]"
+            >
+              Annexure J Guide
+            </Link>
+
+            <Link
+              href="/passport-annexures"
+              className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold transition-colors text-[11px]"
+            >
+              All Annexures
+            </Link>
+
+            <Link
+              href="/passport-document-checklist"
+              className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold transition-colors text-[11px]"
+            >
+              Document Checklist
+            </Link>
+
+            <Link
+              href="/passport-fees-india"
+              className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold transition-colors text-[11px]"
+            >
+              Passport Fees
+            </Link>
+
+            <Link
+              href="/passport-police-verification-guide"
+              className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold transition-colors text-[11px]"
+            >
+              Police Verification
+            </Link>
+
+            <Link 
               href="/passport-agent-mumbai"
               className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition-colors text-[11px]"
             >
@@ -675,7 +771,7 @@ export default function Footer({
             </div>
             <div>
               <div className="font-bold text-xs text-black leading-tight">Bank-Grade SSL</div>
-              <div className="text-[10px] text-neutral-500 font-mono">256-Bit Encrypted Vault</div>
+              <div className="text-[10px] text-neutral-500 font-mono">256-Bit Encrypted Handling</div>
             </div>
           </div>
 

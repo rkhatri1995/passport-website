@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const CHENNAI_FAQS = [
   {
     q: "Can Chennai residents complete the full passport application process online?",
-    a: "Yes. Our Chennai service is 100% online. You send your documents via WhatsApp or our secure portal. Our consultants audit all paperwork, file the official MEA application, and reserve your biometric slot at your preferred Chennai PSK."
+    a: "Yes. Our Chennai service is 100% online. You send your documents via WhatsApp or our online intake form. Our consultants audit all paperwork, file the official MEA application, and reserve your biometric slot at your preferred Chennai PSK."
   },
   {
     q: "Which PSKs operate under Regional Passport Office (RPO) Chennai?",

@@ -1,478 +1,814 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { 
-  User, 
-  Sparkles, 
-  Menu, 
-  X, 
-  Zap, 
+import { usePathname } from "next/navigation";
+import {
+  Sparkles,
+  Menu,
+  X,
   CheckCircle2,
   ChevronDown,
-  LogOut,
-  Clock,
-  Lock,
-  Download,
   MapPin,
-  Globe
+  Globe,
+  Building2,
+  Search,
+  Navigation,
+  BookOpen,
+  Briefcase,
 } from "lucide-react";
-import { UserSession } from "@/types/auth";
+import { ALL_INDIA_STATES } from "@/data/states";
+import { METRO_CITIES, getStateContextFromPath } from "@/data/cities";
 
 interface NavbarProps {
-  onOpenPortal: () => void;
   onOpenWizard: (service?: string) => void;
   onOpenTatkaalChecker: () => void;
   onOpenAI: () => void;
-  currentUser?: UserSession | null;
-  onLogout?: () => void;
 }
 
-export default function Navbar({ 
-  onOpenPortal, 
-  onOpenWizard, 
+const SERVICE_NAV_LINKS = [
+  { name: "Fresh & Normal Passport", href: "/passport-document-checklist", desc: "First-time adult & student filings" },
+  { name: "Renewal & Re-issue", href: "/#services", desc: "Expired, exhausted pages or damaged" },
+  { name: "Tatkaal Fast-Track", href: "/passport-fees-india", desc: "1–3 working days priority queue" },
+  { name: "Police Clearance (PCC)", href: "/passport-police-verification-guide", desc: "Employment, PR & student visas" },
+  { name: "Apostille Services (MEA)", href: "/apostille-services-india", desc: "Personal, Educational & Commercial", badge: "NEW" },
+];
+
+const RESOURCE_NAV_LINKS = [
+  { name: "Annexure J (Spouse)", href: "/passport-annexure-j", desc: "Joint declaration in lieu of marriage cert", badge: "GUIDE" },
+  { name: "All Annexures (C–J)", href: "/passport-annexures", desc: "Minor, Lost, Govt NOC & declarations" },
+  { name: "Document Checklist", href: "/passport-document-checklist", desc: "Fresh, Renewal, Minor, Tatkaal, ECNR" },
+  { name: "Passport Fees India", href: "/passport-fees-india", desc: "Normal vs. Tatkaal 36p & 60p tables" },
+  { name: "Police Verification Guide", href: "/passport-police-verification-guide", desc: "Pre-PV vs. Post-PV & ARN tracking" },
+];
+
+export default function Navbar({
+  onOpenWizard,
   onOpenTatkaalChecker,
   onOpenAI,
-  currentUser,
-  onLogout
 }: NavbarProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
-  const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
-  const [mobileCityOpen, setMobileCityOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const cityDropdownRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const stateContext = useMemo(() => getStateContextFromPath(pathname), [pathname]);
 
-  // Close dropdowns on outside click
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+  const [metroDropdownOpen, setMetroDropdownOpen] = useState(false);
+  const [stateDropdownOpen, setStateDropdownOpen] = useState(false);
+  const [contextCityDropdownOpen, setContextCityDropdownOpen] = useState(false);
+
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
+  const [mobileMetroOpen, setMobileMetroOpen] = useState(false);
+  const [mobileStateOpen, setMobileStateOpen] = useState(false);
+  const [mobileContextCityOpen, setMobileContextCityOpen] = useState(true);
+  const [stateQuery, setStateQuery] = useState("");
+
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const resourcesRef = useRef<HTMLDivElement>(null);
+  const metroRef = useRef<HTMLDivElement>(null);
+  const stateRef = useRef<HTMLDivElement>(null);
+  const contextCityRef = useRef<HTMLDivElement>(null);
+
+  const filteredStates = useMemo(() => {
+    const q = stateQuery.trim().toLowerCase();
+    if (!q) return ALL_INDIA_STATES;
+    return ALL_INDIA_STATES.filter(
+      (s) => s.name.toLowerCase().includes(q) || s.rpoHint.toLowerCase().includes(q)
+    );
+  }, [stateQuery]);
+
+  const closeAllDesktopMenus = () => {
+    setServicesOpen(false);
+    setResourcesOpen(false);
+    setMetroDropdownOpen(false);
+    setStateDropdownOpen(false);
+    setContextCityDropdownOpen(false);
+  };
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    closeAllDesktopMenus();
+  }, [pathname]);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setProfileDropdownOpen(false);
-      }
-      if (cityDropdownRef.current && !cityDropdownRef.current.contains(event.target as Node)) {
-        setCityDropdownOpen(false);
+      const target = event.target as Node;
+      if (servicesRef.current && !servicesRef.current.contains(target)) setServicesOpen(false);
+      if (resourcesRef.current && !resourcesRef.current.contains(target)) setResourcesOpen(false);
+      if (metroRef.current && !metroRef.current.contains(target)) setMetroDropdownOpen(false);
+      if (stateRef.current && !stateRef.current.contains(target)) setStateDropdownOpen(false);
+      if (contextCityRef.current && !contextCityRef.current.contains(target)) setContextCityDropdownOpen(false);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeAllDesktopMenus();
+        setMobileMenuOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
-  const getInitials = (name?: string) => {
-    if (!name) return "AP";
-    return name
-      .split(" ")
-      .filter(Boolean)
-      .map((part) => part[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || "AP";
-  };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#FAF7F2]/95 backdrop-blur-md border-b border-neutral-200 transition-all">
-      {/* Main Header Bar (White/Cream Background = Black Text) */}
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-8 py-2 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-4">
+      {/* Main Header Bar */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 lg:gap-5">
         {/* Brand Emblem & Logo */}
-        <Link href="/" className="flex items-center gap-1.5 sm:gap-3 group shrink min-w-0">
-          <img 
-            src="/logo.png" 
-            alt="The Passports Experts" 
-            className="h-9 sm:h-12 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+          <img
+            src="/logo.png"
+            alt="The Passports Experts"
+            className="h-9 sm:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
           />
           <div className="min-w-0">
-            <div className="flex items-center gap-1 sm:gap-1.5 flex-nowrap">
-              <span className="text-[11px] xs:text-[13px] sm:text-lg font-black tracking-tight sm:tracking-wider text-black uppercase leading-tight whitespace-nowrap shrink-0">
-                The Passport <span className="text-black">Experts</span>
+            <div className="flex items-center gap-1.5 flex-nowrap">
+              <span className="text-[12px] sm:text-base xl:text-lg font-black tracking-tight sm:tracking-wide text-black uppercase leading-tight whitespace-nowrap truncate">
+                The Passport Experts
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[8.5px] sm:text-[10px] bg-black text-white font-mono font-bold shrink-0">
+              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[11px] bg-black text-white font-mono font-bold shrink-0">
                 AGENT
               </span>
             </div>
-            <p className="text-[9px] sm:text-[10px] text-neutral-600 tracking-wider uppercase font-mono font-semibold hidden sm:block">
-              India&apos;s Trusted Document Consultancy
+            <p className="text-[11px] text-neutral-600 tracking-wider uppercase font-mono font-semibold hidden sm:block truncate">
+              Pan-India Document Consultancy
             </p>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-black">
-          <a 
-            href="#services" 
-            className="hover:opacity-70 transition-opacity text-black font-semibold"
-          >
-            Services
-          </a>
-
-          {/* City Dropdown with Ease Effect */}
-          <div className="relative" ref={cityDropdownRef}>
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex flex-1 items-center justify-start pl-2 xl:pl-4 gap-3.5 xl:gap-5 text-xs xl:text-sm font-semibold text-black min-w-0"
+        >
+          {/* 1. Services Dropdown */}
+          <div className="relative shrink-0" ref={servicesRef}>
             <button
               type="button"
-              onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-              className="flex items-center gap-1 hover:opacity-70 transition-opacity text-black font-semibold cursor-pointer py-1"
-              aria-expanded={cityDropdownOpen}
+              onClick={() => {
+                const next = !servicesOpen;
+                closeAllDesktopMenus();
+                setServicesOpen(next);
+              }}
+              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
+              aria-expanded={servicesOpen}
+              aria-haspopup="true"
             >
-              <span>City</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ease-in-out ${cityDropdownOpen ? "rotate-180" : ""}`} />
+              <span>Services</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
             </button>
 
-            {/* Ease-in-out Animated Dropdown Menu */}
             <div
-              className={`absolute top-full left-0 mt-2 w-72 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2 z-50 transition-all duration-200 ease-in-out transform origin-top-left ${
-                cityDropdownOpen
+              className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
+                servicesOpen
                   ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                   : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
               }`}
             >
-              {/* Group 1: Pinned Physical Office Locations */}
-              <div className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">
-                Walk-In Office Locations
+              <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
+                Passport &amp; Legalization Services
               </div>
-              <Link
-                href="/passport-agent-sonipat"
-                onClick={() => setCityDropdownOpen(false)}
-                className="flex items-center justify-between p-2 rounded-xl hover:bg-neutral-100 transition-colors group"
-              >
-                <div>
-                  <div className="text-xs font-bold text-neutral-900 group-hover:text-black flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-black" />
-                    <span>Sonipat</span>
-                  </div>
-                  <div className="text-[10px] text-neutral-500 font-sans">Headquarters &amp; POPSK Desk</div>
-                </div>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-black text-white">HQ</span>
-              </Link>
-              <Link
-                href="/passport-agent-delhi"
-                onClick={() => setCityDropdownOpen(false)}
-                className="flex items-center justify-between p-2 rounded-xl hover:bg-neutral-100 transition-colors group"
-              >
-                <div>
-                  <div className="text-xs font-bold text-neutral-900 group-hover:text-black flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-black" />
-                    <span>Delhi NCR</span>
-                  </div>
-                  <div className="text-[10px] text-neutral-500 font-sans">Priority Tatkaal &amp; RPO Hub</div>
-                </div>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-neutral-900 text-white">PINNED</span>
-              </Link>
-
-              {/* Group 2: 100% Online PAN-India Services */}
-              <div className="mt-2 pt-2 border-t border-neutral-100 px-2.5 py-1 flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">
-                  Online Services Across India
-                </span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">100% DIGITAL</span>
-              </div>
-              <div className="grid grid-cols-2 gap-1">
-                {[
-                  { name: "Mumbai", href: "/passport-agent-mumbai", desc: "Maharashtra Desk" },
-                  { name: "Bangalore", href: "/passport-agent-bangalore", desc: "Karnataka Desk" },
-                  { name: "Hyderabad", href: "/passport-agent-hyderabad", desc: "Telangana Desk" },
-                  { name: "Pune", href: "/passport-agent-pune", desc: "Western Zone" },
-                  { name: "Chennai", href: "/passport-agent-chennai", desc: "Tamil Nadu Desk" },
-                  { name: "Kolkata", href: "/passport-agent-kolkata", desc: "Eastern Hub" },
-                ].map((c) => (
-                  <Link
-                    key={c.name}
-                    href={c.href}
-                    onClick={() => setCityDropdownOpen(false)}
-                    className="p-2 rounded-xl hover:bg-neutral-100 transition-colors group flex flex-col"
-                  >
-                    <span className="text-xs font-bold text-neutral-900 group-hover:text-black flex items-center gap-1">
-                      <Globe className="w-3 h-3 text-neutral-500 group-hover:text-black" />
-                      {c.name}
-                    </span>
-                    <span className="text-[9px] text-neutral-500">{c.desc}</span>
-                  </Link>
-                ))}
+              <div className="mt-1 space-y-1">
+                {SERVICE_NAV_LINKS.map((srv) => {
+                  const isCurrent = pathname === srv.href;
+                  return (
+                    <Link
+                      key={srv.name}
+                      href={srv.href}
+                      onClick={() => setServicesOpen(false)}
+                      className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
+                        isCurrent ? "bg-black text-white" : "hover:bg-neutral-100 text-neutral-900"
+                      }`}
+                    >
+                      <div className="min-w-0 pr-2">
+                        <div className="text-xs font-bold truncate">{srv.name}</div>
+                        <div className={`text-[11px] truncate ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
+                          {srv.desc}
+                        </div>
+                      </div>
+                      {srv.badge && (
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 shrink-0">
+                          {srv.badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          <button 
-            type="button"
-            onClick={onOpenTatkaalChecker}
-            className="flex items-center gap-1.5 hover:opacity-70 transition-opacity text-black font-semibold cursor-pointer"
-          >
-            <CheckCircle2 className="w-4 h-4 text-black" />
-            <span>Tatkaal 3-of-13 Check</span>
-          </button>
-
-          <a href="#why-us" className="hover:opacity-70 transition-opacity text-black">
-            Why Us
-          </a>
-
-          <a href="#location" className="hover:opacity-70 transition-opacity text-black">
-            Office Hub
-          </a>
-        </nav>
-
-        {/* Action Buttons: Portal Login / Profile Section + Start Application */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          {/* PROFILE SECTION vs CLIENT PORTAL BUTTON */}
-          {currentUser ? (
-            /* Logged-In Profile Section (Displaces Client Portal Button) */
-            <div className="relative" ref={dropdownRef}>
-              <button
-                type="button"
-                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white border border-[#e2dac8] hover:border-[#0e203d] text-[#0e203d] shadow-sm transition-all cursor-pointer group"
-                aria-label="User Profile Menu"
-              >
-                {/* Initials Avatar */}
-                <div className="w-7 h-7 rounded-lg bg-[#0e203d] text-[#e2c275] flex items-center justify-center font-bold text-xs font-serif shrink-0 border border-[#1b355e] group-hover:scale-105 transition-transform shadow-xs">
-                  {getInitials(currentUser.name)}
-                </div>
-
-                {/* Name & Active Session Indicator */}
-                <div className="text-left flex flex-col justify-center">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-xs text-[#0e203d] max-w-[110px] sm:max-w-[130px] truncate leading-tight">
-                      {currentUser.name}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" title="Session Active" />
-                  </div>
-                  <span className="text-[10px] font-mono text-neutral-500 leading-none">
-                    {currentUser.refId || "Applicant"}
-                  </span>
-                </div>
-
-                <ChevronDown className={`w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-transform duration-200 ${profileDropdownOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {/* Profile Dropdown Menu */}
-              {profileDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-white border border-[#e4dfd5] rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-[#0e203d]">
-                  {/* Account Summary Banner */}
-                  <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#e8e2d5] mb-1.5">
-                    <div className="text-[10px] font-mono text-neutral-500 uppercase font-semibold">
-                      Authenticated Applicant
-                    </div>
-                    <div className="font-bold text-sm text-[#0e203d] mt-0.5">
-                      {currentUser.name}
-                    </div>
-                    <div className="text-xs font-mono text-neutral-600 mt-0.5">
-                      {currentUser.phone}
-                    </div>
-                    <div className="mt-2 pt-2 border-t border-[#e2dac8] flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-neutral-500">Case Ref:</span>
-                      <span className="font-bold text-[#0e203d]">{currentUser.refId}</span>
-                    </div>
-                  </div>
-
-                  {/* Navigation Links inside Dropdown */}
-                  <div className="space-y-0.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setProfileDropdownOpen(false);
-                        onOpenPortal();
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-neutral-700 hover:bg-neutral-100 transition-colors text-left cursor-pointer"
-                    >
-                      <Clock className="w-4 h-4 text-[#0e203d]" />
-                      <span>Open Live Stage Tracker</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setProfileDropdownOpen(false);
-                        onOpenPortal();
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-neutral-700 hover:bg-neutral-100 transition-colors text-left cursor-pointer"
-                    >
-                      <Lock className="w-4 h-4 text-[#0e203d]" />
-                      <span>Encrypted Document Vault</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setProfileDropdownOpen(false);
-                        onOpenPortal();
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-neutral-700 hover:bg-neutral-100 transition-colors text-left cursor-pointer"
-                    >
-                      <Download className="w-4 h-4 text-[#0e203d]" />
-                      <span>Appointment Slips &amp; Receipts</span>
-                    </button>
-                  </div>
-
-                  {/* Logout Button */}
-                  {onLogout && (
-                    <div className="mt-1.5 pt-1.5 border-t border-neutral-200">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProfileDropdownOpen(false);
-                          onLogout();
-                        }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-red-600 hover:bg-red-50 transition-colors text-left cursor-pointer"
-                      >
-                        <LogOut className="w-4 h-4 text-red-600" />
-                        <span>Sign Out of Portal</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          ) : (
-            /* Default Client Portal Button when not logged in - Hidden on mobile (< sm), prominently inside drawer */
+          {/* 2. Resources Dropdown */}
+          <div className="relative shrink-0" ref={resourcesRef}>
             <button
               type="button"
-              onClick={onOpenPortal}
-              className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-neutral-300 hover:border-black text-black transition-all text-xs font-bold shadow-sm cursor-pointer min-h-[44px]"
-              title="Track application or login to your client portal"
+              onClick={() => {
+                const next = !resourcesOpen;
+                closeAllDesktopMenus();
+                setResourcesOpen(next);
+              }}
+              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
+              aria-expanded={resourcesOpen}
+              aria-haspopup="true"
             >
-              <User className="w-3.5 h-3.5 text-black" />
-              <span>Client Portal</span>
+              <span>Resources</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${resourcesOpen ? "rotate-180" : ""}`} />
             </button>
-          )}
 
-          {/* Primary Start Application CTA (Black Background = White Text) */}
+            <div
+              className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
+                resourcesOpen
+                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+              }`}
+            >
+              <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
+                Passport Seva Guides &amp; Annexures
+              </div>
+              <div className="mt-1 space-y-1">
+                {RESOURCE_NAV_LINKS.map((res) => {
+                  const isCurrent = pathname === res.href;
+                  return (
+                    <Link
+                      key={res.href}
+                      href={res.href}
+                      onClick={() => setResourcesOpen(false)}
+                      className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
+                        isCurrent ? "bg-black text-white" : "hover:bg-neutral-100 text-neutral-900"
+                      }`}
+                    >
+                      <div className="min-w-0 pr-2">
+                        <div className="text-xs font-bold truncate">{res.name}</div>
+                        <div className={`text-[11px] truncate ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
+                          {res.desc}
+                        </div>
+                      </div>
+                      {res.badge && (
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black text-white shrink-0">
+                          {res.badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="mt-2 pt-2 border-t border-neutral-100">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResourcesOpen(false);
+                    onOpenTatkaalChecker();
+                  }}
+                  className="w-full px-2.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center gap-2 cursor-pointer"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Interactive Tatkaal 3-of-13 Checker</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Metro Cities Dropdown */}
+          <div className="relative shrink-0" ref={metroRef}>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !metroDropdownOpen;
+                closeAllDesktopMenus();
+                setMetroDropdownOpen(next);
+              }}
+              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
+              aria-expanded={metroDropdownOpen}
+              aria-haspopup="true"
+            >
+              <span>Metro Cities</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${metroDropdownOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            <div
+              className={`absolute top-full left-0 mt-2 w-72 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
+                metroDropdownOpen
+                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+              }`}
+            >
+              <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
+                <span>7 Major Metro Hubs</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">PAN INDIA</span>
+              </div>
+              <div className="mt-1 space-y-0.5">
+                {METRO_CITIES.map((city) => {
+                  const isCurrent = pathname === city.href;
+                  return (
+                    <Link
+                      key={city.slug}
+                      href={city.href}
+                      onClick={() => setMetroDropdownOpen(false)}
+                      className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
+                        isCurrent ? "bg-black text-white" : "hover:bg-neutral-100 text-neutral-900"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 text-xs font-bold">
+                        <Building2 className={`w-3.5 h-3.5 shrink-0 ${isCurrent ? "text-white" : "text-neutral-600"}`} />
+                        <span>{city.name}</span>
+                      </span>
+                      <span className={`text-[11px] ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
+                        {city.desc}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="mt-2 pt-2 border-t border-neutral-100">
+                <Link
+                  href="/passport-agent-sonipat"
+                  onClick={() => setMetroDropdownOpen(false)}
+                  className="flex items-center justify-between px-2.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>Sonipat HQ (Beside POPSK)</span>
+                  </span>
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black text-white">HQ</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* 4. All India States Dropdown */}
+          <div className="relative shrink-0" ref={stateRef}>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !stateDropdownOpen;
+                closeAllDesktopMenus();
+                setStateDropdownOpen(next);
+              }}
+              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
+              aria-expanded={stateDropdownOpen}
+              aria-haspopup="true"
+            >
+              <span>States</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${stateDropdownOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            <div
+              className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
+                stateDropdownOpen
+                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+              }`}
+            >
+              <div className="px-2 pb-2">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                  All India (28 States &amp; 8 UTs)
+                </div>
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={stateQuery}
+                    onChange={(e) => setStateQuery(e.target.value)}
+                    placeholder="Filter state or RPO..."
+                    aria-label="Filter Indian states and union territories"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#FAF7F2] border border-neutral-300 rounded-lg text-black placeholder:text-neutral-500 focus:outline-none focus:border-black"
+                  />
+                </div>
+              </div>
+
+              <div className="max-h-72 overflow-y-auto space-y-1 pr-0.5">
+                {filteredStates.map((st) => {
+                  const targetHref = st.active
+                    ? `/passport-services-in-${st.slug}`
+                    : st.fallbackHref;
+                  const isCurrent =
+                    pathname === `/passport-services-in-${st.slug}` ||
+                    (st.fallbackHref && pathname === st.fallbackHref);
+
+                  if (targetHref) {
+                    return (
+                      <Link
+                        key={st.slug}
+                        href={targetHref}
+                        onClick={() => setStateDropdownOpen(false)}
+                        className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
+                          isCurrent
+                            ? "bg-black text-white"
+                            : st.active
+                            ? "bg-[#FAF7F2] hover:bg-neutral-100 border border-neutral-200 text-black"
+                            : "hover:bg-neutral-100 text-neutral-900"
+                        }`}
+                      >
+                        <div className="min-w-0 pr-2">
+                          <div className="text-xs font-bold truncate">{st.name}</div>
+                          <div className={`text-[11px] truncate ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
+                            {st.rpoHint}
+                          </div>
+                        </div>
+                        <span
+                          className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                            st.active
+                              ? isCurrent
+                                ? "bg-white text-black"
+                                : "bg-emerald-100 text-emerald-900"
+                              : "bg-neutral-200 text-neutral-700"
+                          }`}
+                        >
+                          {st.active ? "ACTIVE" : "METRO"}
+                        </span>
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={st.slug}
+                      className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-neutral-500"
+                    >
+                      <div className="min-w-0 pr-2">
+                        <div className="text-xs font-medium text-neutral-700 truncate">{st.name}</div>
+                        <div className="text-[11px] text-neutral-400 truncate">{st.rpoHint}</div>
+                      </div>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-500 shrink-0">
+                        SOON
+                      </span>
+                    </div>
+                  );
+                })}
+                {filteredStates.length === 0 && (
+                  <p className="text-xs text-neutral-500 text-center py-4">No matching state found.</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* 5. Contextual Cities in [State] Dropdown */}
+          {stateContext && (
+            <div className="relative shrink-0" ref={contextCityRef}>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !contextCityDropdownOpen;
+                  closeAllDesktopMenus();
+                  setContextCityDropdownOpen(next);
+                }}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black text-white hover:bg-neutral-800 transition-colors text-xs font-bold cursor-pointer whitespace-nowrap"
+                aria-expanded={contextCityDropdownOpen}
+                aria-haspopup="true"
+              >
+                <Navigation className="w-3 h-3 text-emerald-400 shrink-0" />
+                <span>Cities in {stateContext.stateName}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${contextCityDropdownOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              <div
+                className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
+                  contextCityDropdownOpen
+                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+                }`}
+              >
+                <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
+                  <span>{stateContext.stateName} Cities &amp; Districts</span>
+                  <span>{stateContext.cities.length}</span>
+                </div>
+                <div className="mt-1 grid grid-cols-2 gap-1 max-h-72 overflow-y-auto pr-0.5">
+                  {stateContext.cities.map((c) => {
+                    const href = `/passport-agent-${c.slug}`;
+                    const isActive = pathname === href;
+                    return (
+                      <Link
+                        key={c.slug}
+                        href={href}
+                        onClick={() => setContextCityDropdownOpen(false)}
+                        className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-1 transition-colors ${
+                          isActive
+                            ? "bg-black text-white"
+                            : "bg-[#FAF7F2] hover:bg-neutral-100 text-neutral-900 border border-neutral-200/70"
+                        }`}
+                      >
+                        <span className="truncate">{c.name}</span>
+                        {c.badgeLabel && (
+                          <span
+                            className={`text-[10px] font-mono px-1 py-0.5 rounded shrink-0 ${
+                              isActive ? "bg-white text-black" : "bg-neutral-200 text-neutral-700"
+                            }`}
+                          >
+                            {c.badgeLabel}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+        </nav>
+
+        {/* Action Buttons: Apply Now + Mobile Menu Toggle */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => onOpenWizard()}
-            className="relative group overflow-hidden px-2.5 sm:px-5 py-2 min-h-[40px] sm:min-h-[44px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-[11px] sm:text-sm tracking-wide shadow-md transition-all flex items-center gap-1 sm:gap-2 cursor-pointer shrink-0"
+            className="px-4 sm:px-5 py-2 min-h-[44px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md transition-all flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap"
           >
-            <Zap className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-white fill-white shrink-0" />
             <span>Apply Now</span>
           </button>
 
-          {/* Mobile Menu Toggle Button (44x44px touch target) */}
+          {/* Mobile Menu Toggle Button (44x44px minimum tap target) */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 min-w-[44px] min-h-[44px] rounded-xl bg-neutral-100 hover:bg-neutral-200 text-black flex items-center justify-center cursor-pointer shrink-0"
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5 text-black" /> : <Menu className="w-5 h-5 text-black" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-neutral-200 px-4 py-4 space-y-3 animate-in fade-in duration-200 w-full max-w-full">
-          {/* Profile Bar in Mobile Drawer */}
-          {currentUser ? (
-            <div className="p-3 rounded-xl bg-[#FAF7F2] border border-[#e4dfd5] flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-[#0e203d] text-[#e2c275] flex items-center justify-center font-bold text-xs font-serif">
-                  {getInitials(currentUser.name)}
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-[#0e203d]">{currentUser.name}</div>
-                  <div className="text-[10px] font-mono text-neutral-500">{currentUser.refId}</div>
+        <div className="lg:hidden bg-white border-b border-neutral-200 px-4 py-4 space-y-2.5 w-full max-w-full max-h-[82vh] overflow-y-auto shadow-xl">
+          {/* Contextual Accordion: Select City in [State] */}
+          {stateContext && (
+            <div className="rounded-xl border border-neutral-300 bg-[#FAF7F2] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setMobileContextCityOpen(!mobileContextCityOpen)}
+                aria-expanded={mobileContextCityOpen}
+                className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Navigation className="w-4 h-4 text-black shrink-0" />
+                  <span>Select City ({stateContext.stateName})</span>
+                </span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileContextCityOpen ? "rotate-180" : ""}`} />
+              </button>
+              <div
+                className={`grid transition-all duration-200 ease-out ${
+                  mobileContextCityOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="px-3 pb-3 pt-1 grid grid-cols-2 gap-1.5 border-t border-neutral-200 bg-white">
+                    {stateContext.cities.map((c) => {
+                      const href = `/passport-agent-${c.slug}`;
+                      const isActive = pathname === href;
+                      return (
+                        <Link
+                          key={c.slug}
+                          href={href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-bold flex items-center justify-between gap-1 ${
+                            isActive
+                              ? "bg-black text-white"
+                              : "bg-neutral-50 hover:bg-neutral-100 text-neutral-900 border border-neutral-200"
+                          }`}
+                        >
+                          <span className="truncate">{c.name}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-              {onLogout && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onLogout();
-                    setMobileMenuOpen(false);
-                  }}
-                  className="min-h-[44px] px-3 py-2 text-xs font-bold text-red-600 hover:underline cursor-pointer flex items-center"
-                >
-                  Sign Out
-                </button>
-              )}
             </div>
-          ) : (
-            /* Prominent Client Portal Login Banner in Mobile Drawer */
+          )}
+
+          {/* Accordion: Services */}
+          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+              aria-expanded={mobileServicesOpen}
+              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Briefcase className="w-4 h-4 text-black shrink-0" />
+                <span>Services (Passport &amp; Apostille)</span>
+              </span>
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`} />
+            </button>
+            <div
+              className={`grid transition-all duration-200 ease-out ${
+                mobileServicesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-3 pb-3 pt-2 space-y-1.5 border-t border-neutral-200 bg-white">
+                  {SERVICE_NAV_LINKS.map((srv) => (
+                    <Link
+                      key={srv.name}
+                      href={srv.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between"
+                    >
+                      <span>{srv.name}</span>
+                      {srv.badge && (
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                          {srv.badge}
+                        </span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Accordion: Resources & Annexures */}
+          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
+              aria-expanded={mobileResourcesOpen}
+              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-black shrink-0" />
+                <span>Resources (Annexure J, Fees, Rules)</span>
+              </span>
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileResourcesOpen ? "rotate-180" : ""}`} />
+            </button>
+            <div
+              className={`grid transition-all duration-200 ease-out ${
+                mobileResourcesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-3 pb-3 pt-2 space-y-1.5 border-t border-neutral-200 bg-white">
+                  {RESOURCE_NAV_LINKS.map((res) => (
+                    <Link
+                      key={res.href}
+                      href={res.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between"
+                    >
+                      <span>{res.name}</span>
+                      {res.badge && (
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black text-white">
+                          {res.badge}
+                        </span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Accordion: Select State (All India) */}
+          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileStateOpen(!mobileStateOpen)}
+              aria-expanded={mobileStateOpen}
+              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Globe className="w-4 h-4 text-black shrink-0" />
+                <span>Select State (All India)</span>
+              </span>
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileStateOpen ? "rotate-180" : ""}`} />
+            </button>
+            <div
+              className={`grid transition-all duration-200 ease-out ${
+                mobileStateOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-3 pb-3 pt-2 space-y-2 border-t border-neutral-200 bg-white">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={stateQuery}
+                      onChange={(e) => setStateQuery(e.target.value)}
+                      placeholder="Search 28 States & 8 UTs..."
+                      aria-label="Search states in mobile menu"
+                      className="w-full min-h-[44px] pl-9 pr-3 py-2 text-xs bg-[#FAF7F2] border border-neutral-300 rounded-lg text-black placeholder:text-neutral-500"
+                    />
+                  </div>
+                  <div className="max-h-56 overflow-y-auto space-y-1">
+                    {filteredStates.map((st) => {
+                      const targetHref = st.active
+                        ? `/passport-services-in-${st.slug}`
+                        : st.fallbackHref;
+                      if (targetHref) {
+                        return (
+                          <Link
+                            key={st.slug}
+                            href={targetHref}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={`min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between text-xs font-bold ${
+                              st.active
+                                ? "bg-[#FAF7F2] border border-neutral-300 text-black"
+                                : "bg-neutral-50 text-neutral-900"
+                            }`}
+                          >
+                            <span className="truncate pr-2">{st.name}</span>
+                            <span
+                              className={`text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 ${
+                                st.active ? "bg-emerald-100 text-emerald-900" : "bg-neutral-200 text-neutral-700"
+                              }`}
+                            >
+                              {st.active ? "ACTIVE" : "METRO"}
+                            </span>
+                          </Link>
+                        );
+                      }
+                      return (
+                        <div
+                          key={st.slug}
+                          className="min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between text-xs text-neutral-500 bg-neutral-50/50"
+                        >
+                          <span className="truncate pr-2">{st.name}</span>
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-500 shrink-0">
+                            SOON
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Accordion: Metro Cities */}
+          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMobileMetroOpen(!mobileMetroOpen)}
+              aria-expanded={mobileMetroOpen}
+              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-black shrink-0" />
+                <span>Metro Cities</span>
+              </span>
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileMetroOpen ? "rotate-180" : ""}`} />
+            </button>
+            <div
+              className={`grid transition-all duration-200 ease-out ${
+                mobileMetroOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-3 pb-3 pt-2 space-y-1.5 border-t border-neutral-200 bg-white">
+                  <Link
+                    href="/passport-agent-sonipat"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="min-h-[44px] px-3 py-2 rounded-lg bg-[#FAF7F2] border border-neutral-300 text-xs font-bold text-black flex items-center justify-between"
+                  >
+                    <span>Sonipat (Headquarters Beside POPSK)</span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black text-white">HQ</span>
+                  </Link>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {METRO_CITIES.map((c) => (
+                      <Link
+                        key={c.slug}
+                        href={c.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-neutral-900 border border-neutral-200 flex items-center"
+                      >
+                        {c.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-1 border-t border-neutral-200 flex flex-col gap-2">
             <button
               type="button"
               onClick={() => {
-                onOpenPortal();
+                onOpenTatkaalChecker();
                 setMobileMenuOpen(false);
               }}
-              className="w-full min-h-[48px] p-3 rounded-xl bg-black text-white font-bold text-xs flex items-center justify-between shadow-sm cursor-pointer mb-2"
-            >
-              <span className="flex items-center gap-2">
-                <User className="w-4 h-4 text-white" />
-                <span>Client Portal &amp; Live Tracking</span>
-              </span>
-              <span className="px-2 py-0.5 rounded bg-white text-black text-[10px] font-mono font-bold">
-                LOGIN / OTP
-              </span>
-            </button>
-          )}
-
-          <div className="flex flex-col gap-2">
-            <a 
-              href="#services" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="min-h-[48px] p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-left font-bold text-black text-sm transition-colors flex items-center"
-            >
-              Services
-            </a>
-
-            {/* Mobile City Dropdown */}
-            <div className="rounded-xl bg-neutral-100 overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setMobileCityOpen(!mobileCityOpen)}
-                className="w-full min-h-[48px] p-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
-              >
-                <span>Select City</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileCityOpen ? "rotate-180" : ""}`} />
-              </button>
-              {mobileCityOpen && (
-                <div className="px-3 pb-3 pt-1 space-y-1.5 border-t border-neutral-200 bg-white">
-                  <div className="text-[10px] font-mono text-neutral-500 uppercase font-bold pt-2">Walk-In Hubs:</div>
-                  <Link 
-                    href="/passport-agent-sonipat" 
-                    onClick={() => setMobileMenuOpen(false)} 
-                    className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-black flex items-center"
-                  >
-                    Sonipat (Headquarters Beside POPSK)
-                  </Link>
-                  <Link 
-                    href="/passport-agent-delhi" 
-                    onClick={() => setMobileMenuOpen(false)} 
-                    className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-black flex items-center"
-                  >
-                    Delhi NCR (Priority Tatkaal Desk)
-                  </Link>
-
-                  <div className="text-[10px] font-mono text-neutral-500 uppercase font-bold pt-2">Online Services (All India):</div>
-                  <div className="grid grid-cols-2 gap-1.5 pt-1">
-                    <Link href="/passport-agent-mumbai" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs text-neutral-800 flex items-center font-medium">Mumbai (Online)</Link>
-                    <Link href="/passport-agent-bangalore" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs text-neutral-800 flex items-center font-medium">Bangalore (Online)</Link>
-                    <Link href="/passport-agent-hyderabad" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs text-neutral-800 flex items-center font-medium">Hyderabad (Online)</Link>
-                    <Link href="/passport-agent-pune" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs text-neutral-800 flex items-center font-medium">Pune (Online)</Link>
-                    <Link href="/passport-agent-chennai" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs text-neutral-800 flex items-center font-medium">Chennai (Online)</Link>
-                    <Link href="/passport-agent-kolkata" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs text-neutral-800 flex items-center font-medium">Kolkata (Online)</Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <a 
-              href="#passport-types" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="min-h-[48px] p-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-left font-bold text-black text-sm transition-colors flex items-center"
-            >
-              Passport Types
-            </a>
-          </div>
-
-          <div className="pt-2 border-t border-neutral-200 flex flex-col gap-2">
-            <button 
-              type="button"
-              onClick={() => { onOpenTatkaalChecker(); setMobileMenuOpen(false); }}
               className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-neutral-100 text-black border border-neutral-300 text-xs font-bold text-left cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4 text-black shrink-0" />
               <span>Tatkaal 3-of-13 Document Rule Checker</span>
             </button>
 
-            <button 
+            <button
               type="button"
-              onClick={() => { onOpenAI(); setMobileMenuOpen(false); }}
+              onClick={() => {
+                onOpenAI();
+                setMobileMenuOpen(false);
+              }}
               className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-black text-white text-xs font-bold text-left cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-white shrink-0" />

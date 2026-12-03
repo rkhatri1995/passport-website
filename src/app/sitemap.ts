@@ -1,62 +1,50 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
+import { getActiveStateSlugs } from "@/data/states";
+import { ALL_CITIES } from "@/data/cities";
+
+const DEDICATED_RESOURCE_ROUTES = [
+  { path: "/apostille-services-india", priority: 0.9 },
+  { path: "/passport-annexure-j", priority: 0.9 },
+  { path: "/passport-annexures", priority: 0.85 },
+  { path: "/passport-document-checklist", priority: 0.85 },
+  { path: "/passport-fees-india", priority: 0.85 },
+  { path: "/passport-police-verification-guide", priority: 0.85 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://thepassportsexperts.com';
+  const baseUrl = "https://thepassportsexperts.com";
   const currentDate = new Date();
 
-  // All public indexable routes configured in the app
-  const routes = [
-    {
-      path: '',
-      changeFrequency: 'daily' as const,
-      priority: 1.0,
-    },
-    {
-      path: '/passport-agent-delhi',
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
-      path: '/passport-agent-sonipat',
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
-      path: '/passport-agent-mumbai',
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      path: '/passport-agent-bangalore',
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      path: '/passport-agent-hyderabad',
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      path: '/passport-agent-pune',
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      path: '/passport-agent-chennai',
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      path: '/passport-agent-kolkata',
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-  ];
-
-  return routes.map((r) => ({
+  const resourceRoutes = DEDICATED_RESOURCE_ROUTES.map((r) => ({
     url: `${baseUrl}${r.path}`,
     lastModified: currentDate,
-    changeFrequency: r.changeFrequency,
+    changeFrequency: "weekly" as const,
     priority: r.priority,
   }));
+
+  const stateRoutes = getActiveStateSlugs().map((stateSlug) => ({
+    url: `${baseUrl}/passport-services-in-${stateSlug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: 0.95,
+  }));
+
+  const cityRoutes = ALL_CITIES.map((city) => ({
+    url: `${baseUrl}/passport-agent-${city.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: city.isPhysicalHub || city.isMetro ? 0.9 : 0.8,
+  }));
+
+  return [
+    {
+      url: baseUrl,
+      lastModified: currentDate,
+      changeFrequency: "daily",
+      priority: 1.0,
+    },
+    ...resourceRoutes,
+    ...stateRoutes,
+    ...cityRoutes,
+  ];
 }

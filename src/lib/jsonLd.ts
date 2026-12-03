@@ -229,6 +229,122 @@ export function getMetroCityJsonLd(params: MetroCitySchemaParams) {
 }
 
 /**
+ * 4. State Level Schema (Service) for State Blueprint Pages
+ */
+export interface StateServiceSchemaParams {
+  slug: string;
+  stateName: string;
+  description: string;
+  districts: string[];
+  services: { title: string; description: string }[];
+}
+
+export function getStateServiceJsonLd(params: StateServiceSchemaParams) {
+  const pageUrl = `${BASE_URL}/passport-services-in-${params.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl}/#service`,
+    name: `Passport Agent & Consultancy Services in ${params.stateName}`,
+    serviceType: "Passport & Statutory Document Facilitation",
+    url: pageUrl,
+    description: params.description,
+    provider: {
+      "@type": "ProfessionalService",
+      "@id": `${BASE_URL}/#organization`,
+      name: "The Passport Experts",
+      url: BASE_URL,
+      logo: LOGO_URL,
+      telephone: SUPPORT_PHONE,
+    },
+    areaServed: [
+      {
+        "@type": "State",
+        name: params.stateName,
+        containedInPlace: {
+          "@type": "Country",
+          name: "India",
+        },
+      },
+      ...params.districts.map((d) => ({
+        "@type": "AdministrativeArea",
+        name: d,
+      })),
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `Passport Services in ${params.stateName}`,
+      itemListElement: params.services.map((srv) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: srv.title,
+          description: srv.description,
+        },
+      })),
+    },
+  };
+}
+
+/**
+ * 5. Generic Service Schema (for Dedicated Guides & Services like Apostille / Annexure J)
+ */
+export interface GenericServiceSchemaParams {
+  path: string;
+  name: string;
+  serviceType: string;
+  description: string;
+  areaServed?: string;
+}
+
+export function getGenericServiceJsonLd(params: GenericServiceSchemaParams) {
+  const cleanPath = params.path.startsWith("/") ? params.path : `/${params.path}`;
+  const pageUrl = `${BASE_URL}${cleanPath}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl}/#service`,
+    name: params.name,
+    serviceType: params.serviceType,
+    url: pageUrl,
+    description: params.description,
+    provider: {
+      "@type": "ProfessionalService",
+      "@id": `${BASE_URL}/#organization`,
+      name: "The Passport Experts",
+      url: BASE_URL,
+      logo: LOGO_URL,
+      telephone: SUPPORT_PHONE,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: params.areaServed || "India",
+    },
+  };
+}
+
+/**
+ * 6. BreadcrumbList Schema
+ */
+export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => {
+      const cleanPath = item.path === "/" ? "" : item.path.startsWith("/") ? item.path : `/${item.path}`;
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+        item: `${BASE_URL}${cleanPath}`,
+      };
+    }),
+  };
+}
+
+/**
  * FAQPage Schema
  */
 export function getFaqJsonLd(faqs: { q: string; a: string }[]) {

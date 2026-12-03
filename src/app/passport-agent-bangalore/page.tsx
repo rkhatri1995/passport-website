@@ -5,7 +5,7 @@ import { getMetroCityJsonLd, getFaqJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Bangalore | 100% Digital Assistance",
-  description: "100% Online passport assistance for Bangalore IT professionals and residents. Fast-track appointments for PSK Lalbagh, Sai Arcade Marathahalli, and Devarabeesanahalli.",
+  description: "100% Online passport assistance for Bangalore IT professionals and residents. Fast-track appointments for PSK Lalbagh, PSK Whitefield (GM Tech Park, EPIP Zone), and POPSK Jalahalli.",
 };
 
 const BANGALORE_FAQS = [
@@ -15,7 +15,7 @@ const BANGALORE_FAQS = [
   },
   {
     q: "Which Passport Seva Kendras (PSKs) serve Bengaluru and tech corridors?",
-    a: "Under RPO Bengaluru (Koramangala), major passport centers include PSK Lalbagh (South Bangalore), PSK Sai Arcade (Outer Ring Road, Marathahalli), and PSK Devarabeesanahalli (Bellandur corridor)."
+    a: "Under RPO Bengaluru (Koramangala), major passport centers include PSK Bengaluru Lalbagh (Prestige Libra, near Urvashi Theatre), PSK Bengaluru Whitefield (GM Tech Park, EPIP Zone, near Nallurhalli Metro Station — relocated from Sai Arcade Marathahalli), and POPSK Jalahalli (BEL Road)."
   },
   {
     q: "Can IT professionals in Bangalore apply if their permanent address is outside Karnataka?",
@@ -35,7 +35,7 @@ const bangaloreServiceSchema = getMetroCityJsonLd({
   slug: "passport-agent-bangalore",
   cityName: "Bangalore",
   stateOrRegion: "Karnataka",
-  description: "100% Online passport assistance for Bangalore IT professionals and residents. Fast-track appointments for PSK Lalbagh, Sai Arcade Marathahalli, and Devarabeesanahalli."
+  description: "100% Online passport assistance for Bangalore IT professionals and residents. Fast-track appointments for PSK Lalbagh, PSK Whitefield (GM Tech Park), and POPSK Jalahalli."
 });
 
 const bangaloreFaqSchema = getFaqJsonLd(BANGALORE_FAQS);
@@ -57,14 +57,14 @@ export default function BangalorePassportPage() {
       isPhysicalHub={false}
       addressOrCoverage="100% Online Digital Documentation Services across Bengaluru, Whitefield, Electronic City & NCR Corridor"
       pskList={[
-        "PSK Lalbagh Road",
-        "PSK Sai Arcade, Marathahalli (ORR)",
-        "PSK Devarabeesanahalli, Bellandur",
+        "PSK Bengaluru Lalbagh (Prestige Libra)",
+        "PSK Bengaluru Whitefield (GM Tech Park, EPIP Zone)",
+        "POPSK Jalahalli (BEL Road)",
         "RPO Bengaluru, Koramangala"
       ]}
       metaDescription="100% Online passport assistance for Bangalore IT professionals and residents."
       heroHeadline="Online Passport Agent & Consultant for Bangalore (100% Digital)"
-      heroDescription="Fast-track passport assistance in Bengaluru without leaving your desk. 100% online document vetting, error-free form filing, and Tatkaal slots for PSK Lalbagh, Marathahalli, and Devarabeesanahalli."
+      heroDescription="Fast-track passport assistance in Bengaluru without leaving your desk. 100% online document vetting, error-free form filing, and Tatkaal slots for PSK Lalbagh, PSK Whitefield (GM Tech Park), and POPSK Jalahalli."
       faqs={BANGALORE_FAQS}
     />
     </>

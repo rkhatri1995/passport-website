@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const HYDERABAD_FAQS = [
   {
     q: "Is there any requirement to visit your office in person from Hyderabad?",
-    a: "No. Our services for Hyderabad and Telangana are 100% remote and digital. You share your files over WhatsApp or our web portal. We pre-vet all documents, format your Annexures, file on Passport Seva, and book your preferred PSK counter slot."
+    a: "No. Our services for Hyderabad and Telangana are 100% remote and digital. You share your files over WhatsApp or our online intake form. We pre-vet all documents, format your Annexures, file on Passport Seva, and book your preferred PSK counter slot."
   },
   {
     q: "Which PSKs operate under Regional Passport Office (RPO) Hyderabad?",

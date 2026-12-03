@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const MUMBAI_FAQS = [
   {
     q: "Do I need to visit your office in person to get passport assistance in Mumbai?",
-    a: "No. Our services for Mumbai are 100% online. You simply upload your documents securely via WhatsApp or our digital portal. Our senior compliance team audits every character, formats your forms, and reserves your verified appointment slot at your preferred Mumbai PSK."
+    a: "No. Our services for Mumbai are 100% online. You simply upload your documents securely via WhatsApp or our online intake form. Our senior compliance team audits every character, formats your forms, and reserves your verified appointment slot at your preferred Mumbai PSK."
   },
   {
     q: "Which Passport Seva Kendras (PSKs) operate under RPO Mumbai?",
