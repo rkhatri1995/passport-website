@@ -64,7 +64,6 @@ const GoogleMapsAppIcon = ({ className = "w-4 h-4" }: { className?: string }) =>
 
 export default function Footer({
   onOpenWizard,
-  onOpenTatkaalChecker,
   onOpenAI,
 }: FooterProps) {
   const [copiedPhone, setCopiedPhone] = useState(false);
@@ -87,10 +86,10 @@ export default function Footer({
               <span>URGENT TRAVEL OR BLOCKED APPLICATION?</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-              Get Your Documents Audited at our Sonipat POPSK Adjacent Desk
+              Get Your Passport Documents Pre-Checked Online Anywhere in India
             </h3>
             <p className="text-xs text-neutral-300 leading-relaxed font-sans">
-              Walk in directly to SCO 2, Model Town or book a guaranteed Tatkaal consultation slot. We ensure zero documentation rejection at passport counters.
+              Error-free online document audits, form filing, and PSK/POPSK slot guidance across all 36 Indian states &amp; UTs—or walk in at our Sonipat POPSK-adjacent HQ.
             </p>
           </div>
 
@@ -423,58 +422,61 @@ export default function Footer({
               </li>
 
               <li>
-                <a 
-                  href="#faq"
-                  className="w-full p-2 rounded-xl hover:bg-white hover:border-neutral-300 border border-transparent transition-all text-left flex items-center justify-between group"
+                <button
+                  type="button"
+                  onClick={() => onOpenWizard("Birth & Death CRS Certificates")}
+                  className="w-full p-2 rounded-xl hover:bg-white hover:border-neutral-300 border border-transparent transition-all text-left flex items-center justify-between group cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <FileCheck className="w-3.5 h-3.5 text-neutral-600 group-hover:text-black shrink-0" />
                     <span className="group-hover:translate-x-0.5 transition-transform">Birth &amp; Death CRS Certificates</span>
                   </div>
                   <span className="text-[10px] font-mono text-neutral-500">Municipal</span>
-                </a>
+                </button>
               </li>
 
               <li>
-                <a 
-                  href="#faq"
-                  className="w-full p-2 rounded-xl hover:bg-white hover:border-neutral-300 border border-transparent transition-all text-left flex items-center justify-between group"
+                <button
+                  type="button"
+                  onClick={() => onOpenWizard("Caste & Income Certificates")}
+                  className="w-full p-2 rounded-xl hover:bg-white hover:border-neutral-300 border border-transparent transition-all text-left flex items-center justify-between group cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <FileText className="w-3.5 h-3.5 text-neutral-600 group-hover:text-black shrink-0" />
                     <span className="group-hover:translate-x-0.5 transition-transform">Caste &amp; Income Certificates</span>
                   </div>
                   <span className="text-[10px] font-mono text-neutral-500">Tehsildar</span>
-                </a>
+                </button>
               </li>
 
               <li>
-                <a 
-                  href="#faq"
-                  className="w-full p-2 rounded-xl hover:bg-white hover:border-neutral-300 border border-transparent transition-all text-left flex items-center justify-between group"
+                <button
+                  type="button"
+                  onClick={() => onOpenWizard("EWS Reservation Certificate")}
+                  className="w-full p-2 rounded-xl hover:bg-white hover:border-neutral-300 border border-transparent transition-all text-left flex items-center justify-between group cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <Shield className="w-3.5 h-3.5 text-neutral-600 group-hover:text-black shrink-0" />
                     <span className="group-hover:translate-x-0.5 transition-transform">EWS Reservation Certificate</span>
                   </div>
                   <span className="text-[10px] font-mono text-neutral-500">&lt; 8 Lakh</span>
-                </a>
+                </button>
               </li>
 
-              {/* Tatkaal 3-of-13 Checker Interactive Button */}
+              {/* Tatkaal 3-of-13 Reading Guide Link */}
               <li>
-                <button 
-                  onClick={onOpenTatkaalChecker}
+                <Link
+                  href="/tatkaal-3-out-of-13-documents-rule"
                   className="w-full p-2 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-300/80 transition-all text-left flex items-center justify-between group shadow-2xs"
                 >
                   <div className="flex items-center gap-2">
                     <Zap className="w-3.5 h-3.5 text-amber-700 shrink-0 fill-amber-500" />
-                    <span className="font-bold text-amber-950">Tatkaal 3-of-13 Checker Tool</span>
+                    <span className="font-bold text-amber-950">Tatkaal 3-of-13 Rule Guide</span>
                   </div>
                   <span className="px-1.5 py-0.5 rounded bg-black text-white text-[9px] font-mono font-bold">
-                    CHECK NOW
+                    READ GUIDE
                   </span>
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -674,6 +676,214 @@ export default function Footer({
               className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
             >
               <span>Telangana (33 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-andhra-pradesh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Andhra Pradesh (26 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-west-bengal"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>West Bengal (23 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-rajasthan"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Rajasthan (33 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-bihar"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Bihar (38 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-madhya-pradesh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Madhya Pradesh (55 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-odisha"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Odisha (30 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-jharkhand"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Jharkhand (24 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-assam"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Assam (35 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-chhattisgarh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Chhattisgarh (33 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-uttarakhand"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Uttarakhand (13 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-himachal-pradesh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Himachal Pradesh (12 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-jammu-and-kashmir"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Jammu &amp; Kashmir (20 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-goa"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Goa (3 Districts / 12 Talukas)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-chandigarh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Chandigarh (UT &amp; Tricity)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-sikkim"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Sikkim (6 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-nagaland"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Nagaland (17 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-mizoram"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Mizoram (11 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-arunachal-pradesh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Arunachal Pradesh (28 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-puducherry"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Puducherry (4 Enclaves / 4 RPOs)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-ladakh"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Ladakh (7 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-dadra-nagar-haveli-daman-diu"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>DNH &amp; Daman Diu (3 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-andaman-and-nicobar-islands"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Andaman &amp; Nicobar (3 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-lakshadweep"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Lakshadweep (10 Islands)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">UT</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-manipur"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Manipur (16 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-meghalaya"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Meghalaya (12 Districts)</span>
+              <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
+            </Link>
+
+            <Link 
+              href="/passport-services-in-tripura"
+              className="px-2.5 py-1 rounded-lg bg-emerald-950 text-white hover:bg-black transition-colors flex items-center gap-1 font-mono text-[11px]"
+            >
+              <span>Tripura (8 Districts)</span>
               <span className="text-[9px] text-emerald-300 font-bold">STATE</span>
             </Link>
 

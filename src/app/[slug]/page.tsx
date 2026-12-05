@@ -54,7 +54,7 @@ export async function generateMetadata({
         url: canonicalUrl,
         type: "website",
         siteName: "The Passport Experts",
-        images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
+        images: [{ url: LOGO_URL, alt: "The Passport Experts" }],
       },
     };
   }
@@ -75,7 +75,7 @@ export async function generateMetadata({
         url: canonicalUrl,
         type: "website",
         siteName: "The Passport Experts",
-        images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
+        images: [{ url: LOGO_URL, alt: "The Passport Experts" }],
       },
     };
   }

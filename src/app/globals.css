@@ -1,13 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: #FAF7F2;
-    --foreground: #000000;
+    --background: #F8FAFC;
+    --foreground: #0F172A;
+    --color-primary: #0F172A;
+    --color-accent: #000000;
+    --color-accent-hover: #1F2937;
+    --color-surface: #FFFFFF;
+    --color-border: #CBD5E1;
   }
 
   html {
@@ -19,22 +22,25 @@
   body {
     color: var(--foreground);
     background: var(--background);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
     max-width: 100%;
     position: relative;
   }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+
+  button, a, select, input {
+    touch-action: manipulation;
+  }
 }
 
-/* Luxurious White & Cream Security Parchment Guilloche Background (Pure Monochrome Neutral) */
+/* Clean Slate Surface for High-Contrast Readability (WCAG AA/AAA) */
 .guilloche-pattern {
-  background-color: #FAF7F2;
-  background-image: 
-    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.02) 0%, transparent 60%),
-    radial-gradient(circle at 100% 0%, rgba(0, 0, 0, 0.02) 0%, transparent 45%),
-    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-color: #F8FAFC;
+  background-image: radial-gradient(circle at 50% 0%, rgba(3, 105, 161, 0.04) 0%, transparent 55%);
 }
 
 /* Subtle Neutral Shimmer */
@@ -42,75 +48,38 @@
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.05) 20%,
+    rgba(0, 0, 0, 0.04) 20%,
     rgba(255, 255, 255, 0.8) 45%,
-    rgba(0, 0, 0, 0.05) 65%,
+    rgba(0, 0, 0, 0.04) 65%,
     transparent 80%
   );
   background-size: 200% 100%;
   animation: holo-move 4s ease-in-out infinite;
 }
 
-/* User's Exact Highlight Banner Component */
+/* Static Trust Highlight Badge (No distracting pulse/scale loops) */
 .highlight-banner {
   position: relative;
   display: inline-block;
-  padding: 10px 24px;
-  background-color: black; /* Highlighted inner pill background */
-  color: #ffffff; /* White text */
-  font-size: clamp(14px, 3.8vw, 20px);
+  padding: 10px 20px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  font-size: clamp(13px, 3.5vw, 16px);
   font-weight: 700;
   border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
-  animation: pulse-glow 2s infinite ease-in-out;
+  border: 1px solid #1E293B;
   text-align: center;
   max-width: 100%;
   letter-spacing: -0.01em;
 }
 
-/* Glossy light sweep effect */
-.highlight-banner::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.55),
-    transparent
-  );
-  transform: skewX(-25deg);
-  animation: shine-sweep 2s infinite ease-in-out;
-}
-
-/* Continuous 2-second shine sweep */
-@keyframes shine-sweep {
-  0% {
-    left: -100%;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  50%, 100% {
-    left: 150%;
-  }
-}
-
-/* Continuous 2-second glow highlight */
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-    transform: scale(1);
-  }
-  50% {
-    box-shadow: 0 0 22px rgba(255, 255, 255, 0.65);
-    transform: scale(1.02);
-  }
-}
-
-.animate-shine-sweep {
-  animation: shine-sweep 2s infinite ease-in-out;
 }
 
 @keyframes highlight-pulse {

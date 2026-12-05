@@ -1,5 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-body",
+  weight: "100 900",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-mono",
+  weight: "100 900",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -7,21 +22,46 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "The Passport Experts | India's Trusted Passport & Document Consultancy",
+  metadataBase: new URL("https://thepassportsexperts.com"),
+  title: {
+    default: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
+    template: "%s | The Passport Experts",
+  },
   description:
-    "Architects of speed and iron-clad compliance. Fast-track Tatkaal passports in 1-3 days, passport renewals, minor passports, PCC, and legal gazette name change with 100% first-attempt MEA approval guarantee. Located in Sonipat, Haryana.",
+    "Online passport form filing, document pre-checks & PSK/POPSK slot guidance across India for Fresh, Renewal, Tatkaal & Lost applications. Govt fees separate.",
   keywords: [
+    "Online Passport Consultancy India",
+    "Passport Agent India",
+    "Tatkaal Passport Assistance India",
+    "Passport Renewal Consultant India",
+    "Fresh Passport Online Help",
+    "Lost Passport Reissue India",
+    "PCC Police Clearance Certificate India",
+    "Passport Document Pre-Check",
     "The Passport Experts",
-    "Tatkaal Passport Agent",
-    "Sonipat Passport Agent",
-    "POPSK Sonipat",
-    "Passport Renewal Delhi NCR",
-    "Fast Track Tatkaal Passport",
-    "PCC Police Clearance Certificate",
-    "Minor Passport India",
-    "Gazette Name Change",
   ],
   authors: [{ name: "The Passport Experts" }],
+  openGraph: {
+    title: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
+    description:
+      "Error-free passport form filing, document verification & PSK/POPSK appointment guidance across all Indian states and UTs.",
+    url: "https://thepassportsexperts.com",
+    siteName: "The Passport Experts",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/logo.png",
+        alt: "The Passport Experts",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
+    description:
+      "Guided passport form filing, document pre-check & PSK slot support across India.",
+  },
 };
 
 export default function RootLayout({
@@ -30,8 +70,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light">
-      <body className="antialiased bg-[#FAF7F2] text-[#0F172A] min-h-screen">
+    <html lang="en" className={`light ${geistSans.variable} ${geistMono.variable}`}>
+      <body className="antialiased bg-[#F8FAFC] text-[#0F172A] min-h-screen font-sans">
         {children}
       </body>
     </html>

@@ -26,11 +26,19 @@ interface NavbarProps {
   onOpenAI: () => void;
 }
 
-const SERVICE_NAV_LINKS = [
-  { name: "Fresh & Normal Passport", href: "/passport-document-checklist", desc: "First-time adult & student filings" },
-  { name: "Renewal & Re-issue", href: "/#services", desc: "Expired, exhausted pages or damaged" },
-  { name: "Tatkaal Fast-Track", href: "/passport-fees-india", desc: "1–3 working days priority queue" },
-  { name: "Police Clearance (PCC)", href: "/passport-police-verification-guide", desc: "Employment, PR & student visas" },
+const SERVICE_NAV_LINKS: {
+  name: string;
+  href: string;
+  desc: string;
+  badge?: string;
+  action?: "tatkaal";
+}[] = [
+  { name: "Tatkaal Passport Assistance", href: "/tatkaal-passport-assistance", desc: "Priority 3-of-13 document pre-check & slot support", badge: "PAN-INDIA" },
+  { name: "Passport Renewal & Re-issue", href: "/passport-renewal-india", desc: "Expired, exhausted pages or address update" },
+  { name: "Fresh & New Passport", href: "/fresh-passport-india", desc: "First-time adult & student passport guidance" },
+  { name: "Lost / Damaged Passport", href: "/lost-damaged-passport-india", desc: "Police FIR checklist & Annexure F re-issue" },
+  { name: "Police Clearance (PCC)", href: "/police-clearance-certificate-pcc", desc: "Work permits, PR & global immigration PCC" },
+  { name: "Tatkaal 3-of-13 Rule Guide", href: "/tatkaal-3-out-of-13-documents-rule", desc: "Official 13-document MEA list & exceptions" },
   { name: "Apostille Services (MEA)", href: "/apostille-services-india", desc: "Personal, Educational & Commercial", badge: "NEW" },
 ];
 
@@ -117,14 +125,14 @@ export default function Navbar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#FAF7F2]/95 backdrop-blur-md border-b border-neutral-200 transition-all">
+    <header className="sticky top-0 z-50 w-full bg-[#F8FAFC]/95 backdrop-blur-md border-b border-[#E2E8F0] transition-all">
       {/* Main Header Bar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 lg:gap-5">
         {/* Brand Emblem & Logo */}
         <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
           <img
             src="/logo.png"
-            alt="The Passports Experts"
+            alt="The Passport Experts"
             className="h-9 sm:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
           />
           <div className="min-w-0">
@@ -177,6 +185,26 @@ export default function Navbar({
               <div className="mt-1 space-y-1">
                 {SERVICE_NAV_LINKS.map((srv) => {
                   const isCurrent = pathname === srv.href;
+                  if (srv.action === "tatkaal") {
+                    return (
+                      <button
+                        key={srv.name}
+                        type="button"
+                        onClick={() => {
+                          setServicesOpen(false);
+                          onOpenTatkaalChecker();
+                        }}
+                        className="w-full text-left flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors hover:bg-neutral-100 text-neutral-900 cursor-pointer"
+                      >
+                        <div className="min-w-0 pr-2">
+                          <div className="text-xs font-bold truncate">{srv.name}</div>
+                          <div className="text-[11px] truncate text-neutral-500">
+                            {srv.desc}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  }
                   return (
                     <Link
                       key={srv.name}
@@ -259,17 +287,14 @@ export default function Navbar({
                 })}
               </div>
               <div className="mt-2 pt-2 border-t border-neutral-100">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setResourcesOpen(false);
-                    onOpenTatkaalChecker();
-                  }}
-                  className="w-full px-2.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center gap-2 cursor-pointer"
+                <Link
+                  href="/tatkaal-3-out-of-13-documents-rule"
+                  onClick={() => setResourcesOpen(false)}
+                  className="w-full px-2.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center gap-2"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>Interactive Tatkaal 3-of-13 Checker</span>
-                </button>
+                  <span>Tatkaal 3-of-13 Documents Guide</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -517,7 +542,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => onOpenWizard()}
-            className="px-4 sm:px-5 py-2 min-h-[44px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md transition-all flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap"
+            className="px-4 sm:px-5 py-2 min-h-[44px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md transition-colors flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
           >
             <span>Apply Now</span>
           </button>
@@ -605,21 +630,35 @@ export default function Navbar({
             >
               <div className="overflow-hidden">
                 <div className="px-3 pb-3 pt-2 space-y-1.5 border-t border-neutral-200 bg-white">
-                  {SERVICE_NAV_LINKS.map((srv) => (
-                    <Link
-                      key={srv.name}
-                      href={srv.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between"
-                    >
-                      <span>{srv.name}</span>
-                      {srv.badge && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">
-                          {srv.badge}
-                        </span>
-                      )}
-                    </Link>
-                  ))}
+                  {SERVICE_NAV_LINKS.map((srv) =>
+                    srv.action === "tatkaal" ? (
+                      <button
+                        key={srv.name}
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          onOpenTatkaalChecker();
+                        }}
+                        className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between text-left cursor-pointer"
+                      >
+                        <span>{srv.name}</span>
+                      </button>
+                    ) : (
+                      <Link
+                        key={srv.name}
+                        href={srv.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between"
+                      >
+                        <span>{srv.name}</span>
+                        {srv.badge && (
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                            {srv.badge}
+                          </span>
+                        )}
+                      </Link>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -791,17 +830,14 @@ export default function Navbar({
           </div>
 
           <div className="pt-1 border-t border-neutral-200 flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                onOpenTatkaalChecker();
-                setMobileMenuOpen(false);
-              }}
-              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-neutral-100 text-black border border-neutral-300 text-xs font-bold text-left cursor-pointer"
+            <Link
+              href="/tatkaal-3-out-of-13-documents-rule"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-neutral-100 text-black border border-neutral-300 text-xs font-bold text-left"
             >
               <CheckCircle2 className="w-4 h-4 text-black shrink-0" />
-              <span>Tatkaal 3-of-13 Document Rule Checker</span>
-            </button>
+              <span>Tatkaal 3-of-13 Documents Rule Guide</span>
+            </Link>
 
             <button
               type="button"

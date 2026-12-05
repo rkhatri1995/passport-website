@@ -20,21 +20,19 @@ export function getHomepageJsonLd() {
     logo: LOGO_URL,
     image: LOGO_URL,
     description:
-      "Private passport consultancy and documentation assistance for new applications, renewals, Tatkaal appointments, and lost passports.",
+      "Pan-India private passport consultancy providing online form filing, document pre-verification, and PSK/POPSK appointment guidance for Fresh, Renewal, Tatkaal, Minor, and Lost passports.",
     telephone: SUPPORT_PHONE,
     priceRange: "$$",
-    areaServed: [
-      "Delhi",
-      "Sonipat",
-      "Gurugram",
-      "Noida",
-      "Mumbai",
-      "Bangalore",
-      "Hyderabad",
-      "Pune",
-      "Chennai",
-      "Kolkata"
-    ],
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: BASE_URL,
+      servicePhone: SUPPORT_PHONE,
+      availableLanguage: ["English", "Hindi"],
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress:
@@ -42,7 +40,7 @@ export function getHomepageJsonLd() {
       addressLocality: "Sonipat",
       addressRegion: "Haryana",
       postalCode: "131001",
-      addressCountry: "IN"
+      addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",

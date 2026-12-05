@@ -19,7 +19,7 @@ import {
   Clock,
 } from "lucide-react";
 import SitePageShell from "./SitePageShell";
-import { StateBlueprint, RpoName, RpoJurisdiction, PassportCenter } from "@/data/states";
+import { StateBlueprint, RpoName, PassportCenter } from "@/data/states";
 import { METRO_CITIES } from "@/data/cities";
 
 interface StatePageTemplateProps {
@@ -56,6 +56,21 @@ const RPO_SHORT_BADGE: Record<RpoName, { label: string; badgeClass: string }> = 
   "RPO Cochin": { label: "COK RPO", badgeClass: "bg-neutral-800 text-white" },
   "RPO Kozhikode": { label: "CCJ RPO", badgeClass: "bg-neutral-200 text-neutral-900" },
   "RPO Hyderabad": { label: "HYD RPO", badgeClass: "bg-black text-white" },
+  "RPO Vijayawada": { label: "VJA RPO", badgeClass: "bg-black text-white" },
+  "RPO Visakhapatnam": { label: "VTZ RPO", badgeClass: "bg-neutral-200 text-neutral-900" },
+  "RPO Kolkata": { label: "CCU RPO", badgeClass: "bg-black text-white" },
+  "RPO Jaipur": { label: "JAI RPO", badgeClass: "bg-black text-white" },
+  "RPO Patna": { label: "PAT RPO", badgeClass: "bg-black text-white" },
+  "RPO Bhopal": { label: "BHO RPO", badgeClass: "bg-black text-white" },
+  "RPO Bhubaneswar": { label: "BBI RPO", badgeClass: "bg-black text-white" },
+  "RPO Ranchi": { label: "IXR RPO", badgeClass: "bg-black text-white" },
+  "RPO Guwahati": { label: "GAU RPO", badgeClass: "bg-black text-white" },
+  "RPO Raipur": { label: "RPR RPO", badgeClass: "bg-black text-white" },
+  "RPO Dehradun": { label: "DED RPO", badgeClass: "bg-black text-white" },
+  "RPO Shimla": { label: "SLV RPO", badgeClass: "bg-black text-white" },
+  "RPO Jammu": { label: "IXJ RPO", badgeClass: "bg-black text-white" },
+  "RPO Srinagar": { label: "SXR RPO", badgeClass: "bg-neutral-200 text-neutral-900" },
+  "RPO Goa": { label: "GOA RPO", badgeClass: "bg-black text-white" },
 };
 
 export default function StatePageTemplate({ state }: StatePageTemplateProps) {
@@ -88,26 +103,58 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
     const pills: { id: CenterFilter; label: string }[] = [
       { id: "ALL", label: `All Centers (${state.centers.length})` },
       ...(state.rpoJurisdictions.length > 1 ? rpoPills : []),
-      { id: "PSK", label: `Full PSK (${pskCount})` },
     ];
+    if (pskCount > 0) {
+      pills.push({ id: "PSK", label: `Full PSK (${pskCount})` });
+    }
     if (pslkCount > 0) {
       pills.push({ id: "PSLK", label: `PSLK (${pslkCount})` });
     }
-    pills.push({ id: "POPSK", label: `POPSK (${popskCount})` });
+    if (popskCount > 0) {
+      pills.push({ id: "POPSK", label: `POPSK (${popskCount})` });
+    }
     return pills;
   }, [state.centers, state.rpoJurisdictions]);
 
-  const { districts, groupDistrictsByRpo, rpoJurisdictions } = state;
+  const { slug: stateSlug, districts, groupDistrictsByRpo, rpoJurisdictions } = state;
 
   const districtGroups = useMemo(() => {
-    if (!groupDistrictsByRpo) {
-      return [{ rpo: null as RpoJurisdiction | null, items: districts }];
+    if (groupDistrictsByRpo) {
+      return rpoJurisdictions.map((rpo) => ({
+        key: rpo.name,
+        badge: rpo.name,
+        badgeClass: RPO_SHORT_BADGE[rpo.name].badgeClass,
+        title: rpo.regionLabel,
+        countLabel: `${districts.filter((d) => d.rpo === rpo.name).length} key hubs shown · ${rpo.coveredDistrictsCount} districts covered`,
+        items: districts.filter((d) => d.rpo === rpo.name),
+      }));
     }
-    return rpoJurisdictions.map((rpo) => ({
-      rpo: rpo as RpoJurisdiction | null,
-      items: districts.filter((d) => d.rpo === rpo.name),
-    }));
-  }, [districts, groupDistrictsByRpo, rpoJurisdictions]);
+
+    if (districts.some((d) => Boolean(d.region))) {
+      const regionOrder: string[] = [];
+      for (const d of districts) {
+        const reg = d.region ?? "Other Districts";
+        if (!regionOrder.includes(reg)) regionOrder.push(reg);
+      }
+      const primaryRpo = rpoJurisdictions[0]?.name;
+      return regionOrder.map((reg) => {
+        const items = districts.filter((d) => (d.region ?? "Other Districts") === reg);
+        return {
+          key: reg,
+          badge: primaryRpo ?? reg,
+          badgeClass: primaryRpo ? RPO_SHORT_BADGE[primaryRpo].badgeClass : "bg-black text-white",
+          title: reg,
+          countLabel:
+            stateSlug === "goa"
+              ? `${items.length} taluka hubs covered`
+              : `${items.length} districts covered`,
+          items,
+        };
+      });
+    }
+
+    return [{ key: "all", badge: "", badgeClass: "", title: "", countLabel: "", items: districts }];
+  }, [stateSlug, districts, groupDistrictsByRpo, rpoJurisdictions]);
 
   const filteredCenters = useMemo(() => {
     const q = centerQuery.trim().toLowerCase();
@@ -170,7 +217,21 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
                     <div className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs">
                       <Building2 className="w-3.5 h-3.5 text-black shrink-0" />
                       <span>
-                        {state.centers.length} PSK/POPSK · {state.districts.length} Districts
+                        {stateSlug === "goa"
+                          ? `${state.centers.length} PSK/POPSK · 3 Districts (12 Talukas)`
+                          : stateSlug === "chandigarh"
+                            ? `${state.centers.length} Full PSKs · All Sectors & Tricity`
+                            : stateSlug === "puducherry"
+                              ? "2 Local + Regional Hubs · 4 Districts (4 RPOs)"
+                              : stateSlug === "dadra-nagar-haveli-daman-diu"
+                                ? "2 POPSKs + Diu Access · 3 Districts (2 RPOs)"
+                                : stateSlug === "lakshadweep"
+                                  ? "POPSK Kavaratti + 2 Mainland PSKs · 10 Islands"
+                                  : state.centers.every((c) => c.type === "POPSK")
+                                    ? `${state.centers.length} ${state.centers.length === 1 ? "POPSK" : "POPSKs"} · ${state.districts.length} Districts`
+                                    : state.centers.every((c) => c.type !== "POPSK")
+                                      ? `${state.centers.length} Full PSK · ${state.districts.length} Districts`
+                                      : `${state.centers.length} PSK/POPSK · ${state.districts.length} Districts`}
                       </span>
                     </div>
                     <div className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-emerald-950 text-white text-xs font-bold shadow-xs">
@@ -506,22 +567,22 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
               </div>
 
               <div className="space-y-8">
-                {districtGroups.map((group, idx) => (
-                  <div key={group.rpo?.name ?? `all-${idx}`} className="space-y-3">
-                    {group.rpo && (
+                {districtGroups.map((group) => (
+                  <div key={group.key} className="space-y-3">
+                    {group.title && (
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-200">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded ${RPO_SHORT_BADGE[group.rpo.name].badgeClass}`}
+                            className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded ${group.badgeClass}`}
                           >
-                            {group.rpo.name}
+                            {group.badge}
                           </span>
                           <h3 className="text-sm sm:text-base font-black text-black">
-                            {group.rpo.regionLabel}
+                            {group.title}
                           </h3>
                         </div>
                         <span className="text-xs font-mono font-semibold text-neutral-600">
-                          {group.items.length} key hubs shown · {group.rpo.coveredDistrictsCount} districts covered
+                          {group.countLabel}
                         </span>
                       </div>
                     )}
@@ -553,6 +614,41 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
                   </div>
                 ))}
               </div>
+
+              {state.crossLinks && state.crossLinks.length > 0 && (
+                <div className="mt-8 p-4 sm:p-5 rounded-2xl bg-white border border-neutral-200 shadow-xs space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-sm sm:text-base font-black text-black">
+                      {state.crossLinksHeading ?? "Tricity & Adjoining Hubs"}
+                    </h3>
+                    <span className="text-[11px] font-mono font-semibold text-neutral-600">
+                      Neighboring State Jurisdictions
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {state.crossLinks.map((cl) => (
+                      <Link
+                        key={cl.href}
+                        href={cl.href}
+                        className="group min-h-[72px] p-3.5 rounded-xl bg-[#FAF7F2] border border-neutral-200 hover:border-black transition-all flex flex-col justify-between gap-1.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-xs sm:text-sm font-black text-black group-hover:underline">
+                            {cl.title}
+                          </span>
+                          <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-900 shrink-0 whitespace-nowrap">
+                            {cl.tag}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 text-xs text-neutral-600">
+                          <span className="truncate">{cl.subtitle}</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black shrink-0" />
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
 
             {/* 5. Services Offered in Haryana */}

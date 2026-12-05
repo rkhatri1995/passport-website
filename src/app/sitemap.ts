@@ -3,6 +3,12 @@ import { getActiveStateSlugs } from "@/data/states";
 import { ALL_CITIES } from "@/data/cities";
 
 const DEDICATED_RESOURCE_ROUTES = [
+  { path: "/tatkaal-passport-assistance", priority: 0.95 },
+  { path: "/tatkaal-3-out-of-13-documents-rule", priority: 0.95 },
+  { path: "/passport-renewal-india", priority: 0.95 },
+  { path: "/fresh-passport-india", priority: 0.95 },
+  { path: "/lost-damaged-passport-india", priority: 0.95 },
+  { path: "/police-clearance-certificate-pcc", priority: 0.95 },
   { path: "/apostille-services-india", priority: 0.9 },
   { path: "/passport-annexure-j", priority: 0.9 },
   { path: "/passport-annexures", priority: 0.85 },

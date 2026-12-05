@@ -19,7 +19,22 @@ export type RpoName =
   | "RPO Thiruvananthapuram"
   | "RPO Cochin"
   | "RPO Kozhikode"
-  | "RPO Hyderabad";
+  | "RPO Hyderabad"
+  | "RPO Vijayawada"
+  | "RPO Visakhapatnam"
+  | "RPO Kolkata"
+  | "RPO Jaipur"
+  | "RPO Patna"
+  | "RPO Bhopal"
+  | "RPO Bhubaneswar"
+  | "RPO Ranchi"
+  | "RPO Guwahati"
+  | "RPO Raipur"
+  | "RPO Dehradun"
+  | "RPO Shimla"
+  | "RPO Jammu"
+  | "RPO Srinagar"
+  | "RPO Goa";
 
 export interface RpoJurisdiction {
   name: RpoName;
@@ -45,6 +60,7 @@ export interface DistrictMapping {
   name: string;
   citySlug: string;
   rpo: RpoName;
+  region?: string;
   nearestCenter: string;
   centerType: "PSK" | "POPSK" | "PSLK";
   hasLocalCenter: boolean;
@@ -83,6 +99,13 @@ export interface StateFaqItem {
   a: string;
 }
 
+export interface StateCrossLink {
+  title: string;
+  subtitle: string;
+  href: string;
+  tag: string;
+}
+
 export interface StateBlueprint {
   slug: string;
   name: string;
@@ -97,6 +120,8 @@ export interface StateBlueprint {
   districtSectionTitle?: string;
   districtSectionSubtitle?: string;
   groupDistrictsByRpo?: boolean;
+  crossLinksHeading?: string;
+  crossLinks?: StateCrossLink[];
   services: StateServiceItem[];
   documentChecklist: DocumentChecklistGroup[];
   processSteps: ProcessStepItem[];
@@ -126,38 +151,34 @@ export const ALL_INDIA_STATES: IndiaStateDirectoryEntry[] = [
   { slug: "karnataka", name: "Karnataka", type: "state", active: true, rpoHint: "RPO Bengaluru · 22 Centers (31 Districts)" },
   { slug: "tamil-nadu", name: "Tamil Nadu", type: "state", active: true, rpoHint: "RPO Chennai, Coimbatore, Trichy & Madurai · 28 Centers" },
   { slug: "kerala", name: "Kerala", type: "state", active: true, rpoHint: "RPO Thiruvananthapuram, Cochin & Kozhikode · 21 Centers" },
-  { slug: "delhi", name: "Delhi (NCT)", type: "ut", active: true, rpoHint: "RPO Delhi · 11 Centers (All 11 Districts)" },
+  { slug: "delhi", name: "Delhi (NCT)", type: "ut", active: true, rpoHint: "RPO Delhi · 8 Centers (All 11 Districts)" },
   { slug: "telangana", name: "Telangana", type: "state", active: true, rpoHint: "RPO Hyderabad · 19 Centers (33 Districts)" },
-
-  // Remaining 26 States (Ready to scale via STATE_BLUEPRINTS)
-  { slug: "andhra-pradesh", name: "Andhra Pradesh", type: "state", active: false, rpoHint: "RPO Vijayawada / Visakhapatnam" },
-  { slug: "arunachal-pradesh", name: "Arunachal Pradesh", type: "state", active: false, rpoHint: "RPO Guwahati" },
-  { slug: "assam", name: "Assam", type: "state", active: false, rpoHint: "RPO Guwahati" },
-  { slug: "bihar", name: "Bihar", type: "state", active: false, rpoHint: "RPO Patna" },
-  { slug: "chhattisgarh", name: "Chhattisgarh", type: "state", active: false, rpoHint: "RPO Raipur" },
-  { slug: "goa", name: "Goa", type: "state", active: false, rpoHint: "RPO Panaji" },
-  { slug: "himachal-pradesh", name: "Himachal Pradesh", type: "state", active: false, rpoHint: "RPO Shimla" },
-  { slug: "jharkhand", name: "Jharkhand", type: "state", active: false, rpoHint: "RPO Ranchi" },
-  { slug: "madhya-pradesh", name: "Madhya Pradesh", type: "state", active: false, rpoHint: "RPO Bhopal" },
-  { slug: "manipur", name: "Manipur", type: "state", active: false, rpoHint: "RPO Guwahati" },
-  { slug: "meghalaya", name: "Meghalaya", type: "state", active: false, rpoHint: "RPO Guwahati" },
-  { slug: "mizoram", name: "Mizoram", type: "state", active: false, rpoHint: "RPO Guwahati" },
-  { slug: "nagaland", name: "Nagaland", type: "state", active: false, rpoHint: "RPO Guwahati" },
-  { slug: "odisha", name: "Odisha", type: "state", active: false, rpoHint: "RPO Bhubaneswar" },
-  { slug: "rajasthan", name: "Rajasthan", type: "state", active: false, rpoHint: "RPO Jaipur" },
-  { slug: "sikkim", name: "Sikkim", type: "state", active: false, rpoHint: "RPO Kolkata" },
-  { slug: "tripura", name: "Tripura", type: "state", active: false, rpoHint: "RPO Kolkata" },
-  { slug: "uttarakhand", name: "Uttarakhand", type: "state", active: false, rpoHint: "RPO Dehradun" },
-  { slug: "west-bengal", name: "West Bengal", type: "state", active: false, rpoHint: "RPO Kolkata", fallbackHref: "/passport-agent-kolkata" },
-
-  // 8 Union Territories
-  { slug: "chandigarh", name: "Chandigarh", type: "ut", active: false, rpoHint: "RPO Chandigarh" },
-  { slug: "jammu-and-kashmir", name: "Jammu & Kashmir", type: "ut", active: false, rpoHint: "RPO Jammu / Srinagar" },
-  { slug: "ladakh", name: "Ladakh", type: "ut", active: false, rpoHint: "RPO Jammu / Srinagar" },
-  { slug: "puducherry", name: "Puducherry", type: "ut", active: false, rpoHint: "RPO Chennai" },
-  { slug: "andaman-and-nicobar", name: "Andaman & Nicobar Islands", type: "ut", active: false, rpoHint: "RPO Kolkata / Port Blair" },
-  { slug: "dadra-and-nagar-haveli-daman-diu", name: "Dadra & Nagar Haveli and Daman & Diu", type: "ut", active: false, rpoHint: "RPO Surat" },
-  { slug: "lakshadweep", name: "Lakshadweep", type: "ut", active: false, rpoHint: "RPO Kochi" },
+  { slug: "andhra-pradesh", name: "Andhra Pradesh", type: "state", active: true, rpoHint: "RPO Vijayawada & RPO Visakhapatnam · 20 Centers" },
+  { slug: "west-bengal", name: "West Bengal", type: "state", active: true, rpoHint: "RPO Kolkata · 24 Centers (23 Districts)" },
+  { slug: "rajasthan", name: "Rajasthan", type: "state", active: true, rpoHint: "RPO Jaipur · 27 Centers (Pan-Rajasthan)" },
+  { slug: "bihar", name: "Bihar", type: "state", active: true, rpoHint: "RPO Patna · 39 Centers (38 Districts)" },
+  { slug: "madhya-pradesh", name: "Madhya Pradesh", type: "state", active: true, rpoHint: "RPO Bhopal · 31 Centers (55 Districts)" },
+  { slug: "odisha", name: "Odisha", type: "state", active: true, rpoHint: "RPO Bhubaneswar · 21 Centers (30 Districts)" },
+  { slug: "jharkhand", name: "Jharkhand", type: "state", active: true, rpoHint: "RPO Ranchi · 16 Centers (24 Districts)" },
+  { slug: "assam", name: "Assam", type: "state", active: true, rpoHint: "RPO Guwahati · 16 Centers (35 Districts)" },
+  { slug: "chhattisgarh", name: "Chhattisgarh", type: "state", active: true, rpoHint: "RPO Raipur · 10 Centers (33 Districts)" },
+  { slug: "uttarakhand", name: "Uttarakhand", type: "state", active: true, rpoHint: "RPO Dehradun · 8 Centers (13 Districts)" },
+  { slug: "himachal-pradesh", name: "Himachal Pradesh", type: "state", active: true, rpoHint: "RPO Shimla · 7 Centers (12 Districts)" },
+  { slug: "jammu-and-kashmir", name: "Jammu & Kashmir", type: "ut", active: true, rpoHint: "RPO Jammu & RPO Srinagar · 7 Centers (20 Districts)" },
+  { slug: "goa", name: "Goa", type: "state", active: true, rpoHint: "RPO Goa (Panaji) · 2 Centers (3 Districts / 12 Talukas)" },
+  { slug: "chandigarh", name: "Chandigarh", type: "ut", active: true, rpoHint: "RPO Chandigarh · 2 PSKs (All Sectors & Tricity)" },
+  { slug: "sikkim", name: "Sikkim", type: "state", active: true, rpoHint: "RPO Kolkata · PSK Gangtok (All 6 Districts)" },
+  { slug: "nagaland", name: "Nagaland", type: "state", active: true, rpoHint: "RPO Guwahati · PSK Dimapur (All 17 Districts)" },
+  { slug: "mizoram", name: "Mizoram", type: "state", active: true, rpoHint: "RPO Guwahati · PSK Aizawl (All 11 Districts)" },
+  { slug: "arunachal-pradesh", name: "Arunachal Pradesh", type: "state", active: true, rpoHint: "RPO Guwahati · 3 Centers (28 Districts)" },
+  { slug: "puducherry", name: "Puducherry", type: "ut", active: true, rpoHint: "4-RPO Split (Chennai, Trichy, Kozhikode, Vizag)" },
+  { slug: "ladakh", name: "Ladakh", type: "ut", active: true, rpoHint: "RPO Srinagar · POPSK Leh & Kargil (7 Districts)" },
+  { slug: "dadra-nagar-haveli-daman-diu", name: "Dadra & Nagar Haveli and Daman & Diu", type: "ut", active: true, rpoHint: "RPO Mumbai & RPO Ahmedabad · POPSK Silvassa & Daman" },
+  { slug: "andaman-and-nicobar-islands", name: "Andaman & Nicobar Islands", type: "ut", active: true, rpoHint: "A&N Admin / RPO Kolkata · POPSK Sri Vijaya Puram" },
+  { slug: "lakshadweep", name: "Lakshadweep", type: "ut", active: true, rpoHint: "RPO Cochin · POPSK Kavaratti & Kochi PSKs (10 Islands)" },
+  { slug: "manipur", name: "Manipur", type: "state", active: true, rpoHint: "RPO Guwahati · PSK Imphal & POPSK Kakching (16 Districts)" },
+  { slug: "meghalaya", name: "Meghalaya", type: "state", active: true, rpoHint: "RPO Guwahati · PSK Shillong & POPSK Tura (12 Districts)" },
+  { slug: "tripura", name: "Tripura", type: "state", active: true, rpoHint: "RPO Kolkata · PSK Agartala & POPSK Dharmanagar (8 Districts)" },
 ];
 
 export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
@@ -4398,162 +4419,129 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
     name: "Delhi",
     seoTitle: "Online Passport Assistance in Delhi | Fresh, Renewal, Tatkaal & MEA Apostille",
     seoDescription:
-      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Delhi. Complete support across all 11 Delhi districts under RPO Delhi.",
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Delhi. Complete support across all 11 Delhi districts under RPO Delhi with updated PSK & POPSK locations.",
     heroHeadline: "Online Passport, PCC & MEA Apostille Across All 11 Districts of Delhi",
     heroSubheadline:
-      "Direct support across India's capital MEA CPV Division / Patiala House Apostille hub, 100% digital pre-audit, Tatkaal priority scheduling, Delhi rental address compliance, and PCC filing across RPO Delhi's 11 PSK & POPSK centers.",
-    hqNote: "Serving All 11 NCT Delhi Districts · Direct MEA New Delhi Apostille & RPO Delhi Corridor",
+      "Direct support across India's capital MEA CPV Division / Patiala House Apostille hub, 100% digital pre-audit, 6:00 PM slot release & Tatkaal priority scheduling across updated PSK Jhandewalan, PSK Defence Colony, PSK Shalimar Place & all 5 Delhi POPSKs.",
+    hqNote: "Serving All 11 Delhi Districts · Updated PSKs (Jhandewalan, Defence Colony, Shalimar Place), 5 POPSKs & 6:00 PM Quota",
     rpoJurisdictions: [
       {
         name: "RPO Delhi",
-        regionLabel: "All 11 NCT of Delhi Districts Covered",
-        address: "HUDCO Trikoot-3, Bhikaji Cama Place, R.K. Puram, New Delhi – 110066",
+        regionLabel: "All 11 NCT of Delhi Districts Covered (Plus 9 Adjoining Haryana NCR Districts)",
+        address: "Ground Floor, HUDCO Trikoot-3, Bhikaji Cama Place, R.K. Puram, New Delhi – 110066",
         coveredDistrictsCount: 11,
         summary:
-          "Regional Passport Office Delhi (HUDCO Trikoot-3, Bhikaji Cama Place) governs all 11 districts of NCT of Delhi across 4 main PSKs and 7 POPSK centers.",
+          "Regional Passport Office Delhi (HUDCO Trikoot-3, Bhikaji Cama Place, R.K. Puram – 110066) handles prior-appointment enquiries and on-hold file resolution across all 11 districts of NCT of Delhi (plus 9 adjoining Haryana NCR districts via Haryana/Gurugram centers). Normal Delhi appointments release daily at 6:00 PM across 3 updated full-scale PSKs and 5 operational POPSKs.",
       },
     ],
     centers: [
-      // 4 PSKs
+      // 3 Updated Full-Service PSKs in Delhi
       {
-        id: "delhi-herald-house-psk",
-        name: "PSK Herald House (ITO / Jhandewalan)",
-        city: "Central Delhi / ITO",
+        id: "delhi-jhandewalan-psk",
+        name: "PSK Jhandewalan (Shifted from Herald House, ITO)",
+        city: "Central Delhi / Jhandewalan",
         citySlug: "delhi",
         type: "PSK",
         rpo: "RPO Delhi",
-        address: "Herald House, Bahadur Shah Zafar Marg, ITO (Operations at Videocon Tower, Jhandewalan Extn, New Delhi)",
+        address: "Ground Floor, Videocon Tower, Block-E, Jhandewalan Extension, New Delhi (Metro: Jhandewalan)",
         pincode: "110055",
-        notes: "Primary Central Delhi PSK for Fresh, Tatkaal, Minor & Govt/Embassy priority appointments.",
+        notes: "Primary Central Delhi PSK (shifted from Herald House, ITO) handling Fresh, Tatkaal, Minor & urgent diplomatic/corporate slots.",
       },
       {
-        id: "delhi-shalimar-place-psk",
-        name: "PSK Shalimar Place (Shalimar Bagh)",
-        city: "North / NW Delhi",
-        citySlug: "rohini",
-        type: "PSK",
-        rpo: "RPO Delhi",
-        address: "Vardhman Mega Plaza, Plot No. 4, District Centre, Shalimar Bagh / Shalimar Place Outer Ring Road, New Delhi",
-        pincode: "110088",
-        notes: "High-capacity North & North-West Delhi PSK serving Rohini, Pitampura, Civil Lines & Model Town.",
-      },
-      {
-        id: "delhi-bhikaji-cama-psk",
-        name: "PSK Bhikaji Cama Place",
-        city: "South Delhi / R.K. Puram",
+        id: "delhi-defence-colony-psk",
+        name: "PSK Defence Colony (Shifted from R.K. Puram / Bhikaji Cama)",
+        city: "South Delhi / Defence Colony",
         citySlug: "south-delhi",
         type: "PSK",
         rpo: "RPO Delhi",
-        address: "HUDCO Trikoot-3, Ground Floor, Bhikaji Cama Place, R.K. Puram, New Delhi",
-        pincode: "110066",
-        notes: "South Delhi & Diplomatic corridor PSK co-located with RPO Delhi headquarters.",
+        address: "E-12, Defence Colony, New Delhi (Nearest Metro: Lajpat Nagar / Moolchand)",
+        pincode: "110024",
+        notes: "South Delhi PSK (shifted from R.K. Puram / Bhikaji Cama Place) for Fresh, Tatkaal, PCC & diplomatic corridor filings.",
       },
       {
-        id: "delhi-janakpuri-psk",
-        name: "PSK Janakpuri (District Centre)",
-        city: "West Delhi (Janakpuri)",
-        citySlug: "janakpuri",
+        id: "delhi-shalimar-place-psk",
+        name: "PSK Shalimar Place (Shifted from Aggarwal Auto Mall)",
+        city: "North / NW Delhi (Shalimar Bagh)",
+        citySlug: "pitampura",
         type: "PSK",
         rpo: "RPO Delhi",
-        address: "A-3, Janakpuri District Centre / Post Office Complex, Near Channan Devi Hospital, New Delhi",
-        pincode: "110058",
-        notes: "Serves West Delhi, Janakpuri, Vikaspuri, Rajouri Garden & Tilak Nagar applicants.",
+        address: "G-1B, Vardhman Mega Plaza, Plot No. 4, District Centre, Shalimar Bagh, Delhi (Metro: Haiderpur Badli Mor / Shalimar Bagh)",
+        pincode: "110088",
+        notes: "North & North-West Delhi PSK (shifted from Aggarwal Auto Mall) serving Rohini, Pitampura, Civil Lines & Model Town.",
       },
 
-      // 7 Key POPSKs
+      // All 5 Operational POPSKs in Delhi
       {
-        id: "delhi-patparganj-popsk",
-        name: "POPSK Patparganj",
-        city: "East Delhi",
-        citySlug: "east-delhi",
+        id: "delhi-janakpuri-popsk",
+        name: "POPSK Janakpuri",
+        city: "West Delhi / Dwarka",
+        citySlug: "janakpuri",
         type: "POPSK",
         rpo: "RPO Delhi",
-        address: "Patparganj Post Office, Mayur Vihar Phase 1 / Patparganj, East Delhi",
-        pincode: "110091",
-        notes: "Key East Delhi POPSK serving Patparganj, Mayur Vihar, Preet Vihar & Laxmi Nagar.",
+        address: "A-3 Janakpuri Post Office Building, Near Chanan Devi Hospital, New Delhi",
+        pincode: "110058",
+        notes: "Serves West Delhi, Janakpuri, Vikaspuri, Rajouri Garden & Dwarka applicants for Normal & PCC appointments.",
+      },
+      {
+        id: "delhi-nehru-place-popsk",
+        name: "POPSK Nehru Place",
+        city: "South-East Delhi (Nehru Place / GK)",
+        citySlug: "south-delhi",
+        type: "POPSK",
+        rpo: "RPO Delhi",
+        address: "Post Office Building, Nehru Place, New Delhi",
+        pincode: "110019",
+        notes: "Serves South-East Delhi, Kalkaji, Okhla, Lajpat Nagar & Greater Kailash applicants.",
       },
       {
         id: "delhi-mehrauli-popsk",
         name: "POPSK Mehrauli",
-        city: "South Delhi",
-        citySlug: "south-delhi",
+        city: "South Delhi (Mehrauli / Saket)",
+        citySlug: "saket",
         type: "POPSK",
         rpo: "RPO Delhi",
-        address: "Mehrauli Post Office, Mehrauli, South Delhi, New Delhi",
+        address: "Post Office Building, 2nd Floor, Near Mehrauli DTC Bus Terminal, New Delhi",
         pincode: "110030",
-        notes: "Local South Delhi POPSK serving Vasant Kunj, Chhatarpur, Saket & Hauz Khas.",
+        notes: "Serves South Delhi, Mehrauli, Saket, Vasant Kunj, Chhatarpur & Hauz Khas applicants.",
       },
       {
-        id: "delhi-parliament-street-popsk",
-        name: "POPSK Parliament Street",
-        city: "New Delhi",
-        citySlug: "delhi",
+        id: "delhi-patparganj-popsk",
+        name: "POPSK Patparganj",
+        city: "East Delhi (Patparganj / Laxmi Nagar)",
+        citySlug: "laxmi-nagar",
         type: "POPSK",
         rpo: "RPO Delhi",
-        address: "Sansad Marg Head Post Office, Parliament Street, New Delhi",
-        pincode: "110001",
-        notes: "Central Lutyens / New Delhi district POPSK for Normal Fresh, Renewal & PCC.",
+        address: "Post Office Building, Patparganj, Near Sanjay Jheel, Delhi",
+        pincode: "110091",
+        notes: "Serves East Delhi, Mayur Vihar Phase 1–3, Preet Vihar, Nirman Vihar & Laxmi Nagar applicants.",
       },
       {
         id: "delhi-yamuna-vihar-popsk",
         name: "POPSK Yamuna Vihar",
-        city: "North East Delhi / Shahdara",
+        city: "North-East Delhi & Shahdara",
         citySlug: "east-delhi",
         type: "POPSK",
         rpo: "RPO Delhi",
-        address: "Yamuna Vihar Post Office, North East Delhi, Delhi",
+        address: "Post Office Building, Vardhman Complex, Block C-2/C-3, Bhagwan Parshuram Road, Yamuna Vihar, Delhi",
         pincode: "110053",
-        notes: "Convenient Trans-Yamuna POPSK covering Shahdara, Dilshad Garden & Yamuna Vihar.",
-      },
-      {
-        id: "delhi-dwarka-popsk",
-        name: "POPSK Dwarka",
-        city: "Dwarka (SW Delhi)",
-        citySlug: "dwarka",
-        type: "POPSK",
-        rpo: "RPO Delhi",
-        address: "Dwarka Sector 6 / Sector 10 Post Office, Dwarka, New Delhi",
-        pincode: "110075",
-        notes: "Dedicated sub-city POPSK for Dwarka Sectors 1–23, Palam & IGI Airport corridor.",
-      },
-      {
-        id: "delhi-rohini-popsk",
-        name: "POPSK Rohini",
-        city: "Rohini (NW Delhi)",
-        citySlug: "rohini",
-        type: "POPSK",
-        rpo: "RPO Delhi",
-        address: "Rohini Sector 11 Post Office, Rohini, New Delhi",
-        pincode: "110085",
-        notes: "Local North-West Delhi POPSK serving Rohini Sectors, Prashant Vihar & Bawana.",
-      },
-      {
-        id: "delhi-cp-sansad-marg-popsk",
-        name: "POPSK Connaught Place / Sansad Marg",
-        city: "Central / New Delhi",
-        citySlug: "delhi",
-        type: "POPSK",
-        rpo: "RPO Delhi",
-        address: "Connaught Place / Sansad Marg GPO Postal Hub, New Delhi",
-        pincode: "110001",
-        notes: "Central Metro-connected POPSK near Rajiv Chowk & Patel Chowk for working professionals.",
+        notes: "Trans-Yamuna POPSK serving North-East Delhi, Yamuna Vihar, Shahdara & Dilshad Garden.",
       },
     ],
     districtSectionTitle: "Passport Assistance Across All 11 Delhi Districts",
     districtSectionSubtitle:
-      "All 11 revenue districts of NCT of Delhi fall under RPO Delhi (HUDCO Trikoot-3, Bhikaji Cama Place) with direct area routing below.",
+      "All 11 revenue districts of NCT of Delhi fall under RPO Delhi (HUDCO Trikoot-3, Bhikaji Cama Place) — select your district for updated PSK & POPSK routing.",
     districts: [
-      { name: "Central Delhi", citySlug: "delhi", rpo: "RPO Delhi", nearestCenter: "PSK Herald House (ITO) & CP POPSK", centerType: "PSK", hasLocalCenter: true },
-      { name: "East Delhi", citySlug: "east-delhi", rpo: "RPO Delhi", nearestCenter: "POPSK Patparganj", centerType: "POPSK", hasLocalCenter: true },
-      { name: "New Delhi", citySlug: "delhi", rpo: "RPO Delhi", nearestCenter: "PSK Bhikaji Cama & Parliament St POPSK", centerType: "PSK", hasLocalCenter: true },
-      { name: "North Delhi", citySlug: "rohini", rpo: "RPO Delhi", nearestCenter: "PSK Shalimar Place", centerType: "PSK", hasLocalCenter: true },
-      { name: "North East Delhi", citySlug: "east-delhi", rpo: "RPO Delhi", nearestCenter: "POPSK Yamuna Vihar", centerType: "POPSK", hasLocalCenter: true },
-      { name: "North West Delhi", citySlug: "rohini", rpo: "RPO Delhi", nearestCenter: "POPSK Rohini & PSK Shalimar Place", centerType: "POPSK", hasLocalCenter: true },
-      { name: "Shahdara", citySlug: "east-delhi", rpo: "RPO Delhi", nearestCenter: "POPSK Patparganj / Yamuna Vihar", centerType: "POPSK", hasLocalCenter: true },
-      { name: "South Delhi", citySlug: "south-delhi", rpo: "RPO Delhi", nearestCenter: "PSK Bhikaji Cama & POPSK Mehrauli", centerType: "PSK", hasLocalCenter: true },
-      { name: "South East Delhi", citySlug: "south-delhi", rpo: "RPO Delhi", nearestCenter: "PSK Bhikaji Cama & Herald House", centerType: "PSK", hasLocalCenter: true },
-      { name: "South West Delhi", citySlug: "dwarka", rpo: "RPO Delhi", nearestCenter: "POPSK Dwarka & PSK Bhikaji Cama", centerType: "POPSK", hasLocalCenter: true },
-      { name: "West Delhi", citySlug: "janakpuri", rpo: "RPO Delhi", nearestCenter: "PSK Janakpuri (District Centre)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Central Delhi", citySlug: "delhi", rpo: "RPO Delhi", nearestCenter: "PSK Jhandewalan (Videocon Tower)", centerType: "PSK", hasLocalCenter: true },
+      { name: "East Delhi", citySlug: "laxmi-nagar", rpo: "RPO Delhi", nearestCenter: "POPSK Patparganj (Near Sanjay Jheel)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "New Delhi", citySlug: "delhi", rpo: "RPO Delhi", nearestCenter: "PSK Jhandewalan & PSK Defence Colony", centerType: "PSK", hasLocalCenter: true },
+      { name: "North Delhi", citySlug: "pitampura", rpo: "RPO Delhi", nearestCenter: "PSK Shalimar Place (Vardhman Mega Plaza)", centerType: "PSK", hasLocalCenter: true },
+      { name: "North East Delhi", citySlug: "east-delhi", rpo: "RPO Delhi", nearestCenter: "POPSK Yamuna Vihar (Vardhman Complex)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "North West Delhi", citySlug: "rohini", rpo: "RPO Delhi", nearestCenter: "PSK Shalimar Place (Vardhman Mega Plaza)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Shahdara", citySlug: "east-delhi", rpo: "RPO Delhi", nearestCenter: "POPSK Yamuna Vihar & POPSK Patparganj", centerType: "POPSK", hasLocalCenter: true },
+      { name: "South Delhi", citySlug: "saket", rpo: "RPO Delhi", nearestCenter: "POPSK Mehrauli & PSK Defence Colony", centerType: "POPSK", hasLocalCenter: true },
+      { name: "South East Delhi", citySlug: "south-delhi", rpo: "RPO Delhi", nearestCenter: "PSK Defence Colony & POPSK Nehru Place", centerType: "PSK", hasLocalCenter: true },
+      { name: "South West Delhi", citySlug: "dwarka", rpo: "RPO Delhi", nearestCenter: "POPSK Janakpuri & POPSK Mehrauli", centerType: "POPSK", hasLocalCenter: true },
+      { name: "West Delhi", citySlug: "janakpuri", rpo: "RPO Delhi", nearestCenter: "POPSK Janakpuri (Near Chanan Devi Hospital)", centerType: "POPSK", hasLocalCenter: true },
     ],
     services: [
       {
@@ -4562,7 +4550,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         timeline: "2–4 Working Days",
         badge: "MEA DELHI HUB",
         description:
-          "Fast-track New Delhi MEA Patiala House (CPV Division) Apostille, Delhi SDM / Sub-Divisional Magistrate pre-auth, and Embassy Attestation for DU, JNU, Jamia, IIT Delhi & national certificates.",
+          "Fast-track New Delhi MEA Patiala House (CPV Division) Apostille, Delhi SDM pre-authentication, and Embassy Attestation for DU, JNU, Jamia, IIT Delhi & national civil certificates.",
         highlights: [
           "Direct MEA CPV Division New Delhi processing",
           "Delhi SDM, Home Dept & Chamber of Commerce",
@@ -4576,10 +4564,10 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         timeline: "1–3 Working Days",
         badge: "PRIORITY DISPATCH",
         description:
-          "Express Tatkaal appointments across PSK Herald House (ITO/Jhandewalan), PSK Shalimar Place, PSK Bhikaji Cama Place, and PSK Janakpuri using the 3-of-13 verified ID rule.",
+          "Express Tatkaal slots across Delhi's 3 full-scale PSKs—PSK Jhandewalan (Videocon Tower), PSK Defence Colony (E-12), and PSK Shalimar Place (Vardhman Mega Plaza)—using the 3-of-13 ID rule.",
         highlights: [
           "3-of-13 Tatkaal document audit upfront",
-          "Fastest available Delhi PSK slot lock",
+          "Jhandewalan, Defence Colony & Shalimar PSKs",
           "Post-issuance Delhi Police verification",
         ],
       },
@@ -4589,9 +4577,9 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         timeline: "5–12 Working Days",
         badge: "WORK, STUDY & PR",
         description:
-          "Priority PCC booking and Delhi Police Special Branch verification readiness for US, UK, Canada, Australia, Germany & Gulf employment visas.",
+          "Priority PCC booking and Delhi Police Special Branch verification readiness across all 3 PSKs & 5 POPSKs for US, UK, Canada, Australia, Germany & Gulf visas.",
         highlights: [
-          "PSK & POPSK PCC slot scheduling",
+          "PSK & 5 POPSK PCC slot scheduling",
           "Rented flat / PG stay proof audit",
           "Special Branch verification guidance",
         ],
@@ -4601,12 +4589,12 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         id: "fresh",
         title: "Fresh Passport (Adult 10-Year)",
         timeline: "10–18 Working Days",
-        badge: "STANDARD",
+        badge: "6:00 PM QUOTA",
         description:
-          "First-time passport filing for Delhi residents, students, and corporate employees with zero-mismatch document verification and confirmed slot booking.",
+          "First-time filing timed to RPO Delhi's daily 6:00 PM appointment release with strict Registered Rent Agreement, DU/student hostel, or Aadhaar pre-audit.",
         highlights: [
-          "CBSE / DU / Birth & Aadhaar alignment",
-          "Registered rent agreement compliance",
+          "CBSE / DU / MCD Birth & Aadhaar sync",
+          "Registered rent agreement (>1 yr) check",
           "36-page or 60-page Jumbo booklet",
         ],
       },
@@ -4614,11 +4602,11 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         id: "renewal",
         title: "Renewal / Re-issue & RPO Hold Fix",
         timeline: "7–14 Working Days",
-        badge: "EXPIRING / HOLD",
+        badge: "BHIKAJI CAMA DESK",
         description:
-          "Urgent renewal for expiring books, Delhi address changes, lost/damaged Annexure F filings, and RPO Bhikaji Cama Place objection clearance.",
+          "Urgent renewal for expiring books, address updates, lost/damaged Annexure F filings, and prior-appointment enquiry prep at RPO Delhi (HUDCO Trikoot-3, Bhikaji Cama Place).",
         highlights: [
-          "RPO Delhi Show-Cause & Hold resolution",
+          "RPO Delhi Bhikaji Cama hold resolution",
           "Lost or damaged booklet Annexure F",
           "60-page Jumbo booklet for flyers",
         ],
@@ -4633,7 +4621,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         highlights: [
           "MCD / NDMC Birth Certificate check",
           "Both-parent & NRI Annexure support",
-          "Quick morning PSK family slots",
+          "Morning family slots at PSKs & POPSKs",
         ],
       },
       {
@@ -4657,10 +4645,10 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         label: "Fresh Adult & Rented Flat",
         summary: "Mandatory IDs + Delhi rental proofs (Registered Rent Agreement or updated Bank/Aadhaar).",
         documents: [
-          { name: "Present Delhi Address Proof", acceptedProofs: "Aadhaar Card, Registered Rent Agreement (sub-registrar >1 yr), PSU/Private Bank Passbook with stamped photo, Utility Bill (BSES/TPDDL/IGL)", mandatory: true },
+          { name: "Present Delhi Address Proof", acceptedProofs: "Aadhaar Card, Registered Rent Agreement (>1 yr Sub-Registrar tenure), PSU/Private Bank Passbook with stamped photo, Utility Bill (BSES/TPDDL/IGL)", mandatory: true },
           { name: "Date of Birth Proof", acceptedProofs: "MCD/NDMC Birth Certificate, CBSE 10th Marksheet, PAN Card", mandatory: true },
           { name: "Non-ECR (ECNR) Proof", acceptedProofs: "10th Pass / Degree Certificate, Income Tax Return (Form 16 / ITR)", mandatory: false },
-          { name: "Gazette / Affidavit (if mismatch)", acceptedProofs: "Central Gazette of India (Civil Lines / Jamnagar House) + Affidavit for name changes", mandatory: false },
+          { name: "DU / Student / Gazette Proof", acceptedProofs: "Bonafide hostel/university letter (DU/JNU/Jamia/IITD) or Central Gazette for name changes", mandatory: false },
         ],
       },
       {
@@ -4668,7 +4656,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         label: "MEA Apostille (Patiala House)",
         summary: "Direct New Delhi MEA CPV Division Apostille & Embassy Attestation checklist.",
         documents: [
-          { name: "Original Certificate / Degree", acceptedProofs: "DU / JNU / Jamia / IIT Degree, MCD Birth Certificate, Delhi Marriage Certificate, Commercial POA", mandatory: true },
+          { name: "Original Certificate / Degree", acceptedProofs: "DU / JNU / Jamia / IITD Degree, MCD Birth Certificate, Delhi Marriage Certificate, Commercial POA", mandatory: true },
           { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching applicant name spelling", mandatory: true },
           { name: "Delhi SDM / HRD / CoC Stamp", acceptedProofs: "Pre-authenticated via our New Delhi desk before MEA Apostille sticker affixation", mandatory: false },
         ],
@@ -4676,7 +4664,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
       {
         id: "tatkaal",
         label: "Tatkaal (3-of-13 Rule)",
-        summary: "Carry Aadhaar + any 2 matching originals to PSK ITO/Jhandewalan, Shalimar Place, Bhikaji Cama Place, or Janakpuri.",
+        summary: "Carry Aadhaar + any 2 matching originals to PSK Jhandewalan, PSK Defence Colony, or PSK Shalimar Place.",
         documents: [
           { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
           { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
@@ -4686,7 +4674,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
       {
         id: "pcc",
         label: "Police Clearance (PCC)",
-        summary: "Required for overseas employment, dependent visas, and permanent residency.",
+        summary: "Accepted across all 3 PSKs & 5 POPSKs for overseas employment, study, and PR.",
         documents: [
           { name: "Valid Indian Passport", acceptedProofs: "Original passport + self-attested bio-data and address pages", mandatory: true },
           { name: "Current Delhi Address Proof", acceptedProofs: "Aadhaar / Registered Rent Agreement matching Delhi Police station jurisdiction", mandatory: true },
@@ -4700,54 +4688,54 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         title: "Delhi Rental, Hold & Apostille Audit",
         duration: "15 Mins",
         description:
-          "Share Aadhaar, PAN, Registered Rent Agreement, CBSE marksheet, or Apostille certificates on WhatsApp. We catch address or spelling gaps upfront.",
+          "Share Aadhaar, PAN, Registered Rent Agreement, DU/student proof, or Apostille papers on WhatsApp. We verify jurisdiction and spelling gaps upfront.",
       },
       {
         step: 2,
-        title: "RPO Delhi Filing & Nearest PSK Lock",
+        title: "6:00 PM Slot Lock & RPO Filing",
         duration: "Same Day",
         description:
-          "We file accurately under RPO Delhi (Bhikaji Cama Place), prepare Annexures (D, F, J) or RTI/Objection responses, and book your closest Delhi PSK/POPSK slot.",
+          "We monitor RPO Delhi's 6:00 PM daily normal quota release—or Tatkaal openings—to book Jhandewalan, Defence Colony, Shalimar Place, or any of the 5 POPSKs.",
       },
       {
         step: 3,
-        title: "Express Biometrics or MEA Apostille",
+        title: "Updated PSK / POPSK or MEA Visit",
         duration: "30–45 Mins",
         description:
-          "Visit PSK Herald House (ITO/Jhandewalan), Shalimar Place, Bhikaji Cama Place, Janakpuri, or 7 POPSKs—or hand over Apostille files for fast MEA CPV processing.",
+          "Visit your closest updated PSK/POPSK (or RPO Bhikaji Cama Place for prior-appointment on-hold enquiries)—or route certificates through MEA Patiala House.",
       },
       {
         step: 4,
-        title: "Delhi Police Special Branch Verification",
+        title: "Delhi Police Special Branch PV",
         duration: "5–12 Days",
         description:
-          "Your application transmits electronically to Delhi Police Special Branch / District unit with two neighbor reference checks through Speed Post dispatch.",
+          "Your application routes electronically to Delhi Police Special Branch / local Thana with neighbor verification through tracked Speed Post delivery.",
       },
     ],
     faqs: [
       {
-        q: "Can I apply for a passport or PCC in Delhi if I live in rented accommodation without my hometown ID updated?",
-        a: "Yes. Under Passport Seva rules, you must apply from your present Delhi residence. Accepted rental proofs include a Registered Rent Agreement (registered at a Delhi Sub-Registrar office with over 1 year stay tenure), a nationalized/private bank passbook with stamped photograph and your Delhi address, or an Aadhaar updated to your Delhi address backed by BSES/TPDDL/IGL utility bills.",
+        q: "What are the updated Delhi PSK locations vs. RPO Delhi at Bhikaji Cama Place?",
+        a: "Delhi's three main PSKs have shifted to new premises: PSK Herald House (ITO) shifted to Ground Floor, Videocon Tower, Block-E, Jhandewalan Extension (110055); PSK R.K. Puram / Bhikaji Cama Place shifted to E-12, Defence Colony (110024); and PSK Shalimar Place shifted from Aggarwal Auto Mall to G-1B, Vardhman Mega Plaza, Plot No. 4, Shalimar Bagh (110088). However, RPO Delhi headquarters remains at Ground Floor, HUDCO Trikoot-3, Bhikaji Cama Place (110066) specifically for prior-appointment enquiries and on-hold file resolution.",
       },
       {
-        q: "Which Regional Passport Office and PSKs cover all 11 districts of Delhi?",
-        a: "All 11 districts of NCT of Delhi are governed by RPO Delhi (HUDCO Trikoot-3, Bhikaji Cama Place, R.K. Puram – 110066), operating across PSK Herald House (ITO/Jhandewalan), PSK Shalimar Place (Shalimar Bagh), PSK Bhikaji Cama Place, PSK Janakpuri, plus 7 POPSKs (Patparganj, Mehrauli, Parliament Street, Yamuna Vihar, Dwarka, Rohini, Connaught Place).",
+        q: "Which 5 POPSKs are operational across Delhi neighborhoods?",
+        a: "RPO Delhi operates five Post Office Passport Seva Kendras: POPSK Janakpuri (A-3 PO Building, Near Chanan Devi Hospital – 110058), POPSK Nehru Place (PO Building – 110019), POPSK Mehrauli (2nd Floor PO Building near DTC Bus Terminal – 110030), POPSK Patparganj (PO Building near Sanjay Jheel – 110091), and POPSK Yamuna Vihar (Vardhman Complex, Block C-2/C-3 – 110053).",
       },
       {
-        q: "How fast is MEA Apostille & Embassy Attestation in Delhi?",
-        a: "Because the Ministry of External Affairs CPV Division (Patiala House, New Delhi) is located in Delhi itself, our team completes Delhi SDM / Chamber of Commerce pre-authentication and MEA Hague Apostille stickers in roughly 2 to 4 working days—the fastest turnaround in India.",
+        q: "Can tenants or outstation students in Delhi apply using a Rent Agreement or hostel letter?",
+        a: "Yes. Under Passport Seva rules, applicants residing in Delhi for work or study must apply from their present address. Accepted proofs include a Registered Rent Agreement executed at a Delhi Sub-Registrar office (over 1 year tenure, notarized agreements are not accepted alone), an updated Aadhaar / stamped Bank Passbook at the Delhi flat, or a bonafide university/hostel certificate from institutions like DU, JNU, Jamia Millia Islamia, or IIT Delhi.",
       },
       {
-        q: "Which documents are needed for a Tatkaal passport in Delhi under the 3-of-13 rule?",
-        a: "You need Aadhaar Card plus at least 2 additional matching government originals (such as PAN Card, Voter ID, Driving Licence, CBSE 10th Certificate, Bank Passbook, or Birth Certificate) with zero spelling or DOB discrepancies.",
+        q: "What is the jurisdictional difference between Delhi, Gurugram/Faridabad, and Noida/Ghaziabad?",
+        a: "All 11 districts of NCT of Delhi plus 9 adjoining Haryana NCR districts (including Gurugram, Faridabad, Sonipat, Jhajjar, Rohtak, Rewari, Palwal, Nuh & Panipat) fall under RPO Delhi, using Haryana/Gurugram centers for Haryana addresses. Noida (Gautam Buddha Nagar) and Ghaziabad fall under RPO Ghaziabad (Uttar Pradesh).",
       },
       {
-        q: "How long does Delhi Police Special Branch verification take after my PSK visit?",
-        a: "Across Central, South, West, East, and North Delhi, Delhi Police verification generally completes in 5 to 12 working days once original residential documents and two local neighbor witnesses are verified.",
+        q: "When does RPO Delhi release appointments, and do I need a prior appointment for RPO Bhikaji Cama Place?",
+        a: "RPO Delhi releases fresh Normal online appointment slots daily at 6:00 PM IST across all 3 PSKs and 5 POPSKs. Visits to RPO Delhi (HUDCO Trikoot-3, Bhikaji Cama Place) for on-hold files, show-cause notices, or policy enquiries strictly require an online prior RPO enquiry appointment—walk-ins are not permitted.",
       },
       {
-        q: "Can you clear an old 'On Hold' or Show-Cause notice at RPO Delhi (Bhikaji Cama Place)?",
-        a: "Yes. If your file was placed on hold due to an adverse police report, previous unclosed ARN, rent tenure gap, or name mismatch, our team prepares the exact legal explanation, Gazette/affidavit bundle, and RPO enquiry dossier for clearance.",
+        q: "How fast is MEA Apostille in New Delhi, and how does Tatkaal (3-of-13) work?",
+        a: "With the MEA CPV Division at Patiala House located in New Delhi, our team completes Delhi SDM / Chamber of Commerce authentication and MEA Hague Apostille in 2 to 4 working days. For Tatkaal (available at PSK Jhandewalan, Defence Colony & Shalimar Place), carry Aadhaar plus 2 other matching government originals under the 3-of-13 rule.",
       },
     ],
   },
@@ -5219,6 +5207,9508 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
       {
         q: "How long does Police Clearance Certificate (PCC) verification take in Hyderabad, Cyberabad, and Rachakonda?",
         a: "Once biometric PCC capture completes at PSK or POPSK, Hyderabad/Cyberabad/Rachakonda Special Branch verification generally clears in 5 to 12 working days when your current address matches your passport.",
+      },
+    ],
+  },
+
+  "andhra-pradesh": {
+    slug: "andhra-pradesh",
+    name: "Andhra Pradesh",
+    seoTitle: "Online Passport Assistance in Andhra Pradesh | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Andhra Pradesh. Complete support for all 26 districts under RPO Vijayawada & RPO Visakhapatnam.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 26 Districts of Andhra Pradesh",
+    heroSubheadline:
+      "100% digital documentation pre-audit, Tatkaal fast-track slots, AP surname-order compliance, Police Clearance Certificates (PCC), Annexure J drafting, and MEA Apostille for US, UK & Australia visas across RPO Vijayawada & RPO Visakhapatnam.",
+    hqNote: "100% Online Service Across All 26 AP Districts · Supported by 20 PSK & POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Vijayawada",
+        regionLabel: "Central, Coastal & Rayalaseema (17 Districts)",
+        address: "4th Floor, Door No. 27-37-158, Stalin Central, Governorpet, M.G. Road, Vijayawada – 520002",
+        coveredDistrictsCount: 17,
+        summary:
+          "Covers NTR (Vijayawada), Krishna, Guntur, Palnadu, Bapatla, Prakasam, SPSR Nellore, Tirupati, Chittoor, Annamayya, YSR Kadapa, Kurnool, Nandyal, Anantapur, Sri Sathya Sai, Eluru & West Godavari through PSK Vijayawada, PSK Tirupati & 12 POPSKs.",
+      },
+      {
+        name: "RPO Visakhapatnam",
+        regionLabel: "North Coastal & Godavari Belt (9 Districts + Yanam)",
+        address: "Near P.F. Office, Beside Rythu Bazar, Marripalem VUDA Layout, NAD Post, Visakhapatnam – 530009",
+        coveredDistrictsCount: 9,
+        summary:
+          "Covers Visakhapatnam, Anakapalli, Vizianagaram, Srikakulam, Parvathipuram Manyam, Alluri Sitharama Raju, Kakinada, East Godavari (Rajamahendravaram) & Dr. B.R. Ambedkar Konaseema via PSK Visakhapatnam & 5 POPSKs.",
+      },
+    ],
+    centers: [
+      // RPO Vijayawada PSKs (2) & POPSKs (12)
+      {
+        id: "vijayawada-psk",
+        name: "PSK Vijayawada",
+        city: "Vijayawada",
+        citySlug: "vijayawada",
+        type: "PSK",
+        rpo: "RPO Vijayawada",
+        address: "M.G. Road (Bandar Road), Opp. All India Radio Station, Venkateswara Theatre Complex, Vijayawada, Andhra Pradesh",
+        pincode: "520010",
+        notes: "Primary Central AP PSK handling Normal, Tatkaal, Minor & US/UK student PCC slots.",
+      },
+      {
+        id: "tirupati-psk",
+        name: "PSK Tirupati",
+        city: "Tirupati",
+        citySlug: "tirupati",
+        type: "PSK",
+        rpo: "RPO Vijayawada",
+        address: "KVC Arcade, Ground & First Floor, R.C. Road, Vani Nagar, Avilala, Tirupati, Andhra Pradesh",
+        pincode: "517501",
+        notes: "Major Rayalaseema & South Coastal full-service PSK for Tatkaal, Fresh, Minor & PCC.",
+      },
+      {
+        id: "guntur-popsk",
+        name: "POPSK Guntur",
+        city: "Guntur",
+        citySlug: "guntur",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Guntur Head Post Office, Brodiepet / Sambasiva Pet, Guntur, Andhra Pradesh",
+        pincode: "522002",
+        notes: "High-volume student F-1/H-1B & family POPSK serving Guntur, Tenali & Mangalagiri.",
+      },
+      {
+        id: "nellore-popsk",
+        name: "POPSK Nellore",
+        city: "Nellore",
+        citySlug: "nellore",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Nellore Head Post Office, Trunk Road, SPSR Nellore District, Andhra Pradesh",
+        pincode: "524001",
+        notes: "Local biometric center serving Nellore, Gudur, Kavali & Sri City industrial belt.",
+      },
+      {
+        id: "kurnool-popsk",
+        name: "POPSK Kurnool",
+        city: "Kurnool",
+        citySlug: "kurnool",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Kurnool Head Post Office, Raj Vihar / Old Town, Kurnool, Andhra Pradesh",
+        pincode: "518001",
+        notes: "Serves Kurnool, Adoni & Yemmiganur Normal Fresh, Renewal & PCC biometrics.",
+      },
+      {
+        id: "anantapur-popsk",
+        name: "POPSK Anantapur",
+        city: "Anantapur",
+        citySlug: "anantapur",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Anantapur Head Post Office, Collectorate Road, Anantapur, Andhra Pradesh",
+        pincode: "515001",
+        notes: "Local center handling Fresh, Renewal & overseas study filings in Anantapur.",
+      },
+      {
+        id: "kadapa-popsk",
+        name: "POPSK Kadapa",
+        city: "Kadapa",
+        citySlug: "kadapa",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Kadapa Head Post Office, YSR Kadapa District, Andhra Pradesh",
+        pincode: "516001",
+        notes: "High-demand Gulf, US & UK PCC and passport renewal POPSK in Kadapa.",
+      },
+      {
+        id: "ongole-popsk",
+        name: "POPSK Ongole",
+        city: "Ongole",
+        citySlug: "ongole",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Ongole Head Post Office, Prakasam District, Andhra Pradesh",
+        pincode: "523001",
+        notes: "Serves Ongole, Chirala (Bapatla border) & Markapur applicants locally.",
+      },
+      {
+        id: "chittoor-popsk",
+        name: "POPSK Chittoor",
+        city: "Chittoor",
+        citySlug: "chittoor",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Chittoor Head Post Office, Chittoor, Andhra Pradesh",
+        pincode: "517001",
+        notes: "Convenient regional POPSK serving Chittoor, Madanapalle & Palamaner belt.",
+      },
+      {
+        id: "bhimavaram-popsk",
+        name: "POPSK Bhimavaram (West Godavari)",
+        city: "West Godavari (Bhimavaram)",
+        citySlug: "west-godavari",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Bhimavaram Head Post Office, West Godavari District, Andhra Pradesh",
+        pincode: "534201",
+        notes: "High-volume NRI/US-student POPSK serving Bhimavaram, Narasapuram & Tanuku.",
+      },
+      {
+        id: "eluru-popsk",
+        name: "POPSK Eluru",
+        city: "Eluru",
+        citySlug: "eluru",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Eluru Head Post Office, R.R. Pet, Eluru, Andhra Pradesh",
+        pincode: "534001",
+        notes: "Local center handling Fresh, Renewal & overseas study filings in Eluru.",
+      },
+      {
+        id: "machilipatnam-popsk",
+        name: "POPSK Machilipatnam (Krishna)",
+        city: "Krishna (Machilipatnam)",
+        citySlug: "krishna",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Machilipatnam Head Post Office, Krishna District, Andhra Pradesh",
+        pincode: "521001",
+        notes: "Serves Machilipatnam, Gudivada & Avanigadda under RPO Vijayawada.",
+      },
+      {
+        id: "nandyal-popsk",
+        name: "POPSK Nandyal",
+        city: "Nandyal",
+        citySlug: "nandyal",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Nandyal Head Post Office, R.S. Road, Opp. LIC Office, Nandyal, Andhra Pradesh",
+        pincode: "518502",
+        notes: "Local Rayalaseema POPSK avoiding travel to Kurnool or Tirupati.",
+      },
+      {
+        id: "hindupur-popsk",
+        name: "POPSK Hindupur (Sri Sathya Sai)",
+        city: "Sri Sathya Sai (Hindupur)",
+        citySlug: "sri-sathya-sai",
+        type: "POPSK",
+        rpo: "RPO Vijayawada",
+        address: "Hindupur Head Post Office, Mukkidipeta, Sri Sathya Sai District, Andhra Pradesh",
+        pincode: "515201",
+        notes: "Serves Hindupur, Puttaparthi & Penukonda industrial corridor residents.",
+      },
+
+      // RPO Visakhapatnam PSK (1) & POPSKs (5)
+      {
+        id: "visakhapatnam-psk",
+        name: "PSK Visakhapatnam",
+        city: "Visakhapatnam",
+        citySlug: "visakhapatnam",
+        type: "PSK",
+        rpo: "RPO Visakhapatnam",
+        address: "Botcha Square, Door No. 39-6-71, Opposite Birla Junction, Murali Nagar, Visakhapatnam, Andhra Pradesh",
+        pincode: "530007",
+        notes: "Primary North Coastal full-service PSK for Tatkaal, Naval/Maritime, IT & PCC bookings.",
+      },
+      {
+        id: "rajahmundry-popsk",
+        name: "POPSK Rajamahendravaram (Rajahmundry)",
+        city: "Rajahmundry",
+        citySlug: "rajahmundry",
+        type: "POPSK",
+        rpo: "RPO Visakhapatnam",
+        address: "Rajamahendravaram Head Post Office, Main Road, East Godavari District, Andhra Pradesh",
+        pincode: "533101",
+        notes: "High-demand Godavari POPSK for Normal Fresh, Renewal & US/Australia student filings.",
+      },
+      {
+        id: "kakinada-popsk",
+        name: "POPSK Kakinada",
+        city: "Kakinada",
+        citySlug: "kakinada",
+        type: "POPSK",
+        rpo: "RPO Visakhapatnam",
+        address: "Kakinada Head Post Office, Suryaraopeta, Main Road, Kakinada, Andhra Pradesh",
+        pincode: "533001",
+        notes: "Serves Kakinada port/oil-gas workforce, JNTUK students & families locally.",
+      },
+      {
+        id: "vizianagaram-popsk",
+        name: "POPSK Vizianagaram",
+        city: "Vizianagaram",
+        citySlug: "vizianagaram",
+        type: "POPSK",
+        rpo: "RPO Visakhapatnam",
+        address: "Vizianagaram Cantonment S.O. Post Office, Vizianagaram, Andhra Pradesh",
+        pincode: "535003",
+        notes: "Handles Vizianagaram & neighboring Parvathipuram Manyam applicants locally.",
+      },
+      {
+        id: "srikakulam-popsk",
+        name: "POPSK Srikakulam",
+        city: "Srikakulam",
+        citySlug: "srikakulam",
+        type: "POPSK",
+        rpo: "RPO Visakhapatnam",
+        address: "Srikakulam Head Post Office, Near 7 Road Junction, Srikakulam, Andhra Pradesh",
+        pincode: "532701",
+        notes: "Local center handling Fresh, Renewal, ECNR & Gulf/Maritime PCC.",
+      },
+      {
+        id: "amalapuram-popsk",
+        name: "POPSK Amalapuram (Konaseema)",
+        city: "Konaseema (Amalapuram)",
+        citySlug: "konaseema",
+        type: "POPSK",
+        rpo: "RPO Visakhapatnam",
+        address: "Amalapuram Head Post Office, Near Clock Tower, Dr. B.R. Ambedkar Konaseema, Andhra Pradesh",
+        pincode: "533201",
+        notes: "High-demand Gulf employment ECNR, PCC & NRI family POPSK in Konaseema.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 26 Andhra Pradesh Districts",
+    districtSectionSubtitle:
+      "Grouped by RPO Vijayawada (17 Districts) and RPO Visakhapatnam (9 Districts) — covering all 26 districts of Andhra Pradesh.",
+    groupDistrictsByRpo: true,
+    districts: [
+      // RPO Vijayawada (17 Districts)
+      { name: "NTR (Vijayawada)", citySlug: "vijayawada", rpo: "RPO Vijayawada", nearestCenter: "PSK Vijayawada (MG Road)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Krishna", citySlug: "krishna", rpo: "RPO Vijayawada", nearestCenter: "POPSK Machilipatnam & PSK Vijayawada", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Guntur", citySlug: "guntur", rpo: "RPO Vijayawada", nearestCenter: "POPSK Guntur (Brodiepet)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Palnadu", citySlug: "palnadu", rpo: "RPO Vijayawada", nearestCenter: "POPSK Guntur", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Bapatla", citySlug: "bapatla", rpo: "RPO Vijayawada", nearestCenter: "POPSK Ongole / Guntur", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Prakasam", citySlug: "ongole", rpo: "RPO Vijayawada", nearestCenter: "POPSK Ongole", centerType: "POPSK", hasLocalCenter: true },
+      { name: "SPSR Nellore", citySlug: "nellore", rpo: "RPO Vijayawada", nearestCenter: "POPSK Nellore", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Tirupati", citySlug: "tirupati", rpo: "RPO Vijayawada", nearestCenter: "PSK Tirupati (RC Road)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Chittoor", citySlug: "chittoor", rpo: "RPO Vijayawada", nearestCenter: "POPSK Chittoor", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Annamayya", citySlug: "annamayya", rpo: "RPO Vijayawada", nearestCenter: "POPSK Kadapa / PSK Tirupati", centerType: "POPSK", hasLocalCenter: false },
+      { name: "YSR Kadapa", citySlug: "kadapa", rpo: "RPO Vijayawada", nearestCenter: "POPSK Kadapa", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kurnool", citySlug: "kurnool", rpo: "RPO Vijayawada", nearestCenter: "POPSK Kurnool", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Nandyal", citySlug: "nandyal", rpo: "RPO Vijayawada", nearestCenter: "POPSK Nandyal (RS Road)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Anantapur", citySlug: "anantapur", rpo: "RPO Vijayawada", nearestCenter: "POPSK Anantapur", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sri Sathya Sai", citySlug: "sri-sathya-sai", rpo: "RPO Vijayawada", nearestCenter: "POPSK Hindupur", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Eluru", citySlug: "eluru", rpo: "RPO Vijayawada", nearestCenter: "POPSK Eluru (RR Pet)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "West Godavari", citySlug: "west-godavari", rpo: "RPO Vijayawada", nearestCenter: "POPSK Bhimavaram", centerType: "POPSK", hasLocalCenter: true },
+
+      // RPO Visakhapatnam (9 Districts)
+      { name: "Visakhapatnam", citySlug: "visakhapatnam", rpo: "RPO Visakhapatnam", nearestCenter: "PSK Visakhapatnam (Murali Nagar)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Anakapalli", citySlug: "anakapalli", rpo: "RPO Visakhapatnam", nearestCenter: "PSK Visakhapatnam", centerType: "PSK", hasLocalCenter: false },
+      { name: "Vizianagaram", citySlug: "vizianagaram", rpo: "RPO Visakhapatnam", nearestCenter: "POPSK Vizianagaram", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Srikakulam", citySlug: "srikakulam", rpo: "RPO Visakhapatnam", nearestCenter: "POPSK Srikakulam", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Parvathipuram Manyam", citySlug: "parvathipuram-manyam", rpo: "RPO Visakhapatnam", nearestCenter: "POPSK Vizianagaram", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Alluri Sitharama Raju", citySlug: "alluri-sitharama-raju", rpo: "RPO Visakhapatnam", nearestCenter: "PSK Visakhapatnam / POPSK Rajahmundry", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kakinada", citySlug: "kakinada", rpo: "RPO Visakhapatnam", nearestCenter: "POPSK Kakinada (Main Rd)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "East Godavari (Rajamahendravaram)", citySlug: "rajahmundry", rpo: "RPO Visakhapatnam", nearestCenter: "POPSK Rajamahendravaram", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dr. B.R. Ambedkar Konaseema", citySlug: "konaseema", rpo: "RPO Visakhapatnam", nearestCenter: "POPSK Amalapuram", centerType: "POPSK", hasLocalCenter: true },
+    ],
+    services: [
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / AUS STUDY",
+        description:
+          "Pan-Andhra doorstep pickup for MEA Hague Apostille & AP State Home/HRD/SDM attestation of JNTUK, JNTUA, Andhra Univ, SVU & Acharya Nagarjuna degrees plus municipal birth/marriage records.",
+        highlights: [
+          "US F-1/OPT, UK & Australia visa Apostille",
+          "JNTUK / JNTUA / AU degree verification",
+          "Birth, Marriage & Commercial POA stamps",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Fast-Track Passport",
+        timeline: "1–3 Working Days",
+        badge: "PRIORITY DISPATCH",
+        description:
+          "Urgent Tatkaal bookings across PSK Vijayawada, PSK Tirupati, and PSK Visakhapatnam under MEA's 3-of-13 verified ID rule for university admissions and IT deployments.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "Vijayawada, Tirupati & Vizag PSK slots",
+          "Post-issuance AP Police verification",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–12 Working Days",
+        badge: "WORK, STUDY & PR",
+        description:
+          "Priority PCC booking and AP District/Commissionerate Police verification guidance for US, UK, Canada, Australia PR, maritime seafarers, and Gulf employment.",
+        highlights: [
+          "PSK & POPSK PCC priority booking",
+          "Consistent local address proof check",
+          "Fast Special Branch station readiness",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "Zero-error first-time passport filing across all 26 AP districts with surname-order alignment between SSC memos and Aadhaar plus nearest PSK/POPSK slot locking.",
+        highlights: [
+          "AP SSC Memo vs Aadhaar spelling audit",
+          "Confirmed slot across 20 AP centers",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & Address Change",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring booklets, US student renewals, AP district reorganised-address updates, lost/damaged Annexure F filings, and surname changes.",
+        highlights: [
+          "Reorganized AP district PIN/address sync",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book for travelers",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Grama/Ward Sachivalayam birth certificate checks and Annexure D or overseas-parent Annexure C documentation.",
+        highlights: [
+          "Municipal / Sachivalayam Birth check",
+          "US/Gulf NRI parent Annexure drafting",
+          "Smooth morning PSK appointments",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name endorsement support for Andhra Pradesh couples applying for dependent H-4, F-2, or UK/Australia visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Joint photograph & witness checklist",
+          "Spouse surname & address alignment",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Student",
+        summary: "Mandatory originals + AP SSC Marks Memo for DOB and Non-ECR status.",
+        documents: [
+          { name: "Present Address Proof", acceptedProofs: "Aadhaar Card (with updated reorganized AP district), Voter ID, Bank Passbook with photo, Registered Rental Agreement, Utility Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "AP SSC Marks Memo, Municipal/Panchayat Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "SSC 10th / Inter / Degree Certificate or Income Tax Return (Form 16 / ITR)", mandatory: false },
+          { name: "Surname-Order Fix (if needed)", acceptedProofs: "Supporting ID/Affidavit/Gazette if SSC prints Surname-First while Aadhaar uses Given-Name-First", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Carry Aadhaar + any 2 matching originals to PSK Vijayawada, PSK Tirupati, or PSK Visakhapatnam.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "AP SSC Marks Memo, Birth Certificate, Bank Passbook, or Gas/Electricity Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (US/UK/AUS)",
+        summary: "Required when submitting JNTUK, JNTUA, AU, SVU degrees or AP birth/marriage records abroad.",
+        documents: [
+          { name: "Original Degree / Certificate", acceptedProofs: "Degree/Provisional Certificate, Municipal/Sachivalayam Birth Certificate, Marriage Certificate", mandatory: true },
+          { name: "Passport Bio-Data Copy", acceptedProofs: "Front & back passport copy matching applicant spelling", mandatory: true },
+          { name: "AP SDM / HRD / Home Auth", acceptedProofs: "Handled end-to-end before MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "For overseas study-to-work visas, PR applications, seafarers, and Gulf employment.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + self-attested bio-data and address pages", mandatory: true },
+          { name: "Current AP Address Proof", acceptedProofs: "Aadhaar / Utility Bill / Rental Agreement matching current police station", mandatory: true },
+          { name: "Offer / Embassy Letter", acceptedProofs: "Offer letter, IRCC/UKVI/NVC request, or Seafarer CDC copy (if applicable)", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "AP SSC, Surname & Visa Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, AP SSC Memo, or old passport via WhatsApp. We align AP surname-order and reorganized 26-district address details before filing.",
+      },
+      {
+        step: 2,
+        title: "RPO Vijayawada / Vizag Slot Lock",
+        duration: "Same Day",
+        description:
+          "We route your application cleanly under RPO Vijayawada or RPO Visakhapatnam, prepare Annexures (D, F, J), and lock your closest PSK or POPSK slot.",
+      },
+      {
+        step: 3,
+        title: "Express Counter Biometrics",
+        duration: "30–45 Mins",
+        description:
+          "Walk into PSK Vijayawada, PSK Tirupati, PSK Visakhapatnam, or any of AP's 17 POPSKs with a counter-ready document folder.",
+      },
+      {
+        step: 4,
+        title: "Andhra Pradesh Police Verification",
+        duration: "5–12 Days",
+        description:
+          "Your file transmits digitally to your City Commissionerate (Vijayawada/Vizag) or District SP & local Police Station through Speed Post dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How are Andhra Pradesh's 26 districts divided between RPO Vijayawada and RPO Visakhapatnam?",
+        a: "RPO Vijayawada covers 17 districts across Central Coastal AP and Rayalaseema (NTR/Vijayawada, Krishna, Guntur, Palnadu, Bapatla, Prakasam, SPSR Nellore, Tirupati, Chittoor, Annamayya, YSR Kadapa, Kurnool, Nandyal, Anantapur, Sri Sathya Sai, Eluru, and West Godavari). RPO Visakhapatnam covers 9 North Coastal and Godavari districts (Visakhapatnam, Anakapalli, Vizianagaram, Srikakulam, Parvathipuram Manyam, Alluri Sitharama Raju, Kakinada, East Godavari/Rajamahendravaram, and Dr. B.R. Ambedkar Konaseema).",
+      },
+      {
+        q: "Which centers in Andhra Pradesh handle Tatkaal fast-track passport appointments?",
+        a: "Full-scale Tatkaal applications are processed at the 3 full PSKs in Andhra Pradesh—PSK Vijayawada (M.G. Road), PSK Tirupati (R.C. Road), and PSK Visakhapatnam (Murali Nagar)—provided you carry 3 matching originals under MEA's 3-of-13 Tatkaal rule.",
+      },
+      {
+        q: "Why do AP SSC Marks Memos often cause Surname vs Given Name confusion on passport forms?",
+        a: "Many AP SSC certificates list the family surname first or as an abbreviation before the given name, while Aadhaar and PAN format Given Name first. Our specialists map Surname and Given Name cleanly upfront so your passport matches US F-1/H-1B, UK, and Australia visa records without Counter B objections.",
+      },
+      {
+        q: "My Aadhaar shows my older combined district (like East Godavari, West Godavari, or Guntur) before the 26-district split. Will that affect filing?",
+        a: "Your PIN code and current revenue district selection must match your police station jurisdiction cleanly. We verify both your PIN code and RPO mapping (for example, Bhimavaram/West Godavari under RPO Vijayawada vs Rajamahendravaram/Kakinada under RPO Visakhapatnam) before booking.",
+      },
+      {
+        q: "Do you handle MEA Apostille and HRD/SDM attestation for JNTUK, JNTUA, Andhra University, and SVU degrees?",
+        a: "Yes. We provide pan-AP doorstep pickup and insured return across Visakhapatnam, Vijayawada, Guntur, Tirupati, Rajahmundry, Kakinada, and all 26 districts for MEA Hague Apostille and State pre-authentication on degrees, birth certificates, and marriage certificates.",
+      },
+      {
+        q: "How long does Police Clearance Certificate (PCC) verification take in Andhra Pradesh?",
+        a: "Once biometric submission finishes at PSK or POPSK, Vijayawada, Visakhapatnam, or AP District Police verification typically completes in 5 to 12 working days when your current address matches your passport.",
+      },
+    ],
+  },
+
+  "west-bengal": {
+    slug: "west-bengal",
+    name: "West Bengal",
+    seoTitle: "Online Passport Assistance in West Bengal | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in West Bengal. Complete support for all 23 districts under RPO Kolkata.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 23 Districts of West Bengal",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal fast-track slots, WBBSE Madhyamik spelling & Salt Lake/New Town rental compliance, Police Clearance Certificates (PCC), Annexure J drafting, and MEA Apostille across all 23 districts under RPO Kolkata.",
+    hqNote: "100% Online Service Across All 23 West Bengal Districts · Supported by 24 PSK, PSLK & POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Kolkata",
+        regionLabel: "Pan-West Bengal Statewide Jurisdiction (All 23 Districts)",
+        address: "4, Brabourne Road, Radha Bazar, Kolkata, West Bengal – 700001",
+        coveredDistrictsCount: 23,
+        summary:
+          "Regional Passport Office Kolkata (Brabourne Road) governs all 23 districts across West Bengal through 2 full-service PSKs (PSK Anandapur Kolkata & PSK Berhampore), PSLK Siliguri, and 21 key POPSK centers.",
+      },
+    ],
+    centers: [
+      // 2 PSKs
+      {
+        id: "kolkata-anandapur-psk",
+        name: "PSK Kolkata (Anandapur / Ruby)",
+        city: "Kolkata",
+        citySlug: "kolkata",
+        type: "PSK",
+        rpo: "RPO Kolkata",
+        address: "Aakash Tower, Eastern Metropolitan Bypass, Ruby/Kasba, Anandapur, Kolkata, West Bengal",
+        pincode: "700107",
+        notes: "Flagship Kolkata PSK handling high-volume Fresh, Tatkaal, IT Sector V & US/UK student appointments.",
+      },
+      {
+        id: "berhampore-psk",
+        name: "PSK Berhampore",
+        city: "Berhampore (Murshidabad)",
+        citySlug: "berhampore",
+        type: "PSK",
+        rpo: "RPO Kolkata",
+        address: "Amita Automobile Building, Radhika Nagar, Jalangi Road, Berhampore, Murshidabad, West Bengal",
+        pincode: "742101",
+        notes: "Central Bengal full-service PSK serving Murshidabad, Nadia & adjoining central districts including Tatkaal.",
+      },
+
+      // 1 PSLK
+      {
+        id: "siliguri-pslk",
+        name: "PSLK Siliguri",
+        city: "Siliguri",
+        citySlug: "siliguri",
+        type: "PSLK",
+        rpo: "RPO Kolkata",
+        address: "1st Floor, Shopping Centre Building, Himachal Vihar, Matigara, Siliguri, West Bengal",
+        pincode: "734010",
+        notes: "Primary North Bengal gateway serving Siliguri, Darjeeling, Jalpaiguri, Kalimpong & Dooars applicants.",
+      },
+
+      // 21 POPSKs
+      {
+        id: "beadon-street-popsk",
+        name: "POPSK Beadon Street (Kolkata)",
+        city: "North Kolkata",
+        citySlug: "kolkata",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Beadon Street Post Office, North Kolkata, West Bengal",
+        pincode: "700006",
+        notes: "Convenient North Kolkata POPSK avoiding travel to EM Bypass for normal fresh/renewal bookings.",
+      },
+      {
+        id: "jadavpur-regent-park-popsk",
+        name: "POPSK Jadavpur / Regent Park (Kolkata)",
+        city: "South Kolkata",
+        citySlug: "kolkata",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Regent Park Sub Post Office, 9 Ram Kumar Park, Jadavpur Belt, Kolkata, West Bengal",
+        pincode: "700040",
+        notes: "South Kolkata POPSK serving Jadavpur University, Tollygunge & Garia applicants.",
+      },
+      {
+        id: "dum-dum-popsk",
+        name: "POPSK Dum Dum (Kolkata)",
+        city: "North-East Kolkata",
+        citySlug: "kolkata",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Dum Dum Mukhya Dak Ghar, 150 Rishi Bankim Chandra Road, Kolkata, West Bengal",
+        pincode: "700028",
+        notes: "Airport corridor POPSK serving Dum Dum, Lake Town, New Town & Salt Lake residents.",
+      },
+      {
+        id: "howrah-popsk",
+        name: "POPSK Howrah HPO",
+        city: "Howrah",
+        citySlug: "howrah",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Howrah Head Post Office, MG Road, Howrah, West Bengal",
+        pincode: "711101",
+        notes: "Dedicated Howrah & IIEST Shibpur POPSK under Howrah Police Commissionerate verification.",
+      },
+      {
+        id: "barrackpore-popsk",
+        name: "POPSK Barrackpore HPO",
+        city: "Barrackpore (North 24 Parganas)",
+        citySlug: "barrackpore",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Barrackpore Head Post Office, Trunk Road, Barrackpore, North 24 Parganas, West Bengal",
+        pincode: "700120",
+        notes: "Covers Barrackpore, Barasat border, Sodepur & BT Road corridor under Barrackpore Commissionerate.",
+      },
+      {
+        id: "asansol-popsk",
+        name: "POPSK Asansol HPO",
+        city: "Asansol (Paschim Bardhaman)",
+        citySlug: "asansol",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Asansol Head Post Office, GT Road, Asansol, Paschim Bardhaman, West Bengal",
+        pincode: "713301",
+        notes: "Major industrial & railway POPSK serving Asansol, Durgapur Steel Township & Raniganj.",
+      },
+      {
+        id: "bardhaman-popsk",
+        name: "POPSK Bardhaman HPO",
+        city: "Bardhaman (Purba Bardhaman)",
+        citySlug: "bardhaman",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Bardhaman Head Post Office, Court Compound, Purba Bardhaman, West Bengal",
+        pincode: "713101",
+        notes: "Serves Purba Bardhaman, Kalna, Katwa & Burdwan University student passport applicants.",
+      },
+      {
+        id: "chinsurah-popsk",
+        name: "POPSK Chinsurah HPO (Hooghly)",
+        city: "Chinsurah / Hooghly",
+        citySlug: "hooghly",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Chinsurah Head Post Office, Hooghly-Chinsurah, Hooghly, West Bengal",
+        pincode: "712101",
+        notes: "Serves Chinsurah, Chandannagar, Serampore, Dankuni & Bandel across Hooghly District.",
+      },
+      {
+        id: "darjeeling-popsk",
+        name: "POPSK Darjeeling",
+        city: "Darjeeling",
+        citySlug: "darjeeling",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Darjeeling Head Post Office, Ladenla Road, Darjeeling, West Bengal",
+        pincode: "734101",
+        notes: "Hill POPSK avoiding steep downhill commutes to Siliguri for Darjeeling & Kalimpong residents.",
+      },
+      {
+        id: "cooch-behar-popsk",
+        name: "POPSK Cooch Behar HPO",
+        city: "Cooch Behar",
+        citySlug: "cooch-behar",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Cooch Behar Head Post Office, Cooch Behar, West Bengal",
+        pincode: "736101",
+        notes: "Eastern North Bengal POPSK covering Cooch Behar, Dinhata & Tufanganj.",
+      },
+      {
+        id: "alipurduar-popsk",
+        name: "POPSK Alipurduar",
+        city: "Alipurduar",
+        citySlug: "alipurduar",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Alipurduar Court Post Office, Buxa Feeder Road, Near Fire Brigade, Alipurduar, West Bengal",
+        pincode: "736122",
+        notes: "Dooars POPSK serving Alipurduar, Falakata & Birpara-Madarihat belt.",
+      },
+      {
+        id: "bankura-popsk",
+        name: "POPSK Bankura HPO",
+        city: "Bankura",
+        citySlug: "bankura",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Bankura Head Post Office, Machantala, Bankura, West Bengal",
+        pincode: "722101",
+        notes: "Rarh Bengal POPSK serving Bankura, Bishnupur & Khatra sub-divisions.",
+      },
+      {
+        id: "balurghat-popsk",
+        name: "POPSK Balurghat HPO",
+        city: "Balurghat (Dakshin Dinajpur)",
+        citySlug: "dakshin-dinajpur",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Balurghat Head Post Office, Dakshin Dinajpur, West Bengal",
+        pincode: "733101",
+        notes: "Serves Dakshin Dinajpur (Balurghat, Gangarampur) & adjoining Raiganj border belt.",
+      },
+      {
+        id: "basirhat-popsk",
+        name: "POPSK Basirhat HPO",
+        city: "Basirhat (North 24 Parganas)",
+        citySlug: "barrackpore",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Basirhat Head Post Office, North 24 Parganas, West Bengal",
+        pincode: "743411",
+        notes: "Covers Basirhat, Baduria & Hasnabad sub-divisions in outer North 24 Parganas.",
+      },
+      {
+        id: "contai-popsk",
+        name: "POPSK Contai HPO",
+        city: "Contai / Haldia (Purba Medinipur)",
+        citySlug: "haldia",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Contai Head Post Office, Contai, Purba Medinipur, West Bengal",
+        pincode: "721401",
+        notes: "Coastal Purba Medinipur POPSK serving Contai, Haldia Port, Digha & Tamluk.",
+      },
+      {
+        id: "diamond-harbour-popsk",
+        name: "POPSK Diamond Harbour HPO",
+        city: "Diamond Harbour (South 24 Parganas)",
+        citySlug: "south-24-parganas",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Diamond Harbour Head Post Office, South 24 Parganas, West Bengal",
+        pincode: "743331",
+        notes: "Serves Diamond Harbour, Baruipur, Canning & Sundarbans belt.",
+      },
+      {
+        id: "bolpur-popsk",
+        name: "POPSK Bolpur (Sriniketan)",
+        city: "Bolpur / Santiniketan (Birbhum)",
+        citySlug: "birbhum",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Bolpur Post Office, Sriniketan Road, Birbhum, West Bengal",
+        pincode: "731204",
+        notes: "Serves Visva-Bharati University scholars, Santiniketan, Suri & Rampurhat applicants.",
+      },
+      {
+        id: "malda-popsk",
+        name: "POPSK Malda",
+        city: "Malda (English Bazar)",
+        citySlug: "malda",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Malda Head Post Office, English Bazar, Malda, West Bengal",
+        pincode: "732101",
+        notes: "Key North-Central Bengal POPSK serving English Bazar, Chanchal & Samsi corridor.",
+      },
+      {
+        id: "medinipur-popsk",
+        name: "POPSK Medinipur",
+        city: "Medinipur / Kharagpur (Paschim Medinipur)",
+        citySlug: "kharagpur",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Medinipur Head Post Office, Paschim Medinipur, West Bengal",
+        pincode: "721101",
+        notes: "Primary POPSK for IIT Kharagpur students, Vidyasagar University & Paschim Medinipur.",
+      },
+      {
+        id: "krishnanagar-popsk",
+        name: "POPSK Krishnanagar (Nadia)",
+        city: "Krishnanagar (Nadia)",
+        citySlug: "nadia",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Krishnanagar Head Post Office, Nadia, West Bengal",
+        pincode: "741101",
+        notes: "Serves Krishnanagar, Kalyani (AIIMS/IISER/Univ), Ranaghat & Nabadwip.",
+      },
+      {
+        id: "purulia-popsk",
+        name: "POPSK Purulia",
+        city: "Purulia",
+        citySlug: "purulia",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Purulia Head Post Office, Purulia, West Bengal",
+        pincode: "723101",
+        notes: "Serves Western Rarh districts of Purulia, Raghunathpur & Adra Railway hub.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 23 West Bengal Districts",
+    districtSectionSubtitle:
+      "Every district in West Bengal falls under RPO Kolkata (Brabourne Road) — select your district below for nearest PSK/PSLK/POPSK routing and Commissionerate/District Police prep.",
+    districts: [
+      { name: "Kolkata", citySlug: "kolkata", rpo: "RPO Kolkata", nearestCenter: "PSK Anandapur, Beadon St, Jadavpur & Dum Dum", centerType: "PSK", hasLocalCenter: true },
+      { name: "Howrah", citySlug: "howrah", rpo: "RPO Kolkata", nearestCenter: "POPSK Howrah HPO & PSK Anandapur", centerType: "POPSK", hasLocalCenter: true },
+      { name: "North 24 Parganas", citySlug: "barrackpore", rpo: "RPO Kolkata", nearestCenter: "POPSK Barrackpore, Basirhat & Dum Dum", centerType: "POPSK", hasLocalCenter: true },
+      { name: "South 24 Parganas", citySlug: "south-24-parganas", rpo: "RPO Kolkata", nearestCenter: "POPSK Diamond Harbour & Jadavpur", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Hooghly", citySlug: "hooghly", rpo: "RPO Kolkata", nearestCenter: "POPSK Chinsurah HPO & Arambagh", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Paschim Bardhaman (Asansol / Durgapur)", citySlug: "asansol", rpo: "RPO Kolkata", nearestCenter: "POPSK Asansol HPO & Durgapur Corridor", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Purba Bardhaman", citySlug: "bardhaman", rpo: "RPO Kolkata", nearestCenter: "POPSK Bardhaman HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Nadia (Krishnanagar / Kalyani)", citySlug: "nadia", rpo: "RPO Kolkata", nearestCenter: "POPSK Krishnanagar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Murshidabad (Berhampore)", citySlug: "berhampore", rpo: "RPO Kolkata", nearestCenter: "PSK Berhampore (Jalangi Rd)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Birbhum (Bolpur / Suri)", citySlug: "birbhum", rpo: "RPO Kolkata", nearestCenter: "POPSK Bolpur (Sriniketan)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bankura", citySlug: "bankura", rpo: "RPO Kolkata", nearestCenter: "POPSK Bankura HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Purulia", citySlug: "purulia", rpo: "RPO Kolkata", nearestCenter: "POPSK Purulia HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Paschim Medinipur (Kharagpur)", citySlug: "kharagpur", rpo: "RPO Kolkata", nearestCenter: "POPSK Medinipur HPO & Ghatal", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Purba Medinipur (Haldia / Contai)", citySlug: "haldia", rpo: "RPO Kolkata", nearestCenter: "POPSK Contai HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jhargram", citySlug: "jhargram", rpo: "RPO Kolkata", nearestCenter: "POPSK Medinipur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Malda", citySlug: "malda", rpo: "RPO Kolkata", nearestCenter: "POPSK Malda HPO & Samsi", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dakshin Dinajpur (Balurghat)", citySlug: "dakshin-dinajpur", rpo: "RPO Kolkata", nearestCenter: "POPSK Balurghat HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Uttar Dinajpur (Raiganj)", citySlug: "uttar-dinajpur", rpo: "RPO Kolkata", nearestCenter: "PSLK Siliguri & POPSK Balurghat", centerType: "PSLK", hasLocalCenter: false },
+      { name: "Darjeeling (Siliguri)", citySlug: "darjeeling", rpo: "RPO Kolkata", nearestCenter: "PSLK Siliguri & POPSK Darjeeling", centerType: "PSLK", hasLocalCenter: true },
+      { name: "Kalimpong", citySlug: "kalimpong", rpo: "RPO Kolkata", nearestCenter: "POPSK Darjeeling & PSLK Siliguri", centerType: "PSLK", hasLocalCenter: false },
+      { name: "Jalpaiguri", citySlug: "jalpaiguri", rpo: "RPO Kolkata", nearestCenter: "PSLK Siliguri (Himachal Vihar)", centerType: "PSLK", hasLocalCenter: false },
+      { name: "Alipurduar", citySlug: "alipurduar", rpo: "RPO Kolkata", nearestCenter: "POPSK Alipurduar Court", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Cooch Behar", citySlug: "cooch-behar", rpo: "RPO Kolkata", nearestCenter: "POPSK Cooch Behar HPO", centerType: "POPSK", hasLocalCenter: true },
+    ],
+    services: [
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / EU STUDY",
+        description:
+          "Pan-West Bengal pickup from Kolkata, Siliguri, Durgapur, Asansol & Kharagpur for MEA Hague Apostille & WB Higher Education/Home authentication of Calcutta Univ, Jadavpur Univ, IIT Kharagpur, NIT Durgapur & IIEST Shibpur degrees plus KMC birth & marriage records.",
+        highlights: [
+          "CU / JU / IIT-KGP / IIEST degree auth",
+          "KMC Birth & Marriage Apostille",
+          "IT, research & EU student visa compliance",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (Priority Slot & Audit)",
+        timeline: "1–3 Working Days",
+        badge: "URGENT DISPATCH",
+        description:
+          "Priority Tatkaal filing at PSK Kolkata (Anandapur), PSK Berhampore & PSLK Siliguri for Salt Lake Sector V IT onsite travel, university admissions & urgent overseas travel.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "Anandapur / Berhampore / Siliguri slot lock",
+          "Post-issuance Police verification readiness",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "IT, STUDY & PR",
+        description:
+          "Priority PCC booking and Kolkata Special Branch / Bidhannagar / Howrah / Siliguri Commissionerate verification prep for Canada PR, UKVI, Germany Blue Card, Australia & Gulf employment.",
+        highlights: [
+          "PSK & POPSK PCC appointment booking",
+          "Salt Lake / New Town rental proof audit",
+          "Special Branch zero-hold folder prep",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "End-to-end online filing across all 23 West Bengal districts with WBBSE Madhyamik Admit Card/Aadhaar spelling reconciliation and nearest PSK/POPSK slot lock.",
+        highlights: [
+          "WBBSE Madhyamik vs Aadhaar name audit",
+          "New Town / Salt Lake rental compliance",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Fast re-issue for expiring books, exhausted pages in Asansol/Durgapur corporate books, address updates, lost/damaged Annexure F filings, and RPO Brabourne Road hold resolution.",
+        highlights: [
+          "RPO Kolkata (Brabourne Rd) hold resolution",
+          "Lost or damaged passport Annexure F",
+          "ECNR upgrade & Jumbo 60-page book",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with KMC / Municipal birth record verification and Annexure D or single-parent / NRI Annexure C documentation.",
+        highlights: [
+          "KMC / Banglar Bhumi Birth Certificate audit",
+          "Parent signature & Annexure D drafting",
+          "Morning PSK/POPSK family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse endorsement assistance for West Bengal couples travelling on dependent, US H-4/F-2, UK, or Schengen visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Hindu/Special Marriage Registry check",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals + Salt Lake/New Town/Kolkata rental proof if living away from home district.",
+        documents: [
+          { name: "Present West Bengal Address Proof", acceptedProofs: "Aadhaar Card, Registered Tenancy Agreement (>1 yr), PSU/Private Bank Passbook with photo, CESC / WBSEDCL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "WBBSE Madhyamik Admit Card / Pass Certificate, KMC or Municipal Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Madhyamik (10th) / HS (12th) / Graduation Certificate or Income Tax Return (Form 16 / ITR)", mandatory: false },
+          { name: "Spelling & Middle-Name Fix", acceptedProofs: "Affidavit/Gazette notification where Bangla-English transliteration (e.g., Chatterjee/Chattopadhyay, S/W spellings) varies", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Carry Aadhaar + 2 matching originals at PSK Kolkata (Anandapur), PSK Berhampore, or PSLK Siliguri.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "WBBSE Madhyamik Certificate, Birth Certificate, Bank Passbook, or Electricity/Gas Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (CU / JU / KGP)",
+        summary: "Required when submitting CU, JU, IIT-KGP, WBUHS, or MAKAUT degrees and WB civil records overseas.",
+        documents: [
+          { name: "Original Degree / Certificate", acceptedProofs: "Final Degree Certificate, KMC / Municipal Birth Certificate, Marriage Certificate", mandatory: true },
+          { name: "Passport Bio-Data Copy", acceptedProofs: "Front & back passport copy matching applicant spelling", mandatory: true },
+          { name: "WB Higher Ed / Bikash Bhavan / Home Auth", acceptedProofs: "Managed end-to-end before MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "For Canada PR, UK Health/Work, Germany Opportunity Card, Australia, and Gulf employment.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + self-attested bio-data and address pages", mandatory: true },
+          { name: "Current WB Address Proof", acceptedProofs: "Aadhaar / CESC Bill / Registered Rent Agreement matching Commissionerate/Thana", mandatory: true },
+          { name: "Offer / Embassy Letter", acceptedProofs: "Employment letter, IRCC/UKVI/Embassy checklist (where applicable)", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "WB Madhyamik & Spelling Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, WBBSE Madhyamik Admit Card, or old passport via WhatsApp. We resolve Bangla surname/transliteration mismatches before filing.",
+      },
+      {
+        step: 2,
+        title: "RPO Kolkata Filing & Slot Lock",
+        duration: "Same Day",
+        description:
+          "We route your file cleanly under RPO Kolkata (Brabourne Road), draft Annexures (D, F, J), and lock your preferred PSK, PSLK, or POPSK slot.",
+      },
+      {
+        step: 3,
+        title: "Biometrics Across 24 WB Hubs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Anandapur, PSK Berhampore, PSLK Siliguri, or any of 21 West Bengal POPSKs with a counter-ready verification folder.",
+      },
+      {
+        step: 4,
+        title: "Special Branch / Thana Verification",
+        duration: "5–14 Days",
+        description:
+          "Dossiers transmit to Kolkata Special Branch, Bidhannagar, Howrah, Barrackpore, Asansol-Durgapur, Siliguri, or District Police with Speed Post dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How does RPO Kolkata cover all 23 districts of West Bengal?",
+        a: "Regional Passport Office Kolkata (4, Brabourne Road – 700001) serves all 23 West Bengal districts through 2 full-service PSKs (PSK Kolkata Anandapur on EM Bypass and PSK Berhampore in Murshidabad), PSLK Siliguri (Himachal Vihar), and 21 Post Office Passport Seva Kendras (POPSKs) including Beadon Street, Jadavpur/Regent Park, Dum Dum, Howrah, Barrackpore, Asansol, Bardhaman, Chinsurah, Darjeeling, Cooch Behar, Alipurduar, Bankura, Balurghat, Basirhat, Contai, Diamond Harbour, Bolpur, Malda, Medinipur, Krishnanagar, and Purulia.",
+      },
+      {
+        q: "Which West Bengal centers process urgent Tatkaal passport applications?",
+        a: "Tatkaal appointments are handled primarily at PSK Kolkata (Anandapur / Ruby EM Bypass), PSK Berhampore (Murshidabad), and PSLK Siliguri (Himachal Vihar), provided you carry 3 matching government originals under the MEA 3-of-13 rule.",
+      },
+      {
+        q: "Can Salt Lake Sector V or New Town IT professionals apply without permanent Kolkata address proof?",
+        a: "Yes. You can apply with your active Salt Lake, New Town, or Greater Kolkata residential address supported by a Registered Tenancy Agreement (>1 year tenure), Aadhaar updated to your Kolkata address, a bank passbook with stamped photo, or CESC electricity bill in your name.",
+      },
+      {
+        q: "My WBBSE Madhyamik Admit Card and Aadhaar have slight Bengali spelling variations (e.g., single vs double letters). Will Counter B object?",
+        a: "Yes — mismatches between West Bengal Madhyamik (10th) Admit Cards/Marksheets and Aadhaar/PAN frequently place files on hold at PSK Anandapur and POPSKs. We audit every character upfront and guide either Aadhaar synchronization or supporting gazette/affidavit documentation before your appointment.",
+      },
+      {
+        q: "Do you handle MEA Apostille and WB state authentication for Calcutta University, Jadavpur University, IIT Kharagpur & NIT Durgapur degrees?",
+        a: "Yes. We arrange insured document pickup across Kolkata, Howrah, Siliguri, Durgapur, Asansol, Kharagpur, and all 23 districts for Higher Education/SDM/Home authentication and MEA Hague Apostille on degree certificates, KMC birth certificates, and marriage certificates.",
+      },
+      {
+        q: "How long does PCC (Police Clearance Certificate) take under Kolkata Police, Bidhannagar, or District SPs?",
+        a: "Once biometric submission finishes at PSK or POPSK, Kolkata Special Branch, Bidhannagar, Howrah, Asansol-Durgapur, Siliguri, or West Bengal District Police verification generally completes within 5 to 14 working days when your address records match.",
+      },
+    ],
+  },
+
+  rajasthan: {
+    slug: "rajasthan",
+    name: "Rajasthan",
+    seoTitle: "Online Passport Assistance in Rajasthan | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Rajasthan. Complete support across all Rajasthan districts under RPO Jaipur.",
+    heroHeadline: "Online Passport, ECNR, PCC & MEA Apostille Across Rajasthan",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal fast-track slots, ECR to Non-ECR conversion for Shekhawati & Gulf employment, Police Clearance Certificates (PCC), Annexure J drafting, and MEA Apostille across Rajasthan under RPO Jaipur.",
+    hqNote: "100% Online Service Across Rajasthan · Supported by 27 PSK & POPSK Hubs under RPO Jaipur",
+    rpoJurisdictions: [
+      {
+        name: "RPO Jaipur",
+        regionLabel: "Pan-Rajasthan Statewide Jurisdiction (All Districts)",
+        address: "J-14, Jhalana Institutional Area, Jhalana Dungri, Jaipur, Rajasthan – 302004",
+        coveredDistrictsCount: 33,
+        summary:
+          "Regional Passport Office Jaipur (Jhalana Institutional Area) governs passport issuance across Rajasthan through 3 full-service PSKs (PSK Jaipur, PSK Jodhpur, PSK Sikar) and 24 Post Office Passport Seva Kendras (POPSKs).",
+      },
+    ],
+    centers: [
+      // 3 PSKs
+      {
+        id: "jaipur-psk",
+        name: "PSK Jaipur",
+        city: "Jaipur",
+        citySlug: "jaipur",
+        type: "PSK",
+        rpo: "RPO Jaipur",
+        address: "1st Floor, Orbit Mall, Civil Lines, Ajmer Road, Jaipur, Rajasthan",
+        pincode: "302006",
+        notes: "Flagship RPO Jaipur PSK handling Fresh, Tatkaal, Minor, ECNR & Malviya Nagar/IT corridor PCC.",
+      },
+      {
+        id: "jodhpur-psk",
+        name: "PSK Jodhpur",
+        city: "Jodhpur",
+        citySlug: "jodhpur",
+        type: "PSK",
+        rpo: "RPO Jaipur",
+        address: "Sun Tower, Old National Handloom Building, Pal Road, Jodhpur, Rajasthan",
+        pincode: "342008",
+        notes: "Western Rajasthan full-service PSK serving Jodhpur, IIT/NLU scholars, Pali, Barmer & Jaisalmer.",
+      },
+      {
+        id: "sikar-psk",
+        name: "PSK Sikar",
+        city: "Sikar",
+        citySlug: "sikar",
+        type: "PSK",
+        rpo: "RPO Jaipur",
+        address: "Shiv Mandir Cinema Complex, Fatehpur Road, Anand Nagar, Sikar, Rajasthan",
+        pincode: "332001",
+        notes: "High-volume Shekhawati PSK handling ECR to Non-ECR upgrades, Gulf PCC & Tatkaal appointments.",
+      },
+
+      // 24 Key POPSKs
+      {
+        id: "udaipur-popsk",
+        name: "POPSK Udaipur HPO",
+        city: "Udaipur",
+        citySlug: "udaipur",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Udaipur City Head Post Office / Lake City Campus Corridor, Udaipur, Rajasthan",
+        pincode: "313001",
+        notes: "Mewar region gateway handling Udaipur, tourism expats, student visas & Rajsamand filings.",
+      },
+      {
+        id: "kota-popsk",
+        name: "POPSK Kota HPO",
+        city: "Kota",
+        citySlug: "kota",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Kota Head Post Office, Opposite MBS Hospital, Near BSNL Building, Kota, Rajasthan",
+        pincode: "324001",
+        notes: "Hadoti regional hub serving Kota, IIT/NEET student hostels, Bundi & Baran residents.",
+      },
+      {
+        id: "ajmer-popsk",
+        name: "POPSK Ajmer HPO",
+        city: "Ajmer",
+        citySlug: "ajmer",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Ajmer Head Post Office, P.R. Marg, Near Gandhi Bhawan Circle, Ajmer, Rajasthan",
+        pincode: "305001",
+        notes: "Central Rajasthan POPSK serving Ajmer, Kishangarh marble belt, Mayo scholars & Beawar.",
+      },
+      {
+        id: "bikaner-popsk",
+        name: "POPSK Bikaner HPO",
+        city: "Bikaner",
+        citySlug: "bikaner",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Bikaner Head Post Office, Behind Junagarh Fort, Bikaner, Rajasthan",
+        pincode: "334001",
+        notes: "Serves Bikaner, Nokha & Loonkaransar with Gulf employment & defence family passport filings.",
+      },
+      {
+        id: "alwar-popsk",
+        name: "POPSK Alwar HPO",
+        city: "Alwar",
+        citySlug: "alwar",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Alwar Head Post Office, Atta Mandir Road, Sector 7, Alwar, Rajasthan",
+        pincode: "301001",
+        notes: "NCR-border POPSK serving Alwar, Bhiwadi industrial belt & Neemrana professionals.",
+      },
+      {
+        id: "bhilwara-popsk",
+        name: "POPSK Bhilwara HPO",
+        city: "Bhilwara",
+        citySlug: "bhilwara",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Bhilwara City Head Post Office, Bhilwara, Rajasthan",
+        pincode: "311001",
+        notes: "Textile-city POPSK supporting corporate business travel, fresh applications & ECNR renewals.",
+      },
+      {
+        id: "jhunjhunu-popsk",
+        name: "POPSK Jhunjhunu HPO",
+        city: "Jhunjhunu",
+        citySlug: "jhunjhunu",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Jhunjhunu Head Post Office, Near Railway Station, Jhunjhunu, Rajasthan",
+        pincode: "333001",
+        notes: "Shekhawati hub processing Gulf employment PCC, ECR-to-Non-ECR conversion & BITS Pilani filings.",
+      },
+      {
+        id: "churu-popsk",
+        name: "POPSK Churu HPO",
+        city: "Churu",
+        citySlug: "churu",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Churu Head Post Office, Churu, Rajasthan",
+        pincode: "331001",
+        notes: "Supports Ratangarh, Sujangarh, Sardarshahar & Churu UAE/Saudi worker passport renewals.",
+      },
+      {
+        id: "sri-ganganagar-popsk",
+        name: "POPSK Sri Ganganagar HPO",
+        city: "Sri Ganganagar",
+        citySlug: "sri-ganganagar",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Sri Ganganagar Head Post Office, Opposite Income Tax Office, Sri Ganganagar, Rajasthan",
+        pincode: "335001",
+        notes: "Northern Canal belt POPSK supporting Canada/Australia student PCC, study visa renewals & minors.",
+      },
+      {
+        id: "hanumangarh-popsk",
+        name: "POPSK Hanumangarh HPO",
+        city: "Hanumangarh",
+        citySlug: "hanumangarh",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Hanumangarh Head Post Office, Sriganganagar Road, Near RSRTC Office, Hanumangarh, Rajasthan",
+        pincode: "335512",
+        notes: "Covers Hanumangarh Junction/Town, Nohar & Bhadra with overseas education & work documentation.",
+      },
+      {
+        id: "bharatpur-popsk",
+        name: "POPSK Bharatpur HPO",
+        city: "Bharatpur",
+        citySlug: "bharatpur",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Bharatpur Head Post Office, Bharatpur, Rajasthan",
+        pincode: "321001",
+        notes: "Eastern Rajasthan POPSK serving Bharatpur, Deeg & adjoining Dholpur applicants.",
+      },
+      {
+        id: "pali-popsk",
+        name: "POPSK Pali HPO",
+        city: "Pali",
+        citySlug: "pali",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Pali Marwar Head Post Office, Pali, Rajasthan",
+        pincode: "306401",
+        notes: "Serves Pali, Sojat, Sumerpur & Abu Road/Sirohi travellers under RPO Jaipur.",
+      },
+      {
+        id: "nagaur-popsk",
+        name: "POPSK Nagaur HPO",
+        city: "Nagaur",
+        citySlug: "nagaur",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Nagaur Head Post Office, Outside Nakas Gate, Nagaur, Rajasthan",
+        pincode: "341001",
+        notes: "High-demand POPSK for Makrana, Didwana, Kuchaman & Merta Gulf employment and ECNR filings.",
+      },
+      {
+        id: "barmer-popsk",
+        name: "POPSK Barmer HPO",
+        city: "Barmer",
+        citySlug: "barmer",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Barmer Head Post Office, Mahaveer Nagar, Near Sindhari Circle, Barmer, Rajasthan",
+        pincode: "344001",
+        notes: "Western Thar POPSK handling Balotra textile, Pachpadra refinery engineers & local renewals.",
+      },
+      {
+        id: "jaisalmer-popsk",
+        name: "POPSK Jaisalmer HPO",
+        city: "Jaisalmer",
+        citySlug: "jaisalmer",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Jaisalmer Head Post Office, Near Hanuman Circle, Jaisalmer, Rajasthan",
+        pincode: "345001",
+        notes: "Desert-sector POPSK for defence/tourism professionals and Pokhran residents.",
+      },
+      {
+        id: "chittorgarh-popsk",
+        name: "POPSK Chittorgarh HPO",
+        city: "Chittorgarh",
+        citySlug: "chittorgarh",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Chittorgarh Head Post Office, Near Nagar Parishad, Chittorgarh, Rajasthan",
+        pincode: "312001",
+        notes: "Serves Chittorgarh, Nimbahera, Rawatbhata & Pratapgarh applicants.",
+      },
+      {
+        id: "banswara-popsk",
+        name: "POPSK Banswara HPO",
+        city: "Banswara",
+        citySlug: "banswara",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Banswara Head Post Office, Near New Bus Stand, Banswara, Rajasthan",
+        pincode: "327001",
+        notes: "Southern Vagad POPSK supporting Banswara & Kuwait/Gulf skilled worker renewals and PCC.",
+      },
+      {
+        id: "dungarpur-popsk",
+        name: "POPSK Dungarpur HPO",
+        city: "Dungarpur",
+        citySlug: "dungarpur",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Dungarpur Head Post Office, Chandani Bhavan, Devendra Colony, Dungarpur, Rajasthan",
+        pincode: "314001",
+        notes: "Covers Dungarpur & Sagwara overseas worker renewals, ECNR upgrades & GCC PCC.",
+      },
+      {
+        id: "tonk-popsk",
+        name: "POPSK Tonk HPO",
+        city: "Tonk",
+        citySlug: "tonk",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Tonk Head Post Office, Tonk, Rajasthan",
+        pincode: "304001",
+        notes: "Central-South POPSK serving Tonk, Niwai & Deoli residents without travelling to Jaipur.",
+      },
+      {
+        id: "sawai-madhopur-popsk",
+        name: "POPSK Sawai Madhopur HPO",
+        city: "Sawai Madhopur",
+        citySlug: "sawai-madhopur",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Sawai Madhopur Head Post Office, Sawai Madhopur, Rajasthan",
+        pincode: "322001",
+        notes: "Serves Sawai Madhopur, Ranthambore tourism staff & Gangapur City applicants.",
+      },
+      {
+        id: "dausa-popsk",
+        name: "POPSK Dausa HPO",
+        city: "Dausa",
+        citySlug: "dausa",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Dausa Head Post Office, Dausa, Rajasthan",
+        pincode: "303303",
+        notes: "Eastern highway POPSK serving Dausa, Bandikui & Lalsot under RPO Jaipur.",
+      },
+      {
+        id: "jhalawar-popsk",
+        name: "POPSK Jhalawar HPO",
+        city: "Jhalawar",
+        citySlug: "jhalawar",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Jhalawar Head Post Office, Near Bus Stand, Jhalawar, Rajasthan",
+        pincode: "326001",
+        notes: "Southern Hadoti POPSK serving Jhalawar, Jhalrapatan & Aklera.",
+      },
+      {
+        id: "karauli-popsk",
+        name: "POPSK Karauli HPO",
+        city: "Karauli",
+        citySlug: "karauli",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Karauli Head Post Office, Karauli, Rajasthan",
+        pincode: "322241",
+        notes: "Serves Karauli & Hindaun City applicants under RPO Jaipur.",
+      },
+      {
+        id: "jalore-popsk",
+        name: "POPSK Jalore HPO",
+        city: "Jalore",
+        citySlug: "jalore",
+        type: "POPSK",
+        rpo: "RPO Jaipur",
+        address: "Jalore Head Post Office, Jalore, Rajasthan",
+        pincode: "343001",
+        notes: "Serves Jalore, Bhinmal & Sanchore business and NRI families across South-West Rajasthan.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across Rajasthan Districts",
+    districtSectionSubtitle:
+      "Every district in Rajasthan is governed by RPO Jaipur (Jhalana Institutional Area) — select your district below for nearest PSK/POPSK slot planning and RBSE/Police verification support.",
+    districts: [
+      { name: "Jaipur", citySlug: "jaipur", rpo: "RPO Jaipur", nearestCenter: "PSK Jaipur (Orbit Mall, Civil Lines)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Jodhpur", citySlug: "jodhpur", rpo: "RPO Jaipur", nearestCenter: "PSK Jodhpur (Sun Tower, Pal Road)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Sikar", citySlug: "sikar", rpo: "RPO Jaipur", nearestCenter: "PSK Sikar (Fatehpur Road)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Udaipur", citySlug: "udaipur", rpo: "RPO Jaipur", nearestCenter: "POPSK Udaipur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kota", citySlug: "kota", rpo: "RPO Jaipur", nearestCenter: "POPSK Kota HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Ajmer", citySlug: "ajmer", rpo: "RPO Jaipur", nearestCenter: "POPSK Ajmer HPO (P.R. Marg)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bikaner", citySlug: "bikaner", rpo: "RPO Jaipur", nearestCenter: "POPSK Bikaner HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Alwar", citySlug: "alwar", rpo: "RPO Jaipur", nearestCenter: "POPSK Alwar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bhilwara", citySlug: "bhilwara", rpo: "RPO Jaipur", nearestCenter: "POPSK Bhilwara HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jhunjhunu", citySlug: "jhunjhunu", rpo: "RPO Jaipur", nearestCenter: "POPSK Jhunjhunu HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Churu", citySlug: "churu", rpo: "RPO Jaipur", nearestCenter: "POPSK Churu HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sri Ganganagar", citySlug: "sri-ganganagar", rpo: "RPO Jaipur", nearestCenter: "POPSK Sri Ganganagar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Hanumangarh", citySlug: "hanumangarh", rpo: "RPO Jaipur", nearestCenter: "POPSK Hanumangarh HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bharatpur", citySlug: "bharatpur", rpo: "RPO Jaipur", nearestCenter: "POPSK Bharatpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Pali", citySlug: "pali", rpo: "RPO Jaipur", nearestCenter: "POPSK Pali HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Nagaur", citySlug: "nagaur", rpo: "RPO Jaipur", nearestCenter: "POPSK Nagaur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Barmer", citySlug: "barmer", rpo: "RPO Jaipur", nearestCenter: "POPSK Barmer HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jaisalmer", citySlug: "jaisalmer", rpo: "RPO Jaipur", nearestCenter: "POPSK Jaisalmer HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Chittorgarh", citySlug: "chittorgarh", rpo: "RPO Jaipur", nearestCenter: "POPSK Chittorgarh HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Banswara", citySlug: "banswara", rpo: "RPO Jaipur", nearestCenter: "POPSK Banswara HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dungarpur", citySlug: "dungarpur", rpo: "RPO Jaipur", nearestCenter: "POPSK Dungarpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Tonk", citySlug: "tonk", rpo: "RPO Jaipur", nearestCenter: "POPSK Tonk HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sawai Madhopur", citySlug: "sawai-madhopur", rpo: "RPO Jaipur", nearestCenter: "POPSK Sawai Madhopur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dausa", citySlug: "dausa", rpo: "RPO Jaipur", nearestCenter: "POPSK Dausa HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bundi", citySlug: "bundi", rpo: "RPO Jaipur", nearestCenter: "POPSK Kota HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Jhalawar", citySlug: "jhalawar", rpo: "RPO Jaipur", nearestCenter: "POPSK Jhalawar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Baran", citySlug: "baran", rpo: "RPO Jaipur", nearestCenter: "POPSK Kota HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Karauli", citySlug: "karauli", rpo: "RPO Jaipur", nearestCenter: "POPSK Karauli HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dholpur", citySlug: "dholpur", rpo: "RPO Jaipur", nearestCenter: "POPSK Bharatpur HPO / Karauli HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Jalore", citySlug: "jalore", rpo: "RPO Jaipur", nearestCenter: "POPSK Jalore HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sirohi", citySlug: "sirohi", rpo: "RPO Jaipur", nearestCenter: "POPSK Pali HPO / Jalore HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Rajsamand", citySlug: "rajsamand", rpo: "RPO Jaipur", nearestCenter: "POPSK Udaipur HPO / Bhilwara HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Pratapgarh", citySlug: "pratapgarh", rpo: "RPO Jaipur", nearestCenter: "POPSK Chittorgarh HPO / Banswara HPO", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "SHEKHAWATI / GULF",
+        description:
+          "High-demand ECR removal & Non-ECR passport re-issue across Sikar, Jhunjhunu, Churu, Nagaur, Banswara & Dungarpur for UAE, Saudi, Qatar, Kuwait & Oman jobs.",
+        highlights: [
+          "RBSE 10th/12th marksheet or ITR ECNR audit",
+          "Fast PSK Sikar & Shekhawati POPSK slots",
+          "Zero ECR Emigration Check hold at airports",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (Priority Slot & Audit)",
+        timeline: "1–3 Working Days",
+        badge: "URGENT DISPATCH",
+        description:
+          "Priority Tatkaal booking at PSK Jaipur, PSK Jodhpur & PSK Sikar for emergency overseas travel, Jaipur/Kota IT onsite trips, and university admissions.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Jaipur / Jodhpur / Sikar slot lock",
+          "Post-issuance Rajasthan Police check",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "GULF, CAN & AUS",
+        description:
+          "Priority PCC booking and Rajasthan District Police verification prep for UAE/Saudi/Qatar employment (Sikar, Jhunjhunu, Nagaur) and Canada/Australia PR (Sri Ganganagar, Jaipur).",
+        highlights: [
+          "PSK & POPSK PCC slot scheduling",
+          "RBSE & local residential proof audit",
+          "GCC & IRCC-compliant clearance folder",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / GULF",
+        description:
+          "Pan-Rajasthan doorstep pickup for MEA Hague Apostille & Rajasthan Higher Education/Home authentication of MNIT Jaipur, IIT Jodhpur, BITS Pilani, RUHS & RTU degrees plus Jan Aadhaar/municipal records.",
+        highlights: [
+          "MNIT / IITJ / BITS Pilani / RTU degrees",
+          "Birth, Marriage & Commercial POA stamps",
+          "UAE/Saudi Embassy attestation option",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "First-time passport filing across Rajasthan with RBSE 10th certificate, Jan Aadhaar/Aadhaar spelling match, and nearest PSK or POPSK slot lock.",
+        highlights: [
+          "RBSE Marksheet vs Aadhaar spelling match",
+          "Jaipur/Kota student rental compliance",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expired books, lost/damaged Annexure F filings, name/spouse updates, and RPO Jaipur (Jhalana) SCN/hold resolution.",
+        highlights: [
+          "RPO Jaipur (Jhalana) hold resolution",
+          "Lost or damaged passport Annexure F",
+          "ECR to Non-ECR status upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Pehchan / Municipal birth certificate verification and Annexure D or overseas Gulf-parent Annexure C documentation.",
+        highlights: [
+          "Rajasthan Pehchan Birth Certificate audit",
+          "NRI / Gulf parent Annexure C/D drafting",
+          "Express family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name update assistance for Rajasthan couples applying for dependent Gulf, US H-4, UK, or Canada visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Pehchan Marriage Registration sync",
+          "Post-marriage surname alignment",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Mandatory proofs to upgrade ECR passports to Non-ECR before Gulf employment travel.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR stamp & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "RBSE 10th (Matriculation) Marksheet/Certificate, Higher Secondary/Degree, or Age > 50 yrs proof", mandatory: true },
+          { name: "Alternate Income / Tax ECNR Proof", acceptedProofs: "Last 3 years ITR Assessment Orders / Form 16 (if above threshold without 10th pass) or 3+ years abroad stay stamp", mandatory: false },
+        ],
+      },
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals across all 3 Rajasthan PSKs & 24 POPSKs.",
+        documents: [
+          { name: "Present Rajasthan Address Proof", acceptedProofs: "Aadhaar Card, Registered Rent Agreement (>1 yr), Bank Passbook with photo, JVVNL/AVVNL/JDVVNL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "RBSE 10th Board Marksheet, Rajasthan Pehchan / Municipal Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Degree Certificate or Income Tax Return", mandatory: false },
+          { name: "Surname / Initials Clarification", acceptedProofs: "Gazette/Affidavit if single-name Aadhaar differs from father/surname on educational marksheets", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Carry Aadhaar + 2 matching originals to PSK Jaipur, PSK Jodhpur, or PSK Sikar.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (exact name & DOB match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "RBSE 10th Certificate, Birth Certificate, Bank Passbook, or Electricity/Gas Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For Gulf jobs (UAE/Saudi/Qatar), Canada/Australia PR & university degree legalization.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current Rajasthan Address Proof", acceptedProofs: "Aadhaar / Electricity Bill / Rent Agreement matching Police Station jurisdiction", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "MNIT/IITJ/BITS/RUHS/Rajasthan Univ degree, Pehchan Birth or Marriage Certificate", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "RBSE, ECNR & Name Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, RBSE 10th marksheet, or old ECR passport via WhatsApp. We fix single-name, surname, and DOB mismatches upfront.",
+      },
+      {
+        step: 2,
+        title: "RPO Jaipur Filing & Slot Lock",
+        duration: "Same Day",
+        description:
+          "We route your application cleanly under RPO Jaipur (Jhalana), draft Annexures (D, F, J), and lock your preferred PSK or POPSK slot.",
+      },
+      {
+        step: 3,
+        title: "Biometrics Across 27 RJ Hubs",
+        duration: "30–45 Mins",
+        description:
+          "Walk into PSK Jaipur, PSK Jodhpur, PSK Sikar, or any of 24 Rajasthan POPSKs with a counter-ready document folder.",
+      },
+      {
+        step: 4,
+        title: "Rajasthan Police Clearance",
+        duration: "5–14 Days",
+        description:
+          "Dossiers transmit to Jaipur/Jodhpur Police Commissionerate or District Police stations with Speed Post passport dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which PSKs and POPSKs fall under RPO Jaipur across Rajasthan?",
+        a: "RPO Jaipur (Jhalana Institutional Area) governs all Rajasthan districts through 3 full-service PSKs—PSK Jaipur (Civil Lines), PSK Jodhpur (Pal Road), and PSK Sikar (Fatehpur Road)—plus 24 key POPSKs including Udaipur HPO, Kota HPO, Ajmer HPO, Bikaner HPO, Alwar HPO, Bhilwara HPO, Jhunjhunu HPO, Churu HPO, Sri Ganganagar HPO, Hanumangarh HPO, Bharatpur HPO, Pali HPO, Nagaur HPO, Barmer HPO, Jaisalmer HPO, Chittorgarh HPO, Banswara HPO, Dungarpur HPO, Tonk HPO, Sawai Madhopur HPO, Dausa HPO, Jhalawar HPO, Karauli HPO, and Jalore HPO.",
+      },
+      {
+        q: "How do applicants in Sikar, Jhunjhunu, Churu, and Nagaur convert an ECR passport to Non-ECR (ECNR)?",
+        a: "We file a Re-issue application requesting ECR deletion backed by your RBSE 10th (Matriculation) certificate, higher academic degree, Income Tax proof (3+ years ITR above threshold), or age-50+ eligibility. PSK Sikar and POPSK Jhunjhunu/Churu/Nagaur process high volumes of Gulf ECNR upgrades smoothly when marksheet and Aadhaar spellings match.",
+      },
+      {
+        q: "Which centers in Rajasthan process urgent Tatkaal passport applications?",
+        a: "Full-scale Tatkaal applications in Rajasthan are handled at PSK Jaipur (Orbit Mall), PSK Jodhpur (Sun Tower), and PSK Sikar (Fatehpur Road) when you carry 3 matching government originals under the MEA 3-of-13 rule.",
+      },
+      {
+        q: "My Aadhaar shows only a single first name (no surname), while my RBSE 10th marksheet has my family name. Will Counter B hold the file?",
+        a: "Yes — single-name vs full-name mismatches between Aadhaar and RBSE certificates frequently delay applications across Jaipur, Sikar, and Jodhpur. We either advise splitting Given Name/Surname accurately using supporting IDs or prepare an aligned supporting declaration before you visit the counter.",
+      },
+      {
+        q: "How long does Police Clearance Certificate (PCC) take for UAE, Saudi, Canada, or Australia visas in Rajasthan?",
+        a: "After biometrics at PSK Jaipur, Jodhpur, Sikar, or your district POPSK, Commissionerate or District Police verification in Rajasthan normally completes within 5 to 14 working days provided your current address proof matches your local police thana.",
+      },
+      {
+        q: "Do you provide MEA Apostille for MNIT Jaipur, BITS Pilani, IIT Jodhpur, RTU Kota, and Pehchan birth/marriage certificates?",
+        a: "Yes. We arrange insured doorstep pickup across Jaipur, Jodhpur, Udaipur, Kota, Ajmer, Bikaner, Sikar, and all Rajasthan districts for State SDM/Higher Education authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  bihar: {
+    slug: "bihar",
+    name: "Bihar",
+    seoTitle: "Online Passport Assistance in Bihar | Fresh, Renewal, Tatkaal & PCC",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Bihar. Complete support across all 38 districts under RPO Patna with 2 PSKs & 37 POPSKs.",
+    heroHeadline: "Online Passport, ECNR, PCC & MEA Apostille Across All 38 Districts of Bihar",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal fast-track slots, ECR to Non-ECR conversion for Siwan, Gopalganj, Saran & Mithila Gulf employment, Police Clearance Certificates (PCC), Annexure J drafting, and MEA Apostille across all 38 districts under RPO Patna.",
+    hqNote: "100% Online Service Across All 38 Bihar Districts · Supported by 2 PSKs & 37 POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Patna",
+        regionLabel: "Pan-Bihar Statewide Jurisdiction (All 38 Districts)",
+        address: "2nd & 3rd Floor, D-Block, Maurya Lok Complex, Dak Bungalow Road, Patna, Bihar – 800001",
+        coveredDistrictsCount: 38,
+        summary:
+          "Regional Passport Office Patna (Maurya Lok Complex) governs all 38 districts across Bihar through 2 full-service PSKs (PSK Patna & PSK Darbhanga) and 37 Post Office Passport Seva Kendras (POPSKs).",
+      },
+    ],
+    centers: [
+      // 2 PSKs
+      {
+        id: "patna-psk",
+        name: "PSK Patna",
+        city: "Patna",
+        citySlug: "patna",
+        type: "PSK",
+        rpo: "RPO Patna",
+        address: "Aaron IT Park, Plot No. VI/1 & 2, Patliputra Industrial Estate, Patna, Bihar",
+        pincode: "800013",
+        notes: "Flagship Bihar full-service PSK handling Fresh, Tatkaal, Minor, ECNR, IIT/AIIMS Patna & RPO hold clearance.",
+      },
+      {
+        id: "darbhanga-psk",
+        name: "PSK Darbhanga",
+        city: "Darbhanga",
+        citySlug: "darbhanga",
+        type: "PSK",
+        rpo: "RPO Patna",
+        address: "Dr. D.N. Chaudhary Complex, Basudeopur / Delhi More, Darbhanga, Bihar",
+        pincode: "846005",
+        notes: "North Bihar & Mithilanchal full-service PSK handling Tatkaal, ECR-to-Non-ECR upgrades & Gulf PCC.",
+      },
+
+      // 37 POPSKs
+      {
+        id: "muzaffarpur-popsk",
+        name: "POPSK Muzaffarpur HPO",
+        city: "Muzaffarpur",
+        citySlug: "muzaffarpur",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Muzaffarpur Head Post Office, Muzaffarpur, Bihar",
+        pincode: "842001",
+        notes: "Major Tirhut POPSK serving Muzaffarpur, Vaishali border & North Bihar student/Gulf applicants.",
+      },
+      {
+        id: "gaya-popsk",
+        name: "POPSK Gaya HPO",
+        city: "Gaya",
+        citySlug: "gaya",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Gaya Head Post Office, G.B. Road, Near Kedarnath Market, Gaya, Bihar",
+        pincode: "823001",
+        notes: "Magadh regional POPSK covering Gaya, Bodh Gaya, IIM Bodh Gaya scholars & tourism expats.",
+      },
+      {
+        id: "bhagalpur-popsk",
+        name: "POPSK Bhagalpur HPO",
+        city: "Bhagalpur",
+        citySlug: "bhagalpur",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Bhagalpur Head Post Office, M.G. Road, Bhagalpur, Bihar",
+        pincode: "812001",
+        notes: "Angika regional POPSK serving Bhagalpur, Sultanganj, Kahalgaon NTPC & silk-export travellers.",
+      },
+      {
+        id: "purnea-popsk",
+        name: "POPSK Purnea HPO",
+        city: "Purnea",
+        citySlug: "purnea",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Purnea Head Post Office, Near Girja Chowk, Purnea, Bihar",
+        pincode: "854301",
+        notes: "Seemanchal divisional POPSK covering Purnea, Banmankhi & Dhamdaha applicants.",
+      },
+      {
+        id: "siwan-popsk",
+        name: "POPSK Siwan HPO",
+        city: "Siwan",
+        citySlug: "siwan",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Siwan Head Post Office, Near J.P. Chowk, Siwan, Bihar",
+        pincode: "841226",
+        notes: "High-demand GCC corridor POPSK handling ECNR upgrades, Gulf PCC & renewal filings.",
+      },
+      {
+        id: "gopalganj-popsk",
+        name: "POPSK Gopalganj HPO",
+        city: "Gopalganj",
+        citySlug: "gopalganj",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Gopalganj Head Post Office, Post Office Chowk, Gopalganj, Bihar",
+        pincode: "841428",
+        notes: "High-volume Saudi/UAE/Qatar employment POPSK serving Gopalganj, Mirganj & Barauli.",
+      },
+      {
+        id: "chhapra-popsk",
+        name: "POPSK Chhapra (Saran) HPO",
+        city: "Chhapra (Saran)",
+        citySlug: "chhapra",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Chhapra Head Post Office, Sahebganj, Chhapra, Saran, Bihar",
+        pincode: "841301",
+        notes: "Saran district POPSK processing Gulf renewals, ECNR upgrades & JP University filings.",
+      },
+      {
+        id: "motihari-popsk",
+        name: "POPSK Motihari HPO",
+        city: "Motihari (East Champaran)",
+        citySlug: "motihari",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Motihari Head Post Office, East Champaran, Bihar",
+        pincode: "845401",
+        notes: "East Champaran POPSK supporting Motihari, Raxaul, Chakia & Central University scholars.",
+      },
+      {
+        id: "bettiah-popsk",
+        name: "POPSK Bettiah HPO",
+        city: "Bettiah (West Champaran)",
+        citySlug: "bettiah",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Bettiah Head Post Office, Ujjain Tola, West Champaran, Bihar",
+        pincode: "845438",
+        notes: "West Champaran POPSK serving Bettiah, Bagaha & Narkatiaganj applicants.",
+      },
+      {
+        id: "begusarai-popsk",
+        name: "POPSK Begusarai HPO",
+        city: "Begusarai",
+        citySlug: "begusarai",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Begusarai Head Post Office, Nagar Nigam Chowk, Begusarai, Bihar",
+        pincode: "851101",
+        notes: "Industrial POPSK serving Begusarai, Barauni IOCL Refinery & Bakhri applicants.",
+      },
+      {
+        id: "samastipur-popsk",
+        name: "POPSK Samastipur HPO",
+        city: "Samastipur",
+        citySlug: "samastipur",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Samastipur Head Post Office, Samastipur, Bihar",
+        pincode: "848101",
+        notes: "Serves Samastipur, Rosera & Pusa RPCAU university scholars under RPO Patna.",
+      },
+      {
+        id: "madhubani-popsk",
+        name: "POPSK Madhubani HPO",
+        city: "Madhubani",
+        citySlug: "madhubani",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Madhubani Head Post Office, Madhubani, Bihar",
+        pincode: "847211",
+        notes: "Mithila POPSK serving Madhubani, Benipatti & Jhanjharpur overseas workers.",
+      },
+      {
+        id: "nalanda-popsk",
+        name: "POPSK Nalanda (Bihar Sharif) HPO",
+        city: "Bihar Sharif (Nalanda)",
+        citySlug: "bihar-sharif",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Bihar Sharif Head Post Office, Nalanda, Bihar",
+        pincode: "803101",
+        notes: "Serves Bihar Sharif, Rajgir Nalanda University & Hilsa applicants.",
+      },
+      {
+        id: "ara-popsk",
+        name: "POPSK Ara (Bhojpur) HPO",
+        city: "Ara (Bhojpur)",
+        citySlug: "ara",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Ara Head Post Office, Bhojpur, Bihar",
+        pincode: "802301",
+        notes: "Bhojpur district POPSK covering Ara, Jagdishpur & Piro fresh/ECNR applications.",
+      },
+      {
+        id: "buxar-popsk",
+        name: "POPSK Buxar HPO",
+        city: "Buxar",
+        citySlug: "buxar",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Buxar Head Post Office, Munib Chowk, Golaghat, Buxar, Bihar",
+        pincode: "802101",
+        notes: "Western Bhojpur-belt POPSK serving Buxar & Dumraon residents.",
+      },
+      {
+        id: "hajipur-popsk",
+        name: "POPSK Hajipur HPO",
+        city: "Hajipur (Vaishali)",
+        citySlug: "hajipur",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Hajipur Head Post Office, Rajendra Chowk, Vaishali, Bihar",
+        pincode: "844101",
+        notes: "Vaishali district POPSK offering faster local slots near Patna Ganga bridge.",
+      },
+      {
+        id: "munger-popsk",
+        name: "POPSK Munger HPO",
+        city: "Munger",
+        citySlug: "munger",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Munger Head Post Office, Munger, Bihar",
+        pincode: "811201",
+        notes: "Covers Munger, Jamalpur Railway Workshop & nearby Lakhisarai applicants.",
+      },
+      {
+        id: "nawada-popsk",
+        name: "POPSK Nawada HPO",
+        city: "Nawada",
+        citySlug: "nawada",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Nawada Head Post Office, Nawada, Bihar",
+        pincode: "805110",
+        notes: "Serves Nawada, Rajauli & Warisaliganj under RPO Patna jurisdiction.",
+      },
+      {
+        id: "sitamarhi-popsk",
+        name: "POPSK Sitamarhi HPO",
+        city: "Sitamarhi",
+        citySlug: "sitamarhi",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Sitamarhi Head Post Office, Sitamarhi, Bihar",
+        pincode: "843302",
+        notes: "Serves Sitamarhi, Pupri & Bairgania applicants for GCC employment and renewals.",
+      },
+      {
+        id: "saharsa-popsk",
+        name: "POPSK Saharsa HPO",
+        city: "Saharsa",
+        citySlug: "saharsa",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Saharsa Head Post Office, Saharsa, Bihar",
+        pincode: "852201",
+        notes: "Kosi division POPSK covering Saharsa, Simri Bakhtiarpur & adjoining Madhepura.",
+      },
+      {
+        id: "katihar-popsk",
+        name: "POPSK Katihar HPO",
+        city: "Katihar",
+        citySlug: "katihar",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Katihar Head Post Office, Katihar, Bihar",
+        pincode: "854105",
+        notes: "Eastern Seemanchal railway & Gulf worker POPSK under RPO Patna.",
+      },
+      {
+        id: "kishanganj-popsk",
+        name: "POPSK Kishanganj HPO",
+        city: "Kishanganj",
+        citySlug: "kishanganj",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Kishanganj Head Post Office, Kishanganj, Bihar",
+        pincode: "855107",
+        notes: "Serves Kishanganj, Thakurganj & Bahadurganj applicants avoiding travel to Purnea.",
+      },
+      {
+        id: "forbesganj-popsk",
+        name: "POPSK Forbesganj (Araria)",
+        city: "Forbesganj / Araria",
+        citySlug: "araria",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Forbesganj Sub Post Office, Post Office Chowk, Araria, Bihar",
+        pincode: "854318",
+        notes: "Covers Araria, Forbesganj & Jogbani Indo-Nepal border applicants.",
+      },
+      {
+        id: "sasaram-popsk",
+        name: "POPSK Sasaram HPO",
+        city: "Sasaram (Rohtas)",
+        citySlug: "sasaram",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Sasaram Head Post Office, Rohtas, Bihar",
+        pincode: "821115",
+        notes: "Rohtas headquarters POPSK also serving neighbouring Kaimur (Bhabua).",
+      },
+      {
+        id: "aurangabad-popsk",
+        name: "POPSK Aurangabad HPO",
+        city: "Aurangabad (Bihar)",
+        citySlug: "aurangabad-bihar",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Aurangabad Head Post Office, Old GT Road, Aurangabad, Bihar",
+        pincode: "824101",
+        notes: "Serves Aurangabad, Nabinagar power belt & Obra applicants.",
+      },
+      {
+        id: "jehanabad-popsk",
+        name: "POPSK Jehanabad HPO",
+        city: "Jehanabad",
+        citySlug: "jehanabad",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Jehanabad Head Post Office, Nichli Road, Jehanabad, Bihar",
+        pincode: "804408",
+        notes: "Covers Jehanabad & neighbouring Arwal district applicants.",
+      },
+      {
+        id: "jamui-popsk",
+        name: "POPSK Jamui HPO",
+        city: "Jamui",
+        citySlug: "jamui",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Jamui Head Post Office, Maharajganj, Jamui, Bihar",
+        pincode: "811307",
+        notes: "Serves Jamui, Jhajha & Sikandra residents under RPO Patna.",
+      },
+      {
+        id: "banka-popsk",
+        name: "POPSK Banka HPO",
+        city: "Banka",
+        citySlug: "banka",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Banka Head Post Office, Banka, Bihar",
+        pincode: "813102",
+        notes: "Serves Banka, Amarpur & Katoria applicants under Bhagalpur postal division.",
+      },
+      {
+        id: "khagaria-popsk",
+        name: "POPSK Khagaria",
+        city: "Khagaria",
+        citySlug: "khagaria",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Khagaria Mukhya Dak Ghar, Near Town Thana, Khagaria, Bihar",
+        pincode: "851204",
+        notes: "Serves Khagaria, Gogri Jamalpur & Parbatta residents.",
+      },
+      {
+        id: "supaul-popsk",
+        name: "POPSK Supaul HPO",
+        city: "Supaul",
+        citySlug: "supaul",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Supaul Head Post Office, Ward No. 10, Station Road, Supaul, Bihar",
+        pincode: "852131",
+        notes: "Kosi belt POPSK serving Supaul, Birpur & Triveniganj.",
+      },
+      {
+        id: "sheohar-popsk",
+        name: "POPSK Sheohar HPO",
+        city: "Sheohar",
+        citySlug: "sheohar",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Sheohar Mukhya Dak Ghar (MDG), Sheohar, Bihar",
+        pincode: "843329",
+        notes: "Local district POPSK avoiding travel to Muzaffarpur or Sitamarhi.",
+      },
+      {
+        id: "maner-popsk",
+        name: "POPSK Maner (Patna)",
+        city: "Maner / West Patna",
+        citySlug: "patna",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Maner Sub Post Office, Near Maner Thana, Patna, Bihar",
+        pincode: "801108",
+        notes: "Additional Patna district POPSK relieving wait times at PSK Patna Patliputra.",
+      },
+      {
+        id: "dalmianagar-popsk",
+        name: "POPSK Dalmianagar (Rohtas)",
+        city: "Dalmianagar / Dehri-on-Sone",
+        citySlug: "sasaram",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Dalmianagar Sub Post Office, Dehri-on-Sone, Rohtas, Bihar",
+        pincode: "821305",
+        notes: "Additional Rohtas POPSK serving Dehri-on-Sone, Bikramganj & Kaimur border.",
+      },
+      {
+        id: "dalsingsarai-popsk",
+        name: "POPSK Dalsingsarai",
+        city: "Dalsingsarai (Samastipur)",
+        citySlug: "samastipur",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Dalsingsarai Mukhya Dak Ghar, Station Road, Samastipur, Bihar",
+        pincode: "848114",
+        notes: "High-speed alternate Samastipur POPSK connecting Begusarai/Samastipur border towns.",
+      },
+      {
+        id: "ekma-popsk",
+        name: "POPSK Ekma",
+        city: "Ekma (Saran / Maharajganj)",
+        citySlug: "chhapra",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Ekma Mukhya Dak Ghar, Saran, Bihar",
+        pincode: "841208",
+        notes: "Additional Saran-Siwan corridor POPSK dedicated to Gulf worker clearances & fresh files.",
+      },
+      {
+        id: "bakhara-popsk",
+        name: "POPSK Bakhara",
+        city: "Bakhara (Vaishali / Muzaffarpur)",
+        citySlug: "muzaffarpur",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Bakhra Sub Post Office, Bakhra Chowk, Reva Road, Muzaffarpur, Bihar",
+        pincode: "843101",
+        notes: "Rural Tirhut cluster POPSK serving Saraiya, Lalganj & Vaishali border villages.",
+      },
+      {
+        id: "rajnagar-popsk",
+        name: "POPSK Rajnagar",
+        city: "Rajnagar (Madhubani)",
+        citySlug: "madhubani",
+        type: "POPSK",
+        rpo: "RPO Patna",
+        address: "Rajnagar Post Office, Madhubani / Jhanjharpur Belt, Bihar",
+        pincode: "847212",
+        notes: "Secondary Mithila POPSK speeding up bookings across Madhubani & Jhanjharpur.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 38 Bihar Districts",
+    districtSectionSubtitle:
+      "Every district in Bihar falls under RPO Patna (Maurya Lok Complex) — select any of the 38 districts below for nearest PSK/POPSK slot planning and BSEB/Police verification support.",
+    districts: [
+      { name: "Patna", citySlug: "patna", rpo: "RPO Patna", nearestCenter: "PSK Patna (Patliputra) & POPSK Maner", centerType: "PSK", hasLocalCenter: true },
+      { name: "Gaya", citySlug: "gaya", rpo: "RPO Patna", nearestCenter: "POPSK Gaya HPO (G.B. Road)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Muzaffarpur", citySlug: "muzaffarpur", rpo: "RPO Patna", nearestCenter: "POPSK Muzaffarpur HPO & POPSK Bakhara", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bhagalpur", citySlug: "bhagalpur", rpo: "RPO Patna", nearestCenter: "POPSK Bhagalpur HPO (M.G. Road)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Darbhanga", citySlug: "darbhanga", rpo: "RPO Patna", nearestCenter: "PSK Darbhanga (Basudeopur / Delhi More)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Purnea", citySlug: "purnea", rpo: "RPO Patna", nearestCenter: "POPSK Purnea HPO (Girja Chowk)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Siwan", citySlug: "siwan", rpo: "RPO Patna", nearestCenter: "POPSK Siwan HPO (J.P. Chowk)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Gopalganj", citySlug: "gopalganj", rpo: "RPO Patna", nearestCenter: "POPSK Gopalganj HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Begusarai", citySlug: "begusarai", rpo: "RPO Patna", nearestCenter: "POPSK Begusarai HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Saran (Chhapra)", citySlug: "chhapra", rpo: "RPO Patna", nearestCenter: "POPSK Chhapra HPO & POPSK Ekma", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bhojpur (Ara)", citySlug: "ara", rpo: "RPO Patna", nearestCenter: "POPSK Ara HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Nalanda (Bihar Sharif)", citySlug: "bihar-sharif", rpo: "RPO Patna", nearestCenter: "POPSK Nalanda (Bihar Sharif) HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Katihar", citySlug: "katihar", rpo: "RPO Patna", nearestCenter: "POPSK Katihar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "East Champaran (Motihari)", citySlug: "motihari", rpo: "RPO Patna", nearestCenter: "POPSK Motihari HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "West Champaran (Bettiah)", citySlug: "bettiah", rpo: "RPO Patna", nearestCenter: "POPSK Bettiah HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Samastipur", citySlug: "samastipur", rpo: "RPO Patna", nearestCenter: "POPSK Samastipur HPO & Dalsingsarai", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Madhubani", citySlug: "madhubani", rpo: "RPO Patna", nearestCenter: "POPSK Madhubani HPO & Rajnagar", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Buxar", citySlug: "buxar", rpo: "RPO Patna", nearestCenter: "POPSK Buxar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Vaishali (Hajipur)", citySlug: "hajipur", rpo: "RPO Patna", nearestCenter: "POPSK Hajipur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Munger", citySlug: "munger", rpo: "RPO Patna", nearestCenter: "POPSK Munger HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Nawada", citySlug: "nawada", rpo: "RPO Patna", nearestCenter: "POPSK Nawada HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sitamarhi", citySlug: "sitamarhi", rpo: "RPO Patna", nearestCenter: "POPSK Sitamarhi HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Saharsa", citySlug: "saharsa", rpo: "RPO Patna", nearestCenter: "POPSK Saharsa HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kishanganj", citySlug: "kishanganj", rpo: "RPO Patna", nearestCenter: "POPSK Kishanganj HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Araria (Forbesganj)", citySlug: "araria", rpo: "RPO Patna", nearestCenter: "POPSK Forbesganj (Araria)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Rohtas (Sasaram)", citySlug: "sasaram", rpo: "RPO Patna", nearestCenter: "POPSK Sasaram HPO & Dalmianagar", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Aurangabad", citySlug: "aurangabad-bihar", rpo: "RPO Patna", nearestCenter: "POPSK Aurangabad HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jehanabad", citySlug: "jehanabad", rpo: "RPO Patna", nearestCenter: "POPSK Jehanabad HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jamui", citySlug: "jamui", rpo: "RPO Patna", nearestCenter: "POPSK Jamui HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Banka", citySlug: "banka", rpo: "RPO Patna", nearestCenter: "POPSK Banka HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Khagaria", citySlug: "khagaria", rpo: "RPO Patna", nearestCenter: "POPSK Khagaria", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Supaul", citySlug: "supaul", rpo: "RPO Patna", nearestCenter: "POPSK Supaul HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sheohar", citySlug: "sheohar", rpo: "RPO Patna", nearestCenter: "POPSK Sheohar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kaimur (Bhabua)", citySlug: "kaimur", rpo: "RPO Patna", nearestCenter: "POPSK Sasaram HPO & Dalmianagar", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Lakhisarai", citySlug: "lakhisarai", rpo: "RPO Patna", nearestCenter: "POPSK Munger HPO & Begusarai HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sheikhpura", citySlug: "sheikhpura", rpo: "RPO Patna", nearestCenter: "POPSK Nalanda (Bihar Sharif) HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Madhepura", citySlug: "madhepura", rpo: "RPO Patna", nearestCenter: "POPSK Saharsa HPO & Purnea HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Arwal", citySlug: "arwal", rpo: "RPO Patna", nearestCenter: "POPSK Jehanabad HPO & PSK Patna", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "SIWAN / GULF",
+        description:
+          "Specialized ECR deletion & Non-ECR passport re-issue across Siwan, Gopalganj, Saran (Chhapra), Motihari, Darbhanga & Madhubani for UAE, Saudi, Qatar, Kuwait & Oman visas.",
+        highlights: [
+          "BSEB 10th/12th marksheet or ITR ECNR audit",
+          "PSK Darbhanga & Siwan/Gopalganj slots",
+          "Zero ECR Emigration Check hold",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (Priority Slot & Audit)",
+        timeline: "1–3 Working Days",
+        badge: "URGENT DISPATCH",
+        description:
+          "Priority Tatkaal filing at PSK Patna (Patliputra Industrial Estate) & PSK Darbhanga (Delhi More) for urgent employment deployments, student deadlines & medical emergencies.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Patna & PSK Darbhanga slot lock",
+          "Post-issuance Bihar Police check",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–15 Working Days",
+        badge: "GCC, CAN & UK",
+        description:
+          "Priority PCC booking and Bihar District Police / SP Special Branch verification support for Saudi/UAE/Qatar employment, Kuwait work permits & Canada/UK visas.",
+        highlights: [
+          "PSK & 37 POPSK PCC slot booking",
+          "Thana verification dossier readiness",
+          "RPO Patna Maurya Lok follow-up help",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / GULF",
+        description:
+          "Pan-Bihar pickup from Patna, Gaya, Muzaffarpur, Bhagalpur & Darbhanga for MEA Hague Apostille & Bihar SDM/Home authentication of IIT Patna, NIT Patna, PU, LNMU & BHU-belt degrees plus Municipal birth/marriage records.",
+        highlights: [
+          "IIT Patna / NITP / Patna Univ degree auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "GCC Embassy attestation option",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–21 Working Days",
+        badge: "STANDARD",
+        description:
+          "First-time passport filing across all 38 Bihar districts with BSEB/CBSE marksheet vs Aadhaar audit and guaranteed nearest PSK or POPSK slot lock.",
+        highlights: [
+          "BSEB 10th vs Aadhaar spelling alignment",
+          "Father/mother name exact sync",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expired Gulf worker books, lost/damaged Annexure F filings, DOB/name mismatches, and RPO Patna (Maurya Lok) SCN clearance.",
+        highlights: [
+          "RPO Patna (Maurya Lok) hold fix",
+          "Lost or damaged passport Annexure F",
+          "ECR to Non-ECR status upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–14 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with PMC / Bihar Municipal birth certificate verification and Annexure D or Gulf-parent Annexure C drafting.",
+        highlights: [
+          "Bihar Municipal Birth Certificate check",
+          "NRI / Gulf father Annexure C/D prep",
+          "Express PSK/POPSK family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name endorsement for Bihar families joining spouses in Saudi Arabia, UAE, Qatar, UK, or US.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Joint photograph & witness checklist",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Mandatory proofs to upgrade ECR passports to Non-ECR before GCC employment travel.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR stamp & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "BSEB 10th (Matriculation) Marksheet/Certificate, 12th/Graduation degree, or Age > 50 yrs proof", mandatory: true },
+          { name: "Alternate Income / Tax ECNR Proof", acceptedProofs: "Last 3 years ITR Assessment Orders / Form 16 or 3+ years abroad residence proof", mandatory: false },
+        ],
+      },
+      {
+        id: "fresh",
+        label: "Fresh Adult",
+        summary: "Mandatory originals across PSK Patna, PSK Darbhanga & all 37 Bihar POPSKs.",
+        documents: [
+          { name: "Present Bihar Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Bank Passbook with stamped photo, NBPDCL/SBPDCL Electricity Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "BSEB / CBSE 10th Admit Card & Marksheet, Bihar Municipal / Panchayat Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Degree Certificate or Income Tax Return", mandatory: false },
+          { name: "Name / Father Spelling Fix", acceptedProofs: "Gazette/Affidavit where Aadhaar, BSEB certificate & Voter ID carry slightly different spellings or initials (Md./Mohd./Kumar/Kumari)", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Carry Aadhaar + 2 matching originals to PSK Patna (Patliputra) or PSK Darbhanga (Delhi More).",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "BSEB 10th Certificate, Birth Certificate, Bank Passbook, or Electricity/Gas Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For GCC jobs (UAE/Saudi/Qatar/Kuwait), Canada/Australia PR & degree legalization.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current Bihar Address Proof", acceptedProofs: "Aadhaar / Voter ID / Electricity Bill matching local Thana jurisdiction", mandatory: true },
+          { name: "Degrees / Civil Records (Apostille)", acceptedProofs: "IIT/NIT Patna, PU, LNMU, TMBU, MU degree certificates, Birth or Marriage certificates", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "BSEB, Aadhaar & Name Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, BSEB 10th certificate, or old ECR passport via WhatsApp. We align spelling differences and check Kumar/Kumari/Md. formats upfront.",
+      },
+      {
+        step: 2,
+        title: "RPO Patna Filing & Slot Lock",
+        duration: "Same Day",
+        description:
+          "We file cleanly under RPO Patna (Maurya Lok), draft Annexures (D, F, J), and lock your nearest PSK Patna, PSK Darbhanga, or 37 POPSK slots.",
+      },
+      {
+        step: 3,
+        title: "Biometrics Across 39 Bihar Hubs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Patna, PSK Darbhanga, or your district POPSK with an organized, counter-verified original folder.",
+      },
+      {
+        step: 4,
+        title: "Thana & District SP Verification",
+        duration: "7–15 Days",
+        description:
+          "Files route electronically to your District SP & local Police Thana with Speed Post passport delivery across all 38 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which PSKs and POPSKs fall under RPO Patna across all 38 Bihar districts?",
+        a: "RPO Patna (2nd & 3rd Floor, D-Block, Maurya Lok Complex – 800001) covers all 38 Bihar districts through 2 full-service PSKs—PSK Patna (Patliputra Industrial Estate) and PSK Darbhanga (Basudeopur/Delhi More)—along with 37 POPSK centers including Muzaffarpur, Gaya, Bhagalpur, Purnea, Siwan, Gopalganj, Chhapra, Motihari, Bettiah, Begusarai, Samastipur, Madhubani, Bihar Sharif, Ara, Buxar, Hajipur, Munger, Nawada, Sitamarhi, Saharsa, Katihar, Kishanganj, Forbesganj, Sasaram, Aurangabad, Jehanabad, Jamui, Banka, Khagaria, Supaul, Sheohar, Maner, Dalmianagar, Dalsingsarai, Ekma, Bakhara, and Rajnagar.",
+      },
+      {
+        q: "How can Gulf-bound workers in Siwan, Gopalganj, Saran, Motihari & Darbhanga remove ECR status?",
+        a: "We process ECR to Non-ECR (ECNR) re-issue applications backed by your BSEB 10th (Matriculation) certificate, higher academic degree, 3-year ITR tax records, or age 50+ eligibility. PSK Darbhanga and POPSK Siwan/Gopalganj/Chhapra/Ekma process high volumes of Gulf ECNR renewals cleanly when identity proofs match.",
+      },
+      {
+        q: "Where are urgent Tatkaal passport applications processed in Bihar?",
+        a: "Full-scale Tatkaal applications in Bihar are processed at PSK Patna (Patliputra Industrial Estate – 800013) and PSK Darbhanga (Basudeopur / Delhi More – 846005) when you carry 3 verified originals meeting the MEA 3-of-13 Tatkaal checklist.",
+      },
+      {
+        q: "My BSEB 10th certificate omits 'Kumar'/'Kumari' or writes 'Md.' while Aadhaar writes 'Mohammad'. Will this cause a Counter B hold?",
+        a: "Yes — abbreviations like Md./Mohd., missing middle names (Kumar/Kumari/Devi), or father's name spacing differences between BSEB marksheets and Aadhaar are the top cause of RPO Patna Maurya Lok holds. We audit and align all entries before booking your appointment.",
+      },
+      {
+        q: "How long does PCC (Police Clearance Certificate) take for UAE, Saudi, Qatar, or Canada visas in Bihar?",
+        a: "Once biometrics finish at PSK Patna, PSK Darbhanga, or any Bihar POPSK, local Thana and District SP verification typically takes 7 to 15 working days when your current Bihar address proof matches your local police station.",
+      },
+      {
+        q: "Do you handle MEA Apostille for IIT Patna, NIT Patna, Patna University, and LNMU degrees?",
+        a: "Yes. We provide pan-Bihar doorstep pickup across Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, and all 38 districts for State SDM/Higher Education authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  "madhya-pradesh": {
+    slug: "madhya-pradesh",
+    name: "Madhya Pradesh",
+    seoTitle: "Online Passport Assistance in Madhya Pradesh | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Madhya Pradesh. Complete support across all 55 districts under RPO Bhopal.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 55 Districts of Madhya Pradesh",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal fast-track slots, MPBSE marksheet & rental address compliance, Police Clearance Certificates (PCC), ECR to Non-ECR upgrades, Annexure J drafting, and MEA Apostille across all 55 districts under RPO Bhopal.",
+    hqNote: "100% Online Service Across All 55 MP Districts · Supported by 2 PSKs & 29 POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Bhopal",
+        regionLabel: "Pan-Madhya Pradesh Statewide Jurisdiction (All 55 Districts)",
+        address: "2nd Floor, Gangotri Complex, T.T. Nagar, Bhopal, Madhya Pradesh – 462003",
+        coveredDistrictsCount: 55,
+        summary:
+          "Regional Passport Office Bhopal (Gangotri Complex, T.T. Nagar) governs all 55 districts of Madhya Pradesh through 2 full-service PSKs (PSK Bhopal & PSK Indore) and 29 Head Post Office POPSKs.",
+      },
+    ],
+    centers: [
+      // 2 PSKs
+      {
+        id: "bhopal-psk",
+        name: "PSK Bhopal",
+        city: "Bhopal",
+        citySlug: "bhopal",
+        type: "PSK",
+        rpo: "RPO Bhopal",
+        address: "2nd Floor, Office Block, DB City Mall, Arera Hills, Bhopal, Madhya Pradesh",
+        pincode: "462011",
+        notes: "Flagship RPO Bhopal PSK handling Fresh, Tatkaal, Minor, ECNR & MANIT/IISER student PCC.",
+      },
+      {
+        id: "indore-psk",
+        name: "PSK Indore",
+        city: "Indore",
+        citySlug: "indore",
+        type: "PSK",
+        rpo: "RPO Bhopal",
+        address: "2nd Floor, Gold Plaza, Apollo DB City, Nipania, Indore, Madhya Pradesh",
+        pincode: "452010",
+        notes: "Major Malwa full-service PSK serving Super Corridor/Vijay Nagar IT, IIT/IIM Indore & Tatkaal slots.",
+      },
+
+      // 29 Key POPSKs
+      {
+        id: "jabalpur-popsk",
+        name: "POPSK Jabalpur HPO",
+        city: "Jabalpur",
+        citySlug: "jabalpur",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Jabalpur Head Post Office, Civil Lines, Jabalpur, Madhya Pradesh",
+        pincode: "482001",
+        notes: "Mahakoshal hub serving Jabalpur, IIITDM/RDVV scholars, defence establishments & Mandla.",
+      },
+      {
+        id: "gwalior-popsk",
+        name: "POPSK Gwalior HPO",
+        city: "Gwalior",
+        citySlug: "gwalior",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Gwalior Head Post Office, Lashkar / Maharaj Bada, Gwalior, Madhya Pradesh",
+        pincode: "474001",
+        notes: "Gwalior-Chambal divisional POPSK covering Gwalior, IIITM scholars, Datia & Sheopur.",
+      },
+      {
+        id: "ujjain-popsk",
+        name: "POPSK Ujjain HPO",
+        city: "Ujjain",
+        citySlug: "ujjain",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Ujjain Head Post Office, Freeganj / Gopal Mandir Zone, Ujjain, Madhya Pradesh",
+        pincode: "456010",
+        notes: "Malwa POPSK covering Ujjain, Nagda industrial corridor, Shajapur & Agar Malwa.",
+      },
+      {
+        id: "sagar-popsk",
+        name: "POPSK Sagar HPO",
+        city: "Sagar",
+        citySlug: "sagar",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Sagar Head Post Office, Civil Lines, Sagar, Madhya Pradesh",
+        pincode: "470001",
+        notes: "Bundelkhand POPSK supporting Dr. Harisingh Gour University scholars, Bina & Khurai.",
+      },
+      {
+        id: "rewa-popsk",
+        name: "POPSK Rewa HPO",
+        city: "Rewa",
+        citySlug: "rewa",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Rewa Head Post Office, Sirmour Chowk, Rewa, Madhya Pradesh",
+        pincode: "486001",
+        notes: "Vindhya hub serving Rewa, Mauganj, APSU scholars & overseas study/work filings.",
+      },
+      {
+        id: "satna-popsk",
+        name: "POPSK Satna HPO",
+        city: "Satna",
+        citySlug: "satna",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Satna Head Post Office, Civil Lines, Satna, Madhya Pradesh",
+        pincode: "485001",
+        notes: "Covers Satna, Maihar, Chitrakoot & cement-belt corporate travellers under RPO Bhopal.",
+      },
+      {
+        id: "ratlam-popsk",
+        name: "POPSK Ratlam HPO",
+        city: "Ratlam",
+        citySlug: "ratlam",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Ratlam Head Post Office, Do Batti / Railway Colony Zone, Ratlam, Madhya Pradesh",
+        pincode: "457001",
+        notes: "Serves Ratlam, Jaora, Alot, Jhabua & Alirajpur applicants across Western MP.",
+      },
+      {
+        id: "dewas-popsk",
+        name: "POPSK Dewas HPO",
+        city: "Dewas",
+        citySlug: "dewas",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Dewas Head Post Office, AB Road, Dewas, Madhya Pradesh",
+        pincode: "455001",
+        notes: "Industrial Malwa POPSK offering convenient local appointments near Indore corridor.",
+      },
+      {
+        id: "chhindwara-popsk",
+        name: "POPSK Chhindwara HPO",
+        city: "Chhindwara",
+        citySlug: "chhindwara",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Chhindwara Head Post Office, Chhindwara, Madhya Pradesh",
+        pincode: "480001",
+        notes: "Southern Satpura POPSK serving Chhindwara & newly formed Pandhurna district.",
+      },
+      {
+        id: "vidisha-popsk",
+        name: "POPSK Vidisha HPO",
+        city: "Vidisha",
+        citySlug: "vidisha",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Vidisha Head Post Office, Station Road, Vidisha, Madhya Pradesh",
+        pincode: "464001",
+        notes: "Serves Vidisha, Ganj Basoda & Sironj without commuting to PSK Bhopal.",
+      },
+      {
+        id: "narmadapuram-popsk",
+        name: "POPSK Narmadapuram (Hoshangabad) HPO",
+        city: "Narmadapuram (Hoshangabad)",
+        citySlug: "narmadapuram",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Narmadapuram Head Post Office, Hoshangabad, Madhya Pradesh",
+        pincode: "461001",
+        notes: "Serves Narmadapuram, Itarsi, Pipariya & neighbouring Harda district residents.",
+      },
+      {
+        id: "khandwa-popsk",
+        name: "POPSK Khandwa HPO",
+        city: "Khandwa (East Nimar)",
+        citySlug: "khandwa",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Khandwa Head Post Office, Station Road, Khandwa, Madhya Pradesh",
+        pincode: "450001",
+        notes: "East Nimar POPSK covering Khandwa, Omkareshwar & Harsud under RPO Bhopal.",
+      },
+      {
+        id: "khargone-popsk",
+        name: "POPSK Khargone HPO",
+        city: "Khargone (West Nimar)",
+        citySlug: "khargone",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Khargone Head Post Office, West Nimar, Madhya Pradesh",
+        pincode: "451001",
+        notes: "West Nimar POPSK serving Khargone, Maheshwar, Barwah & Barwani applicants.",
+      },
+      {
+        id: "mandsaur-popsk",
+        name: "POPSK Mandsaur HPO",
+        city: "Mandsaur",
+        citySlug: "mandsaur",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Mandsaur Head Post Office, Nai Abadi, Mandsaur, Madhya Pradesh",
+        pincode: "458001",
+        notes: "North-West Malwa POPSK serving Mandsaur, Garoth & adjoining Neemuch district.",
+      },
+      {
+        id: "chhatarpur-popsk",
+        name: "POPSK Chhatarpur HPO",
+        city: "Chhatarpur",
+        citySlug: "chhatarpur",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Chhatarpur Head Post Office, Chhatarpur, Madhya Pradesh",
+        pincode: "471001",
+        notes: "Serves Chhatarpur, Khajuraho tourism hospitality staff, Nowgong & Panna border.",
+      },
+      {
+        id: "damoh-popsk",
+        name: "POPSK Damoh HPO",
+        city: "Damoh",
+        citySlug: "damoh",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Damoh Head Post Office, Station Road, Damoh, Madhya Pradesh",
+        pincode: "470661",
+        notes: "Serves Damoh, Hatta & Patharia residents under RPO Bhopal.",
+      },
+      {
+        id: "guna-popsk",
+        name: "POPSK Guna HPO",
+        city: "Guna",
+        citySlug: "guna",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Guna Head Post Office, AB Road, Guna, Madhya Pradesh",
+        pincode: "473001",
+        notes: "Serves Guna, JUET Raghogarh students & adjoining Ashoknagar district.",
+      },
+      {
+        id: "morena-popsk",
+        name: "POPSK Morena HPO",
+        city: "Morena",
+        citySlug: "morena",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Morena Head Post Office, MS Road, Morena, Madhya Pradesh",
+        pincode: "476001",
+        notes: "Chambal belt POPSK serving Morena, Ambah & adjoining Sheopur residents.",
+      },
+      {
+        id: "bhind-popsk",
+        name: "POPSK Bhind HPO",
+        city: "Bhind",
+        citySlug: "bhind",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Bhind Head Post Office, Bhind, Madhya Pradesh",
+        pincode: "477001",
+        notes: "Covers Bhind, Lahar & Malanpur defence/industrial applicants.",
+      },
+      {
+        id: "shivpuri-popsk",
+        name: "POPSK Shivpuri HPO",
+        city: "Shivpuri",
+        citySlug: "shivpuri",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Shivpuri Head Post Office, Court Road, Shivpuri, Madhya Pradesh",
+        pincode: "473551",
+        notes: "Covers Shivpuri, Karera & Pohri under Gwalior-Chambal postal division.",
+      },
+      {
+        id: "betul-popsk",
+        name: "POPSK Betul HPO",
+        city: "Betul",
+        citySlug: "betul",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Betul Head Post Office, Kothi Bazar, Betul, Madhya Pradesh",
+        pincode: "460001",
+        notes: "Serves Betul, Sarni thermal power engineers & Multai applicants.",
+      },
+      {
+        id: "balaghat-popsk",
+        name: "POPSK Balaghat HPO",
+        city: "Balaghat",
+        citySlug: "balaghat",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Balaghat Head Post Office, Main Road, Balaghat, Madhya Pradesh",
+        pincode: "481001",
+        notes: "Serves Balaghat, Waraseoni, Malanjkhand mining professionals & Mandla.",
+      },
+      {
+        id: "seoni-popsk",
+        name: "POPSK Seoni HPO",
+        city: "Seoni",
+        citySlug: "seoni",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Seoni Head Post Office, Seoni, Madhya Pradesh",
+        pincode: "480661",
+        notes: "Covers Seoni, Lakhnadon & Pench tourism staff under RPO Bhopal.",
+      },
+      {
+        id: "shahdol-popsk",
+        name: "POPSK Shahdol HPO",
+        city: "Shahdol",
+        citySlug: "shahdol",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Shahdol Head Post Office, Station Road, Shahdol, Madhya Pradesh",
+        pincode: "484001",
+        notes: "Eastern Vindhya POPSK covering Shahdol, Umaria & Anuppur coalfield belt.",
+      },
+      {
+        id: "sidhi-popsk",
+        name: "POPSK Sidhi HPO",
+        city: "Sidhi",
+        citySlug: "sidhi",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Sidhi Head Post Office, Sidhi, Madhya Pradesh",
+        pincode: "486661",
+        notes: "Serves Sidhi & adjoining Singrauli power-belt applicants without travelling to Rewa.",
+      },
+      {
+        id: "katni-popsk",
+        name: "POPSK Katni HPO",
+        city: "Katni",
+        citySlug: "katni",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Katni Head Post Office, Station Road, Katni, Madhya Pradesh",
+        pincode: "483501",
+        notes: "Major railway & limestone industrial hub serving Katni & Vijayraghavgarh.",
+      },
+      {
+        id: "tikamgarh-popsk",
+        name: "POPSK Tikamgarh HPO",
+        city: "Tikamgarh",
+        citySlug: "tikamgarh",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Tikamgarh Head Post Office, Tikamgarh, Madhya Pradesh",
+        pincode: "472001",
+        notes: "Bundelkhand POPSK covering Tikamgarh, Jatara & newly formed Niwari (Orchha).",
+      },
+      {
+        id: "sehore-popsk",
+        name: "POPSK Sehore HPO",
+        city: "Sehore",
+        citySlug: "sehore",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Sehore Head Post Office, Sehore, Madhya Pradesh",
+        pincode: "466001",
+        notes: "Convenient Bhopal-corridor POPSK serving Sehore, VIT Bhopal scholars & Ashta.",
+      },
+      {
+        id: "burhanpur-popsk",
+        name: "POPSK Burhanpur HPO",
+        city: "Burhanpur",
+        citySlug: "burhanpur",
+        type: "POPSK",
+        rpo: "RPO Bhopal",
+        address: "Burhanpur Head Post Office, Shanwara, Burhanpur, Madhya Pradesh",
+        pincode: "450331",
+        notes: "Southern Nimar POPSK supporting textile traders, ECNR upgrades & Gulf renewals.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 55 Madhya Pradesh Districts",
+    districtSectionSubtitle:
+      "All 55 districts of Madhya Pradesh fall under RPO Bhopal (T.T. Nagar) — grouped by region below with clickable local POPSK/PSK routing.",
+    districts: [
+      // Central / Bhopal Region (8)
+      { name: "Bhopal", citySlug: "bhopal", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "PSK Bhopal (DB City Mall) & RPO TT Nagar", centerType: "PSK", hasLocalCenter: true },
+      { name: "Vidisha", citySlug: "vidisha", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "POPSK Vidisha HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sehore", citySlug: "sehore", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "POPSK Sehore HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Raisen", citySlug: "raisen", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "PSK Bhopal & POPSK Vidisha HPO", centerType: "PSK", hasLocalCenter: false },
+      { name: "Rajgarh", citySlug: "rajgarh", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "POPSK Sehore HPO / Guna HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Narmadapuram (Hoshangabad)", citySlug: "narmadapuram", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "POPSK Narmadapuram HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Betul", citySlug: "betul", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "POPSK Betul HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Harda", citySlug: "harda", rpo: "RPO Bhopal", region: "Central & Bhopal Division", nearestCenter: "POPSK Narmadapuram HPO & Khandwa", centerType: "POPSK", hasLocalCenter: false },
+
+      // Malwa Region (11)
+      { name: "Indore", citySlug: "indore", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "PSK Indore (Apollo DB City, Nipania)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Ujjain", citySlug: "ujjain", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Ujjain HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dewas", citySlug: "dewas", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Dewas HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Ratlam", citySlug: "ratlam", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Ratlam HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Mandsaur", citySlug: "mandsaur", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Mandsaur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Neemuch", citySlug: "neemuch", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Mandsaur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Dhar (Pithampur)", citySlug: "dhar", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "PSK Indore & POPSK Ratlam HPO", centerType: "PSK", hasLocalCenter: false },
+      { name: "Agar Malwa", citySlug: "agar-malwa", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Ujjain HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Shajapur", citySlug: "shajapur", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Ujjain HPO & Dewas HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Jhabua", citySlug: "jhabua", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "POPSK Ratlam HPO & PSK Indore", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Alirajpur", citySlug: "alirajpur", rpo: "RPO Bhopal", region: "Malwa Region (Indore & Ujjain)", nearestCenter: "PSK Indore & POPSK Khargone HPO", centerType: "PSK", hasLocalCenter: false },
+
+      // Nimar Region (4)
+      { name: "Khandwa (East Nimar)", citySlug: "khandwa", rpo: "RPO Bhopal", region: "Nimar Region", nearestCenter: "POPSK Khandwa HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Khargone (West Nimar)", citySlug: "khargone", rpo: "RPO Bhopal", region: "Nimar Region", nearestCenter: "POPSK Khargone HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Burhanpur", citySlug: "burhanpur", rpo: "RPO Bhopal", region: "Nimar Region", nearestCenter: "POPSK Burhanpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Barwani", citySlug: "barwani", rpo: "RPO Bhopal", region: "Nimar Region", nearestCenter: "POPSK Khargone HPO & PSK Indore", centerType: "POPSK", hasLocalCenter: false },
+
+      // Gwalior-Chambal Region (8)
+      { name: "Gwalior", citySlug: "gwalior", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Gwalior HPO (Lashkar)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Morena", citySlug: "morena", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Morena HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bhind", citySlug: "bhind", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Bhind HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Shivpuri", citySlug: "shivpuri", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Shivpuri HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Guna", citySlug: "guna", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Guna HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Ashoknagar", citySlug: "ashoknagar", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Guna HPO & Sagar HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Datia", citySlug: "datia", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Gwalior HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sheopur", citySlug: "sheopur", rpo: "RPO Bhopal", region: "Gwalior-Chambal Region", nearestCenter: "POPSK Morena HPO & Shivpuri HPO", centerType: "POPSK", hasLocalCenter: false },
+
+      // Mahakoshal Region (9)
+      { name: "Jabalpur", citySlug: "jabalpur", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Jabalpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Chhindwara", citySlug: "chhindwara", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Chhindwara HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Pandhurna", citySlug: "pandhurna", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Chhindwara HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Katni", citySlug: "katni", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Katni HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Balaghat", citySlug: "balaghat", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Balaghat HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Seoni", citySlug: "seoni", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Seoni HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Narsinghpur", citySlug: "narsinghpur", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Jabalpur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Mandla", citySlug: "mandla", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Jabalpur HPO & Balaghat HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Dindori", citySlug: "dindori", rpo: "RPO Bhopal", region: "Mahakoshal Region", nearestCenter: "POPSK Jabalpur HPO & Shahdol HPO", centerType: "POPSK", hasLocalCenter: false },
+
+      // Vindhya Region (9)
+      { name: "Rewa", citySlug: "rewa", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Rewa HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Satna", citySlug: "satna", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Satna HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sidhi", citySlug: "sidhi", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Sidhi HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Singrauli", citySlug: "singrauli", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Sidhi HPO & Rewa HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Shahdol", citySlug: "shahdol", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Shahdol HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Umaria", citySlug: "umaria", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Shahdol HPO & Katni HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Anuppur", citySlug: "anuppur", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Shahdol HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Mauganj", citySlug: "mauganj", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Rewa HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Maihar", citySlug: "maihar", rpo: "RPO Bhopal", region: "Vindhya Region", nearestCenter: "POPSK Satna HPO & Katni HPO", centerType: "POPSK", hasLocalCenter: false },
+
+      // Bundelkhand Region (6)
+      { name: "Sagar", citySlug: "sagar", rpo: "RPO Bhopal", region: "Bundelkhand Region", nearestCenter: "POPSK Sagar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Damoh", citySlug: "damoh", rpo: "RPO Bhopal", region: "Bundelkhand Region", nearestCenter: "POPSK Damoh HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Chhatarpur", citySlug: "chhatarpur", rpo: "RPO Bhopal", region: "Bundelkhand Region", nearestCenter: "POPSK Chhatarpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Tikamgarh", citySlug: "tikamgarh", rpo: "RPO Bhopal", region: "Bundelkhand Region", nearestCenter: "POPSK Tikamgarh HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Niwari", citySlug: "niwari", rpo: "RPO Bhopal", region: "Bundelkhand Region", nearestCenter: "POPSK Tikamgarh HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Panna", citySlug: "panna", rpo: "RPO Bhopal", region: "Bundelkhand Region", nearestCenter: "POPSK Satna HPO & Chhatarpur HPO", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / AUS STUDY",
+        description:
+          "Pan-MP doorstep pickup from Indore, Bhopal, Gwalior, Jabalpur & Ujjain for MEA Hague Apostille & MP Higher Education/Home authentication of IIT Indore, IIM Indore, MANIT Bhopal, DAVV & RGPV degrees plus Municipal birth/marriage records.",
+        highlights: [
+          "IIT Indore / MANIT / DAVV / RGPV degree auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "IT, study abroad & EU visa legalization",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (Priority Slot & Audit)",
+        timeline: "1–3 Working Days",
+        badge: "URGENT DISPATCH",
+        description:
+          "Priority Tatkaal filing at PSK Indore (Nipania) & PSK Bhopal (DB City Mall, Arera Hills) for Super Corridor IT onsite travel, university I-20 deadlines & emergency trips.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Indore & PSK Bhopal slot lock",
+          "Post-issuance MP Police verification",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "IT, STUDY & PR",
+        description:
+          "Priority PCC booking and Indore/Bhopal Commissionerate or District Police Special Branch clearance prep for Canada PR, UKVI, Germany, Australia & Gulf employment.",
+        highlights: [
+          "PSK & 29 POPSK PCC appointment booking",
+          "Vijay Nagar/Arera rental proof audit",
+          "Zero-hold Special Branch readiness",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "UPGRADE TO ECNR",
+        description:
+          "Fast ECR deletion & Non-ECR passport re-issue backed by MPBSE 10th/12th marksheets, graduate degrees, or ITR filings across all 55 Madhya Pradesh districts.",
+        highlights: [
+          "MPBSE 10th / Degree ECNR verification",
+          "Zero Emigration Check airport holds",
+          "Quick PSK/POPSK biometric renewal",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "End-to-end online filing across all 55 MP districts with MPBSE/CBSE marksheet vs Samagra/Aadhaar spelling check and nearest PSK/POPSK slot lock.",
+        highlights: [
+          "MPBSE 10th vs Aadhaar name audit",
+          "Indore/Bhopal rental agreement compliance",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring books, address updates, lost/damaged Annexure F filings, and RPO Bhopal (Gangotri Complex, T.T. Nagar) hold/SCN resolution.",
+        highlights: [
+          "RPO Bhopal (TT Nagar) hold clearance",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Nagar Nigam / MP e-Nagar Palika birth certificate verification and Annexure D or overseas-parent Annexure C drafting.",
+        highlights: [
+          "MP e-Nagar Palika Birth Certificate audit",
+          "NRI parent Annexure C/D drafting",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name update assistance for Madhya Pradesh couples applying for dependent US H-4/F-2, UK, Australia, or GCC visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Marriage registration certificate check",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals across PSK Bhopal, PSK Indore & all 29 MP POPSKs.",
+        documents: [
+          { name: "Present MP Address Proof", acceptedProofs: "Aadhaar Card, Registered Rent Agreement (>1 yr), Bank Passbook with stamped photo, MPMKVVCL / MPPKVVCL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "MPBSE 10th High School Marksheet, MP Nagar Nigam / e-Nagar Palika Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "MPBSE Class 10 / 12 / Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Spelling & Middle-Name Fix", acceptedProofs: "Supporting ID/Gazette where Samagra ID, MPBSE marksheet & Aadhaar use differing surname/middle-name formats", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Carry Aadhaar + 2 matching originals to PSK Bhopal (DB City Mall) or PSK Indore (Nipania).",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "MPBSE 10th Certificate, Birth Certificate, Bank Passbook, or Electricity/Gas Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status when renewing an MP passport.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "MPBSE 10th Certificate, Higher Secondary / University Degree, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For overseas IT/work PR applications & RGPV/DAVV/IIT-Indore degree Apostille.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current MP Address Proof", acceptedProofs: "Aadhaar / Registered Rent Agreement matching Commissionerate/District Thana", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "IIT Indore, MANIT, DAVV, RGPV degrees, Nagar Nigam Birth or Marriage certificates", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "MPBSE, Rental & Name Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, MPBSE 10th marksheet, or Indore/Bhopal rental proofs via WhatsApp. We align spelling & surname details before submission.",
+      },
+      {
+        step: 2,
+        title: "RPO Bhopal Filing & Slot Lock",
+        duration: "Same Day",
+        description:
+          "We route your application cleanly under RPO Bhopal (T.T. Nagar), prepare Annexures (D, F, J), and lock your preferred PSK or POPSK slot.",
+      },
+      {
+        step: 3,
+        title: "Biometrics Across 31 MP Hubs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Bhopal, PSK Indore, or any of 29 Madhya Pradesh POPSKs with a counter-ready document folder.",
+      },
+      {
+        step: 4,
+        title: "Commissionerate / District SP Check",
+        duration: "5–14 Days",
+        description:
+          "Files route digitally to Bhopal/Indore Police Commissionerate or District SP Police with Speed Post delivery across all 55 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How does RPO Bhopal serve all 55 districts of Madhya Pradesh?",
+        a: "Regional Passport Office Bhopal (Gangotri Complex, T.T. Nagar – 462003) governs all 55 MP districts (including newer districts Mauganj, Pandhurna, Maihar & Niwari) via 2 full-service PSKs—PSK Bhopal (DB City Mall, Arera Hills) and PSK Indore (Apollo DB City, Nipania)—alongside 29 POPSK centers including Jabalpur, Gwalior, Ujjain, Sagar, Rewa, Satna, Ratlam, Dewas, Chhindwara, Vidisha, Narmadapuram, Khandwa, Khargone, Mandsaur, Chhatarpur, Damoh, Guna, Morena, Bhind, Shivpuri, Betul, Balaghat, Seoni, Shahdol, Sidhi, Katni, Tikamgarh, Sehore, and Burhanpur.",
+      },
+      {
+        q: "Which centers in Madhya Pradesh process urgent Tatkaal passport applications?",
+        a: "Full-scale Tatkaal applications in Madhya Pradesh are processed at PSK Bhopal (DB City Mall) and PSK Indore (Apollo DB City, Nipania), provided you carry 3 verified government originals meeting MEA's 3-of-13 Tatkaal document rule.",
+      },
+      {
+        q: "Can IT professionals or students living on rent in Indore (Vijay Nagar/Super Corridor) or Bhopal apply locally?",
+        a: "Yes. You can apply with your current Indore or Bhopal address backed by a Registered Rent Agreement (>1 year), updated Aadhaar Card, bank passbook with stamped photo, or MPMKVVCL/MPPKVVCL utility bill in your name.",
+      },
+      {
+        q: "My Aadhaar reflects my previous district before the 55-district reorganization (e.g., Mauganj, Maihar, or Pandhurna). Will that delay filing?",
+        a: "Your PIN code and police station jurisdiction must map accurately under your current district selection. We verify both PIN code mapping (Mauganj via POPSK Rewa, Maihar via POPSK Satna, Pandhurna via POPSK Chhindwara) and police station records before booking your slot.",
+      },
+      {
+        q: "How do I upgrade an ECR passport to Non-ECR (ECNR) in Madhya Pradesh?",
+        a: "We file a Re-issue application requesting ECR removal backed by your MPBSE Class 10th High School marksheet, graduation degree, 3-year ITR assessment, or age 50+ eligibility. Once approved under RPO Bhopal, your new booklet carries Non-ECR status.",
+      },
+      {
+        q: "Do you handle MEA Apostille and MP state authentication for IIT Indore, MANIT Bhopal, DAVV, and RGPV degrees?",
+        a: "Yes. We provide pan-MP doorstep pickup and insured return across Indore, Bhopal, Gwalior, Jabalpur, Ujjain, Rewa, and all 55 districts for State Higher Education/SDM authentication and MEA Hague Apostille on degrees, birth certificates, and marriage certificates.",
+      },
+    ],
+  },
+
+  odisha: {
+    slug: "odisha",
+    name: "Odisha",
+    seoTitle: "Online Passport Assistance in Odisha | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Odisha. Complete support across all 30 districts under RPO Bhubaneswar with 1 PSK & 20 POPSKs.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 30 Districts of Odisha",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal fast-track slots at PSK Bhubaneswar (Rasulgarh), BSE Odisha marksheet & IT rental compliance, Police Clearance Certificates (PCC), ECR to Non-ECR upgrades, Annexure J, and MEA Apostille across all 30 districts under RPO Bhubaneswar.",
+    hqNote: "100% Online Service Across All 30 Odisha Districts · Supported by 1 PSK & 20 POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Bhubaneswar",
+        regionLabel: "Pan-Odisha Statewide Jurisdiction (30 Revenue Districts / 34 Police Districts)",
+        address: "A-119, Unit-VIII, Nayapalli, Bhubaneswar, Odisha – 751012",
+        coveredDistrictsCount: 30,
+        summary:
+          "Regional Passport Office Bhubaneswar (Unit-VIII, Nayapalli) governs all 30 revenue districts (34 police districts) of Odisha through PSK Bhubaneswar (relocated to Rasulgarh) and 20 operational Head Post Office POPSKs.",
+      },
+    ],
+    centers: [
+      // 1 PSK
+      {
+        id: "bhubaneswar-psk",
+        name: "PSK Bhubaneswar (Rasulgarh)",
+        city: "Bhubaneswar (Khordha)",
+        citySlug: "bhubaneswar",
+        type: "PSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Odyssa Business Centre, Ground Floor, Unit Nos. 8–14, Rasulgarh, Bhubaneswar, Odisha (relocated from Nayapalli)",
+        pincode: "751010",
+        notes: "Only full-service PSK in Odisha handling Fresh, Tatkaal, Minor, Patia/Infocity IT rentals & KIIT/IIT-BBS student PCC.",
+      },
+
+      // 20 Operational POPSKs
+      {
+        id: "cuttack-popsk",
+        name: "POPSK Cuttack GPO",
+        city: "Cuttack",
+        citySlug: "cuttack",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Cuttack General Post Office / Buxi Bazar HPO, Cuttack, Odisha",
+        pincode: "753001",
+        notes: "Twin-City POPSK serving Cuttack, Ravenshaw/NLUO scholars, High Court bar & SCB Medical professionals.",
+      },
+      {
+        id: "rourkela-popsk",
+        name: "POPSK Rourkela HPO",
+        city: "Rourkela (Sundargarh)",
+        citySlug: "rourkela",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Rourkela Head Post Office, Udit Nagar, Sundargarh, Odisha",
+        pincode: "769001",
+        notes: "Serves Rourkela Steel Plant engineers, NIT Rourkela scholars & Sundargarh district.",
+      },
+      {
+        id: "sambalpur-popsk",
+        name: "POPSK Sambalpur HPO",
+        city: "Sambalpur",
+        citySlug: "sambalpur",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Sambalpur Head Post Office, Kachery Road, Sambalpur, Odisha",
+        pincode: "768001",
+        notes: "Western Odisha gateway serving Sambalpur, Burla (VSSUT/IIM), Jharsuguda & Deogarh border.",
+      },
+      {
+        id: "berhampur-popsk",
+        name: "POPSK Berhampur HPO",
+        city: "Berhampur (Brahmapur)",
+        citySlug: "berhampur",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Berhampur Head Post Office, Main Road, Ganjam, Odisha",
+        pincode: "760001",
+        notes: "Southern Odisha hub handling Ganjam/Berhampur University filings, Gulf workers & Gajapati.",
+      },
+      {
+        id: "puri-popsk",
+        name: "POPSK Puri HPO",
+        city: "Puri",
+        citySlug: "puri",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Puri Head Post Office, Kacheri Road, Puri, Odisha",
+        pincode: "752001",
+        notes: "Serves Puri, Konark, Pipili & hospitality/heritage tourism professionals under RPO Bhubaneswar.",
+      },
+      {
+        id: "balasore-popsk",
+        name: "POPSK Balasore HPO",
+        city: "Balasore",
+        citySlug: "balasore",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Balasore Head Post Office, Station Square, Balasore, Odisha",
+        pincode: "756001",
+        notes: "North Coastal Odisha POPSK covering Balasore, Chandipur DRDO scientists & Jaleswar.",
+      },
+      {
+        id: "baripada-popsk",
+        name: "POPSK Baripada HPO",
+        city: "Baripada (Mayurbhanj)",
+        citySlug: "baripada",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Baripada Head Post Office, Mayurbhanj, Odisha",
+        pincode: "757001",
+        notes: "Serves Mayurbhanj district (Baripada, Rairangpur, Karanjia) without travelling to Balasore.",
+      },
+      {
+        id: "bhadrak-popsk",
+        name: "POPSK Bhadrak HPO",
+        city: "Bhadrak",
+        citySlug: "bhadrak",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Bhadrak Head Post Office, Bhadrak, Odisha",
+        pincode: "756100",
+        notes: "High-volume Gulf employment & Dhamra Port POPSK serving Bhadrak & Basudevpur.",
+      },
+      {
+        id: "bargarh-popsk",
+        name: "POPSK Bargarh HPO",
+        city: "Bargarh",
+        citySlug: "bargarh",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Bargarh Head Post Office, Bargarh, Odisha",
+        pincode: "768028",
+        notes: "Serves Bargarh, Padampur & Attabira applicants under Western Odisha postal division.",
+      },
+      {
+        id: "bolangir-popsk",
+        name: "POPSK Bolangir HPO",
+        city: "Balangir (Bolangir)",
+        citySlug: "balangir",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Bolangir Head Post Office, Balangir, Odisha",
+        pincode: "767001",
+        notes: "Serves Balangir, Titlagarh, Subarnapur (Sonepur) & Nuapada border applicants.",
+      },
+      {
+        id: "bhawanipatna-popsk",
+        name: "POPSK Bhawanipatna HPO",
+        city: "Bhawanipatna (Kalahandi)",
+        citySlug: "kalahandi",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Bhawanipatna Head Post Office, Kalahandi, Odisha",
+        pincode: "766001",
+        notes: "Serves Kalahandi, Lanjigarh & adjoining Nuapada district applicants under RPO Bhubaneswar.",
+      },
+      {
+        id: "dhenkanal-popsk",
+        name: "POPSK Dhenkanal HPO",
+        city: "Dhenkanal",
+        citySlug: "dhenkanal",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Dhenkanal Head Post Office, Dhenkanal, Odisha",
+        pincode: "759001",
+        notes: "Serves Dhenkanal, Kamakhyanagar & industrial Angul/Talcher belt applicants.",
+      },
+      {
+        id: "jagatsinghpur-popsk",
+        name: "POPSK Jagatsinghpur HPO",
+        city: "Jagatsinghpur",
+        citySlug: "jagatsinghpur",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Jagatsinghpur Head Post Office, Jagatsinghpur, Odisha",
+        pincode: "754103",
+        notes: "Covers Jagatsinghpur, Paradip Port mariners & IOCL Refinery professionals.",
+      },
+      {
+        id: "jajpur-popsk",
+        name: "POPSK Jajpur HPO",
+        city: "Jajpur",
+        citySlug: "jajpur",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Jajpur Head Post Office, Jajpur Town / Kalinga Nagar Zone, Odisha",
+        pincode: "755001",
+        notes: "Serves Jajpur Town, Kalinga Nagar steel plant engineers & Vyasanagar.",
+      },
+      {
+        id: "kendrapara-popsk",
+        name: "POPSK Kendrapara HPO",
+        city: "Kendrapara",
+        citySlug: "kendrapara",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Kendrapara Head Post Office, Kendrapara, Odisha",
+        pincode: "754211",
+        notes: "High-demand GCC/Middle East employment & plumbing/mariner technician hub in Kendrapara.",
+      },
+      {
+        id: "keonjhar-popsk",
+        name: "POPSK Keonjhar HPO",
+        city: "Keonjhar (Kendujhar)",
+        citySlug: "keonjhar",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Keonjhar Head Post Office, Kendujhar, Odisha",
+        pincode: "758001",
+        notes: "Serves Keonjhar, Barbil & Joda mining belt corporate engineers and families.",
+      },
+      {
+        id: "koraput-popsk",
+        name: "POPSK Koraput HPO",
+        city: "Koraput",
+        citySlug: "koraput",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Koraput Head Post Office, Koraput, Odisha",
+        pincode: "764020",
+        notes: "Southern Odisha POPSK serving Koraput, Jeypore, HAL Sunabeda, Rayagada & Malkangiri.",
+      },
+      {
+        id: "nabarangpur-popsk",
+        name: "POPSK Nabarangpur HPO",
+        city: "Nabarangpur",
+        citySlug: "nabarangpur",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Nabarangpur Head Post Office, Nabarangpur, Odisha",
+        pincode: "764059",
+        notes: "Local district POPSK covering Nabarangpur & Umerkote under RPO Bhubaneswar.",
+      },
+      {
+        id: "phulbani-popsk",
+        name: "POPSK Phulbani HPO",
+        city: "Phulbani (Kandhamal)",
+        citySlug: "kandhamal",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Phulbani Head Post Office, Kandhamal, Odisha",
+        pincode: "762001",
+        notes: "Serves Kandhamal (Phulbani, Baliguda) & neighbouring Boudh district residents.",
+      },
+      {
+        id: "aska-popsk",
+        name: "POPSK Aska HPO",
+        city: "Aska (Ganjam)",
+        citySlug: "berhampur",
+        type: "POPSK",
+        rpo: "RPO Bhubaneswar",
+        address: "Aska Head Post Office, Ganjam District, Odisha",
+        pincode: "761110",
+        notes: "Secondary Ganjam POPSK speeding up GCC employment & Surat/Dubai migrant family slots.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 30 Odisha Districts",
+    districtSectionSubtitle:
+      "Every district in Odisha falls under RPO Bhubaneswar (Nayapalli) — select any of the 30 districts below for local POPSK or PSK Bhubaneswar (Rasulgarh) routing.",
+    districts: [
+      { name: "Angul", citySlug: "angul", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Dhenkanal HPO & Sambalpur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Balangir", citySlug: "balangir", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Bolangir HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Balasore", citySlug: "balasore", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Balasore HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bargarh", citySlug: "bargarh", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Bargarh HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bhadrak", citySlug: "bhadrak", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Bhadrak HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Boudh", citySlug: "boudh", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Phulbani HPO & Sambalpur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Cuttack", citySlug: "cuttack", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Cuttack GPO & PSK Bhubaneswar", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Deogarh", citySlug: "deogarh", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Sambalpur HPO & Rourkela HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Dhenkanal", citySlug: "dhenkanal", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Dhenkanal HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Gajapati", citySlug: "gajapati", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Berhampur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Ganjam", citySlug: "berhampur", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Berhampur HPO & POPSK Aska HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jagatsinghpur", citySlug: "jagatsinghpur", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Jagatsinghpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jajpur", citySlug: "jajpur", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Jajpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jharsuguda", citySlug: "jharsuguda", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Sambalpur HPO & Rourkela HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kalahandi", citySlug: "kalahandi", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Bhawanipatna HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kandhamal", citySlug: "kandhamal", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Phulbani HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kendrapara", citySlug: "kendrapara", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Kendrapara HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Keonjhar", citySlug: "keonjhar", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Keonjhar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Khordha (Bhubaneswar)", citySlug: "bhubaneswar", rpo: "RPO Bhubaneswar", nearestCenter: "PSK Bhubaneswar (Rasulgarh)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Koraput", citySlug: "koraput", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Koraput HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Malkangiri", citySlug: "malkangiri", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Koraput HPO & Nabarangpur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Mayurbhanj", citySlug: "baripada", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Baripada HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Nabarangpur", citySlug: "nabarangpur", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Nabarangpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Nayagarh", citySlug: "nayagarh", rpo: "RPO Bhubaneswar", nearestCenter: "PSK Bhubaneswar & POPSK Puri / Aska", centerType: "PSK", hasLocalCenter: false },
+      { name: "Nuapada", citySlug: "nuapada", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Bolangir HPO & Bhawanipatna HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Puri", citySlug: "puri", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Puri HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Rayagada", citySlug: "rayagada", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Koraput HPO & Phulbani HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sambalpur", citySlug: "sambalpur", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Sambalpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Subarnapur", citySlug: "subarnapur", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Bolangir HPO & Bargarh HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sundargarh", citySlug: "rourkela", rpo: "RPO Bhubaneswar", nearestCenter: "POPSK Rourkela HPO", centerType: "POPSK", hasLocalCenter: true },
+    ],
+    services: [
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / AUS STUDY",
+        description:
+          "Pan-Odisha pickup from Bhubaneswar, Cuttack, Rourkela, Sambalpur & Berhampur for MEA Hague Apostille & Odisha Higher Education/Home authentication of IIT Bhubaneswar, NIT Rourkela, KIIT, Utkal Univ, VSSUT & BPUT degrees plus BMC/CMC birth records.",
+        highlights: [
+          "NIT Rourkela / IIT BBS / KIIT / BPUT auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "IT, study abroad & EU visa legalization",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (Priority Slot & Audit)",
+        timeline: "1–3 Working Days",
+        badge: "URGENT DISPATCH",
+        description:
+          "Priority Tatkaal booking at PSK Bhubaneswar (Odyssa Business Centre, Rasulgarh) for Infocity/Patia IT onsite travel, university I-20 deadlines & urgent trips.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Bhubaneswar (Rasulgarh) slot lock",
+          "Post-issuance Commissionerate check",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "IT, MARINE & GCC",
+        description:
+          "Priority PCC booking and Twin-City Commissionerate (Bhubaneswar-Cuttack) or Odisha Police Special Branch clearance prep for Canada PR, UKVI, Paradip mariners & GCC jobs.",
+        highlights: [
+          "PSK & 20 POPSK PCC appointment booking",
+          "Patia/Chandrasekharpur rental proof audit",
+          "Zero-hold Police Thana dossier prep",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "GCC / UPGRADE",
+        description:
+          "Fast ECR deletion & Non-ECR passport re-issue across Kendrapara, Bhadrak, Ganjam (Berhampur/Aska) & Jajpur backed by BSE Odisha 10th marksheets or ITR.",
+        highlights: [
+          "BSE Odisha 10th / Degree ECNR audit",
+          "Zero Emigration Check airport holds",
+          "Quick PSK/POPSK biometric renewal",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "End-to-end online filing across all 30 Odisha districts with BSE Odisha HSC marksheet vs Aadhaar spelling check and nearest PSK/POPSK slot lock.",
+        highlights: [
+          "BSE Odisha HSC vs Aadhaar name audit",
+          "Infocity/Patia rental agreement check",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring books, address updates, lost/damaged Annexure F filings, and RPO Bhubaneswar (Unit-VIII, Nayapalli) SCN/hold resolution.",
+        highlights: [
+          "RPO Bhubaneswar (Nayapalli) hold fix",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with BMC / CMC municipal birth certificate verification and Annexure D or overseas-parent Annexure C documentation.",
+        highlights: [
+          "Odisha Municipal Birth Certificate check",
+          "NRI parent Annexure C/D drafting",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name endorsement for Odisha couples applying for dependent US H-4/F-2, UK, Australia, or GCC visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Marriage registration certificate check",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals across PSK Bhubaneswar (Rasulgarh) & all 20 Odisha POPSKs.",
+        documents: [
+          { name: "Present Odisha Address Proof", acceptedProofs: "Aadhaar Card, Registered Rent Agreement (>1 yr), Bank Passbook with photo, TPCODL/TPNODL/TPSODL/TPWODL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "BSE Odisha HSC (10th) Certificate, BMC/CMC/Municipal Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "BSE Odisha 10th / +2 CHSE / Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Middle-Name / Surname Match", acceptedProofs: "Supporting ID/Gazette where Aadhaar omits middle names (Kumar/Chandra/Prasad) or uses differing surname spelling", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Carry Aadhaar + 2 matching originals to PSK Bhubaneswar (Odyssa Business Centre, Rasulgarh).",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "BSE Odisha HSC Certificate, Birth Certificate, Bank Passbook, or Electricity/Gas Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status for GCC & overseas employment.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "BSE Odisha HSC (10th) Pass Certificate, CHSE +2 / Degree, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For overseas IT/work/PR visas & NIT-R/KIIT/BPUT degree legalization.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current Odisha Address Proof", acceptedProofs: "Aadhaar / Registered Rent Agreement matching Commissionerate/District Thana", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "IIT Bhubaneswar, NIT Rourkela, KIIT, Utkal Univ, BPUT degrees, BMC Birth or Marriage certificates", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "BSE Odisha & Name Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, BSE Odisha HSC certificate, or Patia/Infocity rental proofs via WhatsApp. We align spelling & middle-name details before submission.",
+      },
+      {
+        step: 2,
+        title: "RPO Bhubaneswar Slot Lock",
+        duration: "Same Day",
+        description:
+          "We route your application cleanly under RPO Bhubaneswar, prepare Annexures (D, F, J), and lock your PSK Rasulgarh or 20 POPSK slots.",
+      },
+      {
+        step: 3,
+        title: "Biometrics at PSK / 20 POPSKs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Bhubaneswar (Odyssa Business Centre, Rasulgarh) or your district HPO POPSK with a counter-ready document folder.",
+      },
+      {
+        step: 4,
+        title: "Commissionerate / SP Check",
+        duration: "5–14 Days",
+        description:
+          "Files route digitally to Twin-City Commissionerate (Bhubaneswar-Cuttack) or your District SP Police with Speed Post delivery across all 30 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between PSK Bhubaneswar (Rasulgarh) and RPO Bhubaneswar (Nayapalli)?",
+        a: "PSK Bhubaneswar relocated from Nayapalli to Odyssa Business Centre, Ground Floor (Units 8–14), Rasulgarh – 751010, and is where all Fresh, Renewal, and Tatkaal biometric appointments take place. RPO Bhubaneswar (A-119, Unit-VIII, Nayapalli – 751012) serves as the administrative Regional Passport Office handling policy enquiries, show-cause notices, and hold clearances.",
+      },
+      {
+        q: "Which operational POPSKs and PSKs serve all 30 revenue districts (34 police districts) of Odisha?",
+        a: "RPO Bhubaneswar governs Odisha via PSK Bhubaneswar (Rasulgarh) plus all 20 operational POPSKs at Cuttack, Rourkela, Sambalpur, Berhampur, Puri, Balasore, Baripada, Bhadrak, Bargarh, Bolangir, Bhawanipatna, Dhenkanal, Jagatsinghpur, Jajpur, Kendrapara, Keonjhar, Koraput, Nabarangpur, Phulbani, and Aska.",
+      },
+      {
+        q: "Where are urgent Tatkaal passport applications processed in Odisha?",
+        a: "Full-scale Tatkaal applications in Odisha are handled at PSK Bhubaneswar (Odyssa Business Centre, Rasulgarh – 751010) provided you carry 3 verified originals satisfying MEA's 3-of-13 Tatkaal checklist.",
+      },
+      {
+        q: "Can Infocity/Patia IT professionals or KIIT/IIT-BBS students apply with a Bhubaneswar rented address?",
+        a: "Yes. You can apply locally using a Registered Rent Agreement (>1 year tenure), Aadhaar updated to your Bhubaneswar/Cuttack stay, bank passbook with stamped photo, or TPCODL electricity bill under Twin-City Commissionerate Police verification.",
+      },
+      {
+        q: "How can Gulf-bound workers in Kendrapara, Bhadrak & Ganjam remove ECR status or book PCC?",
+        a: "We file ECR to Non-ECR upgrades backed by your BSE Odisha HSC (10th) pass certificate, +2/degree, or 3-year ITR proof, and schedule priority PCC appointments across POPSK Kendrapara, Bhadrak, Berhampur, Aska, or PSK Rasulgarh.",
+      },
+      {
+        q: "Do you handle MEA Apostille for NIT Rourkela, IIT Bhubaneswar, KIIT, BPUT & Utkal University degrees?",
+        a: "Yes. We provide pan-Odisha pickup and insured return across Bhubaneswar, Cuttack, Rourkela, Sambalpur, Berhampur, and all 30 districts for State Higher Education/Home authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  jharkhand: {
+    slug: "jharkhand",
+    name: "Jharkhand",
+    seoTitle: "Online Passport Assistance in Jharkhand | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Jharkhand. Complete support across all 24 districts under RPO Ranchi with PSK Ranchi & 15 POPSKs.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 24 Districts of Jharkhand",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal & PCC slot booking at PSK Ranchi (Namkum), JAC marksheet spelling compliance, ECR to Non-ECR conversion, Annexure J, and MEA Apostille across all 24 districts under RPO Ranchi.",
+    hqNote: "100% Online Service Across All 24 Jharkhand Districts · Supported by PSK Ranchi & 15 POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Ranchi",
+        regionLabel: "Pan-Jharkhand Statewide Jurisdiction (All 24 Districts)",
+        address: "3rd Floor, The Galaxia Mall, Ratu Road, Ranchi, Jharkhand – 834005",
+        coveredDistrictsCount: 24,
+        summary:
+          "Regional Passport Office Ranchi (The Galaxia Mall, Ratu Road) governs all 24 districts of Jharkhand through PSK Ranchi (MIMEC Tech Park, Namkum) and 15 operational Post Office Passport Seva Kendras (POPSKs).",
+      },
+    ],
+    centers: [
+      // 1 PSK
+      {
+        id: "ranchi-psk",
+        name: "PSK Ranchi (Namkum)",
+        city: "Ranchi",
+        citySlug: "ranchi",
+        type: "PSK",
+        rpo: "RPO Ranchi",
+        address: "MIMEC Tech Park, Namkum Industrial Area, Namkum, Ranchi, Jharkhand",
+        pincode: "834010",
+        notes: "Flagship full-service PSK in Jharkhand processing Tatkaal, PCC, on-hold applications, Fresh, Renewal & Minor.",
+      },
+
+      // 15 Operational POPSKs
+      {
+        id: "jamshedpur-popsk",
+        name: "POPSK Jamshedpur (Bistupur HPO)",
+        city: "Jamshedpur (East Singhbhum)",
+        citySlug: "jamshedpur",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Head Post Office, Bistupur, Jamshedpur, East Singhbhum, Jharkhand",
+        pincode: "831001",
+        notes: "High-demand Tata Steel, XLRI & Seraikela-Adityapur hub (longer normal wait times vs PSK Ranchi).",
+      },
+      {
+        id: "dhanbad-popsk",
+        name: "POPSK Dhanbad (Hirapur HPO)",
+        city: "Dhanbad",
+        citySlug: "dhanbad",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Dhanbad Head Post Office Campus, Hirapur, Dhanbad, Jharkhand",
+        pincode: "826001",
+        notes: "Serves IIT (ISM) Dhanbad scholars, BCCL coal-belt engineers, Jharia & Sindri applicants.",
+      },
+      {
+        id: "bokaro-popsk",
+        name: "POPSK Bokaro (Sector-9B)",
+        city: "Bokaro Steel City",
+        citySlug: "bokaro",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Sector-9B Sub Post Office, Bokaro Steel City, Jharkhand",
+        pincode: "827009",
+        notes: "Serves Bokaro Steel Plant families, Chas, Bermo & industrial corporate travellers.",
+      },
+      {
+        id: "hazaribagh-popsk",
+        name: "POPSK Hazaribagh HPO",
+        city: "Hazaribagh",
+        citySlug: "hazaribagh",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Hazaribagh Head Post Office Campus, Hazaribagh, Jharkhand",
+        pincode: "825301",
+        notes: "North Chotanagpur hub serving Hazaribagh, VBU scholars & adjoining Ramgarh belt.",
+      },
+      {
+        id: "deoghar-popsk",
+        name: "POPSK Deoghar HPO",
+        city: "Deoghar",
+        citySlug: "deoghar",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "B. Deoghar Head Post Office, Deoghar, Jharkhand",
+        pincode: "814112",
+        notes: "Santhal Pargana POPSK serving Deoghar, AIIMS Deoghar scholars, Jasidih & Madhupur.",
+      },
+      {
+        id: "dumka-popsk",
+        name: "POPSK Dumka HPO",
+        city: "Dumka",
+        citySlug: "dumka",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Dumka Head Post Office Campus, Near Bus Stand, Dumka, Jharkhand",
+        pincode: "814101",
+        notes: "Serves Dumka, SKMU scholars & adjoining Jamtara and Pakur applicants.",
+      },
+      {
+        id: "medininagar-popsk",
+        name: "POPSK Medininagar (Daltonganj) HPO",
+        city: "Medininagar (Palamu)",
+        citySlug: "medininagar",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Medininagar Head Post Office Campus, Palamu, Jharkhand",
+        pincode: "822101",
+        notes: "Palamu division POPSK covering Medininagar, Garhwa & Latehar applicants.",
+      },
+      {
+        id: "giridih-popsk",
+        name: "POPSK Giridih HPO",
+        city: "Giridih",
+        citySlug: "giridih",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Giridih Head Post Office, Gandhi Chowk, Giridih, Jharkhand",
+        pincode: "815301",
+        notes: "High-demand Gulf/Middle East skilled-worker POPSK covering Giridih & Dumri.",
+      },
+      {
+        id: "chaibasa-popsk",
+        name: "POPSK Chaibasa HPO",
+        city: "Chaibasa (West Singhbhum)",
+        citySlug: "chaibasa",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "1st Floor, Head Post Office, Chaibasa, West Singhbhum, Jharkhand",
+        pincode: "833201",
+        notes: "Kolhan POPSK serving Chaibasa, Chakradharpur Railway division & Noamundi mining belt.",
+      },
+      {
+        id: "godda-popsk",
+        name: "POPSK Godda MDG",
+        city: "Godda",
+        citySlug: "godda",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Godda Mukhya Dak Ghar (MDG), Kargil Chowk, Godda, Jharkhand",
+        pincode: "814133",
+        notes: "Covers Godda, Mahagama & Adani power-plant staff in North-Eastern Jharkhand.",
+      },
+      {
+        id: "gumla-popsk",
+        name: "POPSK Gumla HPO",
+        city: "Gumla",
+        citySlug: "gumla",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Gumla Head Post Office Campus, Gumla, Jharkhand",
+        pincode: "835207",
+        notes: "Serves Gumla, Lohardaga border & Simdega applicants under RPO Ranchi.",
+      },
+      {
+        id: "jhumri-tilaiya-popsk",
+        name: "POPSK Jhumri Tilaiya (Koderma) HPO",
+        city: "Jhumri Tilaiya (Koderma)",
+        citySlug: "koderma",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Head Post Office, Near Thana, Ranchi-Patna Road, Jhumri Tilaiya, Koderma, Jharkhand",
+        pincode: "825409",
+        notes: "Serves Koderma, Jhumri Tilaiya & DVC Koderma Thermal Power applicants.",
+      },
+      {
+        id: "khunti-popsk",
+        name: "POPSK Khunti (Main PO)",
+        city: "Khunti",
+        citySlug: "khunti",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Khunti Main Post Office, Khunti-Chaibasa Road, Near Nagar Panchayat, Khunti, Jharkhand",
+        pincode: "835210",
+        notes: "Convenient district POPSK near Ranchi serving Khunti & Torpa residents.",
+      },
+      {
+        id: "sahibganj-popsk",
+        name: "POPSK Sahibganj HPO",
+        city: "Sahibganj",
+        citySlug: "sahibganj",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Sahibganj Head Post Office, Gandhi Chowk, Near Town Police Station, Sahibganj, Jharkhand",
+        pincode: "816109",
+        notes: "Eastern Santhal POPSK serving Sahibganj, Barharwa & Pakur border applicants.",
+      },
+      {
+        id: "simaria-popsk",
+        name: "POPSK Simaria (Chatra)",
+        city: "Simaria (Chatra)",
+        citySlug: "chatra",
+        type: "POPSK",
+        rpo: "RPO Ranchi",
+        address: "Simaria Post Office, Tandwa Road, Chatra, Jharkhand",
+        pincode: "825103",
+        notes: "Serves Chatra, Tandwa NTPC & Simaria CCL coalfield applicants under RPO Ranchi.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 24 Jharkhand Districts",
+    districtSectionSubtitle:
+      "All 24 districts of Jharkhand fall under RPO Ranchi (The Galaxia Mall, Ratu Road) — select your district below for nearest PSK/POPSK slot planning and wait-time optimization.",
+    districts: [
+      { name: "Bokaro", citySlug: "bokaro", rpo: "RPO Ranchi", nearestCenter: "POPSK Bokaro (Sector-9B)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Chatra", citySlug: "chatra", rpo: "RPO Ranchi", nearestCenter: "POPSK Simaria (Tandwa Rd)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Deoghar", citySlug: "deoghar", rpo: "RPO Ranchi", nearestCenter: "POPSK Deoghar (B. Deoghar HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dhanbad", citySlug: "dhanbad", rpo: "RPO Ranchi", nearestCenter: "POPSK Dhanbad (Hirapur HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dumka", citySlug: "dumka", rpo: "RPO Ranchi", nearestCenter: "POPSK Dumka HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "East Singhbhum (Jamshedpur)", citySlug: "jamshedpur", rpo: "RPO Ranchi", nearestCenter: "POPSK Jamshedpur (Bistupur HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Garhwa", citySlug: "garhwa", rpo: "RPO Ranchi", nearestCenter: "POPSK Medininagar HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Giridih", citySlug: "giridih", rpo: "RPO Ranchi", nearestCenter: "POPSK Giridih HPO (Gandhi Chowk)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Godda", citySlug: "godda", rpo: "RPO Ranchi", nearestCenter: "POPSK Godda MDG (Kargil Chowk)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Gumla", citySlug: "gumla", rpo: "RPO Ranchi", nearestCenter: "POPSK Gumla HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Hazaribagh", citySlug: "hazaribagh", rpo: "RPO Ranchi", nearestCenter: "POPSK Hazaribagh HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jamtara", citySlug: "jamtara", rpo: "RPO Ranchi", nearestCenter: "POPSK Deoghar HPO & Dhanbad HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Khunti", citySlug: "khunti", rpo: "RPO Ranchi", nearestCenter: "POPSK Khunti (Chaibasa Rd)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Koderma", citySlug: "koderma", rpo: "RPO Ranchi", nearestCenter: "POPSK Jhumri Tilaiya HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Latehar", citySlug: "latehar", rpo: "RPO Ranchi", nearestCenter: "POPSK Medininagar HPO & PSK Ranchi", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Lohardaga", citySlug: "lohardaga", rpo: "RPO Ranchi", nearestCenter: "POPSK Gumla HPO & PSK Ranchi", centerType: "PSK", hasLocalCenter: false },
+      { name: "Pakur", citySlug: "pakur", rpo: "RPO Ranchi", nearestCenter: "POPSK Sahibganj HPO & Dumka HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Palamu (Medininagar)", citySlug: "medininagar", rpo: "RPO Ranchi", nearestCenter: "POPSK Medininagar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Ramgarh", citySlug: "ramgarh", rpo: "RPO Ranchi", nearestCenter: "POPSK Hazaribagh HPO & PSK Ranchi", centerType: "PSK", hasLocalCenter: false },
+      { name: "Ranchi", citySlug: "ranchi", rpo: "RPO Ranchi", nearestCenter: "PSK Ranchi (Namkum Industrial Area)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Sahibganj", citySlug: "sahibganj", rpo: "RPO Ranchi", nearestCenter: "POPSK Sahibganj HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Seraikela Kharsawan", citySlug: "seraikela-kharsawan", rpo: "RPO Ranchi", nearestCenter: "POPSK Jamshedpur (Bistupur) & Chaibasa", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Simdega", citySlug: "simdega", rpo: "RPO Ranchi", nearestCenter: "POPSK Gumla HPO & PSK Ranchi", centerType: "POPSK", hasLocalCenter: false },
+      { name: "West Singhbhum (Chaibasa)", citySlug: "chaibasa", rpo: "RPO Ranchi", nearestCenter: "POPSK Chaibasa HPO", centerType: "POPSK", hasLocalCenter: true },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (PSK Ranchi Fast-Track)",
+        timeline: "1–3 Working Days",
+        badge: "PSK RANCHI",
+        description:
+          "Urgent Tatkaal bookings at PSK Ranchi (Namkum) — Jharkhand's sole center for Tatkaal processing — for Tata Steel, HEC, IIT-ISM, NIT Jamshedpur & emergency overseas travel.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Ranchi (Namkum) Tatkaal slot lock",
+          "Fast alternative to long POPSK queues",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "CAN, AUS & GCC",
+        description:
+          "Priority PCC booking at PSK Ranchi (and eligible RPO Ranchi appointments) with Jharkhand District SP / Special Branch readiness for Canada PR, UK, Australia & Gulf employment.",
+        highlights: [
+          "PSK Ranchi PCC appointment booking",
+          "Jamshedpur/Dhanbad local address audit",
+          "Zero-hold Police Thana clearance prep",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / AUS STUDY",
+        description:
+          "Pan-Jharkhand pickup from Ranchi, Jamshedpur, Dhanbad & Bokaro for MEA Hague Apostille & Jharkhand Higher Ed/Home authentication of XLRI, IIT (ISM), NIT JSR, BIT Mesra & IIM Ranchi degrees plus Municipal birth records.",
+        highlights: [
+          "BIT Mesra / XLRI / IIT-ISM / NIT-JSR auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "Study abroad & EU visa legalization",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "GIRIDIH / GULF",
+        description:
+          "High-demand ECR removal & Non-ECR passport re-issue across Giridih, Hazaribagh, Koderma, Dhanbad & Deoghar backed by JAC 10th marksheets or ITR.",
+        highlights: [
+          "JAC 10th / Degree ECNR verification",
+          "Zero Emigration Check airport holds",
+          "Quick PSK/POPSK biometric renewal",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–21 Working Days",
+        badge: "STANDARD",
+        description:
+          "First-time passport filing across all 24 Jharkhand districts with JAC/CBSE marksheet vs Aadhaar spelling check and earliest PSK Ranchi or POPSK slot comparison.",
+        highlights: [
+          "JAC Matric vs Aadhaar name alignment",
+          "Jamshedpur vs Ranchi wait-time check",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring books, lost/damaged Annexure F filings, name corrections, and RPO Ranchi (The Galaxia Mall, Ratu Road) SCN/on-hold resolution.",
+        highlights: [
+          "RPO Ranchi (Galaxia Mall) hold fix",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–14 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with RMC / JNAC / Municipal birth certificate verification and Annexure D or overseas-parent Annexure C documentation.",
+        highlights: [
+          "Jharkhand Municipal Birth Certificate check",
+          "NRI parent Annexure C/D drafting",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name update assistance for Jharkhand couples travelling on dependent US H-4/F-2, UK, Australia, or GCC visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Marriage registration certificate check",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals across PSK Ranchi (Namkum) & all 15 Jharkhand POPSKs.",
+        documents: [
+          { name: "Present Jharkhand Address Proof", acceptedProofs: "Aadhaar Card, Registered Rent Agreement (>1 yr), PSU/Private Bank Passbook with photo, JBVNL / JUSCO Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "JAC (Jharkhand Academic Council) 10th Marksheet, RMC/JNAC/Municipal Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "JAC Class 10 / 12 / University Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Middle-Name / Spelling Fix", acceptedProofs: "Supporting ID/Gazette where Aadhaar, JAC certificate & Tata/PSU employment records differ in Kumar/Devi/surname formatting", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Tatkaal is processed at PSK Ranchi (Namkum) — carry Aadhaar + 2 matching originals.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "JAC 10th Certificate, Birth Certificate, Bank Passbook, or Electricity/Gas Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status for Giridih, Koderma, Hazaribagh & GCC jobs.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "JAC 10th Matric Certificate, Intermediate / Degree Certificate, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For PSK Ranchi PCC appointments & BIT Mesra / XLRI / IIT-ISM / NIT-JSR degree Apostille.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current Jharkhand Address Proof", acceptedProofs: "Aadhaar / JUSCO / JBVNL Bill / Rent Agreement matching Police Thana", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "XLRI, BIT Mesra, IIT-ISM, NIT Jamshedpur, Ranchi Univ degrees, Birth or Marriage certificates", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "JAC, Aadhaar & Name Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, JAC 10th certificate, or old passport via WhatsApp. We align spelling & Kumar/Kumari/initial differences before submission.",
+      },
+      {
+        step: 2,
+        title: "RPO Ranchi Slot Strategy",
+        duration: "Same Day",
+        description:
+          "We route Normal files to your nearest POPSK or compare wait times against PSK Ranchi (mandatory for Tatkaal, PCC, and on-hold cases).",
+      },
+      {
+        step: 3,
+        title: "Biometrics at PSK / 15 POPSKs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Ranchi (Namkum) or any of Jharkhand's 15 POPSKs (Jamshedpur, Dhanbad, Bokaro, Hazaribagh, Deoghar & more) with a clean folder.",
+      },
+      {
+        step: 4,
+        title: "District Police Verification",
+        duration: "5–14 Days",
+        description:
+          "Files route digitally to your District SP & local Police Thana with Speed Post passport dispatch across all 24 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Are Tatkaal, PCC, and on-hold passport cases handled at POPSK Jamshedpur/Dhanbad or at PSK Ranchi?",
+        a: "Urgent Tatkaal applications, Police Clearance Certificates (PCC), and complex on-hold/RPO clearance files are processed at PSK Ranchi (MIMEC Tech Park, Namkum – 834010) and RPO Ranchi (3rd Floor, The Galaxia Mall, Ratu Road – 834005), rather than smaller HPO POPSKs which primarily handle Normal Fresh and Renewal categories.",
+      },
+      {
+        q: "Why do applicants from Jamshedpur, Dhanbad, or Bokaro often book appointments at PSK Ranchi?",
+        a: "POPSK Jamshedpur (Bistupur HPO), Dhanbad (Hirapur), and Bokaro (Sector-9B) have limited daily counter capacity and often carry longer wait times for Normal slots. Because PSK Ranchi (Namkum) has substantially higher daily token volume and handles Tatkaal/PCC, applicants needing faster dates frequently choose PSK Ranchi.",
+      },
+      {
+        q: "Which 15 operational POPSKs and PSK serve all 24 districts of Jharkhand under RPO Ranchi?",
+        a: "RPO Ranchi covers all 24 Jharkhand districts via PSK Ranchi (Namkum) and 15 POPSKs at Jamshedpur (Bistupur), Dhanbad (Hirapur), Bokaro (Sector-9B), Hazaribagh, Deoghar, Dumka, Medininagar (Palamu), Giridih, Chaibasa, Godda, Gumla, Jhumri Tilaiya (Koderma), Khunti, Sahibganj, and Simaria (Chatra).",
+      },
+      {
+        q: "Can JUSCO / Tata Steel township (Jamshedpur) or BCCL/CCL quarters residents apply without private utility bills?",
+        a: "Yes. Employer quarter allotment letters backed by updated Aadhaar, PSU/corporate bank passbooks with stamped photo, or JUSCO/JBVNL utility documents work smoothly when verified cleanly before your counter visit.",
+      },
+      {
+        q: "My JAC 10th certificate has slight spelling/middle-name differences compared to my Aadhaar. Will that stop processing?",
+        a: "Yes — mismatches in Kumar/Kumari/Devi middle names or letter spellings between JAC certificates and Aadhaar regularly trigger Counter B holds at PSK Ranchi and POPSKs. We audit and align your proofs before filing.",
+      },
+      {
+        q: "Do you handle MEA Apostille for XLRI, NIT Jamshedpur, IIT (ISM) Dhanbad, BIT Mesra & IIM Ranchi degrees?",
+        a: "Yes. We provide pan-Jharkhand doorstep pickup across Ranchi, Jamshedpur, Dhanbad, Bokaro, Hazaribagh, and all 24 districts for State Higher Education/Home authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  assam: {
+    slug: "assam",
+    name: "Assam",
+    seoTitle: "Online Passport Assistance in Assam | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Assam. Complete support across all 35 districts under RPO Guwahati with PSK Guwahati & 15 POPSKs.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 35 Districts of Assam",
+    heroSubheadline:
+      "100% digital document pre-audit, mandatory online appointment booking (no walk-ins) for PSK Guwahati & 15 POPSKs, SEBA HSLC & APDCL address compliance, PCC, ECR to Non-ECR, Annexure J, and MEA Apostille across all 35 districts under RPO Guwahati.",
+    hqNote: "100% Online Service Across All 35 Assam Districts · Supported by PSK Guwahati & 15 POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Guwahati",
+        regionLabel: "Pan-Assam Statewide Jurisdiction (All 35 Districts)",
+        address: "A DEE Tower, 2nd Floor, Opp. Nidhi Bhawan, Lalmati, NH-37, Guwahati, Assam – 781029",
+        coveredDistrictsCount: 35,
+        summary:
+          "Regional Passport Office Guwahati (Lalmati, NH-37) governs all 35 districts across Lower Assam, Upper Assam, Central Assam, North Assam, and Barak Valley via PSK Guwahati (Walford) and 15 operational POPSKs.",
+      },
+    ],
+    centers: [
+      // 1 PSK
+      {
+        id: "guwahati-psk",
+        name: "PSK Guwahati (Walford)",
+        city: "Guwahati (Kamrup Metro)",
+        citySlug: "guwahati",
+        type: "PSK",
+        rpo: "RPO Guwahati",
+        address: "Ground & First Floor, Shubham Velocity, Hanuboro Path, Walford, Guwahati, Assam",
+        pincode: "781005",
+        notes: "Assam's flagship full-service PSK handling Tatkaal, PCC, on-hold applications, IIT/GU/AEU student & IT visas.",
+      },
+
+      // 15 Operational POPSKs
+      {
+        id: "silchar-popsk",
+        name: "POPSK Silchar (Postal Complex)",
+        city: "Silchar (Cachar)",
+        citySlug: "silchar",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Cachar Division Postal Complex, Trunk Road, Silchar, Cachar, Assam",
+        pincode: "788001",
+        notes: "Barak Valley primary POPSK serving NIT Silchar, Assam University scholars & Cachar residents.",
+      },
+      {
+        id: "dibrugarh-popsk",
+        name: "POPSK Dibrugarh HPO",
+        city: "Dibrugarh",
+        citySlug: "dibrugarh",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Head Post Office / Postal Complex, R.K.B. Path / Trunk Road, Dibrugarh, Assam",
+        pincode: "786001",
+        notes: "Upper Assam hub serving AMCH, Dibrugarh University scholars, tea estates & oil-sector executives.",
+      },
+      {
+        id: "jorhat-popsk",
+        name: "POPSK Jorhat HPO",
+        city: "Jorhat",
+        citySlug: "jorhat",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Jorhat Head Post Office, Atilagaon, Jorhat, Assam",
+        pincode: "785001",
+        notes: "Serves Jorhat, JEC/AAU agricultural researchers, ONGC families, Majuli & Sivasagar applicants.",
+      },
+      {
+        id: "tezpur-popsk",
+        name: "POPSK Tezpur HPO",
+        city: "Tezpur (Sonitpur)",
+        citySlug: "tezpur",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Tezpur Head Post Office, Sonitpur, Assam",
+        pincode: "784001",
+        notes: "North Assam hub serving Tezpur University scholars, defence families & Biswanath applicants.",
+      },
+      {
+        id: "tinsukia-popsk",
+        name: "POPSK Tinsukia HPO",
+        city: "Tinsukia",
+        citySlug: "tinsukia",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Tinsukia Head Post Office, Tinsukia, Assam",
+        pincode: "786125",
+        notes: "Covers Digboi IOCL, Duliajan OIL India, Margherita & Tinsukia tea/industrial belt.",
+      },
+      {
+        id: "nagaon-popsk",
+        name: "POPSK Nagaon (Divisional PO)",
+        city: "Nagaon",
+        citySlug: "nagaon",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Office of the Superintendent of Posts, Nagaon Division, Nagaon, Assam",
+        pincode: "782001",
+        notes: "Central Assam hub serving Nagaon, Hojai, Morigaon & adjoining Karbi Anglong plains.",
+      },
+      {
+        id: "barpeta-popsk",
+        name: "POPSK Barpeta HPO",
+        city: "Barpeta",
+        citySlug: "barpeta",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Barpeta Head Post Office, Barpeta, Assam",
+        pincode: "781301",
+        notes: "Lower Assam POPSK serving Barpeta, Bajali (Pathsala) & Baksa border applicants.",
+      },
+      {
+        id: "dhubri-popsk",
+        name: "POPSK Dhubri HPO",
+        city: "Dhubri",
+        citySlug: "dhubri",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Dhubri Head Post Office, Dhubri, Assam",
+        pincode: "783301",
+        notes: "Covers Dhubri, Gauripur & South Salmara-Mankachar with pre-audited address/DOB proofs.",
+      },
+      {
+        id: "goalpara-popsk",
+        name: "POPSK Goalpara MDG",
+        city: "Goalpara",
+        citySlug: "goalpara",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Goalpara Mukhya Dak Ghar (MDG), Goalpara, Assam",
+        pincode: "783101",
+        notes: "Serves Goalpara, Dudhnoi & Sainik School Goalpara community under RPO Guwahati.",
+      },
+      {
+        id: "golaghat-popsk",
+        name: "POPSK Golaghat HPO",
+        city: "Golaghat",
+        citySlug: "golaghat",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Golaghat Head Post Office, Golaghat, Assam",
+        pincode: "785621",
+        notes: "Serves Numaligarh Refinery (NRL) engineers, Kaziranga hospitality & Golaghat residents.",
+      },
+      {
+        id: "kokrajhar-popsk",
+        name: "POPSK Kokrajhar HPO",
+        city: "Kokrajhar",
+        citySlug: "kokrajhar",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Kokrajhar Head Post Office, BTR, Kokrajhar, Assam",
+        pincode: "783370",
+        notes: "Bodoland Territorial Region hub serving Kokrajhar, CIT Kokrajhar, Bongaigaon & Chirang.",
+      },
+      {
+        id: "mangaldoi-popsk",
+        name: "POPSK Mangaldoi (Darrang)",
+        city: "Mangaldoi (Darrang)",
+        citySlug: "darrang",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Near Mangaldoi Police Station, Darrang, Assam",
+        pincode: "784125",
+        notes: "Serves Darrang (Mangaldoi) & Udalguri residents avoiding peak-hour commutes into Guwahati.",
+      },
+      {
+        id: "north-lakhimpur-popsk",
+        name: "POPSK North Lakhimpur HPO",
+        city: "North Lakhimpur",
+        citySlug: "north-lakhimpur",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "North Lakhimpur Head Post Office, Lakhimpur, Assam",
+        pincode: "787001",
+        notes: "Upper North-Bank POPSK serving Lakhimpur, Dhemaji & Gogamukh residents.",
+      },
+      {
+        id: "diphu-popsk",
+        name: "POPSK Diphu (Karbi Anglong) HPO",
+        city: "Diphu (Karbi Anglong)",
+        citySlug: "diphu",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Diphu Head Post Office, Karbi Anglong, Assam",
+        pincode: "782460",
+        notes: "Hill district POPSK serving Karbi Anglong & West Karbi Anglong under RPO Guwahati.",
+      },
+      {
+        id: "sribhumi-popsk",
+        name: "POPSK Sribhumi (Karimganj) HPO",
+        city: "Sribhumi (Karimganj)",
+        citySlug: "karimganj",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Head Post Office, Kali Bari Road, Sribhumi (Karimganj), Assam",
+        pincode: "788710",
+        notes: "Barak Valley southern POPSK covering Sribhumi (Karimganj), Badarpur & Hailakandi border.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 35 Assam Districts",
+    districtSectionSubtitle:
+      "All 35 districts of Assam fall under RPO Guwahati (Lalmati) — grouped below by Lower Assam, Upper Assam, Central Assam, North Assam & Barak Valley.",
+    districts: [
+      // Lower Assam Division (13)
+      { name: "Kamrup Metropolitan (Guwahati)", citySlug: "guwahati", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "PSK Guwahati (Shubham Velocity, Walford)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Kamrup", citySlug: "kamrup", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "PSK Guwahati (Walford)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Barpeta", citySlug: "barpeta", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Barpeta HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bajali", citySlug: "bajali", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Barpeta HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Baksa", citySlug: "baksa", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Barpeta HPO & PSK Guwahati", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Nalbari", citySlug: "nalbari", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "PSK Guwahati & POPSK Barpeta HPO", centerType: "PSK", hasLocalCenter: false },
+      { name: "Tamulpur", citySlug: "tamulpur", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "PSK Guwahati & POPSK Mangaldoi", centerType: "PSK", hasLocalCenter: false },
+      { name: "Bongaigaon", citySlug: "bongaigaon", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Kokrajhar HPO & Goalpara MDG", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Chirang", citySlug: "chirang", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Kokrajhar HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Dhubri", citySlug: "dhubri", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Dhubri HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Goalpara", citySlug: "goalpara", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Goalpara MDG", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kokrajhar", citySlug: "kokrajhar", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Kokrajhar HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "South Salmara-Mankachar", citySlug: "south-salmara-mankachar", rpo: "RPO Guwahati", region: "Lower Assam", nearestCenter: "POPSK Dhubri HPO & Goalpara MDG", centerType: "POPSK", hasLocalCenter: false },
+
+      // Upper Assam Division (7)
+      { name: "Dibrugarh", citySlug: "dibrugarh", rpo: "RPO Guwahati", region: "Upper Assam", nearestCenter: "POPSK Dibrugarh HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Tinsukia", citySlug: "tinsukia", rpo: "RPO Guwahati", region: "Upper Assam", nearestCenter: "POPSK Tinsukia HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Jorhat", citySlug: "jorhat", rpo: "RPO Guwahati", region: "Upper Assam", nearestCenter: "POPSK Jorhat HPO (Atilagaon)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Sivasagar", citySlug: "sivasagar", rpo: "RPO Guwahati", region: "Upper Assam", nearestCenter: "POPSK Jorhat HPO & Dibrugarh HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Charaideo", citySlug: "charaideo", rpo: "RPO Guwahati", region: "Upper Assam", nearestCenter: "POPSK Dibrugarh HPO & Tinsukia HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Golaghat", citySlug: "golaghat", rpo: "RPO Guwahati", region: "Upper Assam", nearestCenter: "POPSK Golaghat HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Majuli", citySlug: "majuli", rpo: "RPO Guwahati", region: "Upper Assam", nearestCenter: "POPSK Jorhat HPO", centerType: "POPSK", hasLocalCenter: false },
+
+      // Central Assam Division (6)
+      { name: "Nagaon", citySlug: "nagaon", rpo: "RPO Guwahati", region: "Central Assam", nearestCenter: "POPSK Nagaon Division PO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Hojai", citySlug: "hojai", rpo: "RPO Guwahati", region: "Central Assam", nearestCenter: "POPSK Nagaon Division PO & Diphu HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Morigaon", citySlug: "morigaon", rpo: "RPO Guwahati", region: "Central Assam", nearestCenter: "POPSK Nagaon & PSK Guwahati", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Karbi Anglong", citySlug: "diphu", rpo: "RPO Guwahati", region: "Central Assam", nearestCenter: "POPSK Diphu HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "West Karbi Anglong", citySlug: "west-karbi-anglong", rpo: "RPO Guwahati", region: "Central Assam", nearestCenter: "POPSK Diphu HPO & Nagaon PO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Dima Hasao", citySlug: "dima-hasao", rpo: "RPO Guwahati", region: "Central Assam", nearestCenter: "POPSK Silchar & Diphu HPO", centerType: "POPSK", hasLocalCenter: false },
+
+      // North Assam Division (6)
+      { name: "Sonitpur (Tezpur)", citySlug: "tezpur", rpo: "RPO Guwahati", region: "North Assam", nearestCenter: "POPSK Tezpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Biswanath", citySlug: "biswanath", rpo: "RPO Guwahati", region: "North Assam", nearestCenter: "POPSK Tezpur HPO & North Lakhimpur", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Darrang (Mangaldoi)", citySlug: "darrang", rpo: "RPO Guwahati", region: "North Assam", nearestCenter: "POPSK Mangaldoi", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Udalguri", citySlug: "udalguri", rpo: "RPO Guwahati", region: "North Assam", nearestCenter: "POPSK Mangaldoi & Tezpur HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Lakhimpur (North Lakhimpur)", citySlug: "north-lakhimpur", rpo: "RPO Guwahati", region: "North Assam", nearestCenter: "POPSK North Lakhimpur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dhemaji", citySlug: "dhemaji", rpo: "RPO Guwahati", region: "North Assam", nearestCenter: "POPSK North Lakhimpur HPO & Dibrugarh", centerType: "POPSK", hasLocalCenter: false },
+
+      // Barak Valley Division (3)
+      { name: "Cachar (Silchar)", citySlug: "silchar", rpo: "RPO Guwahati", region: "Barak Valley", nearestCenter: "POPSK Silchar Postal Complex", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Hailakandi", citySlug: "hailakandi", rpo: "RPO Guwahati", region: "Barak Valley", nearestCenter: "POPSK Silchar & Sribhumi HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sribhumi (Karimganj)", citySlug: "karimganj", rpo: "RPO Guwahati", region: "Barak Valley", nearestCenter: "POPSK Sribhumi / Karimganj HPO", centerType: "POPSK", hasLocalCenter: true },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (PSK Guwahati Fast-Track)",
+        timeline: "1–3 Working Days",
+        badge: "PSK GUWAHATI",
+        description:
+          "Urgent Tatkaal filing at PSK Guwahati (Walford) — Assam's dedicated full-service center for Tatkaal issuance — with pre-verified 3-of-13 original documentation.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Guwahati (Walford) appointment lock",
+          "Zero walk-in confusion before entry",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "IT, OIL & PR",
+        description:
+          "Priority PCC booking and Assam Police Special Branch / District SP verification prep for Canada PR, UKVI, Europe, oil-rig expats & GCC employment.",
+        highlights: [
+          "PSK Guwahati & POPSK PCC scheduling",
+          "Guwahati rental proof pre-verification",
+          "Zero-hold Police Thana clearance prep",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / AUS STUDY",
+        description:
+          "Pan-Assam pickup from Guwahati, Silchar, Dibrugarh & Jorhat for MEA Hague Apostille & Assam Higher Ed/Home authentication of IIT Guwahati, NIT Silchar, Gauhati Univ, Dibrugarh Univ & Tezpur Univ degrees plus Municipal birth records.",
+        highlights: [
+          "IIT Guwahati / NIT Silchar / GU / TU auth",
+          "GMC / Municipal Birth & Marriage Apostille",
+          "Study abroad & EU visa legalization",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "UPGRADE TO ECNR",
+        description:
+          "ECR deletion & Non-ECR passport re-issue backed by SEBA HSLC (10th) Admit/Certificate, AHSEC HS marksheets, degrees, or ITR filings across all 35 Assam districts.",
+        highlights: [
+          "SEBA HSLC 10th / Degree ECNR audit",
+          "Zero Emigration Check airport holds",
+          "Quick PSK/POPSK biometric renewal",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–21 Working Days",
+        badge: "STANDARD",
+        description:
+          "End-to-end online filing across all 35 Assam districts with SEBA marksheet vs Aadhaar spelling check and guaranteed pre-booked appointment at PSK Guwahati or 15 POPSKs.",
+        highlights: [
+          "SEBA HSLC vs Aadhaar name alignment",
+          "Dispur/Beltola/Zoo Rd rental compliance",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring books, lost/damaged Annexure F filings, and RPO Guwahati (A DEE Tower, Lalmati NH-37) show-cause or on-hold resolution.",
+        highlights: [
+          "RPO Guwahati (Lalmati) hold clearance",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–14 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with GMC / Assam Municipal birth certificate verification and Annexure D or overseas-parent Annexure C documentation.",
+        highlights: [
+          "GMC / Assam Municipal Birth Cert check",
+          "NRI parent Annexure C/D drafting",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse endorsement assistance for Assam couples applying for dependent US H-4/F-2, UK, Australia, or Schengen visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Marriage registration certificate check",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals — online appointment confirmation is required before visiting PSK Guwahati or any POPSK.",
+        documents: [
+          { name: "Present Assam Address Proof", acceptedProofs: "Aadhaar Card, Registered Tenancy Agreement (>1 yr), PSU/Private Bank Passbook with photo, APDCL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "SEBA HSLC (10th) Admit Card / Pass Certificate, GMC / Assam Municipal Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "SEBA Class 10 / AHSEC 12 / University Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Spelling & Middle-Name Alignment", acceptedProofs: "Supporting ID/Gazette where Aadhaar omits middle names or varies in Assamese/Bengali transliteration", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Tatkaal slots operate at PSK Guwahati (Walford) — carry Aadhaar + 2 matching originals.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "SEBA HSLC Certificate, Birth Certificate, Bank Passbook, or Electricity/Gas Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status when renewing an Assam passport.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "SEBA HSLC (10th) Certificate, AHSEC +2 / Graduation Degree, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For overseas study/work PR visas & IIT-G / NIT-S / GU / TU degree Apostille.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current Assam Address Proof", acceptedProofs: "Aadhaar / APDCL Bill / Registered Rent Agreement matching Police Thana", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "IIT Guwahati, NIT Silchar, Gauhati Univ, Dibrugarh Univ, Tezpur Univ degrees, Birth or Marriage certs", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "SEBA, APDCL & Spelling Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, SEBA HSLC certificate, or Guwahati rental proof via WhatsApp. We align spelling & address details before online submission.",
+      },
+      {
+        step: 2,
+        title: "RPO Guwahati Slot Booking",
+        duration: "Same Day",
+        description:
+          "Because walk-in entries are prohibited, we lock your confirmed ARN slot at PSK Guwahati (Tatkaal/Normal/PCC) or any of 15 Assam POPSKs.",
+      },
+      {
+        step: 3,
+        title: "Biometrics at PSK / 15 POPSKs",
+        duration: "30–45 Mins",
+        description:
+          "Arrive at PSK Guwahati (Walford) or your division HPO POPSK with your confirmed appointment slip and counter-ready original folder.",
+      },
+      {
+        step: 4,
+        title: "Guwahati / District Police Check",
+        duration: "5–14 Days",
+        description:
+          "Dossiers transmit electronically to Guwahati Police Commissionerate or District SP Police with Speed Post delivery across all 35 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Are walk-in passport applications accepted at PSK Guwahati or Assam POPSKs without an online appointment?",
+        a: "No. Walk-in applications are strictly not permitted at PSK Guwahati (Shubham Velocity, Walford), RPO Guwahati (Lalmati), or any of Assam's 15 POPSKs. You must have a confirmed online Application Reference Number (ARN) and appointment slot receipt before entering the center.",
+      },
+      {
+        q: "Where are Tatkaal passport applications processed in Assam compared to district POPSKs?",
+        a: "Urgent Tatkaal applications across Assam are processed at PSK Guwahati (Ground & First Floor, Shubham Velocity, Hanuboro Path, Walford – 781005) provided you carry 3 matching government originals under MEA's 3-of-13 Tatkaal checklist, whereas district HPO POPSKs focus primarily on Normal Fresh and Renewal categories.",
+      },
+      {
+        q: "How does RPO Guwahati cover all 35 districts across Lower, Upper, Central, North Assam & Barak Valley?",
+        a: "RPO Guwahati (A DEE Tower, Lalmati, NH-37 – 781029) serves all 35 districts through PSK Guwahati (Walford) and 15 operational POPSKs in Silchar, Dibrugarh, Jorhat, Tezpur, Tinsukia, Nagaon, Barpeta, Dhubri, Goalpara, Golaghat, Kokrajhar, Mangaldoi, North Lakhimpur, Diphu (Karbi Anglong), and Sribhumi (Karimganj).",
+      },
+      {
+        q: "Can working professionals or IIT Guwahati / GU students living on rent apply in Kamrup Metro?",
+        a: "Yes. You can apply with your current Guwahati residential address supported by a Registered Tenancy Agreement (>1 year tenure), updated Aadhaar Card, bank passbook with stamped photo, or APDCL electricity bill in your name.",
+      },
+      {
+        q: "What should I check between my SEBA HSLC Admit Card and Aadhaar before visiting PSK Guwahati or a POPSK?",
+        a: "SEBA HSLC (10th) certificates are mandatory DOB & Non-ECR proof if born on/after 26-01-1989 (when applicable alongside PAN/Birth cert). Any spelling discrepancy between your SEBA Admit Card, Aadhaar, and PAN triggers a Counter B hold—we verify and reconcile every letter before locking your appointment.",
+      },
+      {
+        q: "Do you handle MEA Apostille for IIT Guwahati, NIT Silchar, Gauhati University, Dibrugarh University & Tezpur University degrees?",
+        a: "Yes. We arrange pan-Assam pickup and insured return across Guwahati, Silchar, Dibrugarh, Jorhat, Tezpur, Nagaon, and all 35 districts for Assam Higher Education/Home authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  chhattisgarh: {
+    slug: "chhattisgarh",
+    name: "Chhattisgarh",
+    seoTitle: "Online Passport Assistance in Chhattisgarh | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Chhattisgarh. Complete support across all 33 districts under RPO Raipur with PSK Raipur & 9 POPSKs.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 33 Districts of Chhattisgarh",
+    heroSubheadline:
+      "100% digital document pre-audit, 11:00 AM Tatkaal fast-track slots at PSK Raipur (Telibandha), CGBSE marksheet & BSP/NTPC compliance, Police Clearance Certificates (PCC), ECR to Non-ECR, Annexure J, and MEA Apostille across all 33 districts under RPO Raipur.",
+    hqNote: "100% Online Service Across All 33 Chhattisgarh Districts · Supported by PSK Raipur & 9 POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Raipur",
+        regionLabel: "Pan-Chhattisgarh Statewide Jurisdiction (All 33 Districts)",
+        address: "1st Floor, Commercial Complex, Sector-4, Pandit Deen Dayal Upadhyay Nagar, Raipur, Chhattisgarh – 492010",
+        coveredDistrictsCount: 33,
+        summary:
+          "Regional Passport Office Raipur (Pandit Deen Dayal Upadhyay Nagar) governs all 33 districts of Chhattisgarh across Raipur, Durg, Bilaspur, Surguja, and Bastar divisions via PSK Raipur (Telibandha) and 9 Head/Sub Post Office POPSKs.",
+      },
+    ],
+    centers: [
+      // 1 PSK
+      {
+        id: "raipur-psk",
+        name: "PSK Raipur (Telibandha)",
+        city: "Raipur",
+        citySlug: "raipur",
+        type: "PSK",
+        rpo: "RPO Raipur",
+        address: "One High Street, 2nd Floor, G.E. Road, Telibandha Main Road, Raipur (relocated from Shyam Plaza, Pandari)",
+        pincode: "492001",
+        notes: "Chhattisgarh's sole full-service PSK handling Tatkaal (11:00 AM daily slots), PCC, IIT Bhilai/IIM-R/NIT-RR & Minor.",
+      },
+
+      // 9 Operational POPSKs
+      {
+        id: "durg-popsk",
+        name: "POPSK Durg (Kutchery Chowk)",
+        city: "Durg & Bhilai",
+        citySlug: "durg",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Durg Head Post Office, Kutchery Chowk, Durg, Chhattisgarh",
+        pincode: "491001",
+        notes: "Twin-City POPSK serving Durg, Bhilai Steel Plant (BSP) township, IIT Bhilai & Bemetara/Balod.",
+      },
+      {
+        id: "bilaspur-popsk",
+        name: "POPSK Bilaspur (Rajkishore Nagar)",
+        city: "Bilaspur",
+        citySlug: "bilaspur",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Sub Post Office, Postal Colony, Rajkishore Nagar, Bilaspur, Chhattisgarh",
+        pincode: "495006",
+        notes: "Serves Bilaspur High Court, SECR Railway zone, SECL headquarters, Guru Ghasidas Univ & Mungeli.",
+      },
+      {
+        id: "korba-popsk",
+        name: "POPSK Korba (Kosabadi)",
+        city: "Korba",
+        citySlug: "korba",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Korba Head Post Office, 1st Floor, Kosabadi, Korba, Chhattisgarh",
+        pincode: "495677",
+        notes: "Power-capital POPSK serving NTPC Korba, BALCO, CSEB & SECL coalfield corporate executives.",
+      },
+      {
+        id: "raigarh-popsk",
+        name: "POPSK Raigarh (Station Rd)",
+        city: "Raigarh",
+        citySlug: "raigarh",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Raigarh Head Post Office, Station Road Chowk, Raigarh, Chhattisgarh",
+        pincode: "496001",
+        notes: "Industrial & steel-belt POPSK serving JSPL Raigarh, Sarangarh-Bilaigarh & Jashpur border.",
+      },
+      {
+        id: "rajnandgaon-popsk",
+        name: "POPSK Rajnandgaon (Kamti Line)",
+        city: "Rajnandgaon",
+        citySlug: "rajnandgaon",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Rajnandgaon Head Post Office, 1st Floor, Kamti Line, Rajnandgaon, Chhattisgarh",
+        pincode: "491441",
+        notes: "Serves Rajnandgaon, Dongargarh, Khairagarh, Mohla-Manpur & Kabirdham applicants.",
+      },
+      {
+        id: "janjgir-champa-popsk",
+        name: "POPSK Janjgir-Champa (Kutchery Chowk)",
+        city: "Janjgir-Champa",
+        citySlug: "janjgir-champa",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Janjgir-Champa Head Post Office, Kutchery Chowk, Janjgir, Chhattisgarh",
+        pincode: "495668",
+        notes: "Serves Janjgir, Champa, Akaltara power plants & newly formed Sakti district.",
+      },
+      {
+        id: "ambikapur-popsk",
+        name: "POPSK Surguja / Ambikapur HPO",
+        city: "Ambikapur (Surguja)",
+        citySlug: "ambikapur",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Ambikapur Head Post Office, Surguja, Chhattisgarh",
+        pincode: "497001",
+        notes: "Northern Chhattisgarh POPSK covering Ambikapur, Surajpur, Balrampur, Koriya & Jashpur.",
+      },
+      {
+        id: "jagdalpur-popsk",
+        name: "POPSK Bastar / Jagdalpur (Collectorate)",
+        city: "Jagdalpur (Bastar)",
+        citySlug: "jagdalpur",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Postal Sub Office, Collectorate, Kutchery Campus, Jagdalpur, Bastar, Chhattisgarh",
+        pincode: "494001",
+        notes: "Southern Bastar gateway serving NMDC Nagarnar Steel Plant, Dantewada, Kondagaon, Sukma & Bijapur.",
+      },
+      {
+        id: "kanker-popsk",
+        name: "POPSK Kanker (Collectorate)",
+        city: "Kanker (Uttar Bastar)",
+        citySlug: "kanker",
+        type: "POPSK",
+        rpo: "RPO Raipur",
+        address: "Postal Sub Office, Collectorate, Kanker, Chhattisgarh",
+        pincode: "494334",
+        notes: "Serves North Bastar (Kanker), Bhanupratappur & Narayanpur border without travelling to Raipur.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 33 Chhattisgarh Districts",
+    districtSectionSubtitle:
+      "All 33 districts of Chhattisgarh fall under RPO Raipur (Pandit Deen Dayal Upadhyay Nagar) — grouped below across Raipur, Durg, Bilaspur, Surguja & Bastar divisions.",
+    districts: [
+      // Raipur Division (5)
+      { name: "Raipur", citySlug: "raipur", rpo: "RPO Raipur", region: "Raipur Division", nearestCenter: "PSK Raipur (Telibandha Main Rd)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Dhamtari", citySlug: "dhamtari", rpo: "RPO Raipur", region: "Raipur Division", nearestCenter: "PSK Raipur (Telibandha) & POPSK Kanker", centerType: "PSK", hasLocalCenter: false },
+      { name: "Baloda Bazar-Bhatapara", citySlug: "baloda-bazar", rpo: "RPO Raipur", region: "Raipur Division", nearestCenter: "PSK Raipur (Telibandha) & POPSK Bilaspur", centerType: "PSK", hasLocalCenter: false },
+      { name: "Gariaband", citySlug: "gariaband", rpo: "RPO Raipur", region: "Raipur Division", nearestCenter: "PSK Raipur (Telibandha Main Rd)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Mahasamund", citySlug: "mahasamund", rpo: "RPO Raipur", region: "Raipur Division", nearestCenter: "PSK Raipur (Telibandha Main Rd)", centerType: "PSK", hasLocalCenter: false },
+
+      // Durg Division (7)
+      { name: "Durg (Bhilai)", citySlug: "durg", rpo: "RPO Raipur", region: "Durg Division", nearestCenter: "POPSK Durg (Kutchery Chowk)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Rajnandgaon", citySlug: "rajnandgaon", rpo: "RPO Raipur", region: "Durg Division", nearestCenter: "POPSK Rajnandgaon (Kamti Line)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Balod", citySlug: "balod", rpo: "RPO Raipur", region: "Durg Division", nearestCenter: "POPSK Durg (Kutchery Chowk) & Kanker", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Bemetara", citySlug: "bemetara", rpo: "RPO Raipur", region: "Durg Division", nearestCenter: "POPSK Durg & PSK Raipur (Telibandha)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kabirdham (Kawardha)", citySlug: "kabirdham", rpo: "RPO Raipur", region: "Durg Division", nearestCenter: "POPSK Rajnandgaon & Bilaspur", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Khairagarh-Chhuikhadan-Gandai", citySlug: "khairagarh-chhuikhadan-gandai", rpo: "RPO Raipur", region: "Durg Division", nearestCenter: "POPSK Rajnandgaon & Durg", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Mohla-Manpur-Ambagarh Chowki", citySlug: "mohla-manpur-ambagarh-chowki", rpo: "RPO Raipur", region: "Durg Division", nearestCenter: "POPSK Rajnandgaon & Kanker", centerType: "POPSK", hasLocalCenter: false },
+
+      // Bilaspur Division (8)
+      { name: "Bilaspur", citySlug: "bilaspur", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Bilaspur (Rajkishore Nagar)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Korba", citySlug: "korba", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Korba (Kosabadi HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Raigarh", citySlug: "raigarh", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Raigarh (Station Road Chowk)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Janjgir-Champa", citySlug: "janjgir-champa", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Janjgir-Champa (Kutchery Chowk)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Gaurela-Pendra-Marwahi", citySlug: "gaurela-pendra-marwahi", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Bilaspur (Rajkishore Nagar)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Mungeli", citySlug: "mungeli", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Bilaspur (Rajkishore Nagar)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sakti", citySlug: "sakti", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Janjgir-Champa & Raigarh HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sarangarh-Bilaigarh", citySlug: "sarangarh-bilaigarh", rpo: "RPO Raipur", region: "Bilaspur Division", nearestCenter: "POPSK Raigarh HPO & Janjgir-Champa", centerType: "POPSK", hasLocalCenter: false },
+
+      // Surguja Division (6)
+      { name: "Surguja (Ambikapur)", citySlug: "ambikapur", rpo: "RPO Raipur", region: "Surguja Division", nearestCenter: "POPSK Ambikapur (Surguja HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Balrampur-Ramanujganj", citySlug: "balrampur-ramanujganj", rpo: "RPO Raipur", region: "Surguja Division", nearestCenter: "POPSK Ambikapur (Surguja HPO)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Jashpur", citySlug: "jashpur", rpo: "RPO Raipur", region: "Surguja Division", nearestCenter: "POPSK Ambikapur & Raigarh HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Koriya", citySlug: "koriya", rpo: "RPO Raipur", region: "Surguja Division", nearestCenter: "POPSK Ambikapur & Korba HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Manendragarh-Chirmiri-Bharatpur", citySlug: "manendragarh-chirmiri-bharatpur", rpo: "RPO Raipur", region: "Surguja Division", nearestCenter: "POPSK Ambikapur & Korba HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Surajpur", citySlug: "surajpur", rpo: "RPO Raipur", region: "Surguja Division", nearestCenter: "POPSK Ambikapur (Surguja HPO)", centerType: "POPSK", hasLocalCenter: false },
+
+      // Bastar Division (7)
+      { name: "Bastar (Jagdalpur)", citySlug: "jagdalpur", rpo: "RPO Raipur", region: "Bastar Division", nearestCenter: "POPSK Bastar / Jagdalpur (Collectorate)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kanker", citySlug: "kanker", rpo: "RPO Raipur", region: "Bastar Division", nearestCenter: "POPSK Kanker (Collectorate)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bijapur", citySlug: "bijapur", rpo: "RPO Raipur", region: "Bastar Division", nearestCenter: "POPSK Bastar / Jagdalpur", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Dantewada", citySlug: "dantewada", rpo: "RPO Raipur", region: "Bastar Division", nearestCenter: "POPSK Bastar / Jagdalpur (Collectorate)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kondagaon", citySlug: "kondagaon", rpo: "RPO Raipur", region: "Bastar Division", nearestCenter: "POPSK Jagdalpur & Kanker", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Narayanpur", citySlug: "narayanpur", rpo: "RPO Raipur", region: "Bastar Division", nearestCenter: "POPSK Kanker & Jagdalpur", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Sukma", citySlug: "sukma", rpo: "RPO Raipur", region: "Bastar Division", nearestCenter: "POPSK Bastar / Jagdalpur (Collectorate)", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (11:00 AM PSK Raipur Slots)",
+        timeline: "1–3 Working Days",
+        badge: "PSK RAIPUR",
+        description:
+          "Urgent Tatkaal bookings at relocated PSK Raipur (One High Street, Telibandha Main Road) capturing the 11:00 AM daily quota release with pre-audited 3-of-13 originals.",
+        highlights: [
+          "11:00 AM daily Tatkaal slot lock",
+          "3-of-13 verified document audit upfront",
+          "Fast Telibandha PSK biometric visit",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "PR, IT & OIL/MINING",
+        description:
+          "Priority PCC booking and Chhattisgarh Police Special Branch clearance readiness for Canada PR, UKVI, BSP/NTPC/SECL engineers & GCC employment.",
+        highlights: [
+          "PSK Raipur & POPSK PCC scheduling",
+          "Bhilai/Naya Raipur address proof audit",
+          "Zero-hold Police Thana dossier prep",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / AUS STUDY",
+        description:
+          "Pan-Chhattisgarh pickup from Raipur, Bhilai, Durg, Bilaspur & Korba for MEA Hague Apostille & CG Higher Ed/Home authentication of IIT Bhilai, IIM Raipur, NIT Raipur, HNLU & CSVTU degrees plus Municipal birth records.",
+        highlights: [
+          "IIT Bhilai / IIM-R / NIT-RR / CSVTU auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "Study abroad & EU visa legalization",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "UPGRADE TO ECNR",
+        description:
+          "Fast ECR deletion & Non-ECR passport re-issue backed by CGBSE 10th/12th marksheets, graduate degrees, or ITR filings across all 33 Chhattisgarh districts.",
+        highlights: [
+          "CGBSE 10th / Degree ECNR audit",
+          "Zero Emigration Check airport holds",
+          "Quick PSK/POPSK biometric renewal",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "End-to-end online filing across all 33 Chhattisgarh districts with CGBSE marksheet vs Aadhaar spelling check and nearest PSK/POPSK appointment lock.",
+        highlights: [
+          "CGBSE 10th vs Aadhaar name audit",
+          "Naya Raipur/Bhilai rental compliance",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring books, address updates, lost/damaged Annexure F filings, and RPO Raipur (Sector-4, DDU Nagar) SCN/hold resolution.",
+        highlights: [
+          "RPO Raipur (DDU Nagar) hold fix",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Municipal / Nagar Nigam birth certificate verification and Annexure D or overseas-parent Annexure C drafting.",
+        highlights: [
+          "CG Municipal Birth Certificate check",
+          "NRI parent Annexure C/D drafting",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name update assistance for Chhattisgarh couples applying for dependent US H-4/F-2, UK, Australia, or GCC visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Marriage registration certificate check",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals across PSK Raipur (Telibandha) & all 9 Chhattisgarh POPSKs.",
+        documents: [
+          { name: "Present Chhattisgarh Address Proof", acceptedProofs: "Aadhaar Card, Registered Tenancy Agreement (>1 yr), PSU/Private Bank Passbook with photo, CSPDCL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "CGBSE 10th Board Marksheet, Nagar Nigam / Panchayat Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "CGBSE Class 10 / 12 / Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "District Reorg / Spelling Match", acceptedProofs: "Updated PIN/District selection matching newer 33 districts (e.g., Sakti, Khairagarh, MCB) & CGBSE spelling audit", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Tatkaal appointments release daily at 11:00 AM for PSK Raipur (Telibandha) — carry Aadhaar + 2 matching originals.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "CGBSE 10th Certificate, Birth Certificate, Bank Passbook, or CSPDCL Electricity Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status when renewing a Chhattisgarh passport.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "CGBSE 10th High School Certificate, 12th / Degree Certificate, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For overseas IT/mining/PR visas & IIT Bhilai / NIT Raipur / CSVTU degree Apostille.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current CG Address Proof", acceptedProofs: "Aadhaar / CSPDCL Bill / BSP Quarter Order / Rent Agreement matching Police Thana", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "IIT Bhilai, IIM Raipur, NIT Raipur, HNLU, CSVTU degrees, Birth or Marriage certs", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "CGBSE, BSP & District Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, CGBSE 10th certificate, or BSP/NTPC/SECL address proofs via WhatsApp. We align spelling & 33-district PIN mapping.",
+      },
+      {
+        step: 2,
+        title: "RPO Raipur & 11:00 AM Slot Lock",
+        duration: "Same Day",
+        description:
+          "We route Tatkaal/PCC files via PSK Raipur (Telibandha) capturing the 11:00 AM daily quota release, or book Normal slots at all 9 POPSKs.",
+      },
+      {
+        step: 3,
+        title: "Biometrics at PSK / 9 POPSKs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Raipur (One High Street, Telibandha) or your nearest HPO POPSK with an organized, counter-verified folder.",
+      },
+      {
+        step: 4,
+        title: "District Police Verification",
+        duration: "5–14 Days",
+        description:
+          "Files route digitally to your District SP & local Police Thana with Speed Post passport dispatch across all 33 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where is PSK Raipur currently located, and how is it different from RPO Raipur?",
+        a: "PSK Raipur relocated from Shyam Plaza (Pandari) to One High Street, 2nd Floor, G.E. Road, Telibandha Main Road, Raipur – 492001 in April 2026 and handles all biometric appointments. RPO Raipur remains at 1st Floor, Commercial Complex, Sector-4, Pandit Deen Dayal Upadhyay Nagar – 492010 for policy enquiries and show-cause/hold clearances.",
+      },
+      {
+        q: "When do Tatkaal appointments release for PSK Raipur, and can district POPSKs process Tatkaal?",
+        a: "Daily Tatkaal slots under RPO Raipur open at 11:00 AM IST sharp and are processed primarily at PSK Raipur (Telibandha Main Road) when backed by 3 matching originals under the MEA 3-of-13 rule, whereas the 9 Chhattisgarh POPSKs process Normal Fresh and Renewal categories.",
+      },
+      {
+        q: "Which 9 operational POPSKs serve all 33 districts of Chhattisgarh under RPO Raipur?",
+        a: "Alongside PSK Raipur (Telibandha), RPO Raipur serves all 33 districts via POPSKs at Durg (Kutchery Chowk — also serving Bhilai), Bilaspur (Rajkishore Nagar), Korba (Kosabadi), Raigarh (Station Road Chowk), Rajnandgaon (Kamti Line), Janjgir-Champa (Kutchery Chowk), Surguja/Ambikapur HPO, Bastar/Jagdalpur (Collectorate), and Kanker (Collectorate).",
+      },
+      {
+        q: "Can Bhilai Steel Plant (BSP), NTPC Korba, or SECL township residents apply without private utility bills?",
+        a: "Yes. Official BSP/NTPC/SECL/NMDC quarter allotment letters paired with an updated Aadhaar Card or nationalized bank passbook with stamped photo work smoothly across POPSK Durg, Korba, Bilaspur, Ambikapur, and Jagdalpur.",
+      },
+      {
+        q: "My Aadhaar still lists my parent district (like Janjgir, Rajnandgaon, or Koriya) instead of Sakti, Khairagarh, or MCB. Will that delay processing?",
+        a: "Your application's revenue district selection and PIN code must map cleanly to your active police station under Chhattisgarh's 33 districts. We verify PIN-to-Thana mapping before booking your POPSK slot.",
+      },
+      {
+        q: "Do you handle MEA Apostille for IIT Bhilai, NIT Raipur, IIM Raipur, HNLU & CSVTU Bhilai degrees?",
+        a: "Yes. We arrange pan-Chhattisgarh pickup across Raipur, Bhilai, Durg, Bilaspur, Korba, Jagdalpur, Ambikapur, and all 33 districts for State Higher Education/Home authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  uttarakhand: {
+    slug: "uttarakhand",
+    name: "Uttarakhand",
+    seoTitle: "Online Passport Assistance in Uttarakhand | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Uttarakhand. Complete support across all 13 districts under RPO Dehradun with PSK Dehradun & 7 POPSKs.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 13 Districts of Uttarakhand",
+    heroSubheadline:
+      "100% digital document pre-audit, 4:00 PM daily slot release capture for PSK Dehradun & 7 POPSKs, UBSE marksheet & IT/cantonment address compliance, Police Clearance Certificates (PCC), ECR to Non-ECR, Annexure J, and MEA Apostille across Garhwal & Kumaon.",
+    hqNote: "100% Online Service Across All 13 Uttarakhand Districts · Supported by PSK Dehradun & 7 POPSK Hubs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Dehradun",
+        regionLabel: "Pan-Uttarakhand Statewide Jurisdiction (Garhwal & Kumaon — 13 Districts)",
+        address: "12, New Road, Aroma Hotel, Near MKP Inter College, Dehradun, Uttarakhand – 248001",
+        coveredDistrictsCount: 13,
+        summary:
+          "Regional Passport Office Dehradun (New Road) governs all 13 districts across Garhwal and Kumaon divisions through PSK Dehradun (24-A NCR Plaza, Hathibarkala) and 7 operational POPSKs.",
+      },
+    ],
+    centers: [
+      // 1 PSK
+      {
+        id: "dehradun-psk",
+        name: "PSK Dehradun (NCR Plaza)",
+        city: "Dehradun",
+        citySlug: "dehradun",
+        type: "PSK",
+        rpo: "RPO Dehradun",
+        address: "24-A NCR Plaza, New Cantt Road, Opp. Police Station Hathibarkala, Behind ICICI Bank Main Branch, Dehradun, Uttarakhand",
+        pincode: "248001",
+        notes: "Uttarakhand's sole full-service PSK handling Tatkaal (4:00 PM slot release), PCC, ONGC/IMA/UPES & Garhwal.",
+      },
+
+      // 7 Operational POPSKs
+      {
+        id: "roorkee-popsk",
+        name: "POPSK Roorkee HPO",
+        city: "Roorkee (Haridwar)",
+        citySlug: "roorkee",
+        type: "POPSK",
+        rpo: "RPO Dehradun",
+        address: "Roorkee Head Post Office, Civil Lines, Roorkee, Haridwar, Uttarakhand",
+        pincode: "247667",
+        notes: "Serves IIT Roorkee scholars, Haridwar/SIDCUL industrial belt & Bengal Engineer Group families.",
+      },
+      {
+        id: "rudrapur-popsk",
+        name: "POPSK Rudrapur (Indira Chowk)",
+        city: "Rudrapur (Udham Singh Nagar)",
+        citySlug: "rudrapur",
+        type: "POPSK",
+        rpo: "RPO Dehradun",
+        address: "Rudrapur Mukhya Dak Ghar, Near SBI, Indira Chowk, Rudrapur, Udham Singh Nagar, Uttarakhand",
+        pincode: "263153",
+        notes: "Serves Rudrapur SIDCUL industries, Pantnagar Univ (GBPUAT), Kashipur, Khatima & Tarai belt.",
+      },
+      {
+        id: "kathgodam-popsk",
+        name: "POPSK Kathgodam (Haldwani)",
+        city: "Haldwani / Kathgodam (Nainital)",
+        citySlug: "haldwani",
+        type: "POPSK",
+        rpo: "RPO Dehradun",
+        address: "Kathgodam Sub Post Office, Near Kathgodam Railway Station, Nainital, Uttarakhand",
+        pincode: "263126",
+        notes: "Key Kumaon railhead POPSK serving Haldwani, Kathgodam, Bhowali & Champawat border applicants.",
+      },
+      {
+        id: "nainital-popsk",
+        name: "POPSK Nainital (Mallital HPO)",
+        city: "Nainital",
+        citySlug: "nainital",
+        type: "POPSK",
+        rpo: "RPO Dehradun",
+        address: "Nainital Head Post Office, Near Mohanko Chowk, Mallital, Nainital, Uttarakhand",
+        pincode: "263001",
+        notes: "Serves High Court Bar, Kumaon University scholars, Bhimtal & Nainital lake-belt residents.",
+      },
+      {
+        id: "almora-popsk",
+        name: "POPSK Almora HPO",
+        city: "Almora",
+        citySlug: "almora",
+        type: "POPSK",
+        rpo: "RPO Dehradun",
+        address: "Almora Head Post Office, Mall Road, Almora, Uttarakhand",
+        pincode: "263601",
+        notes: "Central Kumaon hill POPSK serving Almora, Ranikhet, Bageshwar & Pithoragarh applicants.",
+      },
+      {
+        id: "kotdwar-popsk",
+        name: "POPSK Kotdwar (Tehsil Compound)",
+        city: "Kotdwar (Pauri Garhwal)",
+        citySlug: "kotdwar",
+        type: "POPSK",
+        rpo: "RPO Dehradun",
+        address: "Inside Tehsil Compound, Near Head Post Office, Kotdwar, Pauri Garhwal, Uttarakhand",
+        pincode: "246149",
+        notes: "Garhwal foothills POPSK serving Kotdwar, Lansdowne Garhwal Rifles & Najibabad border.",
+      },
+      {
+        id: "srinagar-garhwal-popsk",
+        name: "POPSK Srinagar Garhwal",
+        city: "Srinagar Garhwal (Pauri Garhwal)",
+        citySlug: "srinagar-garhwal",
+        type: "POPSK",
+        rpo: "RPO Dehradun",
+        address: "Srinagar Sub Post Office, Near Bus Stand, Srinagar, Pauri Garhwal, Uttarakhand",
+        pincode: "246174",
+        notes: "Upper Garhwal Alaknanda POPSK serving HNBGU/NIT UK scholars, Pauri, Chamoli & Rudraprayag.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 13 Uttarakhand Districts",
+    districtSectionSubtitle:
+      "All 13 districts across Garhwal Division (7) and Kumaon Division (6) fall under RPO Dehradun — click your district below for local POPSK or PSK Dehradun slot routing.",
+    districts: [
+      // Garhwal Division (7)
+      { name: "Dehradun", citySlug: "dehradun", rpo: "RPO Dehradun", region: "Garhwal Division", nearestCenter: "PSK Dehradun (NCR Plaza, Hathibarkala)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Haridwar", citySlug: "haridwar", rpo: "RPO Dehradun", region: "Garhwal Division", nearestCenter: "POPSK Roorkee HPO & PSK Dehradun", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Tehri Garhwal", citySlug: "tehri-garhwal", rpo: "RPO Dehradun", region: "Garhwal Division", nearestCenter: "PSK Dehradun & POPSK Srinagar Garhwal", centerType: "PSK", hasLocalCenter: false },
+      { name: "Pauri Garhwal", citySlug: "pauri-garhwal", rpo: "RPO Dehradun", region: "Garhwal Division", nearestCenter: "POPSK Kotdwar & POPSK Srinagar Garhwal", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Chamoli", citySlug: "chamoli", rpo: "RPO Dehradun", region: "Garhwal Division", nearestCenter: "POPSK Srinagar Garhwal", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Rudraprayag", citySlug: "rudraprayag", rpo: "RPO Dehradun", region: "Garhwal Division", nearestCenter: "POPSK Srinagar Garhwal", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Uttarkashi", citySlug: "uttarkashi", rpo: "RPO Dehradun", region: "Garhwal Division", nearestCenter: "PSK Dehradun (NCR Plaza)", centerType: "PSK", hasLocalCenter: false },
+
+      // Kumaon Division (6)
+      { name: "Nainital", citySlug: "nainital", rpo: "RPO Dehradun", region: "Kumaon Division", nearestCenter: "POPSK Kathgodam (Haldwani) & POPSK Nainital", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Udham Singh Nagar", citySlug: "rudrapur", rpo: "RPO Dehradun", region: "Kumaon Division", nearestCenter: "POPSK Rudrapur (Indira Chowk MDG)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Almora", citySlug: "almora", rpo: "RPO Dehradun", region: "Kumaon Division", nearestCenter: "POPSK Almora HPO (Mall Road)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bageshwar", citySlug: "bageshwar", rpo: "RPO Dehradun", region: "Kumaon Division", nearestCenter: "POPSK Almora HPO (Mall Road)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Champawat", citySlug: "champawat", rpo: "RPO Dehradun", region: "Kumaon Division", nearestCenter: "POPSK Kathgodam & POPSK Almora HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Pithoragarh", citySlug: "pithoragarh", rpo: "RPO Dehradun", region: "Kumaon Division", nearestCenter: "POPSK Almora HPO & POPSK Kathgodam", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (4:00 PM PSK Dehradun Slots)",
+        timeline: "1–3 Working Days",
+        badge: "PSK DEHRADUN",
+        description:
+          "Urgent Tatkaal bookings at PSK Dehradun (24-A NCR Plaza, Hathibarkala) timed to RPO Dehradun's 4:00 PM daily slot release with pre-verified 3-of-13 originals.",
+        highlights: [
+          "4:00 PM daily RPO Dehradun slot lock",
+          "3-of-13 verified document audit upfront",
+          "Fast Hathibarkala PSK biometric visit",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "CRUISE, CAN & PR",
+        description:
+          "Priority PCC booking and Uttarakhand Police / District LIU verification support for Canada/Australia PR, UK healthcare, hospitality cruise crew & Gulf hospitality jobs.",
+        highlights: [
+          "PSK Dehradun & POPSK PCC scheduling",
+          "SI/LIU Uttarakhand verification readiness",
+          "Cruise, GCC & PR-compliant clearance folder",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / UK / AUS STUDY",
+        description:
+          "Pan-Uttarakhand pickup from Dehradun, Roorkee, Haridwar, Haldwani & Rudrapur for MEA Hague Apostille & UK State Higher Ed/Home authentication of IIT Roorkee, IIM Kashipur, GBPUAT Pantnagar, UPES & Graphic Era degrees.",
+        highlights: [
+          "IIT Roorkee / UPES / GBPUAT degree auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "IT, cruise & study abroad legalization",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "UPGRADE TO ECNR",
+        description:
+          "Fast ECR deletion & Non-ECR passport re-issue backed by UBSE 10th/12th marksheets, graduate degrees, or ITR filings across all 13 districts of Garhwal & Kumaon.",
+        highlights: [
+          "UBSE 10th / Degree ECNR verification",
+          "Zero Emigration Check airport holds",
+          "Quick PSK/POPSK biometric renewal",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "First-time passport filing across all 13 Uttarakhand districts with UBSE/CBSE marksheet vs Aadhaar spelling check and 4:00 PM appointment booking at PSK or 7 POPSKs.",
+        highlights: [
+          "UBSE 10th vs Aadhaar name audit",
+          "Dehradun/SIDCUL rental proof check",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring books, address updates, lost/damaged Annexure F filings, and RPO Dehradun (12 New Road) SCN/hold resolution.",
+        highlights: [
+          "RPO Dehradun (New Road) hold clearance",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Nagar Nigam / Cantonment Board birth certificate verification and Annexure D or NRI/army-parent Annexure C drafting.",
+        highlights: [
+          "Municipal / Cantt Board Birth Cert audit",
+          "NRI / defence parent Annexure drafting",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name update assistance for Uttarakhand couples applying for dependent US H-4/F-2, UK, Australia, or GCC visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "UCC / Marriage registration alignment",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals across PSK Dehradun (NCR Plaza) & all 7 Uttarakhand POPSKs.",
+        documents: [
+          { name: "Present Uttarakhand Address Proof", acceptedProofs: "Aadhaar Card, Registered Tenancy Agreement (>1 yr), PSU/Private Bank Passbook with photo, UPCL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "UBSE (Uttarakhand Board) 10th Certificate, Nagar Nigam / Cantonment Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "UBSE Class 10 / 12 / Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Hill / Cantonment Address Match", acceptedProofs: "Supporting ID/Allotment Letter where Cantonment (Clement Town/Lansdowne/Ranikhet) or village PINs require exact Police Station mapping", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Tatkaal appointments release daily at 4:00 PM for PSK Dehradun — carry Aadhaar + 2 matching originals.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "UBSE 10th Certificate, Birth Certificate, Bank Passbook, or UPCL Electricity Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status for hospitality, cruise, and GCC employment.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "UBSE 10th High School Certificate, 12th / Degree Certificate, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For cruise/overseas hospitality/PR visas & IIT Roorkee / UPES / GBPUAT degree Apostille.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current Uttarakhand Address Proof", acceptedProofs: "Aadhaar / UPCL Bill / Rent Agreement matching Police Station & LIU jurisdiction", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "IIT Roorkee, IIM Kashipur, GBPUAT, UPES, Graphic Era degrees, Birth or Marriage certs", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "UBSE, Rental & Spelling Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, UBSE 10th marksheet, or Dehradun/SIDCUL rental proofs via WhatsApp. We verify spelling & Police Station PIN mapping.",
+      },
+      {
+        step: 2,
+        title: "4:00 PM RPO Dehradun Slot Lock",
+        duration: "Same Day",
+        description:
+          "We monitor RPO Dehradun's 4:00 PM daily quota release to capture Tatkaal/PCC slots at PSK Dehradun or Normal slots at 7 POPSKs.",
+      },
+      {
+        step: 3,
+        title: "Biometrics Across 8 UK Hubs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Dehradun (NCR Plaza, Hathibarkala) or your nearest POPSK (Roorkee, Rudrapur, Kathgodam, Nainital, Almora, Kotdwar, Srinagar).",
+      },
+      {
+        step: 4,
+        title: "Uttarakhand LIU & Thana Check",
+        duration: "5–14 Days",
+        description:
+          "Dossiers transmit electronically to District Police & LIU across Garhwal and Kumaon with Speed Post dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What time do daily appointments open under RPO Dehradun for PSK Dehradun and Uttarakhand POPSKs?",
+        a: "Under RPO Dehradun (12, New Road, Aroma Hotel, Near MKP Inter College – 248001), daily fresh, renewal, and Tatkaal appointment quotas typically release at 4:00 PM IST. We prepare your pre-audited ARN file ahead of 4:00 PM to lock your preferred date immediately.",
+      },
+      {
+        q: "Where are Tatkaal passport applications processed in Uttarakhand?",
+        a: "Full-scale Tatkaal applications in Uttarakhand are processed at PSK Dehradun (24-A NCR Plaza, New Cantt Road, Opposite Police Station Hathibarkala – 248001) provided you carry 3 matching originals under MEA's 3-of-13 Tatkaal checklist.",
+      },
+      {
+        q: "Which nearest POPSK serves Haridwar, Haldwani/Kathgodam, and Upper Garhwal / Kumaon hill districts?",
+        a: "Haridwar and Rishikesh/BHEL residents use POPSK Roorkee (Civil Lines HPO – 247667) or PSK Dehradun; Haldwani and Nainital lower-belt applicants use POPSK Kathgodam (Near Kathgodam Railway Station – 263126) or POPSK Nainital (Mallital HPO); Udham Singh Nagar/Kashipur residents use POPSK Rudrapur (Indira Chowk MDG); Almora/Bageshwar/Pithoragarh use POPSK Almora (Mall Road); Pauri/Lansdowne use POPSK Kotdwar; and Chamoli/Rudraprayag/Upper Garhwal use POPSK Srinagar Garhwal.",
+      },
+      {
+        q: "Can ONGC, IIT Roorkee, BHEL Haridwar, or SIDCUL employees apply with employer quarters or rental addresses?",
+        a: "Yes. Employer quarter allotment letters paired with an updated Aadhaar Card, registered rent agreement (>1 year tenure), or nationalized bank passbook with stamped photo work smoothly across PSK Dehradun and POPSK Roorkee/Rudrapur.",
+      },
+      {
+        q: "Is there any slug or location conflict between Srinagar Garhwal (Uttarakhand) and Srinagar (Jammu & Kashmir)?",
+        a: "For Uttarakhand applicants, appointments must be mapped specifically to POPSK Srinagar Garhwal (Sub Post Office, Near Bus Stand, Pauri Garhwal – 246174) under RPO Dehradun, distinct from RPO Srinagar in Jammu & Kashmir.",
+      },
+      {
+        q: "Do you handle MEA Apostille for IIT Roorkee, UPES Dehradun, Graphic Era, IIM Kashipur & GBPUAT Pantnagar degrees?",
+        a: "Yes. We arrange pan-Uttarakhand pickup and insured return across Dehradun, Roorkee, Haridwar, Haldwani, Rudrapur, Nainital, and all 13 districts for State Higher Education/Home authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  "himachal-pradesh": {
+    slug: "himachal-pradesh",
+    name: "Himachal Pradesh",
+    seoTitle: "Online Passport Assistance in Himachal Pradesh | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Himachal Pradesh. Complete support across all 12 districts under RPO Shimla with PSK Shimla & 6 POPSKs.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 12 Districts of Himachal Pradesh",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal slots at PSK Shimla (Pantha Ghati), HPBOSE & Baddi industrial address compliance, Police Clearance Certificates (PCC), ECR to Non-ECR, Annexure J, and MEA Apostille across all 12 districts under RPO Shimla.",
+    hqNote: "100% Online Service Across All 12 HP Districts · Supported by PSK Shimla, 6 POPSKs & Mobile Seva Camps",
+    rpoJurisdictions: [
+      {
+        name: "RPO Shimla",
+        regionLabel: "Pan-Himachal Pradesh Statewide Jurisdiction (All 12 Districts)",
+        address: "3rd Floor, Railway Board Building, Near SBI, The Mall, Shimla, Himachal Pradesh – 171003",
+        coveredDistrictsCount: 12,
+        summary:
+          "Regional Passport Office Shimla (Railway Board Building, The Mall) governs all 12 districts of Himachal Pradesh via PSK Shimla (Pantha Ghati), 6 operational POPSKs, and scheduled Mobile Van / Passport Seva camps for remote Chamba, Kinnaur, and Lahaul & Spiti.",
+      },
+    ],
+    centers: [
+      // 1 PSK
+      {
+        id: "shimla-psk",
+        name: "PSK Shimla (Pantha Ghati)",
+        city: "Shimla",
+        citySlug: "shimla",
+        type: "PSK",
+        rpo: "RPO Shimla",
+        address: "Mukund Complex, Mukund Niwas, Opp. Videocon Office, Pantha Ghati, Shimla, Himachal Pradesh",
+        pincode: "171009",
+        notes: "Himachal Pradesh's sole full-service PSK handling Tatkaal, PCC, on-hold applications & Solan/Sirmaur/Kinnaur.",
+      },
+
+      // 6 Operational POPSKs
+      {
+        id: "hamirpur-popsk",
+        name: "POPSK Hamirpur (Bhota Chowk HPO)",
+        city: "Hamirpur",
+        citySlug: "hamirpur",
+        type: "POPSK",
+        rpo: "RPO Shimla",
+        address: "Hamirpur Head Post Office, Bhota Chowk, Hamirpur, Himachal Pradesh",
+        pincode: "177001",
+        notes: "Serves NIT Hamirpur scholars, Sainik/ex-servicemen families, Bilaspur HP & Kangra border.",
+      },
+      {
+        id: "kangra-popsk",
+        name: "POPSK Kangra (Tondon Club HPO)",
+        city: "Kangra & Dharamshala",
+        citySlug: "kangra",
+        type: "POPSK",
+        rpo: "RPO Shimla",
+        address: "Kangra Head Post Office, Near Tondon Club, Kangra, Himachal Pradesh",
+        pincode: "176001",
+        notes: "Serves Dharamshala, McLeod Ganj, CUHP, Tanda Medical College & lower Chamba/Nurpur belt.",
+      },
+      {
+        id: "palampur-popsk",
+        name: "POPSK Palampur (Subhash Chowk HPO)",
+        city: "Palampur (Kangra)",
+        citySlug: "palampur",
+        type: "POPSK",
+        rpo: "RPO Shimla",
+        address: "Palampur Head Post Office, Near Subhash Chowk, Main Market, Palampur, Kangra, Himachal Pradesh",
+        pincode: "176061",
+        notes: "Serves CSKHPKV Palampur agricultural scholars, Baijnath, Jogindernagar & tea-valley residents.",
+      },
+      {
+        id: "mandi-popsk",
+        name: "POPSK Mandi (Bhagwan Mohalla HPO)",
+        city: "Mandi",
+        citySlug: "mandi",
+        type: "POPSK",
+        rpo: "RPO Shimla",
+        address: "Mandi Head Post Office, Bhagwan Mohalla, Near DC Office, Mandi, Himachal Pradesh",
+        pincode: "175001",
+        notes: "Central HP hub serving IIT Mandi (Kamand), Sundernagar, Bilaspur HP border & Sarkaghat.",
+      },
+      {
+        id: "kullu-popsk",
+        name: "POPSK Kullu (Dhalpur HPO)",
+        city: "Kullu & Manali",
+        citySlug: "kullu",
+        type: "POPSK",
+        rpo: "RPO Shimla",
+        address: "Kullu Head Post Office, Dhalpur, Kullu, Himachal Pradesh",
+        pincode: "175101",
+        notes: "Serves Kullu, Manali hospitality professionals, Bhuntar & Lahaul & Spiti valley applicants.",
+      },
+      {
+        id: "una-popsk",
+        name: "POPSK Una (Arvind Market HPO)",
+        city: "Una",
+        citySlug: "una",
+        type: "POPSK",
+        rpo: "RPO Shimla",
+        address: "Una Head Post Office, Arvind Market, Near Bus Stand, Una, Himachal Pradesh",
+        pincode: "174303",
+        notes: "High-demand POPSK for Canada/Australia study visas, NRIs, Amb, Gagret & IIIT Una scholars.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 12 Himachal Pradesh Districts",
+    districtSectionSubtitle:
+      "All 12 districts fall under RPO Shimla (The Mall) — select any district below for PSK Shimla (Pantha Ghati), 6 POPSKs, or Mobile Van camp routing.",
+    districts: [
+      { name: "Bilaspur (HP)", citySlug: "bilaspur-hp", rpo: "RPO Shimla", nearestCenter: "POPSK Hamirpur & POPSK Mandi HPO", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Chamba", citySlug: "chamba", rpo: "RPO Shimla", nearestCenter: "POPSK Kangra HPO & RPO Mobile Camps", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Hamirpur", citySlug: "hamirpur", rpo: "RPO Shimla", nearestCenter: "POPSK Hamirpur (Bhota Chowk HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kangra", citySlug: "kangra", rpo: "RPO Shimla", nearestCenter: "POPSK Kangra HPO & POPSK Palampur HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kinnaur", citySlug: "kinnaur", rpo: "RPO Shimla", nearestCenter: "PSK Shimla (Pantha Ghati) & Mobile Camps", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kullu", citySlug: "kullu", rpo: "RPO Shimla", nearestCenter: "POPSK Kullu (Dhalpur HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Lahaul and Spiti", citySlug: "lahaul-and-spiti", rpo: "RPO Shimla", nearestCenter: "POPSK Kullu (Dhalpur) & Mobile Camps", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Mandi", citySlug: "mandi", rpo: "RPO Shimla", nearestCenter: "POPSK Mandi (Bhagwan Mohalla HPO)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Shimla", citySlug: "shimla", rpo: "RPO Shimla", nearestCenter: "PSK Shimla (Pantha Ghati)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Sirmaur", citySlug: "sirmaur", rpo: "RPO Shimla", nearestCenter: "PSK Shimla & POPSK Una / Chandigarh Route", centerType: "PSK", hasLocalCenter: false },
+      { name: "Solan (Baddi / Nalagarh)", citySlug: "solan", rpo: "RPO Shimla", nearestCenter: "PSK Shimla (Pantha Ghati)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Una", citySlug: "una", rpo: "RPO Shimla", nearestCenter: "POPSK Una (Arvind Market HPO)", centerType: "POPSK", hasLocalCenter: true },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (PSK Shimla Fast-Track)",
+        timeline: "1–3 Working Days",
+        badge: "PSK SHIMLA",
+        description:
+          "Urgent Tatkaal bookings at PSK Shimla (Pantha Ghati) — Himachal's sole PSK for Tatkaal issuance — with pre-verified 3-of-13 original documentation.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Shimla (Pantha Ghati) slot lock",
+          "Fast Baddi/Solan/Shimla emergency help",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "CAN, AUS & CRUISE",
+        description:
+          "Priority PCC booking and Himachal Police Special Branch / CID verification readiness for Canada/Australia PR, UK healthcare, hospitality/cruise jobs & UAE employment.",
+        highlights: [
+          "PSK Shimla & POPSK PCC scheduling",
+          "Baddi/Solan pharma rental proof audit",
+          "Zero-hold Police Thana clearance prep",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "3–6 Working Days",
+        badge: "US / CAN / AUS STUDY",
+        description:
+          "Pan-Himachal pickup from Shimla, Solan, Baddi, Kangra, Mandi & Una for MEA Hague Apostille & HP State Higher Ed/Home authentication of IIT Mandi, NIT Hamirpur, HPU Shimla & Shoolini degrees.",
+        highlights: [
+          "IIT Mandi / NIT-H / HPU / CSKHPKV auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "Study abroad & cruise visa legalization",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "7–14 Working Days",
+        badge: "UPGRADE TO ECNR",
+        description:
+          "ECR deletion & Non-ECR passport re-issue backed by HPBOSE 10th/12th marksheets, graduate degrees, or ITR filings across Kangra, Mandi, Shimla, Solan & Una.",
+        highlights: [
+          "HPBOSE 10th / Degree ECNR verification",
+          "Zero Emigration Check airport holds",
+          "Quick PSK/POPSK biometric renewal",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "First-time passport filing across all 12 Himachal districts with HPBOSE marksheet vs Aadhaar spelling check and nearest PSK/POPSK or Mobile Van slot routing.",
+        highlights: [
+          "HPBOSE 10th vs Aadhaar name audit",
+          "Baddi/Parwanoo rental proof check",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for expiring books, address updates, lost/damaged Annexure F filings, and RPO Shimla (Railway Board Building, The Mall) SCN/hold resolution.",
+        highlights: [
+          "RPO Shimla (The Mall) hold clearance",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book upgrade",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with MC Shimla / e-District Himachal birth certificate verification and Annexure D or overseas/army-parent Annexure C drafting.",
+        highlights: [
+          "HP e-District Birth Certificate audit",
+          "NRI / defence parent Annexure drafting",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse endorsement assistance for Himachal couples applying for dependent Canada, Australia, US, UK, or EU visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "HP Panchayat/Municipal Marriage sync",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Rental",
+        summary: "Mandatory originals across PSK Shimla (Pantha Ghati) & all 6 Himachal POPSKs.",
+        documents: [
+          { name: "Present Himachal Address Proof", acceptedProofs: "Aadhaar Card, Registered Rent Agreement (>1 yr), PSU/Private Bank Passbook with photo, HPSEBL Electricity Bill", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "HPBOSE 10th Certificate, HP Municipal / Panchayat Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "HPBOSE Class 10 / 12 / University Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Cantonment / Rural PIN Alignment", acceptedProofs: "Supporting ID/Allotment Letter where Shimla/Kasauli/Yol/Dalhousie Cantt or hill village PINs require exact Thana mapping", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Tatkaal is processed at PSK Shimla (Pantha Ghati) — carry Aadhaar + 2 matching originals.",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "HPBOSE 10th Certificate, Birth Certificate, Bank Passbook, or HPSEBL Electricity Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status for overseas hospitality, cruise, and GCC roles.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "HPBOSE 10th Pass Certificate, +2 / University Degree, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For overseas study/work/PR visas & IIT Mandi / NIT Hamirpur / HPU degree Apostille.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current HP Address Proof", acceptedProofs: "Aadhaar / HPSEBL Bill / Baddi Rent Agreement matching Police Thana", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "IIT Mandi, NIT Hamirpur, HPU Shimla, CSKHPKV Palampur degrees, Birth or Marriage certs", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "HPBOSE, Rental & Name Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, HPBOSE 10th certificate, or Baddi/Shimla rental proof via WhatsApp. We align spelling & Police Thana PIN mapping.",
+      },
+      {
+        step: 2,
+        title: "RPO Shimla Slot Strategy",
+        duration: "Same Day",
+        description:
+          "We route Tatkaal/PCC files via PSK Shimla (Pantha Ghati) or schedule Normal slots across all 6 POPSKs (plus Mobile Camps in remote valleys).",
+      },
+      {
+        step: 3,
+        title: "Biometrics at PSK / 6 POPSKs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Shimla (Mukund Complex, Pantha Ghati) or your nearest HPO POPSK (Hamirpur, Kangra, Palampur, Mandi, Kullu, Una) ready.",
+      },
+      {
+        step: 4,
+        title: "HP Police Verification",
+        duration: "5–14 Days",
+        description:
+          "Dossiers transmit electronically to District SP & local Police Thana with Speed Post delivery across all 12 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How is PSK Shimla (Pantha Ghati) different from RPO Shimla (The Mall)?",
+        a: "PSK Shimla is located at Mukund Complex, Mukund Niwas (Opp. Videocon Office), Pantha Ghati, Shimla – 171009, and handles all Fresh, Renewal, PCC, and Tatkaal biometric visits. RPO Shimla is situated at 3rd Floor, Railway Board Building (Near SBI), The Mall, Shimla – 171003, serving as the administrative headquarters for policy enquiries and show-cause/on-hold clearances.",
+      },
+      {
+        q: "Are Tatkaal applications processed at district POPSKs like Kangra, Mandi, or Una, or only at PSK Shimla?",
+        a: "Urgent Tatkaal passport applications and on-hold case resolutions under RPO Shimla are processed at PSK Shimla (Pantha Ghati) provided you carry 3 verified originals meeting MEA's 3-of-13 Tatkaal checklist, while the 6 POPSKs (Hamirpur, Kangra, Palampur, Mandi, Kullu, Una) process Normal Fresh and Renewal categories.",
+      },
+      {
+        q: "Where should applicants from Solan, Baddi/Nalagarh, and Sirmaur book appointments?",
+        a: "Solan, Baddi, Barotiwala, Parwanoo, and Sirmaur (Nahan/Paonta Sahib) fall under RPO Shimla jurisdiction and use PSK Shimla (Pantha Ghati) for Normal, Tatkaal, and PCC filings—with Baddi/Solan industrial workers able to apply using registered rent agreements and HPSEBL/employer proofs.",
+      },
+      {
+        q: "How does RPO Shimla serve remote hill districts like Chamba, Kinnaur, and Lahaul & Spiti?",
+        a: "Alongside POPSK Kangra HPO (for Chamba), POPSK Kullu HPO (for Lahaul & Spiti), and PSK Shimla (for Kinnaur), RPO Shimla periodically operates scheduled Mobile Van / Passport Seva camps directly in Chamba, Reckong Peo (Kinnaur), and Keylong/Kaza so valley residents can finish biometrics closer to home.",
+      },
+      {
+        q: "Does Bilaspur in Himachal Pradesh have a distinct URL from Bilaspur in Chhattisgarh?",
+        a: "Yes — Bilaspur (HP) uses `/passport-agent-bilaspur-hp` mapped cleanly under RPO Shimla (nearest POPSK Hamirpur/Mandi), keeping `/passport-agent-bilaspur` dedicated to Chhattisgarh under RPO Raipur.",
+      },
+      {
+        q: "Do you handle MEA Apostille for IIT Mandi, NIT Hamirpur, HPU Shimla, YSPU Solan & Shoolini degrees?",
+        a: "Yes. We provide pan-Himachal pickup and insured return across Shimla, Solan, Baddi, Dharamshala, Kangra, Mandi, Hamirpur, Una, and Kullu for State Higher Education/Home authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  "jammu-and-kashmir": {
+    slug: "jammu-and-kashmir",
+    name: "Jammu & Kashmir",
+    seoTitle: "Online Passport Assistance in Jammu & Kashmir | Fresh, Renewal, Tatkaal & PCC",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Jammu & Kashmir. Complete support across all 20 districts under RPO Jammu & RPO Srinagar.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 20 Districts of Jammu & Kashmir",
+    heroSubheadline:
+      "100% digital document pre-audit, jurisdiction routing across RPO Jammu (2:30 PM slots) & RPO Srinagar (11:00 AM slots), CID pre-police verification readiness, Gulf/Hajj-Umrah ECNR & PCC, Annexure J, and MEA Apostille.",
+    hqNote: "100% Online Service Across All 20 J&K Districts · Supported by PSK Jammu, PSK Srinagar, 5 POPSKs & Mobile Camps",
+    rpoJurisdictions: [
+      {
+        name: "RPO Jammu",
+        regionLabel: "Jammu Division (10 Districts · 2:30 PM Normal Slots)",
+        address: "Aquaf Trust Building, Opposite Gandhi Nagar Hospital, Gandhi Nagar, Jammu, J&K – 180004",
+        coveredDistrictsCount: 10,
+        summary:
+          "Regional Passport Office Jammu (Gandhi Nagar) covers all 10 Jammu division districts via PSK Jammu (Narwal) and POPSKs at Kathua, Udhampur & Rajouri (plus Mobile Van camps for Doda/Poonch). Normal slots open at 2:30 PM.",
+      },
+      {
+        name: "RPO Srinagar",
+        regionLabel: "Kashmir Division (10 Districts · 11:00 AM Slots)",
+        address: "Hotel Lake Breeze, Boulevard Road, Near Nehru Park, Srinagar, J&K – 190001",
+        coveredDistrictsCount: 10,
+        summary:
+          "Regional Passport Office Srinagar (Boulevard Road, Near Nehru Park) governs all 10 Kashmir division districts via PSK Srinagar and POPSKs at Anantnag & Baramulla (plus Mobile Van camps for Kupwara/Budgam). Online slots release at 11:00 AM.",
+      },
+    ],
+    centers: [
+      // 2 PSKs
+      {
+        id: "jammu-psk",
+        name: "PSK Jammu (Narwal)",
+        city: "Jammu",
+        citySlug: "jammu",
+        type: "PSK",
+        rpo: "RPO Jammu",
+        address: "Plot No. 27 & 28, Transport Nagar, Narwal, Jammu, J&K",
+        pincode: "180012",
+        notes: "Primary Jammu Division PSK handling Fresh, Tatkaal, PCC, on-hold applications & IIT/IIM Jammu scholars.",
+      },
+      {
+        id: "srinagar-psk",
+        name: "PSK Srinagar (Boulevard Road)",
+        city: "Srinagar",
+        citySlug: "srinagar",
+        type: "PSK",
+        rpo: "RPO Srinagar",
+        address: "Boulevard Road, Near Nehru Park, Srinagar, J&K",
+        pincode: "190001",
+        notes: "Primary Kashmir Division PSK handling Fresh, Tatkaal, PCC, Hajj/Umrah travel & NIT Srinagar/KU scholars.",
+      },
+
+      // 5 Operational POPSKs
+      {
+        id: "kathua-popsk",
+        name: "POPSK Kathua HPO",
+        city: "Kathua",
+        citySlug: "kathua",
+        type: "POPSK",
+        rpo: "RPO Jammu",
+        address: "Kathua Head Post Office, Kathua, J&K",
+        pincode: "184101",
+        notes: "Serves Kathua, Lakhanpur, Hiranagar & Billawar residents under RPO Jammu.",
+      },
+      {
+        id: "udhampur-popsk",
+        name: "POPSK Udhampur (Dhar Road)",
+        city: "Udhampur",
+        citySlug: "udhampur",
+        type: "POPSK",
+        rpo: "RPO Jammu",
+        address: "Dhar Road, Near Bilan Bowli, Udhampur, J&K",
+        pincode: "182101",
+        notes: "Serves Udhampur Northern Command defence families, Reasi, Ramban & Doda applicants.",
+      },
+      {
+        id: "rajouri-popsk",
+        name: "POPSK Rajouri (Police Lines)",
+        city: "Rajouri",
+        citySlug: "rajouri",
+        type: "POPSK",
+        rpo: "RPO Jammu",
+        address: "Postal Colony, Near Police Lines, Rajouri, J&K",
+        pincode: "185131",
+        notes: "Pir Panjal POPSK serving Rajouri, Nowshera, Sunderbani & neighbouring Poonch.",
+      },
+      {
+        id: "anantnag-popsk",
+        name: "POPSK Anantnag (KP Road HPO)",
+        city: "Anantnag",
+        citySlug: "anantnag",
+        type: "POPSK",
+        rpo: "RPO Srinagar",
+        address: "Anantnag Head Post Office, Opposite Income Tax Office, KP Road, Anantnag, J&K",
+        pincode: "192102",
+        notes: "South Kashmir POPSK covering Anantnag, Kulgam, Pulwama & Shopian under RPO Srinagar.",
+      },
+      {
+        id: "baramulla-popsk",
+        name: "POPSK Baramulla (NH 1A HPO)",
+        city: "Baramulla & Sopore",
+        citySlug: "baramulla",
+        type: "POPSK",
+        rpo: "RPO Srinagar",
+        address: "Baramulla Head Post Office, NH 1A, Baramulla, J&K",
+        pincode: "193101",
+        notes: "North Kashmir POPSK serving Baramulla, Sopore, Bandipora & Kupwara border applicants.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 20 Jammu & Kashmir Districts",
+    districtSectionSubtitle:
+      "Grouped by RPO Jammu (10 Jammu Division districts) and RPO Srinagar (10 Kashmir Division districts) — click your district for PSK, POPSK & Mobile Camp routing.",
+    groupDistrictsByRpo: true,
+    districts: [
+      // RPO Jammu — 10 Districts
+      { name: "Jammu", citySlug: "jammu", rpo: "RPO Jammu", nearestCenter: "PSK Jammu (Transport Nagar, Narwal)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Doda", citySlug: "doda", rpo: "RPO Jammu", nearestCenter: "POPSK Udhampur & Mobile Van Camps", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kathua", citySlug: "kathua", rpo: "RPO Jammu", nearestCenter: "POPSK Kathua HPO", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kishtwar", citySlug: "kishtwar", rpo: "RPO Jammu", nearestCenter: "POPSK Udhampur & PSK Jammu", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Poonch", citySlug: "poonch", rpo: "RPO Jammu", nearestCenter: "POPSK Rajouri & Mobile Van Camps", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Rajouri", citySlug: "rajouri", rpo: "RPO Jammu", nearestCenter: "POPSK Rajouri (Postal Colony)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Ramban", citySlug: "ramban", rpo: "RPO Jammu", nearestCenter: "POPSK Udhampur (Dhar Road)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Reasi (Katra)", citySlug: "reasi", rpo: "RPO Jammu", nearestCenter: "POPSK Udhampur & PSK Jammu", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Samba", citySlug: "samba", rpo: "RPO Jammu", nearestCenter: "PSK Jammu & POPSK Kathua HPO", centerType: "PSK", hasLocalCenter: false },
+      { name: "Udhampur", citySlug: "udhampur", rpo: "RPO Jammu", nearestCenter: "POPSK Udhampur (Dhar Road)", centerType: "POPSK", hasLocalCenter: true },
+
+      // RPO Srinagar — 10 Districts
+      { name: "Srinagar", citySlug: "srinagar", rpo: "RPO Srinagar", nearestCenter: "PSK Srinagar (Boulevard Road)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Anantnag", citySlug: "anantnag", rpo: "RPO Srinagar", nearestCenter: "POPSK Anantnag HPO (KP Road)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Bandipora", citySlug: "bandipora", rpo: "RPO Srinagar", nearestCenter: "POPSK Baramulla HPO & PSK Srinagar", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Baramulla", citySlug: "baramulla", rpo: "RPO Srinagar", nearestCenter: "POPSK Baramulla HPO (NH 1A)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Budgam", citySlug: "budgam", rpo: "RPO Srinagar", nearestCenter: "PSK Srinagar & Mobile Van Camps", centerType: "PSK", hasLocalCenter: false },
+      { name: "Ganderbal", citySlug: "ganderbal", rpo: "RPO Srinagar", nearestCenter: "PSK Srinagar (Boulevard Road)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kulgam", citySlug: "kulgam", rpo: "RPO Srinagar", nearestCenter: "POPSK Anantnag HPO (KP Road)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kupwara", citySlug: "kupwara", rpo: "RPO Srinagar", nearestCenter: "POPSK Baramulla HPO & Mobile Camps", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Pulwama", citySlug: "pulwama", rpo: "RPO Srinagar", nearestCenter: "PSK Srinagar & POPSK Anantnag", centerType: "PSK", hasLocalCenter: false },
+      { name: "Shopian", citySlug: "shopian", rpo: "RPO Srinagar", nearestCenter: "POPSK Anantnag HPO (KP Road)", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (PSK Jammu & PSK Srinagar)",
+        timeline: "1–5 Working Days",
+        badge: "PSK ONLY",
+        description:
+          "Priority Tatkaal bookings exclusively at PSK Jammu (Narwal) and PSK Srinagar (Boulevard Rd) for urgent Gulf travel, medical trips & student deadlines.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Jammu (Narwal) & PSK Srinagar slots",
+          "J&K verification dossier compliance",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–21 Working Days",
+        badge: "GULF, STUDY & PR",
+        description:
+          "Priority PCC booking and J&K Police CID / Special Branch verification guidance for UAE, Saudi, Qatar, Kuwait employment, Canada PR & UK/EU healthcare roles.",
+        highlights: [
+          "PSK & 5 POPSK PCC slot scheduling",
+          "Pre-police CID verification checklist",
+          "Gulf/IRCC-compliant clearance folder",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "4–7 Working Days",
+        badge: "STUDY & GULF",
+        description:
+          "Pan-J&K pickup from Jammu, Srinagar, Anantnag, Baramulla & Udhampur for MEA Hague Apostille & JK State Home/Ed authentication of NIT Srinagar, IIT Jammu, IIM Jammu, Univ of Kashmir, Jammu Univ & SKUAST degrees.",
+        highlights: [
+          "NIT Srinagar / IIT Jammu / KU / JU auth",
+          "Birth, Marriage & Commercial POA stamps",
+          "Hajj, Gulf & overseas study compliance",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "ecr-conversion",
+        title: "ECR to Non-ECR (ECNR) Conversion",
+        timeline: "10–21 Working Days",
+        badge: "GULF & HAJJ/UMRAH",
+        description:
+          "High-demand ECR deletion & Non-ECR re-issue for Gulf skilled workers, Hajj/Umrah pilgrims & senior citizens backed by JKBOSE 10th marksheets or ITR.",
+        highlights: [
+          "JKBOSE 10th / Degree ECNR audit",
+          "Zero Emigration Check airport holds",
+          "Senior citizen (50+) Non-ECR upgrade",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "15–30 Working Days",
+        badge: "PRE-PV CLEARANCE",
+        description:
+          "Complete filing across all 20 districts timed to RPO Jammu (2:30 PM) and RPO Srinagar (11:00 AM) quota releases with strict JKBOSE vs Aadhaar pre-audit.",
+        highlights: [
+          "JKBOSE 10th vs Aadhaar spelling match",
+          "2:30 PM (IXJ) & 11:00 AM (SXR) slot lock",
+          "Mandatory pre-police CID prep",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "10–21 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Fast re-issue for expiring books, Hajj/Umrah renewals, damaged/lost Annexure F filings, and RPO Jammu (Gandhi Nagar) / RPO Srinagar hold clearances.",
+        highlights: [
+          "RPO Jammu & RPO Srinagar hold fix",
+          "Lost or damaged passport Annexure F",
+          "60-page Jumbo book for flyers",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–21 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with SMC / JMC / Municipal birth record verification and Annexure D or Gulf-parent Annexure C documentation.",
+        highlights: [
+          "SMC / JMC Birth Certificate check",
+          "Overseas/Gulf parent Annexure C/D prep",
+          "Morning family PSK/POPSK slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and spouse name update assistance for J&K couples applying for Gulf family residence, Hajj/Umrah mahram, US, or UK visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Nikahnama / Marriage Registry alignment",
+          "Spouse surname & address synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Pre-PV",
+        summary: "In J&K, mandatory pre-police / CID verification applies to most fresh filings before printing.",
+        documents: [
+          { name: "Present J&K Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), PSU/Bank Passbook with stamped photo, PDD Electricity / PHE Water Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "JKBOSE 10th Certificate / Marks Card, SMC / JMC / Municipal Birth Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "JKBOSE Class 10 / 12 / Graduation Degree or Income Tax Return (ITR)", mandatory: false },
+          { name: "Parent & Spelling Match", acceptedProofs: "Strict character verification across Aadhaar, JKBOSE records & Domicile/PRC records before CID forwarding", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Tatkaal processes exclusively at PSK Jammu (Narwal) and PSK Srinagar (Boulevard Rd).",
+        documents: [
+          { name: "Primary Address & Photo ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "JKBOSE 10th Certificate, Birth Certificate, Bank Passbook, or PDD Utility Bill", mandatory: true },
+        ],
+      },
+      {
+        id: "ecr-conversion",
+        label: "ECR to Non-ECR (ECNR)",
+        summary: "Required documents to remove ECR status for Gulf employment & Hajj/Umrah travel.",
+        documents: [
+          { name: "Original Old Passport", acceptedProofs: "Existing ECR passport + self-attested bio-data, ECR page & address pages", mandatory: true },
+          { name: "Qualifying ECNR Proof", acceptedProofs: "JKBOSE 10th Matric Certificate, 12th / Degree, or Age > 50 yrs", mandatory: true },
+          { name: "Tax / Overseas Stay Proof", acceptedProofs: "3-year ITR assessment orders or 3+ years abroad residence stamp (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "PCC & MEA Apostille",
+        summary: "For UAE/Saudi/Qatar jobs, Canada PR & NIT-S / IIT-J / KU / JU degree Apostille.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages matching current stay", mandatory: true },
+          { name: "Current J&K Address Proof", acceptedProofs: "Aadhaar / Voter ID / Utility Bill matching Police Station & CID jurisdiction", mandatory: true },
+          { name: "Degrees / Civil Certificates (Apostille)", acceptedProofs: "NIT Srinagar, IIT Jammu, KU, JU, SKUAST, GMC degrees, Birth or Marriage certs", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "JKBOSE & CID Spelling Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, JKBOSE 10th certificate, or old passport via WhatsApp. We align father/surname spellings ahead of CID verification.",
+      },
+      {
+        step: 2,
+        title: "2:30 PM (IXJ) / 11:00 AM (SXR) Lock",
+        duration: "Same Day",
+        description:
+          "We monitor RPO Jammu (2:30 PM) or RPO Srinagar (11:00 AM) quota drops to book PSK, 5 POPSK, or Mobile Camp slots cleanly.",
+      },
+      {
+        step: 3,
+        title: "Biometrics Across 7 J&K Hubs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Jammu (Narwal), PSK Srinagar (Boulevard Rd), or POPSKs at Kathua, Udhampur, Rajouri, Anantnag & Baramulla.",
+      },
+      {
+        step: 4,
+        title: "J&K Police & CID Pre-PV Track",
+        duration: "10–25 Days",
+        description:
+          "In J&K, mandatory pre-police & CID verification clears via your local Thana and District SP before RPO booklet dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the difference in appointment release timings between RPO Jammu and RPO Srinagar?",
+        a: "RPO Jammu (Gandhi Nagar – 180004) releases its Normal daily appointment quota at 2:30 PM IST for PSK Jammu and POPSKs at Kathua, Udhampur, and Rajouri. RPO Srinagar (Boulevard Road – 190001) releases its online appointments at 11:00 AM IST for PSK Srinagar and POPSKs at Anantnag and Baramulla.",
+      },
+      {
+        q: "Why does passport police verification take longer in Jammu & Kashmir than in some other states?",
+        a: "In Jammu & Kashmir, Fresh applications undergo mandatory pre-issuance police and CID Special Branch verification prior to booklet printing. Once your local Thana and CID report clear electronically—usually within 2 to 4 weeks when documents and stay records match cleanly—RPO Jammu or RPO Srinagar dispatches the passport.",
+      },
+      {
+        q: "Where are urgent Tatkaal passport applications processed across Jammu & Kashmir?",
+        a: "Tatkaal applications are processed only at the two full-scale PSKs—PSK Jammu (Plot No. 27 & 28, Transport Nagar, Narwal – 180012) and PSK Srinagar (Boulevard Road, Near Nehru Park – 190001)—provided you present 3 verified originals meeting the MEA 3-of-13 rule (subject to J&K verification norms).",
+      },
+      {
+        q: "Which POPSKs and Mobile Van camps cover remote J&K districts like Kupwara, Budgam, Doda, and Poonch?",
+        a: "RPO Jammu covers its 10 districts via PSK Jammu and POPSKs at Kathua, Udhampur, and Rajouri, while RPO Srinagar covers its 10 districts via PSK Srinagar and POPSKs at Anantnag and Baramulla. Both RPOs also run scheduled Passport Seva Mobile Van camps directly in Kupwara, Budgam, Doda, and Poonch.",
+      },
+      {
+        q: "Can Hajj/Umrah pilgrims or Gulf-bound workers apply for urgent renewals or ECNR upgrades?",
+        a: "Yes. We fast-track Hajj/Umrah renewals, senior citizen Non-ECR upgrades (age 50+), JKBOSE 10th-based ECR removals, and Gulf employment PCC clearances with complete parent/spouse name alignment.",
+      },
+      {
+        q: "Do you handle MEA Apostille for NIT Srinagar, IIT Jammu, IIM Jammu, Kashmir University, Jammu University & SKUAST degrees?",
+        a: "Yes. We arrange doorstep pickup across Jammu, Srinagar, Anantnag, Baramulla, Udhampur, and Sopore for J&K Home/Higher Education authentication and MEA Hague Apostille stickers.",
+      },
+    ],
+  },
+
+  goa: {
+    slug: "goa",
+    name: "Goa",
+    seoTitle: "Online Passport Assistance in Goa | Fresh, Renewal, Tatkaal, PCC & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, Surrender Certificate, or MEA Apostille anywhere in Goa. Complete support across North Goa, South Goa & Kushavati under RPO Goa.",
+    heroHeadline: "Online Passport, PCC, Surrender & MEA Apostille Across All of Goa",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal & Normal slots at relocated PSK Goa – Pilerne & POPSK Margao, Seafarer/Cruise Police Clearance Certificates (PCC), Portuguese Citizenship Surrender Certificates, Annexure J, and MEA Apostille across North Goa, South Goa & Kushavati under RPO Goa.",
+    hqNote: "100% Online Service Across North Goa, South Goa & Kushavati · PSK Goa – Pilerne, POPSK Margao & Mobile Van Camps",
+    rpoJurisdictions: [
+      {
+        name: "RPO Goa",
+        regionLabel: "Pan-Goa Statewide Jurisdiction (North Goa, South Goa & Kushavati — 3 Districts / 12 Talukas)",
+        address: "Passport Bhavan, 13-A, EDC Complex, Patto Plaza, Panaji, Goa – 403001",
+        coveredDistrictsCount: 3,
+        summary:
+          "Regional Passport Office (RPO) Goa continues to operate out of Passport Bhavan, Patto Plaza, Panaji for all Goa jurisdiction, on-hold file enquiries, Surrender Certificates, and Apostille matters—while applicant biometric counters shifted from Patto Plaza to PSK Goa – Pilerne (Bardez) on November 2, 2026 alongside POPSK Margao and scheduled Mobile Van camps at Ravindra Bhawan, Curchorem and Raia.",
+      },
+    ],
+    centers: [
+      // 1 Full-Service PSK
+      {
+        id: "pilerne-psk",
+        name: "PSK Goa – Pilerne (Relocated from Patto Plaza)",
+        city: "Pilerne (Panaji / Bardez)",
+        citySlug: "panaji",
+        type: "PSK",
+        rpo: "RPO Goa",
+        address: "Royal City of Joy, Near Audit Bhawan, Pilerne, Bardez, Goa",
+        pincode: "403114",
+        notes: "Goa's primary full-service PSK (officially relocated from Patto Plaza, Panaji effective Nov 2, 2026) handling Tatkaal, PCC, Fresh & Renewals.",
+      },
+
+      // 1 Operational POPSK
+      {
+        id: "margao-popsk",
+        name: "POPSK Margao (Mathany Saldanha Complex)",
+        city: "Margao",
+        citySlug: "margao",
+        type: "POPSK",
+        rpo: "RPO Goa",
+        address: "Mathany Saldanha Administrative Complex, Room No. 20, Ground Floor, Margao, South Goa",
+        pincode: "403601",
+        notes: "Serves Salcete, Vasco da Gama & newly carved Kushavati district applicants; supplemented by Mobile Van camps at Curchorem & Raia.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across North Goa, South Goa & Kushavati Districts",
+    districtSectionSubtitle:
+      "Grouped by Goa's 3 revenue districts (including the newly notified Kushavati district carved from South Goa) — select your taluka or town hub for PSK Pilerne, POPSK Margao & Mobile Van routing.",
+    districts: [
+      // North Goa (6 Talukas / Key Hubs)
+      { region: "North Goa", name: "Tiswadi (Panaji)", citySlug: "panaji", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne & RPO Patto Plaza", centerType: "PSK", hasLocalCenter: true },
+      { region: "North Goa", name: "Bardez (Porvorim & Pilerne)", citySlug: "porvorim", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne (Near Audit Bhawan)", centerType: "PSK", hasLocalCenter: true },
+      { region: "North Goa", name: "Bardez (Mapusa)", citySlug: "mapusa", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne (Bardez)", centerType: "PSK", hasLocalCenter: false },
+      { region: "North Goa", name: "Bardez (Calangute Belt)", citySlug: "calangute", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne (Bardez)", centerType: "PSK", hasLocalCenter: false },
+      { region: "North Goa", name: "Pernem", citySlug: "mapusa", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne (via NH-66 / Mapusa)", centerType: "PSK", hasLocalCenter: false },
+      { region: "North Goa", name: "Bicholim", citySlug: "bicholim", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne (Bardez)", centerType: "PSK", hasLocalCenter: false },
+      { region: "North Goa", name: "Sattari (Valpoi)", citySlug: "bicholim", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne (Bardez)", centerType: "PSK", hasLocalCenter: false },
+      { region: "North Goa", name: "Ponda", citySlug: "ponda", rpo: "RPO Goa", nearestCenter: "PSK Goa – Pilerne / POPSK Margao", centerType: "PSK", hasLocalCenter: false },
+
+      // South Goa (Salcete & Mormugao)
+      { region: "South Goa", name: "Salcete (Margao)", citySlug: "margao", rpo: "RPO Goa", nearestCenter: "POPSK Margao (Mathany Saldanha Complex)", centerType: "POPSK", hasLocalCenter: true },
+      { region: "South Goa", name: "Mormugao (Vasco da Gama)", citySlug: "vasco-da-gama", rpo: "RPO Goa", nearestCenter: "POPSK Margao / PSK Goa – Pilerne", centerType: "POPSK", hasLocalCenter: false },
+
+      // Kushavati (Newly Notified 3rd District — carved from South Goa)
+      { region: "Kushavati (Newly Notified 3rd District)", name: "Quepem (Administrative Hub)", citySlug: "quepem", rpo: "RPO Goa", nearestCenter: "POPSK Margao & Mobile Van Camps", centerType: "POPSK", hasLocalCenter: false },
+      { region: "Kushavati (Newly Notified 3rd District)", name: "Curchorem – Kakora", citySlug: "curchorem", rpo: "RPO Goa", nearestCenter: "Mobile Van (Ravindra Bhawan) & POPSK Margao", centerType: "POPSK", hasLocalCenter: false },
+      { region: "Kushavati (Newly Notified 3rd District)", name: "Sanguem", citySlug: "curchorem", rpo: "RPO Goa", nearestCenter: "POPSK Margao & Mobile Van (Curchorem)", centerType: "POPSK", hasLocalCenter: false },
+      { region: "Kushavati (Newly Notified 3rd District)", name: "Dharbandora", citySlug: "ponda", rpo: "RPO Goa", nearestCenter: "POPSK Margao / PSK Goa – Pilerne", centerType: "POPSK", hasLocalCenter: false },
+      { region: "Kushavati (Newly Notified 3rd District)", name: "Canacona (Chaudi / Palolem)", citySlug: "quepem", rpo: "RPO Goa", nearestCenter: "POPSK Margao & Mobile Van Camps", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "SEAFARERS & EU/UK",
+        description:
+          "High-demand PCC filings for Goan merchant navy seafarers, international cruise line crew, UK/Portugal/Schengen work permits, Australia PR & Gulf employment.",
+        highlights: [
+          "Seafarer / Cruise Ship contract urgency",
+          "PSK Pilerne & POPSK Margao slot booking",
+          "Local Goa Police SP & Thana PV alignment",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "surrender",
+        title: "Surrender Certificate (Portuguese / Foreign Citizenship)",
+        timeline: "5–14 Working Days",
+        badge: "RPO PATTO PLAZA",
+        description:
+          "Complete Surrender Certificate filing and RPO Goa (Patto Plaza, Panaji) appointment scheduling after acquiring Portuguese Bilhete de Identidade / Passport or foreign nationality.",
+        highlights: [
+          "RPO Goa Patto Plaza appointment prep",
+          "Penalty waiver & grace-period eligibility check",
+          "OCI / Renunciation readiness audit",
+        ],
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Civil Record Attestation",
+        timeline: "4–7 Working Days",
+        badge: "PORTUGAL & EUROPE",
+        description:
+          "Pan-Goa pickup across Panaji, Margao, Vasco, Mapusa & Ponda for MEA Hague Apostille of Goan Civil Registration birth/marriage certificates (Teor/Assento), BITS Pilani Goa, NIT Goa & Goa University degrees.",
+        highlights: [
+          "Goa Home Dept / Under Sec. pre-authentication",
+          "Birth & Marriage Cert Apostille for Portugal/EU",
+          "BITS Goa / NIT Goa / GEC degree Apostille",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Fast-Track Passport (PSK Pilerne)",
+        timeline: "1–3 Working Days",
+        badge: "PSK PILERNE ONLY",
+        description:
+          "Priority Tatkaal bookings at PSK Goa – Pilerne (Royal City of Joy, Bardez) for urgent crew sign-on dates, UK/Europe trips & student deadlines.",
+        highlights: [
+          "3-of-13 verified document audit upfront",
+          "PSK Goa – Pilerne expedited counter",
+          "Post-police booklet dispatch workflow",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "GOA-WIDE",
+        description:
+          "Zero-error online filing for North Goa, South Goa & Kushavati residents with Goa Board SSC/HSSC, Birth Certificate & address alignment before PSK Pilerne or POPSK Margao.",
+        highlights: [
+          "Goa Board / Birth record spelling check",
+          "PSK Pilerne, POPSK Margao & Mobile Van slots",
+          "Zero counter objection assurance",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & Patto Plaza Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "EXPIRING SOON",
+        description:
+          "Quick re-issue for exhausted seafarer booklets (60-page Jumbo book), damaged Annexure F filings, name corrections & RPO Goa (Patto Plaza) hold enquiries.",
+        highlights: [
+          "60-page Jumbo book for seafarers & crew",
+          "RPO Goa Patto Plaza Policy Cell guidance",
+          "Damaged/lost Annexure F compliance",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–14 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Goa Directorate of Planning & Statistics / Municipal Birth Certificate checks and Annexure C/D for seafarer or overseas parents.",
+        highlights: [
+          "Annexure C for at-sea/abroad parent",
+          "Municipality / Panchayat Birth Cert audit",
+          "Morning family slots at Pilerne & Margao",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and Civil Registration marriage certificate matching for Goan couples applying for Schengen, UK, Portugal, or UAE dependent visas.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "Goa Civil Marriage Cert alignment",
+          "Same-day online spouse endorsement",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Mandatory originals to carry to PSK Goa – Pilerne (Bardez) or POPSK Margao.",
+        documents: [
+          { name: "Present Goa Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Electricity Dept Bill, Bank Passbook with stamped photo, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Goa Civil Birth Certificate, Goa Board 10th (SSC) Marksheet/Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Eligibility Proof", acceptedProofs: "Goa Board Class 10 / 12 / Degree, Seafarer CDC/Degree or Age > 50 yrs", mandatory: false },
+          { name: "Seafarer / Name Alignment", acceptedProofs: "Existing 60-page book / Continuous Discharge Certificate (if crew) & exact surname sync across records", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Tatkaal processes exclusively at PSK Goa – Pilerne (Royal City of Joy, Bardez).",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (with exact name & DOB match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "Goa Civil Birth Certificate, Goa Board 10th Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc-surrender",
+        label: "PCC & Surrender Certificate",
+        summary: "For seafarers, cruise crew & Portuguese/foreign citizenship Surrender at RPO Patto Plaza.",
+        documents: [
+          { name: "Valid / Last Indian Passport", acceptedProofs: "Original Indian passport (+ copies of bio-data, address & foreign entry/exit stamps)", mandatory: true },
+          { name: "Current Goa Address Proof (PCC)", acceptedProofs: "Aadhaar / Voter ID / Utility Bill matching your local North Goa, South Goa, or Kushavati police station", mandatory: true },
+          { name: "Foreign Citizenship / Bilhete Proof (Surrender)", acceptedProofs: "Foreign/Portuguese Citizenship Certificate (Assento/Naturalisation), Foreign Passport & copy of last Indian passport", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (EU & Portugal)",
+        summary: "For Goa Birth/Marriage Assento/Teor transcripts, BITS Goa, NIT Goa & Goa Univ degrees.",
+        documents: [
+          { name: "Original Certificate to Apostille", acceptedProofs: "Civil Registrar Birth/Marriage Extract (with QR/attestation), or BITS Goa / NIT Goa / GEC / Goa Univ Degree", mandatory: true },
+          { name: "Goa State Authentication (If Required)", acceptedProofs: "Home Dept / Collectorate / Under Secretary verification prior to MEA Hague Apostille sticker", mandatory: true },
+          { name: "Passport Copy of Applicant", acceptedProofs: "Clear front & back scan of valid passport matching spelling on civil/educational documents", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "Pre-Audit & Routing Check",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, Birth/SSC record, or foreign citizenship papers via WhatsApp. We align spellings and check district routing across North Goa, South Goa & Kushavati.",
+      },
+      {
+        step: 2,
+        title: "Pilerne, Margao or Patto Slot Lock",
+        duration: "Same Day",
+        description:
+          "We book PSK Goa – Pilerne (Normal/Tatkaal), POPSK Margao, Ravindra Bhawan Curchorem Mobile Van camps, or RPO Patto Plaza (Surrender/Enquiry) appointments.",
+      },
+      {
+        step: 3,
+        title: "Clean Counter Verification",
+        duration: "30–45 Mins",
+        description:
+          "Attend PSK Pilerne (Royal City of Joy, Bardez) or POPSK Margao (Mathany Saldanha Complex) with your verified checklist so TCS/POPSK counters clear immediately.",
+      },
+      {
+        step: 4,
+        title: "Goa Police PV & Tracked Dispatch",
+        duration: "5–15 Days",
+        description:
+          "Track local Goa Police station verification and Speed Post dispatch—or complete MEA Apostille & Surrender Certificate return to your doorstep.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where is PSK Goa located now after the November 2026 relocation from Patto Plaza, Panaji?",
+        a: "Effective November 2, 2026, Passport Seva Kendra (PSK) Goa officially relocated from EDC Complex, Patto Plaza, Panaji to Royal City of Joy, Near Audit Bhawan, Pilerne, Bardez, Goa – 403114. All Fresh, Renewal, Tatkaal, Minor, and North Goa PCC biometric appointments take place at PSK Pilerne.",
+      },
+      {
+        q: "Did RPO Goa also move to Pilerne, or is it still at Patto Plaza, Panaji?",
+        a: "Regional Passport Office (RPO) Goa remains at Passport Bhavan, 13-A, EDC Complex, Patto Plaza, Panaji – 403001. All Goa jurisdiction oversight, on-hold file/Policy Cell enquiries, Surrender Certificates (Portuguese/foreign citizenship), and RPO administrative matters continue at Patto Plaza.",
+      },
+      {
+        q: "How do applicants in South Goa and the newly notified Kushavati district access passport services?",
+        a: "Residents of South Goa (Salcete, Vasco da Gama) and the newly notified 3rd district Kushavati (Quepem, Sanguem, Dharbandora, Canacona) can book appointments at POPSK Margao (Mathany Saldanha Administrative Complex, Room No. 20, Ground Floor – 403601) or PSK Goa – Pilerne. RPO Goa also conducts Passport Seva Mobile Van camps in hubs like Ravindra Bhawan, Curchorem and Raia.",
+      },
+      {
+        q: "Can Goan seafarers, cruise line staff, or Portugal/UK job applicants get urgent PCC or Jumbo booklets?",
+        a: "Yes. We assist Goan merchant navy seafarers and cruise crew with 60-page Jumbo passport renewals (Tatkaal at PSK Pilerne) and urgent Police Clearance Certificates (PCC) at both PSK Pilerne and POPSK Margao with local Goa Police station coordination.",
+      },
+      {
+        q: "How do I apply for a Surrender Certificate at RPO Goa after acquiring a Portuguese or foreign passport?",
+        a: "Once foreign citizenship is acquired, the Indian passport must be surrendered promptly. We audit your foreign nationality proof (Bilhete de Identidade / Portuguese Passport / Naturalisation certificate), check penalty/grace rules, and schedule your Surrender Certificate submission at RPO Goa (Patto Plaza, Panaji).",
+      },
+      {
+        q: "Do you handle MEA Apostille for Goan birth/marriage certificates and university degrees for Portugal or Europe?",
+        a: "Yes. We provide pan-Goa pickup across Panaji, Margao, Vasco, Mapusa, Porvorim, Ponda, and Quepem for Goa Home Department / Collectorate verification and MEA Hague Apostille of civil birth/marriage extracts (Teor/Assento) as well as BITS Goa, NIT Goa, and Goa University degrees.",
+      },
+    ],
+  },
+
+  chandigarh: {
+    slug: "chandigarh",
+    name: "Chandigarh",
+    seoTitle: "Online Passport Assistance in Chandigarh | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Chandigarh UT. Complete support for all Chandigarh Sectors & Tricity under RPO Chandigarh.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All Chandigarh Sectors & Tricity",
+    heroSubheadline:
+      "100% digital document pre-audit, 9:00 PM Normal & 11:00 AM Tatkaal slot booking at PSK Chandigarh & PSK Chandigarh-II (Industrial Area Phase II), Canada PR / UK Police Clearance Certificates (PCC), Surrender Certificates at Sector 34-A, Annexure J & MEA Apostille.",
+    hqNote: "Serving All Chandigarh Sectors & Tricity · RPO Sector 34-A (Closed Wed Enquiries) · PSK Chandigarh & PSK-II",
+    rpoJurisdictions: [
+      {
+        name: "RPO Chandigarh",
+        regionLabel: "Chandigarh UT + Adjoining Mohali (Punjab) & Panchkula (Haryana) Tricity Jurisdiction",
+        address: "SCO 28–32, Sector 34-A, Chandigarh – 160022",
+        coveredDistrictsCount: 1,
+        summary:
+          "Regional Passport Office Chandigarh (SCO 28–32, Sector 34-A) covers all of Chandigarh UT plus designated adjoining Punjab & Haryana districts including Mohali and Panchkula. Public enquiries are entertained Monday, Tuesday, Thursday & Friday (closed Wednesdays, Saturdays & Sundays; prior appointment mandatory, no walk-ins). Normal slots open daily at 9:00 PM and Tatkaal at 11:00 AM, with Mobile Vans operating out of Sector 34-A for regional outreach.",
+      },
+    ],
+    centers: [
+      {
+        id: "chandigarh-psk-1",
+        name: "PSK Chandigarh (Adarsh Lifestyle Mall)",
+        city: "Industrial Area Phase II",
+        citySlug: "industrial-area-chandigarh",
+        type: "PSK",
+        rpo: "RPO Chandigarh",
+        address: "Plot No. 50, Adarsh Lifestyle Mall, Industrial Area Phase II, Chandigarh",
+        pincode: "160002",
+        notes: "Primary full-service PSK handling Normal (9:00 PM quota), Tatkaal (11:00 AM quota), Minor & PCC filings.",
+      },
+      {
+        id: "chandigarh-psk-2",
+        name: "PSK Chandigarh-II (Adarsh Lifestyle Mall 1st Floor)",
+        city: "Chandigarh Sectors & Tricity",
+        citySlug: "chandigarh",
+        type: "PSK",
+        rpo: "RPO Chandigarh",
+        address: "Plot No. 50, Adarsh Lifestyle Mall, 1st Floor, Industrial Area Phase II, Chandigarh",
+        pincode: "160002",
+        notes: "Dedicated second PSK unit doubling biometric & Tatkaal capacity for Chandigarh Sectors, Mohali & Panchkula.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All Chandigarh Sectors, Zones & Tricity",
+    districtSectionSubtitle:
+      "Mapped cleanly by Chandigarh UT Sector zones to PSK Chandigarh & PSK Chandigarh-II (Industrial Area Phase II), plus Tricity cross-links to Mohali & Panchkula.",
+    crossLinksHeading: "Tricity & Adjoining State Cross-Links",
+    crossLinks: [
+      {
+        title: "Mohali (SAS Nagar) Guide",
+        subtitle: "Phase 1–11, Aerocity, Zirakpur & Kharar",
+        href: "/passport-agent-mohali",
+        tag: "TRICITY · PB",
+      },
+      {
+        title: "Panchkula Guide",
+        subtitle: "Sectors 1–28, Pinjore & Kalka",
+        href: "/passport-agent-panchkula",
+        tag: "TRICITY · HR",
+      },
+      {
+        title: "All Punjab Centers",
+        subtitle: "RPO Chandigarh, Jalandhar & Amritsar",
+        href: "/passport-services-in-punjab",
+        tag: "STATE HUB",
+      },
+      {
+        title: "All Haryana Centers",
+        subtitle: "RPO Chandigarh & RPO Delhi",
+        href: "/passport-services-in-haryana",
+        tag: "STATE HUB",
+      },
+    ],
+    districts: [
+      { name: "Central Sectors 1–22 (incl. Sector 17)", citySlug: "sector-17-chandigarh", rpo: "RPO Chandigarh", nearestCenter: "PSK Chandigarh & PSK Chandigarh-II", centerType: "PSK", hasLocalCenter: false },
+      { name: "Sector 22 & Aroma Commercial Belt", citySlug: "sector-22-chandigarh", rpo: "RPO Chandigarh", nearestCenter: "PSK Chandigarh & PSK Chandigarh-II", centerType: "PSK", hasLocalCenter: false },
+      { name: "Sector 34 / 35 RPO & Coaching Hub", citySlug: "sector-34-chandigarh", rpo: "RPO Chandigarh", nearestCenter: "RPO Sector 34-A & PSK Industrial Area II", centerType: "PSK", hasLocalCenter: false },
+      { name: "Northern / University Belt (Sectors 11–15)", citySlug: "chandigarh", rpo: "RPO Chandigarh", nearestCenter: "PSK Chandigarh & PSK Chandigarh-II", centerType: "PSK", hasLocalCenter: false },
+      { name: "Southern Sectors 36–47 & Sector 43 ISBT", citySlug: "sector-34-chandigarh", rpo: "RPO Chandigarh", nearestCenter: "PSK Chandigarh & PSK Chandigarh-II", centerType: "PSK", hasLocalCenter: false },
+      { name: "Industrial Area Phase I & II", citySlug: "industrial-area-chandigarh", rpo: "RPO Chandigarh", nearestCenter: "Adarsh Lifestyle Mall (PSK I & II)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Manimajra & Rajiv Gandhi IT Park", citySlug: "manimajra", rpo: "RPO Chandigarh", nearestCenter: "PSK Chandigarh & PSK Chandigarh-II", centerType: "PSK", hasLocalCenter: false },
+      { name: "Dhanas & West Chandigarh Belt", citySlug: "chandigarh", rpo: "RPO Chandigarh", nearestCenter: "PSK Chandigarh & PSK Chandigarh-II", centerType: "PSK", hasLocalCenter: false },
+      { name: "Burail & Sector 45 Belt", citySlug: "sector-34-chandigarh", rpo: "RPO Chandigarh", nearestCenter: "PSK Chandigarh & PSK Chandigarh-II", centerType: "PSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "5–14 Working Days",
+        badge: "CANADA, UK & AUS",
+        description:
+          "Massive-demand PCC booking & Chandigarh Police verification prep for Canada Express Entry / PR, Australia, UK Healthcare, Schengen & US employment visas.",
+        highlights: [
+          "PSK Chandigarh & PSK-II PCC slots",
+          "IRCC / UKVI / DHA format compliance",
+          "Rental, PG & Sector Thana PV prep",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (11:00 AM Daily Slots)",
+        timeline: "1–3 Working Days",
+        badge: "PRIORITY DISPATCH",
+        description:
+          "Targeted 11:00 AM Tatkaal appointment booking at PSK Chandigarh & PSK Chandigarh-II (Adarsh Lifestyle Mall) backed by strict 3-of-13 verified ID audits.",
+        highlights: [
+          "Exact 11:00 AM Tatkaal quota lock",
+          "3-of-13 ID compliance check upfront",
+          "Zero counter rejection assurance",
+        ],
+      },
+      {
+        id: "surrender",
+        title: "Surrender Certificate (SCO 28–32 Sector 34-A)",
+        timeline: "5–12 Working Days",
+        badge: "FOREIGN CITIZENSHIP",
+        description:
+          "Complete Surrender Certificate filing and prior-appointment scheduling at RPO Chandigarh (Sector 34-A) for former Indian citizens naturalized in Canada, UK, USA, or Australia.",
+        highlights: [
+          "RPO Sector 34-A enquiry scheduling",
+          "Naturalisation & penalty fee audit",
+          "OCI / Renunciation readiness check",
+        ],
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Embassy Attestation",
+        timeline: "4–7 Working Days",
+        badge: "STUDY & PR",
+        description:
+          "Doorstep pickup across Chandigarh Sectors & Tricity for MEA Hague Apostille of Panjab University (PU), PEC, PGIMER degrees, Chandigarh Birth & Marriage Certificates.",
+        highlights: [
+          "PU Chandigarh, PEC & PGIMER degrees",
+          "UT Chandigarh SDM & Home Dept auth",
+          "Birth, Marriage & PCC Apostille",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (9:00 PM Daily Slots)",
+        timeline: "10–18 Working Days",
+        badge: "STANDARD",
+        description:
+          "Zero-error online filing timed to RPO Chandigarh's 9:00 PM Normal appointment drop, tailored for Panjab University students, PG residents & UT employees.",
+        highlights: [
+          "Exact 9:00 PM Normal quota monitoring",
+          "CBSE / PU / UT Birth spelling alignment",
+          "36-page or 60-page Jumbo book",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & Sector 34-A Hold Fix",
+        timeline: "7–14 Working Days",
+        badge: "RPO ENQUIRY PREP",
+        description:
+          "Fast re-issue for expiring books, lost/damaged Annexure F filings, court clearance verification, and on-hold enquiry appointments at RPO Chandigarh (Mon/Tue/Thu/Fri).",
+        highlights: [
+          "Sector 34-A Mon/Tue/Thu/Fri enquiry prep",
+          "Emergency prepone (9:30 AM–1:00 PM) files",
+          "Damaged/lost Annexure F compliance",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–12 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with UT Chandigarh Municipal Birth Certificate verification and Annexure C/D consent for NRIs & Tricity families.",
+        highlights: [
+          "Chandigarh MC Birth Certificate audit",
+          "Canada/abroad parent Annexure C/D",
+          "Convenient PSK family appointments",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and UT Marriage Certificate alignment for Chandigarh & Tricity couples applying for spousal visas or Canada/UK dependents.",
+        highlights: [
+          "Specimen Annexure J drafting & audit",
+          "UT Marriage Registry record sync",
+          "Same-day online spouse endorsement",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & PU/PG Residents",
+        summary: "Mandatory IDs + Sector / Panjab University hostel / PG rental proofs.",
+        documents: [
+          { name: "Present Chandigarh Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Registered Rent Agreement (>1 yr), Stamped Nationalised Bank Passbook, Electricity/Water Bill", mandatory: true },
+          { name: "PU / Student Hostel Proof", acceptedProofs: "Panjab University / PEC / college bonafide + warden address letter paired with parent permanent ID", mandatory: false },
+          { name: "Date of Birth Proof", acceptedProofs: "Chandigarh Municipal Corp Birth Certificate, CBSE/PSEB 10th Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / PU Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (11:00 AM · 3-of-13 Rule)",
+        summary: "Processed at PSK Chandigarh & PSK Chandigarh-II (Adarsh Lifestyle Mall).",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "10th Pass Certificate, Chandigarh Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc-surrender",
+        label: "PCC & Surrender (Canada/UK)",
+        summary: "High-demand checklist for Canada PR / work PCC and Sector 34-A Surrender Certificates.",
+        documents: [
+          { name: "Valid / Last Indian Passport", acceptedProofs: "Original passport + self-attested bio-data, address & foreign visa stamp pages", mandatory: true },
+          { name: "Current Address Proof (PCC)", acceptedProofs: "Aadhaar / Registered Rent Agreement matching local Chandigarh Sector police station", mandatory: true },
+          { name: "Foreign Citizenship Proof (Surrender)", acceptedProofs: "Canadian/UK/US/Australian Citizenship Certificate & Foreign Passport for Sector 34-A filing", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (PU / Civil)",
+        summary: "For PU, PEC, PGIMER degrees, Chandigarh Birth/Marriage certificates & abroad PR.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "PU Chandigarh / PEC / PGIMER Degree, Municipal Birth or Marriage Certificate, Commercial POA", mandatory: true },
+          { name: "UT Chandigarh Pre-Authentication", acceptedProofs: "SDM / UT Home Department authentication handled via our Chandigarh pickup desk", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport scan matching exact spelling across certificates", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "UT Sector & Document Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PU/PG stay proof, Birth/10th certificate, or foreign naturalisation papers via WhatsApp. We catch spelling and stay-tenure gaps upfront.",
+      },
+      {
+        step: 2,
+        title: "9:00 PM / 11:00 AM Quota Lock",
+        duration: "Same Day",
+        description:
+          "We monitor RPO Chandigarh's daily 9:00 PM Normal and 11:00 AM Tatkaal releases—or prior Sector 34-A enquiry slots (Mon/Tue/Thu/Fri)—with zero walk-in rejections.",
+      },
+      {
+        step: 3,
+        title: "Industrial Area II PSK Biometrics",
+        duration: "30–45 Mins",
+        description:
+          "Complete smooth counter verification at PSK Chandigarh or PSK Chandigarh-II (Adarsh Lifestyle Mall, Phase II) or Sector 34-A for Surrender/Enquiry files.",
+      },
+      {
+        step: 4,
+        title: "Chandigarh Police PV & Speed Post",
+        duration: "5–12 Days",
+        description:
+          "Electronic Sector Police Station verification clears fast—or your PCC, Surrender Certificate & MEA Apostilled papers return safely to your doorstep.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between RPO Chandigarh (Sector 34-A) and the PSKs in Industrial Area Phase II?",
+        a: "Regular Fresh, Renewal, Tatkaal, Minor, and PCC biometric applications are processed at PSK Chandigarh and PSK Chandigarh-II (Plot No. 50, Adarsh Lifestyle Mall, Industrial Area Phase II – 160002). RPO Chandigarh headquarters (SCO 28–32, Sector 34-A – 160022) handles on-hold files, court/adverse police verification cases, Surrender Certificates, emergency prepone requests (9:30 AM–1:00 PM), and regional Mobile Van outreach.",
+      },
+      {
+        q: "On which days is RPO Chandigarh closed for public enquiries, and are walk-ins allowed?",
+        a: "RPO Chandigarh (Sector 34-A) entertains public enquiries strictly on Monday, Tuesday, Thursday, and Friday—and remains closed for enquiries every Wednesday, Saturday, and Sunday. Walk-in applications or unscheduled visits are strictly not permitted without a prior online appointment.",
+      },
+      {
+        q: "At what exact time do Normal and Tatkaal passport appointments open under RPO Chandigarh?",
+        a: "Under RPO Chandigarh, Normal daily appointment quotas release every day at 9:00 PM IST, while priority Tatkaal appointment quotas open daily at 11:00 AM IST across PSK Chandigarh and PSK Chandigarh-II.",
+      },
+      {
+        q: "How can Panjab University students, PG tenants, or Tricity residents apply in Chandigarh?",
+        a: "Outstation students at Panjab University, PEC, or Sector colleges can apply using an official college/hostel bonafide letter paired with valid identity/parent address records, while tenants must provide a Registered Rent Agreement (>1 year tenure), updated Aadhaar, or stamped nationalised bank passbook matching their Chandigarh Sector.",
+      },
+      {
+        q: "Are Mohali and Panchkula also under RPO Chandigarh, and how do I apply from Tricity?",
+        a: "Yes. Mohali (Punjab) and Panchkula (Haryana) fall under RPO Chandigarh's wider jurisdiction and often attend biometrics at PSK Chandigarh / Phase II alongside Punjab/Haryana hubs. Use our dedicated Mohali (/passport-agent-mohali) or Panchkula (/passport-agent-panchkula) guides for state-specific police routing.",
+      },
+      {
+        q: "Can you expedite Chandigarh Police Clearance Certificates (PCC) for Canada PR or MEA Apostille?",
+        a: "Yes. We schedule priority PCC slots at PSK Chandigarh & PSK-II tailored for Canada IRCC, UK, Australia, and EU deadlines, and offer pan-Chandigarh pickup for UT Home Dept authentication and MEA Hague Apostille of PU/PEC/PGIMER degrees, birth, and marriage certificates.",
+      },
+    ],
+  },
+
+  sikkim: {
+    slug: "sikkim",
+    name: "Sikkim",
+    seoTitle: "Online Passport Assistance in Sikkim | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Sikkim. Complete support across all 6 districts under RPO Kolkata with PSK Gangtok.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 6 Districts of Sikkim",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal & Normal bookings at PSK Gangtok (Manan Kendra), Sikkim Govt COI / Residential & NBSE/CBSE alignment, Police Clearance Certificates (PCC), Annexure J, and MEA Apostille across all 6 districts under RPO Kolkata.",
+    hqNote: "100% Online Service Across All 6 Sikkim Districts · RPO Kolkata Jurisdiction · PSK Gangtok",
+    rpoJurisdictions: [
+      {
+        name: "RPO Kolkata",
+        regionLabel: "Pan-Sikkim Statewide Jurisdiction (All 6 Districts Administered via RPO Kolkata)",
+        address: "4, Brabourne Road, Kolkata, West Bengal – 700001",
+        coveredDistrictsCount: 6,
+        summary:
+          "Regional Passport Office Kolkata (4, Brabourne Road, Kolkata – 700001) administers all 6 districts of Sikkim. No separate operational POPSK is currently listed for Sikkim; applicants across Gangtok, Namchi, Gyalshing, Mangan, Pakyong, and Soreng book online appointments at PSK Gangtok or other eligible RPO Kolkata centers.",
+      },
+    ],
+    centers: [
+      {
+        id: "gangtok-psk",
+        name: "PSK Gangtok (Manan Kendra)",
+        city: "Gangtok",
+        citySlug: "gangtok",
+        type: "PSK",
+        rpo: "RPO Kolkata",
+        address: "Manan Kendra, Development Area, Gangtok, Sikkim",
+        pincode: "737101",
+        notes: "Sikkim's sole full-service PSK handling Normal, Re-issue, PCC, and Tatkaal applications under RPO Kolkata.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 6 Sikkim Districts",
+    districtSectionSubtitle:
+      "All 6 districts of Sikkim fall under RPO Kolkata and route biometrics to PSK Gangtok (Manan Kendra) — select your district for routing & pre-audit.",
+    districts: [
+      { name: "Gangtok", citySlug: "gangtok", rpo: "RPO Kolkata", nearestCenter: "PSK Gangtok (Manan Kendra)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Gyalshing (West Sikkim)", citySlug: "gyalshing", rpo: "RPO Kolkata", nearestCenter: "PSK Gangtok (Manan Kendra)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Mangan (North Sikkim)", citySlug: "mangan", rpo: "RPO Kolkata", nearestCenter: "PSK Gangtok (Manan Kendra)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Namchi (South Sikkim)", citySlug: "namchi", rpo: "RPO Kolkata", nearestCenter: "PSK Gangtok (Manan Kendra)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Pakyong (incl. Singtam / Rangpo)", citySlug: "pakyong", rpo: "RPO Kolkata", nearestCenter: "PSK Gangtok (Manan Kendra)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Soreng", citySlug: "gyalshing", rpo: "RPO Kolkata", nearestCenter: "PSK Gangtok (Manan Kendra)", centerType: "PSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (PSK Gangtok Direct)",
+        timeline: "1–5 Working Days",
+        badge: "PSK GANGTOK",
+        description:
+          "Priority Tatkaal bookings directly at PSK Gangtok (Manan Kendra) using the MEA 3-of-13 verified ID rule for urgent medical, study, or hospitality travel.",
+        highlights: [
+          "3-of-13 Tatkaal document audit upfront",
+          "PSK Gangtok priority counter slots",
+          "Pre-checked for single hill trip",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–21 Working Days",
+        badge: "STANDARD",
+        description:
+          "First-time online filing for all 6 Sikkim districts with Aadhaar, Birth Certificate, CBSE/NBSE 10th & Sikkim COI/Residential record alignment before PSK Gangtok.",
+        highlights: [
+          "Zero counter objection pre-audit",
+          "Monsoon/winter hill travel slot planning",
+          "36-page or 60-page Jumbo booklet",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "10–18 Working Days",
+        badge: "RPO KOLKATA",
+        description:
+          "Urgent renewal for expiring passports, Singtam/Namchi address updates, lost Annexure F filings & RPO Kolkata hold clearance without repeated trips.",
+        highlights: [
+          "RPO Kolkata objection file prep",
+          "Lost/damaged booklet Annexure F",
+          "Name/DOB sync across school records",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "HOSPITALITY & PR",
+        description:
+          "PCC filing and Sikkim Police station verification coordination for international hospitality/cruise contracts, UK/EU care roles, Gulf jobs & Canada/Australia PR.",
+        highlights: [
+          "PSK Gangtok PCC slot scheduling",
+          "Local Sikkim Thana PV readiness",
+          "Overseas employer format check",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–18 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Sikkim Birth Certificate verification and Annexure D or abroad-parent Annexure C consent.",
+        highlights: [
+          "Municipal / Health Dept Birth audit",
+          "Parent Annexure C/D preparation",
+          "Predictable midday Gangtok slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and marriage certificate matching for Sikkim couples applying for dependent visas or renewals.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photo & witness verification",
+          "Spouse endorsement synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–8 Working Days",
+        badge: "STUDY & WORK",
+        description:
+          "Pan-Sikkim pickup across Gangtok, Namchi, Singtam, Pakyong & Gyalshing for MEA Hague Apostille of Sikkim Univ, SMIT Manipal, NIT Sikkim degrees & civil certificates.",
+        highlights: [
+          "Sikkim Univ / SMIT / NIT Sikkim auth",
+          "Birth & Marriage Cert Apostille",
+          "Insured doorstep courier return",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Mandatory originals so your single journey to PSK Gangtok completes without objection.",
+        documents: [
+          { name: "Present Sikkim Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Nationalised Bank Passbook, Electricity Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Sikkim Birth Certificate, CBSE / School 10th Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Graduation Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Sikkim Name & COI Alignment", acceptedProofs: "Ensure exact spelling consistency across Aadhaar, COI/Residential & school marksheets before Gangtok visit", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (PSK Gangtok · 3-of-13)",
+        summary: "Tatkaal processes directly at PSK Gangtok (Manan Kendra, Development Area).",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (exact name & DOB match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "10th Pass Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "High demand for cruise/hospitality, UK/Europe care & Gulf roles.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address page copies", mandatory: true },
+          { name: "Current Sikkim Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local Gangtok, Namchi, Gyalshing, Mangan, Pakyong or Soreng Thana", mandatory: true },
+          { name: "Employment / Immigration Letter", acceptedProofs: "Employer offer or IRCC/UKVI request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (SMIT / SU / Civil)",
+        summary: "For Sikkim University, SMIT Manipal, NIT Sikkim degrees & birth/marriage certs.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "Sikkim University, SMIT, NIT Sikkim Degree, Birth or Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching spellings", mandatory: true },
+          { name: "Sikkim State Authentication", acceptedProofs: "Handled prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "Hill-Ready Document Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, Birth/10th certificate & address proof via WhatsApp so you never make an extra hill journey back from Gangtok.",
+      },
+      {
+        step: 2,
+        title: "RPO Kolkata Filing & Slot Lock",
+        duration: "Same Day",
+        description:
+          "We map your district cleanly under RPO Kolkata and lock PSK Gangtok (Normal, Tatkaal, or PCC) with comfortable monsoon/winter travel buffers.",
+      },
+      {
+        step: 3,
+        title: "Manan Kendra Biometrics",
+        duration: "30–45 Mins",
+        description:
+          "Attend PSK Gangtok (Development Area – 737101) with your complete pre-checked dossier for smooth TCS counter clearance.",
+      },
+      {
+        step: 4,
+        title: "Sikkim Police PV & Dispatch",
+        duration: "7–18 Days",
+        description:
+          "Electronic verification routes to your local Sikkim Police Station through tracked Speed Post delivery to any of the 6 districts.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which Regional Passport Office governs Sikkim passport applications?",
+        a: "All 6 districts of Sikkim (Gangtok, Gyalshing, Mangan, Namchi, Pakyong, and Soreng) fall under Regional Passport Office (RPO) Kolkata (4, Brabourne Road, Kolkata – 700001). While RPO Kolkata governs jurisdiction and on-hold escalations, applicant biometrics happen locally at PSK Gangtok.",
+      },
+      {
+        q: "Can I apply for an urgent Tatkaal passport directly at PSK Gangtok?",
+        a: "Yes. PSK Gangtok (Manan Kendra, Development Area – 737101) is a full-service PSK that directly processes Normal, Re-issue, PCC, and urgent Tatkaal applications under the MEA 3-of-13 verified document rule.",
+      },
+      {
+        q: "Are there any POPSK centers in Namchi, Gyalshing, Mangan, or Soreng?",
+        a: "Currently, no separate operational POPSK is listed for Sikkim. Applicants from all 6 districts book online appointments at PSK Gangtok (or another eligible RPO Kolkata center if travelling).",
+      },
+      {
+        q: "Why should outstation districts plan extra travel buffer before PSK Gangtok appointments?",
+        a: "Because applicants travelling from Mangan, Gyalshing, Soreng, or South Sikkim face mountain highways prone to monsoon landslides and winter fog delays, we schedule comfortable midday slots and pre-audit every original on WhatsApp beforehand so a single trip finishes everything.",
+      },
+      {
+        q: "Do you support PCC and MEA Apostille for Sikkim University, SMIT, and NIT Sikkim?",
+        a: "Yes. We assist hospitality/cruise staff and overseas students with PSK Gangtok PCC slots and arrange pickup across Gangtok, Singtam, Namchi, and Pakyong for State authentication and MEA Hague Apostille.",
+      },
+    ],
+  },
+
+  nagaland: {
+    slug: "nagaland",
+    name: "Nagaland",
+    seoTitle: "Online Passport Assistance in Nagaland | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Nagaland. Complete support across all 17 districts under RPO Guwahati with PSK Dimapur.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 17 Districts of Nagaland",
+    heroSubheadline:
+      "100% digital document pre-audit, scheduled slot booking at PSK Dimapur (Chümoukedima DC Complex), NBSE / Aadhaar & Indigenous record alignment, Police Clearance Certificates (PCC), Annexure J, and MEA Apostille across all 17 districts under RPO Guwahati.",
+    hqNote: "100% Online Service Across All 17 Nagaland Districts · RPO Guwahati Jurisdiction · PSK Dimapur (Chümoukedima)",
+    rpoJurisdictions: [
+      {
+        name: "RPO Guwahati",
+        regionLabel: "Pan-Nagaland Statewide Jurisdiction (All 17 Districts)",
+        address: "A DEE Tower, 2nd Floor, Opp. Nidhi Bhawan, Lalmati, NH-37, Guwahati, Assam – 781029",
+        coveredDistrictsCount: 17,
+        summary:
+          "Regional Passport Office Guwahati (Lalmati, NH-37) governs all 17 districts of Nagaland. No separate operational POPSK is currently listed for Nagaland; all Nagaland applicants book online appointments at PSK Dimapur (Chümoukedima), and visits to RPO Guwahati for enquiries strictly require a prior online appointment.",
+      },
+    ],
+    centers: [
+      {
+        id: "dimapur-psk",
+        name: "PSK Dimapur (PSLK Dimapur)",
+        city: "Dimapur & Chümoukedima",
+        citySlug: "dimapur",
+        type: "PSK",
+        rpo: "RPO Guwahati",
+        address: "New Deputy Commissioner's Office Complex, Chümoukedima, Dimapur, Nagaland",
+        pincode: "797103",
+        notes: "Nagaland's sole PSK/PSLK hub serving all 17 districts (strict no-walk-in policy; prior online appointment mandatory).",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 17 Nagaland Districts",
+    districtSectionSubtitle:
+      "All 17 districts of Nagaland fall under RPO Guwahati and route to PSK Dimapur (Chümoukedima DC Complex) — select your hub below.",
+    districts: [
+      { name: "Chümoukedima", citySlug: "chumoukedima", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima DC Complex)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Dimapur", citySlug: "dimapur", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima DC Complex)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Kiphire", citySlug: "tuensang", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kohima", citySlug: "kohima", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Longleng", citySlug: "mokokchung", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Meluri", citySlug: "kohima", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Mokokchung", citySlug: "mokokchung", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Mon", citySlug: "mokokchung", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Niuland", citySlug: "dimapur", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Noklak", citySlug: "tuensang", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Peren", citySlug: "chumoukedima", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Phek", citySlug: "kohima", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Shamator", citySlug: "tuensang", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Tseminyü", citySlug: "kohima", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Tuensang", citySlug: "tuensang", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Wokha", citySlug: "wokha", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Zünheboto", citySlug: "wokha", rpo: "RPO Guwahati", nearestCenter: "PSK Dimapur (Chümoukedima)", centerType: "PSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–21 Working Days",
+        badge: "PSK DIMAPUR",
+        description:
+          "Complete filing across all 17 districts with strict NBSE 10th, Aadhaar & Birth record pre-audit ahead of confirmed Chümoukedima slots.",
+        highlights: [
+          "NBSE 10th & Aadhaar spelling check",
+          "Confirmed Chümoukedima online slot",
+          "Single-trip document readiness",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Priority Passport",
+        timeline: "1–5 Working Days",
+        badge: "PRIORITY DISPATCH",
+        description:
+          "Urgent Tatkaal preparation and slot booking under RPO Guwahati using the 3-of-13 verified document rule for medical, nursing, or student travel.",
+        highlights: [
+          "3-of-13 verified ID audit upfront",
+          "Priority slot booking under RPO Guwahati",
+          "Zero discrepancy counter submission",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "WORK, STUDY & PR",
+        description:
+          "PCC filing & Nagaland Police station verification readiness for overseas hospitality, nursing, UK/EU employment, cruise crew & Canada/Australia PR.",
+        highlights: [
+          "PSK Dimapur PCC appointment lock",
+          "District Thana address alignment",
+          "Employer/Embassy compliance audit",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Guwahati Hold Fix",
+        timeline: "10–18 Working Days",
+        badge: "RPO ENQUIRY PREP",
+        description:
+          "Fast re-issue for expiring books, lost/damaged Annexure F filings & prior-appointment RPO Guwahati (Lalmati) enquiry dossier prep for on-hold files.",
+        highlights: [
+          "RPO Guwahati prior-enquiry slot prep",
+          "Lost/damaged booklet Annexure F",
+          "Address & surname update guidance",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–18 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and newborn passports (0–17 years) with Nagaland Municipal/Govt Birth Certificate audit and Annexure C/D parental consent forms.",
+        highlights: [
+          "Nagaland Birth Certificate pre-check",
+          "Both/abroad parent Annexure C/D",
+          "Pre-booked Chümoukedima slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and marriage certificate matching for Nagaland couples applying for dependent visas or renewals.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photo & witness verification",
+          "Spouse surname synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–8 Working Days",
+        badge: "STUDY & WORK",
+        description:
+          "Collection from Dimapur, Kohima, Mokokchung & Chümoukedima for MEA Hague Apostille of Nagaland University, NIT Nagaland degrees & birth/marriage certs.",
+        highlights: [
+          "Nagaland Univ / NIT Nagaland degrees",
+          "Civil Birth & Marriage Cert Apostille",
+          "Tracked courier pickup & delivery",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Carry exact originals to PSK Dimapur (New DC Complex, Chümoukedima – 797103).",
+        documents: [
+          { name: "Present Nagaland Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Bank Passbook with stamped photo, Electricity/Water Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Municipal / Govt Birth Certificate, NBSE / CBSE 10th Marksheet, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "District Travel Readiness", acceptedProofs: "Verify father/mother name spelling matches across Aadhaar, NBSE records & Voter ID before leaving Kohima/Tuensang/Mokokchung", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Pre-audited urgent originals required under RPO Guwahati Tatkaal norms.",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "NBSE 10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "For overseas nursing, hospitality, Europe work & PR visas.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Nagaland Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local district Police Station jurisdiction", mandatory: true },
+          { name: "Sponsor / Visa Request Letter", acceptedProofs: "Employer offer or IRCC/UKVI checklist (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (NU / NIT / Civil)",
+        summary: "For Nagaland Univ, NIT Nagaland degrees & birth/marriage extracts.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "NU / NIT Nagaland Degree, Birth Certificate, Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching spellings", mandatory: true },
+          { name: "State Authentication", acceptedProofs: "Handled prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "NBSE & Address Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, NBSE marksheet, or Birth certificate via WhatsApp so applicants travelling from all 17 districts pass on the first visit.",
+      },
+      {
+        step: 2,
+        title: "Mandatory Online Slot Booking",
+        duration: "Same Day",
+        description:
+          "We book confirmed appointments at PSK Dimapur (Chümoukedima)—or prior RPO Guwahati (Lalmati) enquiry slots—respecting strict no-walk-in rules.",
+      },
+      {
+        step: 3,
+        title: "Chümoukedima DC Complex Visit",
+        duration: "30–45 Mins",
+        description:
+          "Attend PSK Dimapur (PSLK Dimapur, New DC Office Complex, Chümoukedima – 797103) with your verified document folder.",
+      },
+      {
+        step: 4,
+        title: "Nagaland Police PV & Dispatch",
+        duration: "7–18 Days",
+        description:
+          "Track local police verification across your district Thana and SP office through insured Speed Post dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where is PSK Dimapur located, and are walk-in applications permitted?",
+        a: "Nagaland's sole Passport Seva center—PSK Dimapur (PSLK Dimapur)—is located at New Deputy Commissioner's Office Complex, Chümoukedima, Dimapur, Nagaland – 797103. A strict no-walk-in policy applies: you must book a prior online appointment with ARN before visiting.",
+      },
+      {
+        q: "Which Regional Passport Office governs Nagaland, and are there any POPSKs in Kohima or Mokokchung?",
+        a: "All 17 districts of Nagaland (including Dimapur, Kohima, Chümoukedima, Mokokchung, Tuensang, Wokha, Meluri, Shamator, Niuland, and Noklak) fall under RPO Guwahati (A DEE Tower, Lalmati, NH-37, Guwahati – 781029). Currently, no separate operational POPSK is listed for Nagaland; all state applicants book online appointments at PSK Dimapur.",
+      },
+      {
+        q: "Can I visit RPO Guwahati directly if my Nagaland passport file is on hold?",
+        a: "No. RPO Guwahati enforces a mandatory prior online enquiry appointment policy—walk-in public enquiries are not permitted. We help prepare your explanation letter, affidavits, and response bundle before booking your RPO enquiry slot.",
+      },
+      {
+        q: "How should applicants from distant districts like Mon, Tuensang, Kiphire, or Meluri prepare before travelling to Chümoukedima?",
+        a: "Because reaching Chümoukedima/Dimapur takes significant hill travel, we pre-audit your Aadhaar, Voter ID, Birth Certificate, and NBSE 10th certificate on WhatsApp ahead of time so minor spelling mismatches never stall your file at the counter.",
+      },
+      {
+        q: "Do you handle PCC and MEA Apostille for Nagaland University, NIT Nagaland & civil certificates?",
+        a: "Yes. We manage urgent PCC filings via PSK Dimapur and coordinate State authentication plus MEA Hague Apostille across Dimapur, Kohima, Chümoukedima, and Mokokchung.",
+      },
+    ],
+  },
+
+  mizoram: {
+    slug: "mizoram",
+    name: "Mizoram",
+    seoTitle: "Online Passport Assistance in Mizoram | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Mizoram. Complete support across all 11 districts under RPO Guwahati with PSK Aizawl.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 11 Districts of Mizoram",
+    heroSubheadline:
+      "100% digital document pre-audit, scheduled appointments at PSK Aizawl (Chatlang Bawngkawn Road), MBSE / Birth & residential verification prep, Police Clearance Certificates (PCC), Annexure J, and MEA Apostille across all 11 districts under RPO Guwahati.",
+    hqNote: "100% Online Service Across All 11 Mizoram Districts · RPO Guwahati Jurisdiction · PSK Aizawl (Chatlang)",
+    rpoJurisdictions: [
+      {
+        name: "RPO Guwahati",
+        regionLabel: "Pan-Mizoram Statewide Jurisdiction (All 11 Districts)",
+        address: "A DEE Tower, 2nd Floor, Opp. Nidhi Bhawan, Lalmati, NH-37, Guwahati, Assam – 781029",
+        coveredDistrictsCount: 11,
+        summary:
+          "Regional Passport Office Guwahati (A DEE Tower, Lalmati, NH-37) governs all 11 districts of Mizoram and handles all back-office escalations & on-hold files. No separate operational POPSK is currently listed for Mizoram under RPO Guwahati; applicants across all 11 districts book online appointments at PSK Aizawl (Chatlang).",
+      },
+    ],
+    centers: [
+      {
+        id: "aizawl-psk",
+        name: "PSK Aizawl (Chatlang)",
+        city: "Aizawl",
+        citySlug: "aizawl",
+        type: "PSK",
+        rpo: "RPO Guwahati",
+        address: "1st Floor, Dynasty, Chatlang Bawngkawn Road, Chatlang, Aizawl, Mizoram",
+        pincode: "796012",
+        notes: "Mizoram's sole full-service PSK serving all 11 districts (strict prior appointment required; no walk-ins).",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 11 Mizoram Districts",
+    districtSectionSubtitle:
+      "All 11 districts of Mizoram fall under RPO Guwahati and route biometrics to PSK Aizawl (Chatlang) — click your district below.",
+    districts: [
+      { name: "Aizawl", citySlug: "aizawl", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Champhai", citySlug: "champhai", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Hnahthial", citySlug: "lunglei", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Khawzawl", citySlug: "champhai", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kolasib", citySlug: "kolasib", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Lawngtlai", citySlug: "siaha", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Lunglei", citySlug: "lunglei", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Mamit", citySlug: "aizawl", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Saitual", citySlug: "aizawl", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Serchhip", citySlug: "serchhip", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Siaha", citySlug: "siaha", rpo: "RPO Guwahati", nearestCenter: "PSK Aizawl (Chatlang)", centerType: "PSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–21 Working Days",
+        badge: "PSK AIZAWL",
+        description:
+          "First-time filing for all 11 Mizoram districts with MBSE HSLC / Birth Certificate, Aadhaar & residential LC/YMA verification alignment before visiting Chatlang.",
+        highlights: [
+          "MBSE / CBSE & Aadhaar spelling sync",
+          "Confirmed PSK Aizawl (Chatlang) slot",
+          "Mizoram Police address pre-check",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Priority Passport",
+        timeline: "1–5 Working Days",
+        badge: "PRIORITY DISPATCH",
+        description:
+          "Urgent Tatkaal bookings at PSK Aizawl backed by strict 3-of-13 verified ID audits for nurses, hospitality staff, missionaries & students.",
+        highlights: [
+          "3-of-13 verified ID audit upfront",
+          "Fastest available PSK Aizawl quota",
+          "Zero counter objection assurance",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "UK, EU & CRUISE",
+        description:
+          "Priority PCC booking and Mizoram Police residential verification support for UK/Ireland nursing, cruise line contracts, Singapore/Gulf jobs & PR.",
+        highlights: [
+          "PSK Aizawl PCC slot scheduling",
+          "District police & SP verification guide",
+          "Overseas employer format readiness",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Guwahati Escalation",
+        timeline: "10–18 Working Days",
+        badge: "BACK-OFFICE PREP",
+        description:
+          "Urgent renewal for expiring passports, lost/damaged Annexure F filings, and RPO Guwahati (Lalmati) escalation prep for pending or on-hold Mizoram files.",
+        highlights: [
+          "RPO Guwahati objection & hold prep",
+          "Lost/damaged booklet Annexure F",
+          "60-page Jumbo book for crew/flyers",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–18 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and newborn passports (0–17 years) with AMC / Mizoram Govt Birth Certificate verification and Annexure C/D parental declarations.",
+        highlights: [
+          "Mizoram Birth Certificate audit",
+          "Overseas/working parent Annexure C/D",
+          "Pre-booked Chatlang family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and Church/Court Marriage Certificate alignment for Mizoram couples applying for dependent visas.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Marriage certificate spelling check",
+          "Same-day online spouse endorsement",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–8 Working Days",
+        badge: "STUDY & CARE",
+        description:
+          "Pan-Mizoram collection from Aizawl, Lunglei, Champhai, Kolasib & Serchhip for MEA Hague Apostille of Mizoram University, NIT Mizoram, ZMC degrees & civil certificates.",
+        highlights: [
+          "Mizoram Univ / NIT Mizoram / ZMC auth",
+          "Birth, Marriage & Nursing cert Apostille",
+          "Insured doorstep return across Mizoram",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Mandatory originals to carry to PSK Aizawl (1st Floor, Dynasty, Chatlang – 796012).",
+        documents: [
+          { name: "Present Mizoram Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Nationalised Bank Passbook, Electricity Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "AMC / Mizoram Govt Birth Certificate, MBSE / CBSE HSLC 10th Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Police Verification Readiness", acceptedProofs: "Keep Local Council / Village Council stay confirmation & original IDs ready at residential address", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Priority Tatkaal submissions at PSK Aizawl require 3 exact matching government IDs.",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "MBSE HSLC 10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "For UK/EU healthcare, cruise contracts, Gulf jobs & PR applications.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Mizoram Address Proof", acceptedProofs: "Aadhaar / Voter ID matching your present Aizawl or district Police Station", mandatory: true },
+          { name: "Sponsor / Visa Letter", acceptedProofs: "Employer offer or immigration PCC request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (MZU / Civil)",
+        summary: "For Mizoram University, NIT Mizoram, Nursing Council & civil certificates.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "MZU / NIT Mizoram / Nursing Degree, Birth Certificate, Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching spellings", mandatory: true },
+          { name: "State Authentication", acceptedProofs: "Handled prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "MBSE & Residential Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, MBSE HSLC certificate, or Birth certificate via WhatsApp so your file passes Chatlang counters on the first trip.",
+      },
+      {
+        step: 2,
+        title: "Online Slot Lock at PSK Aizawl",
+        duration: "Same Day",
+        description:
+          "We book confirmed Fresh, Renewal, Tatkaal, or PCC appointments at PSK Aizawl (Chatlang) under strict prior-appointment rules.",
+      },
+      {
+        step: 3,
+        title: "Chatlang Dynasty Counter Visit",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Aizawl (1st Floor, Dynasty, Chatlang Bawngkawn Road – 796012) with verified originals for biometric enrollment.",
+      },
+      {
+        step: 4,
+        title: "Mizoram Police PV & RPO Dispatch",
+        duration: "7–18 Days",
+        description:
+          "Local residential police verification completes across your district Thana before RPO Guwahati prints and dispatches via Speed Post.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where is PSK Aizawl located, and can I visit without an appointment?",
+        a: "PSK Aizawl is located at 1st Floor, Dynasty, Chatlang Bawngkawn Road, Chatlang, Aizawl, Mizoram – 796012. A strict no-walk-in policy applies—applicants must hold a confirmed online appointment receipt (ARN) for biometric submission.",
+      },
+      {
+        q: "Are there any POPSKs in Lunglei, Champhai, Kolasib, or Siaha, and which RPO governs Mizoram?",
+        a: "All 11 districts of Mizoram fall under RPO Guwahati (Lalmati, NH-37, Guwahati – 781029). Currently, no separate operational POPSK is listed for Mizoram under RPO Guwahati, so applicants across all 11 districts book online appointments at PSK Aizawl.",
+      },
+      {
+        q: "How does Mizoram Police verification work after visiting PSK Aizawl?",
+        a: "Once biometrics clear at PSK Aizawl, your file transfers electronically to your residential District Police / Special Branch & local Police Station. Keep your original Aadhaar, Voter ID, Birth/HSLC certificates, and residential proof ready at your declared address for prompt clearance.",
+      },
+      {
+        q: "What if a Mizoram application gets placed 'On Hold' or needs back-office escalation?",
+        a: "Because PSK Aizawl handles counter intake while RPO Guwahati manages backend approvals and show-cause/hold reviews, we prepare your formal clarification dossier, affidavits, and prior RPO Guwahati enquiry appointment when an escalation is required.",
+      },
+      {
+        q: "Do you handle urgent PCC and MEA Apostille for Mizoram nurses, students, and MZU/NIT graduates?",
+        a: "Yes. We fast-track PSK Aizawl PCC bookings for UK/Ireland healthcare, cruise lines, and overseas jobs, and arrange doorstep pickup across Aizawl, Lunglei, Champhai, and Kolasib for MEA Hague Apostille.",
+      },
+    ],
+  },
+
+  "arunachal-pradesh": {
+    slug: "arunachal-pradesh",
+    name: "Arunachal Pradesh",
+    seoTitle: "Online Passport Assistance in Arunachal Pradesh | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Arunachal Pradesh. Complete support across all 28 districts under RPO Guwahati with PSK Itanagar & 2 POPSKs.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 28 Districts of Arunachal Pradesh",
+    heroSubheadline:
+      "100% digital document pre-audit, Tatkaal & Normal slots at PSK Itanagar, POPSK Changlang & POPSK Khonsa, APST / PRC / CBSE spelling compliance, Police Clearance Certificates (PCC), Annexure J & MEA Apostille across all 28 districts under RPO Guwahati.",
+    hqNote: "100% Online Service Across All 28 Districts · Supported by PSK Itanagar, POPSK Changlang & POPSK Khonsa",
+    rpoJurisdictions: [
+      {
+        name: "RPO Guwahati",
+        regionLabel: "Pan-Arunachal Pradesh Statewide Jurisdiction (All 28 Districts)",
+        address: "A DEE Tower, 2nd Floor, Opp. Nidhi Bhawan, Lalmati, NH-37, Guwahati, Assam – 781029",
+        coveredDistrictsCount: 28,
+        summary:
+          "Regional Passport Office Guwahati (Lalmati, NH-37) administers all 28 districts of Arunachal Pradesh through PSK Itanagar (State Central Library Complex) plus two operational POPSKs at Changlang and Khonsa (Tirap). Prior online appointment is strictly mandatory.",
+      },
+    ],
+    centers: [
+      {
+        id: "itanagar-psk",
+        name: "PSK Itanagar (State Central Library Complex)",
+        city: "Itanagar & Naharlagun",
+        citySlug: "itanagar",
+        type: "PSK",
+        rpo: "RPO Guwahati",
+        address: "State Central Library Complex, Itanagar, Dist. Papum Pare, Arunachal Pradesh",
+        pincode: "791113",
+        notes: "Primary full-service PSK handling Normal, Re-issue, Minor, PCC & Tatkaal for Itanagar Capital Complex and western/central belts.",
+      },
+      {
+        id: "changlang-popsk",
+        name: "POPSK Changlang",
+        city: "Changlang",
+        citySlug: "changlang",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Post Office Passport Seva Kendra, Dist. Changlang, Arunachal Pradesh",
+        pincode: "792120",
+        notes: "Eastern Arunachal POPSK serving Changlang, Miao, Bordumsa, Namsai & Lohit/Tezu corridor.",
+      },
+      {
+        id: "khonsa-popsk",
+        name: "POPSK Khonsa (Tirap)",
+        city: "Khonsa / Tirap Belt",
+        citySlug: "changlang",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Khonsa MDG Post Office, Dist. Tirap, Arunachal Pradesh",
+        pincode: "786630",
+        notes: "Serves Tirap, Khonsa, Deomali & Longding frontier district applicants for Normal & PCC submissions.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 28 Arunachal Pradesh Districts",
+    districtSectionSubtitle:
+      "All 28 districts of Arunachal Pradesh fall under RPO Guwahati — select your district below for PSK Itanagar, POPSK Changlang, or POPSK Khonsa routing.",
+    districts: [
+      { name: "Anjaw", citySlug: "tezu", rpo: "RPO Guwahati", nearestCenter: "POPSK Changlang / PSK Itanagar", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Bichom", citySlug: "bomdila", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Changlang", citySlug: "changlang", rpo: "RPO Guwahati", nearestCenter: "POPSK Changlang", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Dibang Valley", citySlug: "tezu", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar / POPSK Changlang", centerType: "PSK", hasLocalCenter: false },
+      { name: "East Kameng", citySlug: "bomdila", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "East Siang", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Itanagar Capital Complex", citySlug: "itanagar", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Kamle", citySlug: "ziro", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Keyi Panyor", citySlug: "ziro", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kra Daadi", citySlug: "ziro", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kurung Kumey", citySlug: "ziro", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Lepa-Rada", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Lohit", citySlug: "tezu", rpo: "RPO Guwahati", nearestCenter: "POPSK Changlang / PSK Itanagar", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Longding", citySlug: "changlang", rpo: "RPO Guwahati", nearestCenter: "POPSK Khonsa (Tirap MDG)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Lower Dibang Valley", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Lower Siang", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Lower Subansiri", citySlug: "ziro", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Namsai", citySlug: "tezu", rpo: "RPO Guwahati", nearestCenter: "POPSK Changlang", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Pakke-Kessang", citySlug: "naharlagun", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Papum Pare", citySlug: "naharlagun", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Shi-Yomi", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Siang", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Tawang", citySlug: "tawang", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Tirap", citySlug: "changlang", rpo: "RPO Guwahati", nearestCenter: "POPSK Khonsa (Tirap MDG)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Upper Siang", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Upper Subansiri", citySlug: "ziro", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "West Kameng", citySlug: "bomdila", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+      { name: "West Siang", citySlug: "pasighat", rpo: "RPO Guwahati", nearestCenter: "PSK Itanagar (Library Complex)", centerType: "PSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (PSK Itanagar)",
+        timeline: "1–5 Working Days",
+        badge: "PSK ITANAGAR",
+        description:
+          "Priority Tatkaal bookings exclusively at PSK Itanagar (State Central Library Complex) under the MEA 3-of-13 verified ID rule for urgent medical, official, or student travel.",
+        highlights: [
+          "3-of-13 verified ID audit upfront",
+          "PSK Itanagar expedited counter slots",
+          "Single-trip readiness for hill travel",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–22 Working Days",
+        badge: "ALL 28 DISTRICTS",
+        description:
+          "First-time online filing for all 28 districts with Aadhaar, Birth Certificate, CBSE 10th & APST/PRC address verification before PSK Itanagar or POPSK Changlang/Khonsa.",
+        highlights: [
+          "Strict Aadhaar & Birth spelling check",
+          "PSK Itanagar, Changlang & Khonsa slots",
+          "Monsoon/mountain travel buffer booking",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–21 Working Days",
+        badge: "WORK, STUDY & PR",
+        description:
+          "Priority PCC scheduling across PSK Itanagar and POPSK Changlang/Khonsa with Arunachal Police Thana & SP verification guidance for UK, EU, Canada & Gulf visas.",
+        highlights: [
+          "PSK & 2 POPSK PCC slot scheduling",
+          "Local district Thana PV prep",
+          "Employer & embassy checklist audit",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Guwahati Enquiry",
+        timeline: "10–21 Working Days",
+        badge: "RPO ENQUIRY PREP",
+        description:
+          "Quick re-issue for expiring booklets, lost/damaged Annexure F filings & prior-appointment RPO Guwahati (Lalmati) enquiry dossier prep for on-hold Arunachal files.",
+        highlights: [
+          "RPO Guwahati prior-enquiry slot prep",
+          "Lost/damaged booklet Annexure F",
+          "60-page Jumbo booklet for flyers",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–20 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Arunachal Hospital/Municipal Birth Certificate verification and Annexure C/D parental consent.",
+        highlights: [
+          "State Birth Certificate audit",
+          "Outstation/posted parent Annexure C/D",
+          "Confirmed morning family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and Marriage Certificate matching for Arunachal couples applying for dependent visas or renewals.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photograph & witness checklist",
+          "Spouse surname synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–8 Working Days",
+        badge: "STUDY & WORK",
+        description:
+          "Collection from Itanagar, Naharlagun, Pasighat, Tezu & Ziro for MEA Hague Apostille of RGU Doimukh, NIT Arunachal, NERIST Nirjuli degrees & civil records.",
+        highlights: [
+          "RGU / NERIST / NIT Arunachal auth",
+          "Birth & Marriage Cert Apostille",
+          "Tracked courier pickup & return",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Pre-verify all originals before travelling to PSK Itanagar, POPSK Changlang, or POPSK Khonsa.",
+        documents: [
+          { name: "Present Arunachal Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Bank Passbook with stamped photo, Electricity/Water Bill, Govt Quarter Allotment Letter", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Municipal / Hospital Birth Certificate, CBSE 10th Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Graduation Degree or Income Tax Return (ITR)", mandatory: false },
+          { name: "Spelling & APST Alignment", acceptedProofs: "Ensure parent/applicant spellings match identically across Aadhaar, Birth Certificate & school records", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (PSK Itanagar · 3-of-13)",
+        summary: "Tatkaal processes exclusively at PSK Itanagar (State Central Library Complex).",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "CBSE 10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "Accepted at PSK Itanagar & POPSK Changlang / Khonsa.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Arunachal Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local district Police Station jurisdiction", mandatory: true },
+          { name: "Employer / Visa Letter", acceptedProofs: "Offer or overseas visa request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (RGU / NERIST)",
+        summary: "For NERIST, NIT Arunachal, Rajiv Gandhi Univ degrees & civil certs.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "RGU / NERIST / NIT Degree, Birth Certificate, Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching spellings", mandatory: true },
+          { name: "State Authentication", acceptedProofs: "Handled prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "Hill-Route Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, Birth/10th certificate via WhatsApp so applicants from Tawang, Pasighat, Tezu, or Ziro clear on the very first visit.",
+      },
+      {
+        step: 2,
+        title: "Mandatory Prior Slot Lock",
+        duration: "Same Day",
+        description:
+          "We book PSK Itanagar (Tatkaal/Normal), POPSK Changlang, or POPSK Khonsa (Khonsa MDG) under strict no-walk-in Passport Seva rules.",
+      },
+      {
+        step: 3,
+        title: "Biometrics Across 3 Arunachal Hubs",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Itanagar (Library Complex – 791113), POPSK Changlang (792120), or POPSK Khonsa (786630) with verified originals.",
+      },
+      {
+        step: 4,
+        title: "Arunachal Police PV & RPO Dispatch",
+        duration: "10–21 Days",
+        description:
+          "Local police verification clears across your district SP/Thana—with RPO Guwahati back-office coordination through Speed Post dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where are the active PSK and POPSK centers in Arunachal Pradesh?",
+        a: "Arunachal Pradesh has 3 active centers under RPO Guwahati: PSK Itanagar (State Central Library Complex, Papum Pare – 791113), POPSK Changlang (Dist. Changlang – 792120), and POPSK Khonsa (Khonsa MDG, Dist. Tirap – 786630).",
+      },
+      {
+        q: "Which center processes Tatkaal passport applications in Arunachal Pradesh?",
+        a: "Urgent Tatkaal applications are processed only at the full-service PSK Itanagar (State Central Library Complex) under the 3-of-13 verified ID rule. POPSK Changlang and POPSK Khonsa process Normal Fresh, Renewal, Minor, and PCC filings.",
+      },
+      {
+        q: "Are walk-in applications or unscheduled visits allowed at PSK Itanagar or RPO Guwahati?",
+        a: "No. Both PSK Itanagar / POPSKs and RPO Guwahati (A DEE Tower, Lalmati, NH-37 – 781029) enforce a strict prior-appointment policy. Walk-ins are not accepted without an online appointment receipt.",
+      },
+      {
+        q: "How should applicants from distant districts like Tawang, Anjaw, Upper Siang, or Keyi Panyor prepare?",
+        a: "Because road travel across Arunachal hills can take 1–2 days, we complete a full WhatsApp pre-audit of your Aadhaar, Birth Certificate, CBSE 10th records, and address proof beforehand and schedule midday slots to avoid wasted journeys.",
+      },
+      {
+        q: "Do you handle RPO Guwahati on-hold enquiries and MEA Apostille for NERIST / RGU / NIT Arunachal?",
+        a: "Yes. We prepare clarification dossiers and book prior RPO Guwahati enquiry slots for stalled files, and handle pan-Arunachal pickup for MEA Hague Apostille of NERIST, RGU, NIT Arunachal degrees and civil records.",
+      },
+    ],
+  },
+
+  puducherry: {
+    slug: "puducherry",
+    name: "Puducherry",
+    seoTitle: "Online Passport Assistance in Puducherry | Fresh, Renewal, Tatkaal, PCC & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, Surrender Certificate, or MEA Apostille across Puducherry, Karaikal, Mahe & Yanam with exact multi-RPO jurisdiction support.",
+    heroHeadline: "Online Passport, PCC, Surrender & MEA Apostille Across Puducherry, Karaikal, Mahe & Yanam",
+    heroSubheadline:
+      "Accurate 4-way RPO routing across RPO Chennai (Puducherry), RPO Tiruchirappalli (Karaikal), RPO Kozhikode (Mahe) & RPO Visakhapatnam (Yanam), plus PSLK Puducherry, POPSK Karaikal, French Citizenship Surrender Certificates, PCC & MEA Apostille.",
+    hqNote: "100% Online Service Across All 4 Enclave Districts · 4-RPO Jurisdiction Split · French Surrender & Apostille Desk",
+    rpoJurisdictions: [
+      {
+        name: "RPO Chennai",
+        regionLabel: "Puducherry District (incl. Oulgaret & Villianur)",
+        address: "Shastri Bhavan, 26 Haddows Road, Nungambakkam, Chennai, Tamil Nadu – 600006",
+        coveredDistrictsCount: 1,
+        summary:
+          "Puducherry District falls under RPO Chennai (Haddows Road). Standard Fresh/Reissue biometrics happen locally at PSLK Puducherry (Maraimalai Adigal Salai – 605005), while Tatkaal, Surrender Certificates & certain PCC quotas route via Chennai PSKs / RPO Chennai.",
+      },
+      {
+        name: "RPO Tiruchirappalli",
+        regionLabel: "Karaikal District Enclave",
+        address: "New Municipal Complex, Thillainagar 7th Cross, Tiruchirappalli, Tamil Nadu – 620018",
+        coveredDistrictsCount: 1,
+        summary:
+          "Karaikal District falls under RPO Tiruchirappalli (Thillainagar), supported locally by POPSK Karaikal (No. 1, Masthan Palli Street – 609602) and RPO Trichy/PSKs for Tatkaal & complex cases.",
+      },
+      {
+        name: "RPO Kozhikode",
+        regionLabel: "Mahe District Enclave (Kerala Corridor)",
+        address: "Regional Passport Office, Eranhipalam Post, Kozhikode, Kerala – 673006",
+        coveredDistrictsCount: 1,
+        summary:
+          "Mahe District (located on the North Kerala coast) falls under RPO Kozhikode, with nearest biometric hubs at PSK Kannur, PSK Vadakara, and PSK Kozhikode.",
+      },
+      {
+        name: "RPO Visakhapatnam",
+        regionLabel: "Yanam District Enclave (Andhra Pradesh Corridor)",
+        address: "NAD Post, Muralinagar, Marripalem, Visakhapatnam, Andhra Pradesh – 530009",
+        coveredDistrictsCount: 1,
+        summary:
+          "Yanam District (East Godavari corridor) falls under RPO Visakhapatnam, with nearest biometric access at POPSK Kakinada, POPSK Rajamahendravaram, and PSK Visakhapatnam.",
+      },
+    ],
+    centers: [
+      {
+        id: "puducherry-pslk",
+        name: "PSLK Puducherry (Animal Husbandry Complex)",
+        city: "Puducherry (incl. Oulgaret & Villianur)",
+        citySlug: "puducherry",
+        type: "PSLK",
+        rpo: "RPO Chennai",
+        address: "Passport Seva Laghu Kendra, c/o Animal Husbandry Complex, Maraimalai Adigal Salai, Puducherry",
+        pincode: "605005",
+        notes: "Primary local center for Puducherry District Fresh & Reissue filings under RPO Chennai; Tatkaal/PCC often use Chennai PSK slots.",
+      },
+      {
+        id: "karaikal-popsk",
+        name: "POPSK Karaikal (Masthan Palli Street)",
+        city: "Karaikal",
+        citySlug: "karaikal",
+        type: "POPSK",
+        rpo: "RPO Tiruchirappalli",
+        address: "No. 1, Masthan Palli Street, Karaikal, Puducherry",
+        pincode: "609602",
+        notes: "Local Karaikal enclave POPSK operating under RPO Tiruchirappalli jurisdiction.",
+      },
+      {
+        id: "mahe-rpo-kozhikode",
+        name: "Mahe Regional Access (PSK Kannur / Vadakara / Kozhikode)",
+        city: "Mahe",
+        citySlug: "mahe",
+        type: "PSK",
+        rpo: "RPO Kozhikode",
+        address: "Nearest Kerala PSKs: PSK Kannur, PSK Vadakara & PSK Kozhikode (under RPO Kozhikode)",
+        pincode: "673310",
+        notes: "Mahe applicants file under RPO Kozhikode jurisdiction and attend biometrics at nearby Kannur / Vadakara / Kozhikode PSKs.",
+      },
+      {
+        id: "yanam-rpo-vizag",
+        name: "Yanam Regional Access (POPSK Kakinada / Rajamahendravaram / PSK Vizag)",
+        city: "Yanam",
+        citySlug: "yanam",
+        type: "POPSK",
+        rpo: "RPO Visakhapatnam",
+        address: "Nearest Andhra Hubs: POPSK Kakinada, POPSK Rajamahendravaram & PSK Visakhapatnam (under RPO Vizag)",
+        pincode: "533464",
+        notes: "Yanam applicants file under RPO Visakhapatnam and visit neighbouring Kakinada, Rajamahendravaram, or Vizag centers.",
+      },
+    ],
+    districtSectionTitle: "4-Enclave Jurisdiction Grid (Puducherry, Karaikal, Mahe & Yanam)",
+    districtSectionSubtitle:
+      "Each of Puducherry UT's 4 geographically separated districts maps to a distinct RPO — select your district below to avoid wrong-RPO rejections.",
+    crossLinksHeading: "Local Municipalities & Neighbouring State Hubs",
+    crossLinks: [
+      {
+        title: "Oulgaret Municipal Guide",
+        subtitle: "Lawspet, Reddiarpalayam & Moolakulam",
+        href: "/passport-agent-oulgaret",
+        tag: "PUDUCHERRY",
+      },
+      {
+        title: "Villianur Commune Guide",
+        subtitle: "Villianur, Ariyankuppam & Industrial Belt",
+        href: "/passport-agent-villianur",
+        tag: "PUDUCHERRY",
+      },
+      {
+        title: "All Tamil Nadu Centers",
+        subtitle: "RPO Chennai & RPO Tiruchirappalli",
+        href: "/passport-services-in-tamil-nadu",
+        tag: "STATE HUB",
+      },
+      {
+        title: "Kerala & Andhra Hubs",
+        subtitle: "RPO Kozhikode & RPO Visakhapatnam",
+        href: "/passport-services-in-kerala",
+        tag: "STATE HUB",
+      },
+    ],
+    districts: [
+      { name: "Puducherry (incl. Oulgaret & Villianur)", citySlug: "puducherry", rpo: "RPO Chennai", nearestCenter: "PSLK Puducherry & Chennai PSKs (Tatkaal)", centerType: "PSLK", hasLocalCenter: true },
+      { name: "Karaikal", citySlug: "karaikal", rpo: "RPO Tiruchirappalli", nearestCenter: "POPSK Karaikal (Masthan Palli St)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Mahe", citySlug: "mahe", rpo: "RPO Kozhikode", nearestCenter: "PSK Kannur / PSK Vadakara / Kozhikode", centerType: "PSK", hasLocalCenter: false },
+      { name: "Yanam", citySlug: "yanam", rpo: "RPO Visakhapatnam", nearestCenter: "POPSK Kakinada / PSK Visakhapatnam", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "surrender",
+        title: "Surrender Certificate (French / Foreign Citizenship)",
+        timeline: "5–14 Working Days",
+        badge: "HIGH DEMAND IN PY",
+        description:
+          "Specialized Surrender Certificate filing and RPO Chennai / Trichy appointment scheduling for Franco-Pondicherrian citizens and OCI applicants acquiring French or foreign nationality.",
+        highlights: [
+          "French Nationality / Décret audit",
+          "Indian Passport Surrender & Renunciation",
+          "Grace period & penalty fee verification",
+        ],
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & French Civil Record Attestation",
+        timeline: "4–7 Working Days",
+        badge: "FRANCE & EU",
+        description:
+          "Pan-UT pickup across Puducherry, Oulgaret, Villianur & Karaikal for MEA Hague Apostille of Mairie Birth/Marriage records, Pondicherry Univ & JIPMER/NIT PY degrees.",
+        highlights: [
+          "Pondicherry Univ / JIPMER / NIT PY auth",
+          "Birth & Marriage Cert Apostille (France/EU)",
+          "Puducherry Home Dept / Collector stamp",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "EU, GULF & PR",
+        description:
+          "PCC filings across PSLK Puducherry / RPO Chennai PSKs, POPSK Karaikal, Kannur/Kozhikode (Mahe) & Kakinada/Vizag (Yanam) with Puducherry Police PV readiness.",
+        highlights: [
+          "Exact enclave RPO PCC booking",
+          "Chennai PSK urgent PCC fallback",
+          "French/Gulf/Canada immigration compliance",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Fast-Track Passport",
+        timeline: "1–5 Working Days",
+        badge: "REGIONAL PSK",
+        description:
+          "3-of-13 verified ID Tatkaal bookings routed accurately—using Chennai PSKs when PSLK Puducherry handles standard Fresh/Reissue, or Trichy/Kozhikode/Vizag PSKs per enclave.",
+        highlights: [
+          "Chennai PSK Tatkaal routing (Puducherry)",
+          "Trichy / Kannur / Vizag enclave slots",
+          "3-of-13 document pre-audit upfront",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "10–18 Working Days",
+        badge: "4-RPO ACCURACY",
+        description:
+          "Error-free online application ensuring your enclave PIN code maps to the right RPO (Chennai, Trichy, Kozhikode, or Visakhapatnam) on first attempt.",
+        highlights: [
+          "Correct enclave RPO portal selection",
+          "Mairie Birth / Aadhaar / SSLC alignment",
+          "Local PSLK & POPSK slot lock",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Hold Fix",
+        timeline: "7–16 Working Days",
+        badge: "EXPIRING / HOLD",
+        description:
+          "Urgent renewal, lost/damaged Annexure F filings & on-hold objection resolution across RPO Chennai, RPO Tiruchirappalli, RPO Kozhikode & RPO Visakhapatnam.",
+        highlights: [
+          "Multi-RPO objection notice clearance",
+          "Lost/damaged booklet Annexure F",
+          "Address & surname sync across enclaves",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "7–15 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and newborn passports (0–17 years) with Commune Panchayat / Municipality / Mairie Birth Certificate checks and Annexure C/D parental declarations.",
+        highlights: [
+          "French/Indian dual-parent Annexure C/D",
+          "Municipality Birth Certificate check",
+          "PSLK Puducherry & POPSK Karaikal slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declarations and Marriage Registry alignment for Puducherry & Karaikal spouses applying for French, European, or Gulf dependent visas.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Sub-Registrar Marriage Cert sync",
+          "Joint photo & witness verification",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Enclaves",
+        summary: "Mandatory originals matched to your enclave's assigned RPO (Chennai, Trichy, Kozhikode, or Vizag).",
+        documents: [
+          { name: "Present UT Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Electricity/Water Bill, Stamped Bank Passbook, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Municipality / Commune Panchayat / Mairie Birth Certificate, TN/KL/AP Board 10th Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Graduation Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Enclave RPO Verification", acceptedProofs: "Confirm your PIN code (605xxx / 609xxx / 673310 / 533464) selects the right RPO before fee payment", mandatory: false },
+        ],
+      },
+      {
+        id: "surrender-pcc",
+        label: "Surrender Cert & PCC",
+        summary: "For Franco-Pondicherrian citizenship transitions, OCI prep & EU/Gulf PCC.",
+        documents: [
+          { name: "Valid / Last Indian Passport", acceptedProofs: "Original Indian passport (+ copies of bio-data, address & foreign entry/exit stamps)", mandatory: true },
+          { name: "French / Foreign Citizenship Proof (Surrender)", acceptedProofs: "French Passport, Certificat de Nationalité Française (CNF) / Décret, or foreign Naturalisation Cert", mandatory: false },
+          { name: "Current Address Proof (PCC)", acceptedProofs: "Aadhaar / Voter ID matching Puducherry, Karaikal, Mahe, or Yanam police station jurisdiction", mandatory: true },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Puducherry Tatkaal often routes via Chennai PSKs; other enclaves route to Trichy / Kozhikode / Vizag.",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (France / EU)",
+        summary: "For Mairie Birth/Marriage records, Pondicherry Univ, JIPMER & NIT PY degrees.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "Civil Registrar Birth/Marriage Cert, JIPMER / Pondicherry Univ / NIT PY Degree", mandatory: true },
+          { name: "UT Home / Collector Auth", acceptedProofs: "Handled via our Puducherry/Chennai desk prior to MEA Hague Apostille sticker", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching exact spellings", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "Enclave RPO & Spelling Audit",
+        duration: "15 Mins",
+        description:
+          "We verify your PIN code (Puducherry 605xxx, Karaikal 609xxx, Mahe 673310, or Yanam 533464) and audit Aadhaar/Birth/French docs upfront.",
+      },
+      {
+        step: 2,
+        title: "Correct 4-RPO Slot Booking",
+        duration: "Same Day",
+        description:
+          "We file strictly under RPO Chennai, RPO Tiruchirappalli, RPO Kozhikode, or RPO Visakhapatnam and lock local PSLK/POPSK or Chennai PSK Tatkaal slots.",
+      },
+      {
+        step: 3,
+        title: "Local PSLK / POPSK or Regional PSK",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSLK Puducherry, POPSK Karaikal, Kannur/Kozhikode PSK (Mahe), or Kakinada/Vizag hub (Yanam)—or RPO Chennai for Surrender Certificates.",
+      },
+      {
+        step: 4,
+        title: "UT Police PV & Tracked Dispatch",
+        duration: "7–18 Days",
+        description:
+          "Local UT Police station verification completes cleanly through insured Speed Post delivery across all 4 enclaves.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Why do Puducherry, Karaikal, Mahe, and Yanam fall under 4 different Regional Passport Offices?",
+        a: "Because Puducherry UT's 4 districts are geographically separated enclaves across three coastal states: Puducherry District falls under RPO Chennai, Karaikal under RPO Tiruchirappalli, Mahe (in Kerala) under RPO Kozhikode, and Yanam (in Andhra Pradesh) under RPO Visakhapatnam.",
+      },
+      {
+        q: "Where do Puducherry District applicants go for Tatkaal or PCC if PSLK Puducherry only handles standard services?",
+        a: "PSLK Puducherry (Animal Husbandry Complex, Maraimalai Adigal Salai – 605005) handles standard Normal Fresh and Re-issue appointments locally. For urgent Tatkaal, special PCC quotas, or Surrender Certificates, Puducherry applicants often book under RPO Chennai at full-scale Chennai PSKs.",
+      },
+      {
+        q: "How do Karaikal, Mahe, and Yanam residents book biometric appointments?",
+        a: "Karaikal residents book locally at POPSK Karaikal (Masthan Palli Street – 609602) or RPO Tiruchirappalli; Mahe residents apply under RPO Kozhikode at nearby PSK Kannur, Vadakara, or Kozhikode; and Yanam residents apply under RPO Visakhapatnam via POPSK Kakinada, Rajamahendravaram, or PSK Visakhapatnam.",
+      },
+      {
+        q: "Do you handle Indian Passport Surrender Certificates for French / foreign citizenship transitions in Puducherry?",
+        a: "Yes. With Puducherry's large Franco-Pondicherrian community, we audit French passports/CNF/Décret papers, calculate grace-period/penalty compliance, and schedule Surrender Certificate & OCI filings via RPO Chennai / Trichy.",
+      },
+      {
+        q: "Can you get Puducherry Birth/Marriage extracts and Pondicherry Univ / JIPMER degrees MEA Apostilled?",
+        a: "Yes. We arrange Puducherry Home Department / Collectorate pre-authentication and MEA Hague Apostille for civil birth, marriage, and educational records used in France, the EU, and Gulf countries.",
+      },
+    ],
+  },
+
+  ladakh: {
+    slug: "ladakh",
+    name: "Ladakh",
+    seoTitle: "Online Passport Assistance in Ladakh | Fresh, Renewal, Tatkaal & PCC (Leh & Kargil)",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Ladakh. Complete support across all 7 districts (Leh, Kargil, Nubra, Sham, Changthang, Zanskar & Drass) under RPO Srinagar.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 7 Districts of Ladakh",
+    heroSubheadline:
+      "100% digital document pre-audit, 11:00 AM daily RPO Srinagar slot locking at POPSK Leh & POPSK Kargil, April 2026 7-district routing (Leh, Kargil, Nubra, Sham, Changthang, Zanskar & Drass), Apply Anywhere in India support for students, PCC & MEA Apostille.",
+    hqNote: "Serving All 7 Ladakh Districts (Apr 2026 Map) · RPO Srinagar (11:00 AM Quota) · POPSK Leh & POPSK Kargil",
+    rpoJurisdictions: [
+      {
+        name: "RPO Srinagar",
+        regionLabel: "Pan-Ladakh UT Jurisdiction (All 7 Districts: Leh & Kargil Divisions)",
+        address: "Hotel Lake Breeze, Boulevard Road, Near Nehru Park, Srinagar – 190001",
+        coveredDistrictsCount: 7,
+        summary:
+          "Regional Passport Office Srinagar (Boulevard Road; online appointments release daily at 11:00 AM) administers all 7 districts of Ladakh UT across POPSK Leh and POPSK Kargil. Ladakh has no standalone PSK: urgent Tatkaal or special RPO intervention routes via PSK Srinagar or any PSK nationwide under 'Apply Anywhere in India', while RPO Srinagar also holds seasonal Passport Camps in Kargil and Leh.",
+      },
+    ],
+    centers: [
+      {
+        id: "leh-popsk",
+        name: "POPSK Leh (General Post Office)",
+        city: "Leh",
+        citySlug: "leh",
+        type: "POPSK",
+        rpo: "RPO Srinagar",
+        address: "General Post Office (GPO), Leh, Ladakh",
+        pincode: "194101",
+        notes: "Primary Leh Division POPSK serving Leh, Nubra (Diskit), Sham (Khaltse) & Changthang (Nyoma) for Normal & PCC filings.",
+      },
+      {
+        id: "kargil-popsk",
+        name: "POPSK Kargil (Sub Post Office Main Market)",
+        city: "Kargil",
+        citySlug: "kargil",
+        type: "POPSK",
+        rpo: "RPO Srinagar",
+        address: "Sub Post Office, Main Market, Kargil, Ladakh",
+        pincode: "194103",
+        notes: "Primary Kargil Division POPSK serving Kargil, Zanskar (Padum) & Drass; host hub for seasonal RPO Srinagar Passport Camps.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 7 Ladakh Districts (April 2026 Map)",
+    districtSectionSubtitle:
+      "The 5 new districts (Nubra, Sham, Changthang, Zanskar, Drass) were officially notified in April 2026; passport processing routes via POPSK Leh and POPSK Kargil under RPO Srinagar (plus seasonal Mobile/Passport Camps).",
+    districts: [
+      // Leh Division Hubs (4 Districts)
+      { region: "Leh Division Hubs (4 Districts)", name: "Leh (HQ: Leh)", citySlug: "leh", rpo: "RPO Srinagar", nearestCenter: "POPSK Leh (GPO Leh)", centerType: "POPSK", hasLocalCenter: true },
+      { region: "Leh Division Hubs (4 Districts)", name: "Nubra (HQ: Diskit)", citySlug: "diskit", rpo: "RPO Srinagar", nearestCenter: "POPSK Leh (GPO Leh)", centerType: "POPSK", hasLocalCenter: false },
+      { region: "Leh Division Hubs (4 Districts)", name: "Sham (HQ: Khaltse)", citySlug: "khaltse", rpo: "RPO Srinagar", nearestCenter: "POPSK Leh (GPO Leh)", centerType: "POPSK", hasLocalCenter: false },
+      { region: "Leh Division Hubs (4 Districts)", name: "Changthang (HQ: Nyoma)", citySlug: "leh", rpo: "RPO Srinagar", nearestCenter: "POPSK Leh (GPO Leh)", centerType: "POPSK", hasLocalCenter: false },
+
+      // Kargil Division Hubs (3 Districts)
+      { region: "Kargil Division Hubs (3 Districts)", name: "Kargil (HQ: Kargil)", citySlug: "kargil", rpo: "RPO Srinagar", nearestCenter: "POPSK Kargil (Main Market)", centerType: "POPSK", hasLocalCenter: true },
+      { region: "Kargil Division Hubs (3 Districts)", name: "Zanskar (HQ: Padum)", citySlug: "padum", rpo: "RPO Srinagar", nearestCenter: "POPSK Kargil & Seasonal Camps", centerType: "POPSK", hasLocalCenter: false },
+      { region: "Kargil Division Hubs (3 Districts)", name: "Drass (HQ: Drass-Ranbirpura)", citySlug: "drass", rpo: "RPO Srinagar", nearestCenter: "POPSK Kargil (Main Market)", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "fresh",
+        title: "Fresh Passport (POPSK Leh & POPSK Kargil)",
+        timeline: "15–30 Working Days",
+        badge: "11:00 AM QUOTA",
+        description:
+          "First-time filing timed to RPO Srinagar's daily 11:00 AM slot release across all 7 Ladakh districts, with strict Aadhaar, ST/PRC & CBSE/JKBOSE alignment before winter travel.",
+        highlights: [
+          "Exact 11:00 AM RPO Srinagar slot lock",
+          "POPSK Leh & POPSK Kargil routing",
+          "April 2026 district code compliance",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal & Apply Anywhere in India (Students)",
+        timeline: "1–5 Working Days",
+        badge: "PSK SRINAGAR / PAN-INDIA",
+        description:
+          "Because Ladakh has no standalone PSK, we arrange urgent Tatkaal bookings at PSK Srinagar—or any PSK in Delhi, Chandigarh, or Jammu under 'Apply Anywhere in India' for Ladakh students.",
+        highlights: [
+          "PSK Srinagar Tatkaal scheduling",
+          "Delhi/Chandigarh/Jammu student filing",
+          "3-of-13 verified ID audit upfront",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–21 Working Days",
+        badge: "WORK, STUDY & PR",
+        description:
+          "Priority PCC booking at POPSK Leh or POPSK Kargil with UT Ladakh Police verification coordination for overseas study, mountaineering/hospitality & work visas.",
+        highlights: [
+          "POPSK Leh & POPSK Kargil PCC slots",
+          "Ladakh Police Thana PV checklist",
+          "Overseas university/employer format",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & Seasonal Camp Support",
+        timeline: "12–24 Working Days",
+        badge: "EXPIRING / HOLD",
+        description:
+          "Re-issue for expiring passports, lost/damaged Annexure F filings, seasonal RPO Srinagar Passport Camp alerts & back-office hold resolution.",
+        highlights: [
+          "Seasonal Kargil & Leh camp tracking",
+          "RPO Srinagar Boulevard Rd hold fix",
+          "Lost/damaged booklet Annexure F",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "12–21 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with Ladakh Municipal / LAHDC Hospital Birth Certificate audit and Annexure C/D parental consent.",
+        highlights: [
+          "Leh / Kargil Birth Certificate check",
+          "Outstation/defence parent Annexure C/D",
+          "Pre-checked single pass/highway visit",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declarations and Marriage Certificate synchronization for Ladakh couples applying for renewals or dependent visas.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photo & witness verification",
+          "Spouse endorsement alignment",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–9 Working Days",
+        badge: "STUDY & WORK",
+        description:
+          "Remote assistance & courier pickup from Leh and Kargil for MEA Hague Apostille of University of Ladakh / EJM College / Delhi-studied degrees & civil records.",
+        highlights: [
+          "Univ of Ladakh & civil record auth",
+          "Birth & Marriage Cert Apostille",
+          "Insured air/courier doorstep return",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Mandatory originals to carry to POPSK Leh (GPO) or POPSK Kargil (Main Market).",
+        documents: [
+          { name: "Present Ladakh Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Bank Passbook, Electricity Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Municipal / Hospital Birth Certificate, CBSE / JKBOSE 10th Marksheet, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Graduation Degree or Income Tax Return (ITR)", mandatory: false },
+          { name: "Pass Closure / Student Note", acceptedProofs: "Students living in Delhi, Chandigarh, or Jammu can apply locally under 'Apply Anywhere in India'", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (PSK Srinagar / Pan-India)",
+        summary: "Urgent Tatkaal files process at PSK Srinagar or any major metro PSK (Delhi/Chandigarh/Jammu).",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "10th Pass Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "Available at POPSK Leh & POPSK Kargil under RPO Srinagar.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Ladakh Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local Leh, Nubra, Sham, Changthang, Kargil, Zanskar, or Drass Thana", mandatory: true },
+          { name: "Sponsor / University Letter", acceptedProofs: "Offer or visa request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (Study / Civil)",
+        summary: "For Univ of Ladakh, outside-UT college degrees & birth/marriage certs.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "Degree Certificate, Birth Certificate, or Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching exact spellings", mandatory: true },
+          { name: "State / Home Authentication", acceptedProofs: "Handled seamlessly before MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "All-Weather Document Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, Birth/10th certificate & old passport via WhatsApp so applicants travelling across Zanskar, Nubra, or Changthang clear on trip one.",
+      },
+      {
+        step: 2,
+        title: "11:00 AM RPO Srinagar Slot Lock",
+        duration: "Same Day",
+        description:
+          "We monitor RPO Srinagar's daily 11:00 AM quota drop for POPSK Leh, POPSK Kargil, seasonal Passport Camps, or pan-India student PSK slots.",
+      },
+      {
+        step: 3,
+        title: "POPSK Leh / Kargil or Metro PSK",
+        duration: "30–45 Mins",
+        description:
+          "Complete biometric enrollment at GPO Leh (194101), Sub Post Office Kargil (194103), PSK Srinagar, or your college city PSK.",
+      },
+      {
+        step: 4,
+        title: "Ladakh Police PV & Air/Speed Post",
+        duration: "10–25 Days",
+        description:
+          "Local police verification clears across your Ladakh Thana through tracked Speed Post delivery.",
+      },
+    ],
+    faqs: [
+      {
+        q: "When do RPO Srinagar appointments release for POPSK Leh and POPSK Kargil?",
+        a: "RPO Srinagar (Hotel Lake Breeze, Boulevard Road – 190001) administers all of Ladakh UT and releases daily online appointments at 11:00 AM IST for both POPSK Leh (GPO Leh – 194101) and POPSK Kargil (Sub Post Office Main Market – 194103).",
+      },
+      {
+        q: "Can Ladakh applicants get urgent Tatkaal passports at POPSK Leh or POPSK Kargil?",
+        a: "Ladakh currently has no standalone full-scale PSK—POPSK Leh and POPSK Kargil handle Normal Fresh, Re-issue, Minor, and PCC submissions (alongside seasonal Passport Camps by RPO Srinagar). For urgent Tatkaal processing, we book you at PSK Srinagar or any full PSK nationwide.",
+      },
+      {
+        q: "How do the 5 newly notified districts (Nubra, Sham, Changthang, Zanskar, Drass) apply from April 2026?",
+        a: "The 5 new districts (Nubra, Sham, Changthang, Zanskar, and Drass) were officially notified in April 2026, bringing Ladakh to 7 districts. Nubra, Sham, and Changthang route to POPSK Leh, while Zanskar and Drass route to POPSK Kargil under RPO Srinagar.",
+      },
+      {
+        q: "How should Zanskar, Nubra, and Changthang residents plan around winter snow and high-pass closures?",
+        a: "Because Khardung La, Chang La, Zoji La, and Penzi La face winter snow closures, we schedule slots around pass accessibility and complete a 100% WhatsApp document pre-audit beforehand so your single trip to Leh or Kargil succeeds.",
+      },
+      {
+        q: "Can Ladakhi students studying in Delhi, Chandigarh, or Jammu apply without returning to Leh or Kargil?",
+        a: "Yes. Under MEA's 'Apply Anywhere in India' policy, Ladakhi students or working professionals living in Delhi, Chandigarh, Jammu, or other metros can book Normal or Tatkaal biometrics at their nearest city PSK using college bonafide/rental proof while keeping verification synced.",
+      },
+    ],
+  },
+
+  "dadra-nagar-haveli-daman-diu": {
+    slug: "dadra-nagar-haveli-daman-diu",
+    name: "Dadra & Nagar Haveli and Daman & Diu",
+    seoTitle: "Online Passport Assistance in Dadra & Nagar Haveli and Daman & Diu | Fresh, Tatkaal & PCC",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, Surrender Certificate, or MEA Apostille across Silvassa, Daman & Diu under RPO Mumbai & RPO Ahmedabad.",
+    heroHeadline: "Online Passport, PCC, Surrender & MEA Apostille Across Silvassa, Daman & Diu",
+    heroSubheadline:
+      "Accurate 2-RPO routing across RPO Mumbai (Dadra & Nagar Haveli + Daman — 3:00 PM slot drop) and RPO Ahmedabad (Diu — 2:00 PM slot drop), POPSK Silvassa & POPSK Daman booking, Portuguese/overseas Surrender Certificates, Police Clearance Certificates (PCC), Annexure J & MEA Apostille.",
+    hqNote: "Serving All 3 UT Districts · RPO Mumbai (3:00 PM Slots) & RPO Ahmedabad (2:00 PM Slots) · Surrender Desk",
+    rpoJurisdictions: [
+      {
+        name: "RPO Mumbai",
+        regionLabel: "Dadra and Nagar Haveli (Silvassa) & Daman Districts",
+        address: "Videsh Bhavan, Plot No. C-45, G-Block, Bandra-Kurla Complex (BKC), Bandra East, Mumbai – 400051",
+        coveredDistrictsCount: 2,
+        summary:
+          "RPO Mumbai governs Dadra & Nagar Haveli and Daman districts through POPSK Silvassa and POPSK Daman. Normal appointments release daily at 3:00 PM IST; special walk-ins such as Surrender Certificates are accepted on working days except Wednesday (10:00 AM–12:30 PM).",
+      },
+      {
+        name: "RPO Ahmedabad",
+        regionLabel: "Diu District Jurisdiction",
+        address: "Passport Bhavan, University Road, Gulbai Tekra, Ahmedabad, Gujarat – 380006",
+        coveredDistrictsCount: 1,
+        summary:
+          "RPO Ahmedabad governs Diu district with Normal appointments releasing daily at 2:00 PM IST. Diu has no standalone PSK/POPSK locally; residents apply via nearest RPO Ahmedabad hubs POPSK Veraval (~85 km), POPSK Junagadh (~140 km), PSK Rajkot (~225 km), or pan-India.",
+      },
+    ],
+    centers: [
+      {
+        id: "silvassa-popsk",
+        name: "POPSK Silvassa (Vapi–Silvassa Road)",
+        city: "Silvassa & Khanvel",
+        citySlug: "silvassa",
+        type: "POPSK",
+        rpo: "RPO Mumbai",
+        address: "Post Office of Silvassa, Opposite Bal Udyan Garden, Vapi–Silvassa Main Road, Silvassa",
+        pincode: "396230",
+        notes: "Primary DNH POPSK under RPO Mumbai (3:00 PM daily slots) handling Normal Fresh, Re-issue, Minor & PCC.",
+      },
+      {
+        id: "daman-popsk",
+        name: "POPSK Daman (Moti Daman Fort Area)",
+        city: "Daman (Nani & Moti Daman)",
+        citySlug: "daman",
+        type: "POPSK",
+        rpo: "RPO Mumbai",
+        address: "Post Office, Moti Daman Fort Area, Opposite DMC, Daman",
+        pincode: "396220",
+        notes: "Serves Moti Daman, Nani Daman & industrial belt under RPO Mumbai; complex/name-change/Tatkaal route to Mumbai PSKs.",
+      },
+      {
+        id: "diu-rpo-ahmedabad",
+        name: "Diu Access (POPSK Veraval / POPSK Junagadh / PSK Rajkot)",
+        city: "Diu",
+        citySlug: "diu",
+        type: "PSK",
+        rpo: "RPO Ahmedabad",
+        address: "Nearest RPO Ahmedabad Hubs: POPSK Veraval (~85 km), POPSK Junagadh (~140 km) & PSK Rajkot (~225 km)",
+        pincode: "362520",
+        notes: "No standalone PSK/POPSK is located inside Diu; book under RPO Ahmedabad (2:00 PM slots) or any eligible PSK nationwide.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 3 Districts (Silvassa, Daman & Diu)",
+    districtSectionSubtitle:
+      "Select your district to check RPO Mumbai (3:00 PM) vs. RPO Ahmedabad (2:00 PM) jurisdiction, POPSK eligibility & Diu access.",
+    groupDistrictsByRpo: true,
+    crossLinksHeading: "Local Towns & Nearest Gujarat Access Hubs",
+    crossLinks: [
+      {
+        title: "Nani Daman Hub",
+        subtitle: "Dunetha, Ringanwada & Industrial Estate",
+        href: "/passport-agent-nani-daman",
+        tag: "DAMAN",
+      },
+      {
+        title: "Moti Daman Hub",
+        subtitle: "Fort Area, Zari & Kachigam",
+        href: "/passport-agent-moti-daman",
+        tag: "DAMAN",
+      },
+      {
+        title: "Khanvel Hub",
+        subtitle: "Rural DNH & Silvassa Southern Belt",
+        href: "/passport-agent-khanvel",
+        tag: "SILVASSA",
+      },
+      {
+        title: "Junagadh Access Guide",
+        subtitle: "Nearest RPO Ahmedabad Hub (~140 km)",
+        href: "/passport-agent-junagadh",
+        tag: "DIU ACCESS",
+      },
+    ],
+    districts: [
+      { name: "Dadra and Nagar Haveli (HQ: Silvassa)", citySlug: "silvassa", rpo: "RPO Mumbai", nearestCenter: "POPSK Silvassa (Opp. Bal Udyan Garden)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Daman (HQ: Daman)", citySlug: "daman", rpo: "RPO Mumbai", nearestCenter: "POPSK Daman (Moti Daman Fort Area)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Diu (HQ: Diu)", citySlug: "diu", rpo: "RPO Ahmedabad", nearestCenter: "POPSK Veraval (~85 km) / Junagadh / PSK Rajkot", centerType: "PSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "surrender",
+        title: "Surrender Certificate (Portuguese / Foreign Citizenship)",
+        timeline: "5–14 Working Days",
+        badge: "HIGH DEMAND IN DAMAN/DIU",
+        description:
+          "Specialized Indian Passport Surrender Certificate preparation for Daman & Diu families transitioning to Portuguese Bilhete / overseas citizenship, timed to RPO Mumbai non-Wednesday walk-in hours (10 AM–12:30 PM) or RPO Ahmedabad.",
+        highlights: [
+          "Portuguese Assento / Nationality audit",
+          "RPO Mumbai non-Wed walk-in / enquiry prep",
+          "Penalty & OCI transition readiness",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "EU, UK & GULF",
+        description:
+          "Priority PCC booking via POPSK Silvassa, POPSK Daman, or Veraval/Junagadh with UT Police verification coordination for Portugal, UK, Schengen & Gulf employment.",
+        highlights: [
+          "POPSK Silvassa, Daman & Diu-route PCC",
+          "UT Police station verification guide",
+          "Portugal/UK/UAE format readiness",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Civil Record Attestation",
+        timeline: "4–7 Working Days",
+        badge: "PORTUGAL & EUROPE",
+        description:
+          "Pan-UT courier pickup from Silvassa, Daman & Diu for MEA Hague Apostille of UT Civil Registration Birth/Marriage certificates, educational degrees & commercial POAs.",
+        highlights: [
+          "Civil Birth & Marriage Cert Apostille",
+          "Silvassa / Daman / Diu doorstep pickup",
+          "UT Secretariat pre-authentication support",
+        ],
+        href: "/apostille-services-india",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (3:00 PM BOM / 2:00 PM AMD)",
+        timeline: "10–20 Working Days",
+        badge: "STANDARD",
+        description:
+          "Accurate filing timed to RPO Mumbai (3:00 PM) for Silvassa/Daman and RPO Ahmedabad (2:00 PM) for Diu—with strict industrial/rental & Birth record pre-checks.",
+        highlights: [
+          "Exact 3:00 PM / 2:00 PM slot locking",
+          "POPSK Silvassa, Daman & Veraval access",
+          "Factory/tenant address compliance",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (3-of-13 Rule)",
+        timeline: "1–4 Working Days",
+        badge: "PSK ROUTED",
+        description:
+          "3-of-13 verified ID Tatkaal bookings routed directly to RPO Mumbai PSKs (Mumbai/Thane) for Silvassa/Daman or PSK Rajkot/Ahmedabad for Diu—plus Apply Anywhere nationwide.",
+        highlights: [
+          "Full PSK Tatkaal routing (POPSK excluded)",
+          "3-of-13 document pre-audit upfront",
+          "Fastest urgent travel clearance",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & Complex Name Fix",
+        timeline: "7–18 Working Days",
+        badge: "RPO ENQUIRY",
+        description:
+          "Renewal for expiring books, lost/damaged Annexure F filings, name-change Gazette compliance & RPO Mumbai/Ahmedabad scheduling where POPSK exclusions apply.",
+        highlights: [
+          "Name-change & complex hold routing",
+          "Lost/damaged booklet Annexure F",
+          "60-page Jumbo book for crew/flyers",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "8–16 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with UT Municipal/Civil Birth Certificate verification and Annexure C/D parental consent for overseas/Portuguese parents.",
+        highlights: [
+          "Civil Registrar Birth Cert audit",
+          "Overseas/EU parent Annexure C/D prep",
+          "POPSK Silvassa / Daman family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and Marriage Registry synchronization for Silvassa, Daman & Diu couples applying for European or Gulf dependent visas.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Marriage certificate spelling sync",
+          "Joint photo & witness verification",
+        ],
+        href: "/passport-annexure-j",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Verify whether your case fits local POPSK (Silvassa/Daman) or requires main PSK/RPO submission.",
+        documents: [
+          { name: "Present UT Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Electricity Bill, Stamped Bank Passbook, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Civil Registrar / Municipal Birth Certificate, 10th Marksheet, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Graduation Degree or Income Tax Return (ITR)", mandatory: false },
+          { name: "Portuguese / Name Check", acceptedProofs: "Double-check exact Portuguese/Indian surname spacing across Aadhaar & Birth extracts", mandatory: false },
+        ],
+      },
+      {
+        id: "surrender",
+        label: "Surrender Cert & PCC",
+        summary: "High-demand checklist for Daman & Diu Portuguese citizenship transitions & RPO Mumbai/Ahmedabad.",
+        documents: [
+          { name: "Last Indian Passport", acceptedProofs: "Original Indian passport + bio-data, address & foreign entry/exit pages", mandatory: true },
+          { name: "Portuguese / Foreign Nationality Proof", acceptedProofs: "Assento de Nascimento, Bilhete de Identidade / Cartão de Cidadão / Foreign Passport & Naturalisation Cert", mandatory: false },
+          { name: "UT Address Proof (PCC)", acceptedProofs: "Aadhaar / Voter ID matching local Silvassa, Daman, or Diu Police Station jurisdiction", mandatory: true },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (Mainland PSK · 3-of-13)",
+        summary: "Tatkaal & complex cases process at RPO Mumbai PSKs (Silvassa/Daman) or PSK Rajkot/Ahmedabad (Diu).",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "10th Pass Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (Portugal / EU)",
+        summary: "For UT Civil Birth/Marriage extracts, technical degrees & commercial documents.",
+        documents: [
+          { name: "Original Certificate / Extract", acceptedProofs: "Civil Birth Certificate, Marriage Extract, Degree Certificate, or POA", mandatory: true },
+          { name: "UT Authentication", acceptedProofs: "Handled via our pickup desk prior to MEA Hague Apostille sticker", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport scan matching exact spellings", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "2-RPO Jurisdiction & Record Audit",
+        duration: "15 Mins",
+        description:
+          "We confirm your RPO (Mumbai for Silvassa/Daman, Ahmedabad for Diu), check POPSK vs. PSK eligibility, and pre-audit Aadhaar/Birth/Portuguese papers.",
+      },
+      {
+        step: 2,
+        title: "3:00 PM (BOM) / 2:00 PM (AMD) Slot Lock",
+        duration: "Same Day",
+        description:
+          "We monitor daily quota releases to book POPSK Silvassa, POPSK Daman, POPSK Veraval/Junagadh, PSK Rajkot, or Mumbai PSKs cleanly.",
+      },
+      {
+        step: 3,
+        title: "POPSK, PSK or Surrender Visit",
+        duration: "30–45 Mins",
+        description:
+          "Attend local POPSK counters—or RPO Mumbai BKC (working days except Wed, 10 AM–12:30 PM) for Surrender Certificates & complex name cases.",
+      },
+      {
+        step: 4,
+        title: "UT Police PV & Tracked Dispatch",
+        duration: "7–18 Days",
+        description:
+          "Local police verification clears across Silvassa, Daman, or Diu Thanas through Speed Post dispatch or MEA Apostille return.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How is passport jurisdiction split across Silvassa, Daman, and Diu?",
+        a: "Dadra & Nagar Haveli (Silvassa) and Daman districts fall under RPO Mumbai (Normal quota opens daily at 3:00 PM), served locally by POPSK Silvassa and POPSK Daman. Diu district falls under RPO Ahmedabad (Normal quota opens daily at 2:00 PM).",
+      },
+      {
+        q: "Why does POPSK Silvassa or POPSK Daman sometimes exclude complex or name-change applications?",
+        a: "POPSKs primarily process straightforward Normal Fresh, standard Re-issue, Minor, and PCC filings. Complex name changes, damaged/lost passport re-issues, urgent Tatkaal, and Surrender Certificates must be booked at full-scale PSKs or RPO Mumbai/Ahmedabad directly.",
+      },
+      {
+        q: "Where should Diu residents go since Diu has no local PSK or POPSK?",
+        a: "Diu applicants book under RPO Ahmedabad at the nearest Gujarat centers: POPSK Veraval (~85 km), POPSK Junagadh (~140 km), or full-service PSK Rajkot (~225 km)—or any eligible PSK nationwide under 'Apply Anywhere in India'.",
+      },
+      {
+        q: "How do Daman & Diu applicants submit a Surrender Certificate after acquiring Portuguese or foreign nationality?",
+        a: "We audit your foreign/Portuguese passport and Assento/Naturalisation records first. Under RPO Mumbai, special walk-ins such as Surrender Certificates are accepted on working days except Wednesday (10:00 AM–12:30 PM), while Diu applicants submit via RPO Ahmedabad.",
+      },
+      {
+        q: "Can you get Silvassa, Daman & Diu Birth or Marriage records MEA Apostilled for Portugal or Europe?",
+        a: "Yes. We arrange pan-UT pickup from Silvassa, Nani Daman, Moti Daman, and Diu for UT authentication and MEA Hague Apostille of birth, marriage, and educational records.",
+      },
+    ],
+  },
+
+  "andaman-and-nicobar-islands": {
+    slug: "andaman-and-nicobar-islands",
+    name: "Andaman & Nicobar Islands",
+    seoTitle: "Online Passport Assistance in Andaman & Nicobar Islands | Sri Vijaya Puram (Port Blair)",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille across Sri Vijaya Puram (Port Blair), North & Middle Andaman, and Nicobar.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across Andaman & Nicobar Islands",
+    heroSubheadline:
+      "100% digital document pre-audit, portal scheduling via RPO Kolkata -> POPSK Sri Vijaya Puram (Aberdeen Bazar, Port Blair – 744101), Seafarer & Hospitality PCC, outer-island ferry/flight slot buffering & MEA Apostille across South Andaman, North & Middle Andaman, and Nicobar.",
+    hqNote: "Serving All 3 Island Districts · A&N Administration (PIA) & RPO Kolkata · POPSK Sri Vijaya Puram (Port Blair)",
+    rpoJurisdictions: [
+      {
+        name: "RPO Kolkata",
+        regionLabel: "Andaman & Nicobar Islands Administration (PIA) · Coordinated with RPO Kolkata (All 3 Districts)",
+        address: "Secretariat Passport Office, Sri Vijaya Puram (Port Blair) · Coordinated with RPO Kolkata, 4 Brabourne Road, Kolkata – 700001",
+        coveredDistrictsCount: 3,
+        summary:
+          "The Andaman & Nicobar Islands Administration (Secretariat Passport Office, Sri Vijaya Puram) serves as a designated Passport Issuing Authority (PIA) and coordinates with RPO Kolkata (4, Brabourne Road, Kolkata – 700001) on the Passport Seva portal for online scheduling across POPSK Sri Vijaya Puram (Port Blair).",
+      },
+    ],
+    centers: [
+      {
+        id: "sri-vijaya-puram-popsk",
+        name: "POPSK Sri Vijaya Puram (Port Blair — Aberdeen Bazar)",
+        city: "Sri Vijaya Puram (Port Blair)",
+        citySlug: "port-blair",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Aberdeen Bazar Sub Post Office (S.O.), Sri Vijaya Puram (formerly Port Blair), South Andaman",
+        pincode: "744101",
+        notes: "The islands' sole local center (under RPO Kolkata on portal); no standalone PSK exists on the islands (mainland Tatkaal allowed via Kolkata/Chennai).",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 3 Andaman & Nicobar Districts",
+    districtSectionSubtitle:
+      "All 3 island districts map on the portal via RPO Kolkata -> POPSK Sri Vijaya Puram (Port Blair) — select your district or outer-island hub below.",
+    crossLinksHeading: "Island Town Guides & Mainland Access",
+    crossLinks: [
+      {
+        title: "Port Blair (Classic Guide)",
+        subtitle: "Aberdeen Bazar, Phoenix Bay & Junglighat",
+        href: "/passport-agent-port-blair",
+        tag: "SOUTH ANDAMAN",
+      },
+      {
+        title: "Mayabunder Hub",
+        subtitle: "North & Middle Andaman District HQ",
+        href: "/passport-agent-mayabunder",
+        tag: "N&M ANDAMAN",
+      },
+      {
+        title: "Rangat Hub",
+        subtitle: "Middle Andaman & Baratang Belt",
+        href: "/passport-agent-rangat",
+        tag: "N&M ANDAMAN",
+      },
+      {
+        title: "Kolkata PSK Mainland Guide",
+        subtitle: "Tatkaal via Apply Anywhere in India",
+        href: "/passport-services-in-west-bengal",
+        tag: "RPO KOLKATA",
+      },
+    ],
+    districts: [
+      { name: "South Andaman (Sri Vijaya Puram / Port Blair, Ferrargunj, Little Andaman)", citySlug: "sri-vijaya-puram", rpo: "RPO Kolkata", nearestCenter: "POPSK Sri Vijaya Puram (Aberdeen Bazar)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "North & Middle Andaman (Mayabunder, Diglipur, Rangat)", citySlug: "diglipur", rpo: "RPO Kolkata", nearestCenter: "POPSK Sri Vijaya Puram (Port Blair)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Nicobar (Car Nicobar, Nancowry, Great Nicobar / Campbell Bay)", citySlug: "car-nicobar", rpo: "RPO Kolkata", nearestCenter: "POPSK Sri Vijaya Puram (Port Blair)", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–21 Working Days",
+        badge: "SEAFARERS & CRUISE",
+        description:
+          "High-demand PCC filing for Andaman merchant navy seafarers, international cruise ship staff, diving instructors & overseas hospitality contracts.",
+        highlights: [
+          "POPSK Sri Vijaya Puram PCC slots",
+          "A&N Police Thana PV coordination",
+          "STCW / cruise & Gulf compliance",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (POPSK Sri Vijaya Puram)",
+        timeline: "15–28 Working Days",
+        badge: "ISLAND-WIDE",
+        description:
+          "Correct RPO Kolkata -> Port Blair POPSK portal filing with full Aadhaar, CBSE 10th & island address verification ahead of inter-island ferry or ATR commutes.",
+        highlights: [
+          "Correct RPO Kolkata portal selection",
+          "Ferry/weather travel buffer slots",
+          "Single-trip document assurance",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal & Mainland Urgent Filing",
+        timeline: "1–5 Working Days",
+        badge: "MAINLAND PSK",
+        description:
+          "Because there is no standalone PSK on the islands, urgent Tatkaal or complex filings are seamlessly booked at mainland PSKs in Kolkata or Chennai under Apply Anywhere in India.",
+        highlights: [
+          "PSK Kolkata / Chennai Tatkaal lock",
+          "3-of-13 verified ID audit upfront",
+          "Zero counter objection assurance",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & PIA Secretariat Follow-Up",
+        timeline: "12–24 Working Days",
+        badge: "EXPIRING / HOLD",
+        description:
+          "Re-issue for expiring seafarer booklets (60-page Jumbo book), lost/damaged Annexure F filings & A&N Administration Secretariat / RPO Kolkata coordination.",
+        highlights: [
+          "60-page Jumbo book for seafarers",
+          "Secretariat & RPO Kolkata hold fix",
+          "Lost/damaged booklet Annexure F",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "12–21 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with PBMC / Island Hospital Birth Certificate audit and Annexure C/D parental consent for posted/at-sea parents.",
+        highlights: [
+          "PBMC / Municipal Birth Cert check",
+          "At-sea / mainland parent Annexure C",
+          "Pre-booked Sri Vijaya Puram slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declarations and Marriage Registry matching for Andaman & Nicobar couples applying for renewals or spouse endorsements.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photo & witness verification",
+          "Spouse surname synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "6–10 Working Days",
+        badge: "SEAFARER & STUDY",
+        description:
+          "Mail/courier coordination from Sri Vijaya Puram & outer islands for MEA Hague Apostille of birth/marriage extracts, Pondicherry Univ affiliated ANCOL/JNRM degrees & marine certs.",
+        highlights: [
+          "ANCOL / JNRM / DBRAIT degree auth",
+          "Birth, Marriage & PCC Apostille",
+          "Tracked mainland MEA courier",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Pre-verify all originals before boarding ferries/flights to Aberdeen Bazar, Sri Vijaya Puram.",
+        documents: [
+          { name: "Present Island Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Bank Passbook, Electricity Bill, Island Quarter Allotment / Islander Card", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "PBMC / Hospital Birth Certificate, CBSE 10th Marksheet, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Degree Certificate, Seafarer CDC/Degree or Age > 50 yrs", mandatory: false },
+          { name: "Sri Vijaya Puram / Port Blair Sync", acceptedProofs: "Addresses carrying either 'Port Blair' or 'Sri Vijaya Puram' work cleanly when PIN 744101–744302 matches", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (Mainland PSK · 3-of-13)",
+        summary: "Urgent Tatkaal files process at mainland PSKs (e.g., Kolkata or Chennai) under Apply Anywhere in India.",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "CBSE 10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (Seafarers & Work)",
+        summary: "High demand for cruise/merchant navy & hospitality staff.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Island Address Proof", acceptedProofs: "Aadhaar / Voter ID matching South Andaman, N&M Andaman, or Nicobar police station", mandatory: true },
+          { name: "CDC / Cruise Contract (If Crew)", acceptedProofs: "Employer offer or crewing agency PCC request (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (Islands -> Delhi)",
+        summary: "For JNRM / ANCOL / DBRAIT degrees, marine records & birth/marriage certs.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "Degree Certificate, Birth Certificate, or Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport scan matching exact spellings", mandatory: true },
+          { name: "A&N / State Pre-Authentication", acceptedProofs: "Managed prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "Outer-Island Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, Birth/10th certificate & old passport via WhatsApp so Diglipur, Mayabunder, Rangat, or Nicobar trips never fail on minor errors.",
+      },
+      {
+        step: 2,
+        title: "RPO Kolkata -> Port Blair POPSK Lock",
+        duration: "Same Day",
+        description:
+          "On Passport Seva, we select RPO Kolkata -> POPSK Port Blair (Sri Vijaya Puram) with safe ferry/convoy buffer dates—or Kolkata/Chennai for Tatkaal.",
+      },
+      {
+        step: 3,
+        title: "Aberdeen Bazar S.O. Biometrics",
+        duration: "30–45 Mins",
+        description:
+          "Visit POPSK Sri Vijaya Puram (Aberdeen Bazar Sub Post Office – 744101) with your complete verified checklist.",
+      },
+      {
+        step: 4,
+        title: "A&N Police PV & PIA Dispatch",
+        duration: "10–25 Days",
+        description:
+          "Local Police verification clears via your island Thana with Secretariat PIA / RPO Kolkata coordination through tracked Speed Post delivery.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I choose Andaman & Nicobar on the Passport Seva online portal?",
+        a: "Andaman & Nicobar Islands Administration (Secretariat Passport Office, Sri Vijaya Puram) serves as a designated PIA coordinating with RPO Kolkata on the portal. Select RPO Kolkata and book POPSK Port Blair / Sri Vijaya Puram (Aberdeen Bazar S.O. – 744101).",
+      },
+      {
+        q: "Are 'Sri Vijaya Puram' and 'Port Blair' both valid for passport applications and addresses?",
+        a: "Yes. Following the official renaming of Port Blair to Sri Vijaya Puram, applicants whose older Aadhaar, Birth Certificate, or bank records still say 'Port Blair' alongside PIN 744101–744112 face no issues when documents are verified cleanly.",
+      },
+      {
+        q: "Can I get an urgent Tatkaal passport on the islands at POPSK Sri Vijaya Puram?",
+        a: "No standalone full PSK operates on the islands—POPSK Sri Vijaya Puram handles standard Normal Fresh, Re-issue, Minor, and PCC filings. For urgent Tatkaal or complex cases, you can book at mainland PSKs in Kolkata or Chennai under Apply Anywhere in India.",
+      },
+      {
+        q: "How should applicants from Diglipur, Mayabunder, Rangat, or Nicobar plan around ferries and weather?",
+        a: "Inter-island shipping schedules, monsoon swells, and ATR trunk-road travel can shift arrival times. We book afternoon/safe-window slots with full WhatsApp pre-verification before you travel to South Andaman.",
+      },
+      {
+        q: "Do you handle Seafarer/Cruise PCC and MEA Apostille from Andaman & Nicobar?",
+        a: "Yes. We fast-track POPSK Sri Vijaya Puram PCC bookings for merchant navy & cruise crew and arrange tracked mainland MEA Hague Apostille for degrees and civil certificates.",
+      },
+    ],
+  },
+
+  lakshadweep: {
+    slug: "lakshadweep",
+    name: "Lakshadweep",
+    seoTitle: "Online Passport Assistance in Lakshadweep | Kavaratti, Agatti & Minicoy (RPO Cochin)",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Lakshadweep. Complete support across all 10 inhabited islands under RPO Cochin with POPSK Kavaratti.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 10 Islands of Lakshadweep",
+    heroSubheadline:
+      "100% digital document pre-audit, 1:30 PM daily RPO Cochin slot booking at POPSK Kavaratti (682555) or mainland PSK Cochin & PSK Aluva (Tatkaal), Seafarer / Hajj-Umrah / Gulf PCC, ship & Agatti flight slot buffering & MEA Apostille across all 10 inhabited islands.",
+    hqNote: "Serving All 10 Inhabited Islands · RPO Cochin (1:30 PM Quota) · POPSK Kavaratti & Kochi Mainland PSKs",
+    rpoJurisdictions: [
+      {
+        name: "RPO Cochin",
+        regionLabel: "Pan-Lakshadweep UT Jurisdiction (All 10 Inhabited Islands)",
+        address: "Panampilly Nagar, Ernakulam, Kochi, Kerala – 682036",
+        coveredDistrictsCount: 1,
+        summary:
+          "Regional Passport Office Cochin (Panampilly Nagar, Ernakulam – 682036) administers the entire Union Territory of Lakshadweep. Normal online appointments release daily at 1:30 PM IST (public enquiry 9:30 AM–1:00 PM on working days), routed across POPSK Kavaratti plus mainland PSK Cochin and PSK Aluva.",
+      },
+    ],
+    centers: [
+      {
+        id: "kavaratti-popsk",
+        name: "POPSK Kavaratti (Head Post Office)",
+        city: "Kavaratti & 10 Islands",
+        citySlug: "kavaratti",
+        type: "POPSK",
+        rpo: "RPO Cochin",
+        address: "Head Post Office, Kavaratti, UT of Lakshadweep",
+        pincode: "682555",
+        notes: "Primary island POPSK handling Normal Fresh, Re-issue, Minor & PCC slots under RPO Cochin (1:30 PM quota drop).",
+      },
+      {
+        id: "kochi-psk-mainland",
+        name: "PSK Cochin (Mainland Access — Karingachira)",
+        city: "Kochi Mainland (For Islanders)",
+        citySlug: "kochi",
+        type: "PSK",
+        rpo: "RPO Cochin",
+        address: "Heera Royale, Seaport-Airport Road, Karingachira, Ernakulam, Kerala",
+        pincode: "682301",
+        notes: "Full-service mainland PSK under RPO Cochin ideal for urgent Tatkaal, Hajj renewals & complex cases during Kochi visits.",
+      },
+      {
+        id: "aluva-psk-mainland",
+        name: "PSK Aluva (Mainland Access)",
+        city: "Aluva / Kochi North Mainland",
+        citySlug: "kochi",
+        type: "PSK",
+        rpo: "RPO Cochin",
+        address: "Aluva–Perumbavoor Road, Aluva, Ernakulam, Kerala",
+        pincode: "683101",
+        notes: "Convenient mainland PSK near Cochin Airport (COK) for islanders arriving via Agatti flights for Tatkaal/Renewals.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 10 Inhabited Lakshadweep Islands",
+    districtSectionSubtitle:
+      "All 10 inhabited islands of the Union Territory fall under RPO Cochin (1:30 PM daily release) — select your island below for POPSK Kavaratti & Kochi PSK routing.",
+    districts: [
+      { name: "Kavaratti (Capital)", citySlug: "kavaratti", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti (HPO 682555)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Agatti (Airport Hub)", citySlug: "agatti", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Aluva/Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Amini", citySlug: "amini", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Andrott", citySlug: "andrott", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Bitra", citySlug: "amini", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Chetlat", citySlug: "amini", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kadmat", citySlug: "amini", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kalpeni", citySlug: "kalpeni", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Kiltan", citySlug: "amini", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Minicoy (Maliku)", citySlug: "minicoy", rpo: "RPO Cochin", nearestCenter: "POPSK Kavaratti & PSK Cochin", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–21 Working Days",
+        badge: "SEAFARERS & GULF",
+        description:
+          "Priority PCC booking at POPSK Kavaratti or mainland PSK Cochin with Lakshadweep Police verification coordination for merchant navy seafarers, UAE/Saudi/Qatar work & Hajj crew.",
+        highlights: [
+          "1:30 PM RPO Cochin PCC slot booking",
+          "POPSK Kavaratti & PSK Cochin options",
+          "Seafarer & Gulf visa readiness",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (1:30 PM Daily Slots)",
+        timeline: "15–30 Working Days",
+        badge: "POPSK KAVARATTI",
+        description:
+          "First-time filing timed to RPO Cochin's daily 1:30 PM appointment drop for all 10 islands with strict Aadhaar, Birth & Kerala/Calicut Univ record alignment.",
+        highlights: [
+          "Exact 1:30 PM RPO Cochin slot lock",
+          "Ship & Agatti flight buffer timing",
+          "Zero counter objection assurance",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Passport (Mainland PSK Cochin / Aluva)",
+        timeline: "1–5 Working Days",
+        badge: "KOCHI MAINLAND PSK",
+        description:
+          "Urgent Tatkaal bookings at PSK Cochin (Karingachira) or PSK Aluva (near COK Airport) for islanders needing fast 60-page seafarer renewals, Hajj/Umrah travel, or medical trips.",
+        highlights: [
+          "COK-friendly PSK Aluva / PSK Cochin",
+          "3-of-13 verified ID audit upfront",
+          "Ideal during mainland Kochi trips",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & Hajj/Umrah Priority",
+        timeline: "10–21 Working Days",
+        badge: "HAJJ & SEAFARERS",
+        description:
+          "Urgent renewal for expiring passports, 60-page Jumbo booklets, Hajj/Umrah Non-ECR upgrades & RPO Panampilly Nagar enquiry prep (9:30 AM–1:00 PM).",
+        highlights: [
+          "RPO Panampilly Nagar enquiry prep",
+          "60-page Jumbo book & ECNR upgrade",
+          "Lost/damaged booklet Annexure F",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "12–21 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and infant passports (0–17 years) with UT Lakshadweep Health/Panchayat Birth Certificate audit and Annexure C/D parental consent for at-sea parents.",
+        highlights: [
+          "Island Birth Certificate verification",
+          "Seafarer/abroad parent Annexure C",
+          "POPSK Kavaratti & Kochi slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and Marriage Certificate alignment for Lakshadweep couples applying for Hajj mahram, Gulf residence, or renewals.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Nikah / Civil Marriage alignment",
+          "Joint photo & witness verification",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Attestation",
+        timeline: "5–9 Working Days",
+        badge: "GULF & STUDY",
+        description:
+          "Remote assistance via Kochi/Calicut desk for MEA Hague Apostille & Embassy Attestation of Calicut Univ / Lakshadweep college degrees, birth & marriage certificates.",
+        highlights: [
+          "Birth, Marriage & Degree Apostille",
+          "UT/Kerala Home authentication",
+          "Insured return via Kochi/Agatti",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Mandatory originals before taking high-speed vessel/chopper to Kavaratti or flying to Kochi.",
+        documents: [
+          { name: "Present Island Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Bank Passbook, Electricity Bill, Islander / Residence Certificate", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Hospital / Panchayat Birth Certificate, Kerala Board SSLC / CBSE 10th Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Degree, Seafarer CDC/Degree or Age > 50 yrs (Hajj/senior citizen eligible)", mandatory: false },
+          { name: "Mainland Travel Sync", acceptedProofs: "Verify father/spouse spellings upfront so POPSK Kavaratti or PSK Cochin approves in one sitting", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (PSK Cochin / Aluva · 3-of-13)",
+        summary: "Processed at mainland PSK Cochin (Karingachira) or PSK Aluva (near COK Airport).",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "SSLC / 10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (Seafarers & Gulf)",
+        summary: "Popular for merchant navy, port/marine & Gulf contracts.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Island Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local island Police Station jurisdiction", mandatory: true },
+          { name: "CDC / Employer Offer Letter", acceptedProofs: "Shipping/Gulf company request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille & Embassy",
+        summary: "For Calicut Univ / Lakshadweep degrees, birth & marriage certs.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "Degree Certificate, Birth Certificate, or Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport copy matching exact spellings", mandatory: true },
+          { name: "UT / Home Authentication", acceptedProofs: "Managed prior to MEA Hague Apostille / Embassy stamp", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "Island Document Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, SSLC/Birth certificate & old passport on WhatsApp so you never lose a ship/flight schedule over a spelling error.",
+      },
+      {
+        step: 2,
+        title: "1:30 PM RPO Cochin Slot Lock",
+        duration: "Same Day",
+        description:
+          "We monitor RPO Cochin's daily 1:30 PM appointment release to book POPSK Kavaratti (682555) or mainland PSK Cochin / Aluva for Tatkaal.",
+      },
+      {
+        step: 3,
+        title: "Kavaratti HPO or Kochi PSK Visit",
+        duration: "30–45 Mins",
+        description:
+          "Complete smooth biometric submission at POPSK Kavaratti—or at PSK Aluva/Cochin during mainland Kochi travel.",
+      },
+      {
+        step: 4,
+        title: "Island Police PV & Speed Post Dispatch",
+        duration: "12–28 Days",
+        description:
+          "Electronic Police verification clears via your island Thana before RPO Cochin prints and dispatches via Speed Post (allow inter-island sea/air transit).",
+      },
+    ],
+    faqs: [
+      {
+        q: "At what time do RPO Cochin appointments open for POPSK Kavaratti and Lakshadweep?",
+        a: "RPO Cochin (Panampilly Nagar, Ernakulam – 682036) administers all 10 inhabited islands of Lakshadweep and releases daily online Normal appointments at 1:30 PM IST. Public enquiries at RPO Cochin run 9:30 AM–1:00 PM on working days.",
+      },
+      {
+        q: "Should Lakshadweep applicants book at POPSK Kavaratti or PSK Cochin / PSK Aluva?",
+        a: "For standard Normal Fresh, Re-issue, Minor, and PCC filings while staying on the islands, POPSK Kavaratti (Head Post Office – 682555) is your local hub. However, if you need urgent Tatkaal, have a complex name-change/damaged file, or are already in Kochi via Agatti flights/ships, you can book full-service PSK Cochin (Karingachira) or PSK Aluva (near COK Airport).",
+      },
+      {
+        q: "How should Minicoy, Amini, Andrott, or Agatti residents plan ship and flight buffers?",
+        a: "Because high-speed vessels, passenger ships, and Agatti–Kochi/inter-island schedules depend on monsoon weather and seat availability, we book slots with generous travel buffers and complete 100% WhatsApp pre-audits before you board.",
+      },
+      {
+        q: "How long does Speed Post passport delivery take to the Lakshadweep islands?",
+        a: "Once RPO Cochin prints and dispatches your booklet after Police verification, Speed Post transit from Kochi mainland to Kavaratti, Minicoy, Agatti, Andrott, or outer islands typically adds 5–12 days depending on sea/air mail routing.",
+      },
+      {
+        q: "Can Lakshadweep seafarers and Hajj/Umrah pilgrims get priority PCC, ECNR, and Jumbo books?",
+        a: "Yes. We assist island seafarers with 60-page Jumbo renewals and maritime PCCs, as well as Hajj/Umrah senior citizen Non-ECR (ECNR) upgrades and Annexure J spouse endorsements.",
+      },
+    ],
+  },
+
+  manipur: {
+    slug: "manipur",
+    name: "Manipur",
+    seoTitle: "Online Passport Assistance in Manipur | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Manipur. Complete support across all 16 districts under RPO Guwahati with PSK Imphal & POPSK Kakching.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 16 Districts of Manipur",
+    heroSubheadline:
+      "100% digital document pre-audit, scheduled slot booking at PSK Imphal (Thangal Bazar) & POPSK Kakching, BOSEM / Aadhaar spelling synchronization, Police Clearance Certificates (PCC), Annexure J & MEA Apostille across all 16 districts under RPO Guwahati.",
+    hqNote: "100% Online Service Across All 16 Manipur Districts · RPO Guwahati Jurisdiction · PSK Imphal & POPSK Kakching",
+    rpoJurisdictions: [
+      {
+        name: "RPO Guwahati",
+        regionLabel: "Pan-Manipur Statewide Jurisdiction (All 16 Districts)",
+        address: "A DEE Tower, 2nd Floor, Opp. Nidhi Bhawan, Lalmati, NH-37, Guwahati, Assam – 781029",
+        coveredDistrictsCount: 16,
+        summary:
+          "Regional Passport Office Guwahati (Lalmati, NH-37) governs all 16 districts of Manipur through PSK Imphal (Old Assembly Complex, Thangal Bazar) and POPSK Kakching. Prior online appointments are strictly required; RPO Guwahati handles on-hold and prior-enquiry clearances.",
+      },
+    ],
+    centers: [
+      {
+        id: "imphal-psk",
+        name: "PSK Imphal (PSLK Imphal — Thangal Bazar)",
+        city: "Imphal",
+        citySlug: "imphal",
+        type: "PSK",
+        rpo: "RPO Guwahati",
+        address: "Old Assembly Complex, Thangal Bazar, Imphal, Manipur",
+        pincode: "795001",
+        notes: "Primary full-service Manipur hub handling Normal, Re-issue, Minor, PCC & priority Tatkaal slots under RPO Guwahati.",
+      },
+      {
+        id: "kakching-popsk",
+        name: "POPSK Kakching",
+        city: "Kakching",
+        citySlug: "kakching",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Kakching Sub Post Office, Kakching, Manipur",
+        pincode: "795103",
+        notes: "Valley POPSK serving Kakching, Thoubal & Chandel/Tengnoupal southern corridor for Normal Fresh, Renewal & PCC.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 16 Manipur Districts",
+    districtSectionSubtitle:
+      "All 16 districts of Manipur fall under RPO Guwahati and route to PSK Imphal (Thangal Bazar) or POPSK Kakching — click your district hub below.",
+    districts: [
+      { name: "Bishnupur", citySlug: "bishnupur", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Chandel", citySlug: "kakching", rpo: "RPO Guwahati", nearestCenter: "POPSK Kakching & PSK Imphal", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Churachandpur", citySlug: "churachandpur", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal & POPSK Kakching", centerType: "PSK", hasLocalCenter: false },
+      { name: "Imphal East", citySlug: "imphal", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Imphal West", citySlug: "imphal", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Jiribam", citySlug: "imphal", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal / Apply Anywhere India", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kakching", citySlug: "kakching", rpo: "RPO Guwahati", nearestCenter: "POPSK Kakching (Sub PO 795103)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "Kamjong", citySlug: "ukhrul", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Kangpokpi", citySlug: "senapati", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Noney", citySlug: "imphal", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Pherzawl", citySlug: "churachandpur", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal & POPSK Kakching", centerType: "PSK", hasLocalCenter: false },
+      { name: "Senapati", citySlug: "senapati", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Tamenglong", citySlug: "imphal", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Tengnoupal", citySlug: "kakching", rpo: "RPO Guwahati", nearestCenter: "POPSK Kakching & PSK Imphal", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Thoubal", citySlug: "thoubal", rpo: "RPO Guwahati", nearestCenter: "POPSK Kakching & PSK Imphal", centerType: "POPSK", hasLocalCenter: false },
+      { name: "Ukhrul", citySlug: "ukhrul", rpo: "RPO Guwahati", nearestCenter: "PSK Imphal (Thangal Bazar)", centerType: "PSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Priority Passport",
+        timeline: "1–5 Working Days",
+        badge: "PSK IMPHAL",
+        description:
+          "Priority Tatkaal bookings at PSK Imphal (Thangal Bazar) under the 3-of-13 verified ID rule—plus Apply Anywhere in India booking for Manipur students in metros.",
+        highlights: [
+          "3-of-13 verified ID audit upfront",
+          "PSK Imphal expedited scheduling",
+          "Metro student Apply Anywhere option",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–21 Working Days",
+        badge: "WORK, STUDY & PR",
+        description:
+          "PCC filing across PSK Imphal and POPSK Kakching with Manipur Police verification guidance for UK/EU nursing, hospitality, sports/teaching & Canada/Australia PR.",
+        highlights: [
+          "PSK Imphal & POPSK Kakching slots",
+          "District police Thana PV prep",
+          "International employer compliance",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–24 Working Days",
+        badge: "ALL 16 DISTRICTS",
+        description:
+          "First-time online filing for all 16 districts with strict BOSEM HSLC / COHSEM / Aadhaar spelling verification before visiting Thangal Bazar or Kakching.",
+        highlights: [
+          "BOSEM HSLC & Aadhaar alignment",
+          "Single-trip valley & hill prep",
+          "36-page or 60-page Jumbo book",
+        ],
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Guwahati Enquiry",
+        timeline: "10–21 Working Days",
+        badge: "RPO ENQUIRY PREP",
+        description:
+          "Fast re-issue for expiring books, lost/damaged Annexure F filings & prior-appointment RPO Guwahati (Lalmati) enquiry dossier prep for stalled Manipur files.",
+        highlights: [
+          "RPO Guwahati prior-enquiry slot prep",
+          "Lost/damaged booklet Annexure F",
+          "Address & surname update guidance",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–20 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and newborn passports (0–17 years) with IMC / Manipur Govt Birth Certificate audit and Annexure C/D parental consent forms.",
+        highlights: [
+          "Manipur Birth Certificate check",
+          "Outstation/working parent Annexure C/D",
+          "Confirmed PSK/POPSK family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and Marriage Certificate matching for Manipur couples applying for dependent visas or renewals.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photo & witness verification",
+          "Spouse endorsement synchronization",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–9 Working Days",
+        badge: "STUDY & WORK",
+        description:
+          "Pickup coordination from Imphal, Thoubal, Bishnupur & Kakching for MEA Hague Apostille of Manipur University, NIT Manipur, RIMS Imphal & CAU degrees.",
+        highlights: [
+          "MU / RIMS / NIT Manipur degree auth",
+          "Birth, Marriage & Nursing cert Apostille",
+          "Tracked courier pickup & delivery",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Mandatory originals to carry to PSK Imphal (Thangal Bazar – 795001) or POPSK Kakching (795103).",
+        documents: [
+          { name: "Present Manipur Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Nationalised Bank Passbook, Electricity Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "IMC / Manipur Govt Birth Certificate, BOSEM HSLC / CBSE 10th Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Graduation Degree or Income Tax Return (ITR)", mandatory: false },
+          { name: "Outstation Student Option", acceptedProofs: "Manipur students residing in Delhi, Guwahati, Bengaluru, or Mumbai can also apply locally via Apply Anywhere in India", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Urgent Tatkaal submissions require 3 exact matching government IDs.",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "BOSEM 10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "For overseas nursing, hospitality, study & PR applications.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Manipur Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local district Police Station jurisdiction", mandatory: true },
+          { name: "Employer / Visa Letter", acceptedProofs: "Employer offer or IRCC/UKVI request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (MU / RIMS / NIT)",
+        summary: "For Manipur Univ, RIMS Imphal, NIT Manipur degrees & civil certificates.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "MU / RIMS / NIT Manipur Degree, Birth Certificate, Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport scan matching exact spellings", mandatory: true },
+          { name: "State Authentication", acceptedProofs: "Handled prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "BOSEM & Address Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, BOSEM 10th certificate & address proof via WhatsApp so your file passes counter checks on trip one.",
+      },
+      {
+        step: 2,
+        title: "PSK Imphal / POPSK Kakching Lock",
+        duration: "Same Day",
+        description:
+          "We book confirmed slots at PSK Imphal (Thangal Bazar) or POPSK Kakching—or nearby metro PSKs under Apply Anywhere for students.",
+      },
+      {
+        step: 3,
+        title: "Old Assembly / Kakching Biometrics",
+        duration: "30–45 Mins",
+        description:
+          "Visit PSK Imphal (795001) or POPSK Kakching (795103) with your complete verified dossier under strict prior-appointment rules.",
+      },
+      {
+        step: 4,
+        title: "Manipur Police PV & RPO Dispatch",
+        duration: "10–24 Days",
+        description:
+          "District Police verification completes with RPO Guwahati back-office coordination through tracked Speed Post delivery.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where are the active Passport Seva centers in Manipur?",
+        a: "Manipur has two active centers under RPO Guwahati: PSK Imphal (PSLK Imphal at Old Assembly Complex, Thangal Bazar, Imphal – 795001) and POPSK Kakching (Kakching Sub Post Office, Kakching – 795103).",
+      },
+      {
+        q: "Which Regional Passport Office governs Manipur, and are walk-ins allowed?",
+        a: "All 16 districts of Manipur fall under RPO Guwahati (A DEE Tower, Lalmati, NH-37 – 781029). Both PSK Imphal / POPSK Kakching and RPO Guwahati follow a strict prior-appointment policy—walk-ins are not permitted.",
+      },
+      {
+        q: "Can Churachandpur, Ukhrul, Senapati, or Jiribam residents apply smoothly?",
+        a: "Yes. While Churachandpur currently does not have a standalone POPSK, applicants across all 16 districts book at PSK Imphal or POPSK Kakching—or can use 'Apply Anywhere in India' if temporarily residing for work or study in Guwahati, Delhi, Bengaluru, or Mumbai.",
+      },
+      {
+        q: "What should I do if my Manipur application is on hold at RPO Guwahati?",
+        a: "We audit your objection notice, draft supporting affidavits or BOSEM/address clarifications, and schedule a prior online RPO Guwahati enquiry appointment at Lalmati so your file is cleared.",
+      },
+      {
+        q: "Do you handle PCC and MEA Apostille for Manipur University, RIMS Imphal, and NIT Manipur?",
+        a: "Yes. We assist overseas job and PR applicants with PCC filings and coordinate State authentication plus MEA Hague Apostille for MU, RIMS, CAU, and NIT Manipur degrees and civil extracts.",
+      },
+    ],
+  },
+
+  meghalaya: {
+    slug: "meghalaya",
+    name: "Meghalaya",
+    seoTitle: "Online Passport Assistance in Meghalaya | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Meghalaya. Complete support across all 12 districts under RPO Guwahati with PSK Shillong & POPSK Tura.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 12 Districts of Meghalaya",
+    heroSubheadline:
+      "100% digital document pre-audit, confirmed slot booking at PSK Shillong (Lower Lachumiere) & POPSK Tura (West Garo Hills), MBOSE / Birth & Khasi-Jaintia-Garo naming alignment, Police Clearance Certificates (PCC), Annexure J & MEA Apostille across all 12 districts under RPO Guwahati.",
+    hqNote: "100% Online Service Across All 12 Meghalaya Districts · RPO Guwahati · PSK Shillong & POPSK Tura",
+    rpoJurisdictions: [
+      {
+        name: "RPO Guwahati",
+        regionLabel: "Pan-Meghalaya Statewide Jurisdiction (All 12 Districts)",
+        address: "A DEE Tower, 2nd Floor, Opp. Nidhi Bhawan, Lalmati, NH-37, Guwahati, Assam – 781029",
+        coveredDistrictsCount: 12,
+        summary:
+          "Regional Passport Office Guwahati (Lalmati, NH-37) governs all 12 districts of Meghalaya across PSK Shillong (Lower Lachumiere) and POPSK Tura (West Garo Hills), with Guwahati itself less than 3 hours from Shillong / Nongpoh for prior-appointment RPO enquiries.",
+      },
+    ],
+    centers: [
+      {
+        id: "shillong-psk",
+        name: "PSK Shillong (PSLK Shillong — Lower Lachumiere)",
+        city: "Shillong",
+        citySlug: "shillong",
+        type: "PSK",
+        rpo: "RPO Guwahati",
+        address: "DIPR Complex, Ground Floor (West Wing), Lower Lachumiere, Shillong, Meghalaya",
+        pincode: "793001",
+        notes: "Primary Khasi & Jaintia Hills PSK/PSLK hub serving Shillong, Ri-Bhoi (Nongpoh), Jowai & Nongstoin under RPO Guwahati.",
+      },
+      {
+        id: "tura-popsk",
+        name: "POPSK Tura (West Garo Hills HPO)",
+        city: "Tura & Garo Hills",
+        citySlug: "tura",
+        type: "POPSK",
+        rpo: "RPO Guwahati",
+        address: "Tura Head Post Office Complex, Tura, West Garo Hills, Meghalaya",
+        pincode: "794001",
+        notes: "Dedicated Garo Hills POPSK serving Tura, Williamnagar, Baghmara, Ampati & Resubelpara without commuting to Shillong.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 12 Meghalaya Districts",
+    districtSectionSubtitle:
+      "All 12 districts of Meghalaya fall under RPO Guwahati and route to PSK Shillong or POPSK Tura — click your district hub below.",
+    districts: [
+      { name: "East Khasi Hills (Shillong)", citySlug: "shillong", rpo: "RPO Guwahati", nearestCenter: "PSK Shillong (Lower Lachumiere)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Ri-Bhoi (Nongpoh)", citySlug: "nongpoh", rpo: "RPO Guwahati", nearestCenter: "PSK Shillong & RPO Guwahati Corridor", centerType: "PSK", hasLocalCenter: false },
+      { name: "West Jaintia Hills (Jowai)", citySlug: "jowai", rpo: "RPO Guwahati", nearestCenter: "PSK Shillong (Lower Lachumiere)", centerType: "PSK", hasLocalCenter: false },
+      { name: "East Jaintia Hills (Khliehriat)", citySlug: "jowai", rpo: "RPO Guwahati", nearestCenter: "PSK Shillong (Lower Lachumiere)", centerType: "PSK", hasLocalCenter: false },
+      { name: "West Khasi Hills (Nongstoin)", citySlug: "nongstoin", rpo: "RPO Guwahati", nearestCenter: "PSK Shillong (Lower Lachumiere)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Eastern West Khasi Hills (Mairang)", citySlug: "nongstoin", rpo: "RPO Guwahati", nearestCenter: "PSK Shillong (Lower Lachumiere)", centerType: "PSK", hasLocalCenter: false },
+      { name: "South West Khasi Hills (Mawkyrwat)", citySlug: "nongstoin", rpo: "RPO Guwahati", nearestCenter: "PSK Shillong (Lower Lachumiere)", centerType: "PSK", hasLocalCenter: false },
+      { name: "West Garo Hills (Tura)", citySlug: "tura", rpo: "RPO Guwahati", nearestCenter: "POPSK Tura (HPO 794001)", centerType: "POPSK", hasLocalCenter: true },
+      { name: "East Garo Hills (Williamnagar)", citySlug: "williamnagar", rpo: "RPO Guwahati", nearestCenter: "POPSK Tura (West Garo Hills)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "North Garo Hills (Resubelpara)", citySlug: "williamnagar", rpo: "RPO Guwahati", nearestCenter: "POPSK Tura / Guwahati Hub", centerType: "POPSK", hasLocalCenter: false },
+      { name: "South Garo Hills (Baghmara)", citySlug: "tura", rpo: "RPO Guwahati", nearestCenter: "POPSK Tura (West Garo Hills)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "South West Garo Hills (Ampati)", citySlug: "tura", rpo: "RPO Guwahati", nearestCenter: "POPSK Tura (West Garo Hills)", centerType: "POPSK", hasLocalCenter: false },
+    ],
+    services: [
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–21 Working Days",
+        badge: "ALL 12 DISTRICTS",
+        description:
+          "First-time filing across Khasi, Jaintia & Garo Hills with MBOSE SSLC, Aadhaar & Birth record pre-audit ahead of PSK Shillong or POPSK Tura.",
+        highlights: [
+          "MBOSE / CBSE & Aadhaar spelling sync",
+          "PSK Shillong & POPSK Tura slots",
+          "Zero counter objection assurance",
+        ],
+      },
+      {
+        id: "tatkaal",
+        title: "Tatkaal Priority Passport",
+        timeline: "1–5 Working Days",
+        badge: "PSK SHILLONG / GAU",
+        description:
+          "Urgent Tatkaal bookings under RPO Guwahati (PSK Shillong or nearby PSK Guwahati along NH-6) backed by strict 3-of-13 verified ID audits.",
+        highlights: [
+          "3-of-13 verified ID audit upfront",
+          "PSK Shillong & NH-6 Guwahati options",
+          "Fast medical, student & work dispatch",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "NURSING, STUDY & PR",
+        description:
+          "Priority PCC booking at PSK Shillong & POPSK Tura with Meghalaya Police verification prep for UK/Ireland healthcare, hospitality, cruise & Canada PR.",
+        highlights: [
+          "PSK Shillong & POPSK Tura PCC slots",
+          "District Thana / Rangbah Shnong prep",
+          "IRCC / UKVI / EU format compliance",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Guwahati Hold Fix",
+        timeline: "10–18 Working Days",
+        badge: "RPO ENQUIRY PREP",
+        description:
+          "Urgent renewal for expiring books, lost/damaged Annexure F filings & prior-appointment RPO Guwahati (Lalmati, <3 hrs from Shillong) hold clearance.",
+        highlights: [
+          "Quick NH-6 RPO Guwahati enquiry prep",
+          "Lost/damaged booklet Annexure F",
+          "Name & address sync across IDs",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–18 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and newborn passports (0–17 years) with SMB / Meghalaya Hospital Birth Certificate check and Annexure C/D parental consent forms.",
+        highlights: [
+          "Shillong / Tura Birth Cert audit",
+          "Both/abroad parent Annexure C/D",
+          "Confirmed morning family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declarations and Marriage Certificate alignment for Meghalaya couples applying for dependent visas or renewals.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photo & witness verification",
+          "Spouse endorsement alignment",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–8 Working Days",
+        badge: "NEHU / IIM / NIT",
+        description:
+          "Pan-Meghalaya pickup from Shillong, Tura, Jowai & Nongpoh for MEA Hague Apostille of NEHU, IIM Shillong, NIT Meghalaya, NEIGRIHMS degrees & civil certs.",
+        highlights: [
+          "NEHU / IIM Shillong / NEIGRIHMS auth",
+          "Birth, Marriage & Nursing cert Apostille",
+          "Tracked courier pickup & delivery",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Carry matching originals to PSK Shillong (Lower Lachumiere – 793001) or POPSK Tura (794001).",
+        documents: [
+          { name: "Present Meghalaya Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Bank Passbook, Electricity Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "Municipal / Hospital Birth Certificate, MBOSE SSLC / CBSE 10th Marksheet, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "Class 10 / 12 / Graduation Degree or Income Tax Return (ITR)", mandatory: false },
+          { name: "Middle / Clan Name Sync", acceptedProofs: "Verify Khasi/Jaintia/Garo surname and middle-name order matches across Aadhaar, MBOSE & Voter ID", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Urgent Tatkaal submissions under RPO Guwahati require 3 exact matching IDs.",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "MBOSE SSLC Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "Accepted at PSK Shillong & POPSK Tura for work, nursing & PR.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Meghalaya Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local Khasi, Jaintia, or Garo Hills Police Station", mandatory: true },
+          { name: "Sponsor / Employer Letter", acceptedProofs: "Offer or immigration PCC request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (NEHU / IIM / Civil)",
+        summary: "For NEHU, IIM Shillong, NIT Meghalaya, NEIGRIHMS degrees & civil certs.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "NEHU / IIM / NIT / NEIGRIHMS Degree, Birth or Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport scan matching spellings", mandatory: true },
+          { name: "State Authentication", acceptedProofs: "Handled prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "MBOSE & Surname Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, MBOSE SSLC & address proof via WhatsApp to align Khasi/Garo/Jaintia naming order before counter review.",
+      },
+      {
+        step: 2,
+        title: "Shillong PSK / POPSK Tura Lock",
+        duration: "Same Day",
+        description:
+          "We book confirmed slots at PSK Shillong (Lower Lachumiere), POPSK Tura (West Garo Hills), or prior RPO Guwahati enquiry slots.",
+      },
+      {
+        step: 3,
+        title: "Lower Lachumiere or Tura Visit",
+        duration: "30–45 Mins",
+        description:
+          "Complete smooth counter verification at DIPR Complex Shillong (793001) or Tura HPO (794001) with zero missing papers.",
+      },
+      {
+        step: 4,
+        title: "Meghalaya Police PV & Dispatch",
+        duration: "7–18 Days",
+        description:
+          "Electronic verification clears across your district Thana and RPO Guwahati through tracked Speed Post delivery.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where are the Passport Seva centers in Meghalaya?",
+        a: "Meghalaya operates two centers under RPO Guwahati: PSK Shillong (PSLK Shillong at DIPR Complex, Ground Floor West Wing, Lower Lachumiere – 793001) for Khasi/Jaintia/Ri-Bhoi hills, and POPSK Tura (Head Post Office Complex, West Garo Hills – 794001) for all 5 Garo Hills districts.",
+      },
+      {
+        q: "Which RPO handles Meghalaya files, and how close is RPO Guwahati for enquiries?",
+        a: "All 12 districts of Meghalaya fall under RPO Guwahati (A DEE Tower, Lalmati, NH-37 – 781029), which sits directly along the Shillong–Guwahati NH-6 corridor (<3 hours from Shillong / ~1.5 hours from Nongpoh). Prior online enquiry appointment is mandatory.",
+      },
+      {
+        q: "Can Garo Hills residents complete passport & PCC filings in Tura without travelling to Shillong?",
+        a: "Yes. Normal Fresh, Re-issue, Minor, and PCC filings for West, East, North, South, and South West Garo Hills are processed locally at POPSK Tura (HPO Complex).",
+      },
+      {
+        q: "Why do middle-name or surname mismatches sometimes stall applications in Meghalaya?",
+        a: "If Aadhaar, EPIC, and MBOSE SSLC certificates differ in spacing or initials of clan/given names, counters place files on hold. We reconcile exact character sequences before submission.",
+      },
+      {
+        q: "Do you handle MEA Apostille for NEHU, IIM Shillong, NIT Meghalaya & NEIGRIHMS?",
+        a: "Yes. We arrange Meghalaya collection across Shillong, Tura, Jowai, and Nongpoh for State authentication and MEA Hague Apostille of university degrees, nursing diplomas, birth, and marriage certificates.",
+      },
+    ],
+  },
+
+  tripura: {
+    slug: "tripura",
+    name: "Tripura",
+    seoTitle: "Online Passport Assistance in Tripura | Fresh, Renewal, Tatkaal & Apostille",
+    seoDescription:
+      "Apply for a fresh, renewal, Tatkaal passport, PCC, or MEA Apostille anywhere in Tripura. Complete support across all 8 districts under RPO Kolkata with PSK Agartala & POPSK Dharmanagar.",
+    heroHeadline: "Online Passport, PCC & MEA Apostille Across All 8 Districts of Tripura",
+    heroSubheadline:
+      "100% digital document pre-audit, scheduled slot booking at PSK Agartala (Jackson Gate Building) & POPSK Dharmanagar (North Tripura), TBSE / Aadhaar & PRTC alignment, Police Clearance Certificates (PCC), Annexure J & MEA Apostille across all 8 districts under RPO Kolkata.",
+    hqNote: "100% Online Service Across All 8 Tripura Districts · RPO Kolkata Jurisdiction · PSK Agartala & POPSK Dharmanagar",
+    rpoJurisdictions: [
+      {
+        name: "RPO Kolkata",
+        regionLabel: "Pan-Tripura Statewide Jurisdiction (All 8 Districts)",
+        address: "4, Brabourne Road, Kolkata, West Bengal – 700001",
+        coveredDistrictsCount: 8,
+        summary:
+          "Regional Passport Office Kolkata (4, Brabourne Road, Kolkata – 700001) manages all 8 districts of Tripura through PSK Agartala (Jackson Gate Building, Lenin Sarani) and POPSK Dharmanagar (North Tripura Head Post Office).",
+      },
+    ],
+    centers: [
+      {
+        id: "agartala-psk",
+        name: "PSK Agartala (PSLK Agartala — Jackson Gate Building)",
+        city: "Agartala",
+        citySlug: "agartala",
+        type: "PSK",
+        rpo: "RPO Kolkata",
+        address: "1st Floor, Jackson Gate Building, Lenin Sarani, Dhaleswar, Agartala, Tripura",
+        pincode: "799001",
+        notes: "Primary full-service Tripura PSK/PSLK handling Fresh, Renewal, Minor, PCC & priority Tatkaal slots under RPO Kolkata.",
+      },
+      {
+        id: "dharmanagar-popsk",
+        name: "POPSK Dharmanagar (North Tripura HPO)",
+        city: "Dharmanagar",
+        citySlug: "dharmanagar",
+        type: "POPSK",
+        rpo: "RPO Kolkata",
+        address: "Head Post Office Complex, Post Office Road, Dharmanagar, North Tripura",
+        pincode: "799250",
+        notes: "Northern Tripura POPSK serving Dharmanagar, Kailashahar (Unakoti), Kumarghat & Panisagar for Normal & PCC filings.",
+      },
+    ],
+    districtSectionTitle: "Passport Assistance Across All 8 Tripura Districts",
+    districtSectionSubtitle:
+      "All 8 districts of Tripura fall under RPO Kolkata and route to PSK Agartala (Dhaleswar) or POPSK Dharmanagar — click your district below.",
+    districts: [
+      { name: "West Tripura (Agartala)", citySlug: "agartala", rpo: "RPO Kolkata", nearestCenter: "PSK Agartala (Jackson Gate Building)", centerType: "PSK", hasLocalCenter: true },
+      { name: "Sepahijala (Bishramganj)", citySlug: "agartala", rpo: "RPO Kolkata", nearestCenter: "PSK Agartala (Lenin Sarani)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Khowai", citySlug: "khowai", rpo: "RPO Kolkata", nearestCenter: "PSK Agartala (Lenin Sarani)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Gomati (Udaipur Tripura)", citySlug: "udaipur-tripura", rpo: "RPO Kolkata", nearestCenter: "PSK Agartala (Lenin Sarani)", centerType: "PSK", hasLocalCenter: false },
+      { name: "South Tripura (Belonia)", citySlug: "belonia", rpo: "RPO Kolkata", nearestCenter: "PSK Agartala (Lenin Sarani)", centerType: "PSK", hasLocalCenter: false },
+      { name: "Dhalai (Ambassa)", citySlug: "ambassa", rpo: "RPO Kolkata", nearestCenter: "PSK Agartala & POPSK Dharmanagar", centerType: "PSK", hasLocalCenter: false },
+      { name: "Unakoti (Kailashahar)", citySlug: "kailashahar", rpo: "RPO Kolkata", nearestCenter: "POPSK Dharmanagar (HPO 799250)", centerType: "POPSK", hasLocalCenter: false },
+      { name: "North Tripura (Dharmanagar)", citySlug: "dharmanagar", rpo: "RPO Kolkata", nearestCenter: "POPSK Dharmanagar (Post Office Rd)", centerType: "POPSK", hasLocalCenter: true },
+    ],
+    services: [
+      {
+        id: "tatkaal",
+        title: "Tatkaal Priority Passport",
+        timeline: "1–5 Working Days",
+        badge: "PSK AGARTALA",
+        description:
+          "Priority Tatkaal bookings via PSK Agartala (Jackson Gate Building) under the 3-of-13 verified ID rule for medical travel, students & urgent overseas contracts.",
+        highlights: [
+          "3-of-13 verified ID audit upfront",
+          "PSK Agartala priority slot lock",
+          "Apply Anywhere Kolkata/Delhi fallback",
+        ],
+      },
+      {
+        id: "fresh",
+        title: "Fresh Passport (Adult 10-Year)",
+        timeline: "12–21 Working Days",
+        badge: "ALL 8 DISTRICTS",
+        description:
+          "First-time online filing across all 8 Tripura districts with TBSE Madhyamik / HS, Birth Certificate & Aadhaar alignment before visiting Agartala or Dharmanagar.",
+        highlights: [
+          "TBSE Madhyamik & Aadhaar sync",
+          "PSK Agartala & POPSK Dharmanagar slots",
+          "36-page or 60-page Jumbo book",
+        ],
+      },
+      {
+        id: "pcc",
+        title: "Police Clearance Certificate (PCC)",
+        timeline: "7–18 Working Days",
+        badge: "WORK, STUDY & PR",
+        description:
+          "PCC booking across PSK Agartala & POPSK Dharmanagar with Tripura Police station verification prep for Gulf jobs, UK/EU care, study & PR visas.",
+        highlights: [
+          "Agartala & Dharmanagar PCC slots",
+          "Local Tripura Thana PV readiness",
+          "Overseas employer format check",
+        ],
+        href: "/passport-police-verification-guide",
+      },
+      {
+        id: "renewal",
+        title: "Renewal / Re-issue & RPO Kolkata Hold Fix",
+        timeline: "10–18 Working Days",
+        badge: "RPO KOLKATA",
+        description:
+          "Fast re-issue for expiring books, lost/damaged Annexure F filings & RPO Kolkata (Brabourne Road) objection notice clearance without repeated confusion.",
+        highlights: [
+          "RPO Kolkata objection dossier prep",
+          "Lost/damaged booklet Annexure F",
+          "Name & address sync across IDs",
+        ],
+      },
+      {
+        id: "minor",
+        title: "Minor & Newborn Passport",
+        timeline: "10–18 Working Days",
+        badge: "FAMILY",
+        description:
+          "Child and newborn passports (0–17 years) with AMC / Tripura Birth Certificate check and Annexure C/D parental consent forms.",
+        highlights: [
+          "AMC / Municipal Birth Cert check",
+          "Outstation/working parent Annexure C/D",
+          "Pre-booked morning family slots",
+        ],
+      },
+      {
+        id: "annexure-j",
+        title: "Annexure J & Spouse Name Endorsement",
+        timeline: "Same-Day Drafting",
+        badge: "MARRIAGE",
+        description:
+          "MEA-compliant Annexure J joint declaration and Marriage Certificate synchronization for Tripura couples applying for dependent visas or renewals.",
+        highlights: [
+          "Specimen Annexure J drafting",
+          "Joint photo & witness verification",
+          "Spouse surname alignment",
+        ],
+        href: "/passport-annexure-j",
+      },
+      {
+        id: "apostille",
+        title: "MEA Apostille & Degree Attestation",
+        timeline: "5–8 Working Days",
+        badge: "NIT / TU / CIVIL",
+        description:
+          "Pan-Tripura pickup from Agartala, Udaipur, Dharmanagar & Kailashahar for MEA Hague Apostille of Tripura Univ, NIT Agartala, MBB Univ, AGMC degrees & civil certs.",
+        highlights: [
+          "NIT Agartala / TU / AGMC degree auth",
+          "Birth & Marriage Cert Apostille",
+          "Tracked courier pickup & delivery",
+        ],
+        href: "/apostille-services-india",
+      },
+    ],
+    documentChecklist: [
+      {
+        id: "fresh",
+        label: "Fresh Adult & Renewals",
+        summary: "Mandatory originals for PSK Agartala (Jackson Gate – 799001) or POPSK Dharmanagar (799250).",
+        documents: [
+          { name: "Present Tripura Address Proof", acceptedProofs: "Aadhaar Card, Voter ID (EPIC), Stamped Bank Passbook, TSECL Electricity Bill, Registered Rent Agreement (>1 yr)", mandatory: true },
+          { name: "Date of Birth Proof", acceptedProofs: "AMC / Municipal Birth Certificate, TBSE Madhyamik 10th Admit/Certificate, PAN Card", mandatory: true },
+          { name: "Non-ECR (ECNR) Proof", acceptedProofs: "TBSE 10th / 12th / Degree Certificate or Income Tax Return (ITR)", mandatory: false },
+          { name: "Bengali / Surname Sync", acceptedProofs: "Verify father/spouse surname spellings (e.g. Das, Debbarma, Chakraborty, Saha) match across Aadhaar & TBSE records", mandatory: false },
+        ],
+      },
+      {
+        id: "tatkaal",
+        label: "Tatkaal (3-of-13 Rule)",
+        summary: "Urgent Tatkaal submissions under RPO Kolkata require 3 exact matching government IDs.",
+        documents: [
+          { name: "Primary Photo & Address ID", acceptedProofs: "Aadhaar Card / e-Aadhaar (name & DOB exact match)", mandatory: true },
+          { name: "Secondary Government ID #1", acceptedProofs: "PAN Card, Voter ID (EPIC), or Driving Licence", mandatory: true },
+          { name: "Secondary Government ID #2", acceptedProofs: "TBSE 10th Certificate, Birth Certificate, Bank Passbook, or Existing Passport", mandatory: true },
+        ],
+      },
+      {
+        id: "pcc",
+        label: "Police Clearance (PCC)",
+        summary: "Processed at PSK Agartala & POPSK Dharmanagar under RPO Kolkata.",
+        documents: [
+          { name: "Valid Indian Passport", acceptedProofs: "Original passport + bio-data & address pages", mandatory: true },
+          { name: "Current Tripura Address Proof", acceptedProofs: "Aadhaar / Voter ID matching local district Police Station jurisdiction", mandatory: true },
+          { name: "Employer / Visa Letter", acceptedProofs: "Employer offer or immigration request letter (if applicable)", mandatory: false },
+        ],
+      },
+      {
+        id: "apostille",
+        label: "MEA Apostille (NIT / TU / Civil)",
+        summary: "For NIT Agartala, Tripura Univ, AGMC, TMC degrees & birth/marriage certs.",
+        documents: [
+          { name: "Original Certificate / Degree", acceptedProofs: "NIT Agartala / TU / AGMC Degree, Birth Certificate, Marriage Certificate", mandatory: true },
+          { name: "Applicant Passport Copy", acceptedProofs: "Front & back passport scan matching exact spellings", mandatory: true },
+          { name: "State Authentication", acceptedProofs: "Handled prior to MEA Hague Apostille sticker affixation", mandatory: false },
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: 1,
+        title: "TBSE & Address Pre-Audit",
+        duration: "15 Mins",
+        description:
+          "Share Aadhaar, PAN, TBSE Madhyamik certificate & address proof via WhatsApp to catch surname or DOB mismatches upfront.",
+      },
+      {
+        step: 2,
+        title: "PSK Agartala / POPSK Dharmanagar Lock",
+        duration: "Same Day",
+        description:
+          "We book under RPO Kolkata for PSK Agartala (Dhaleswar) or POPSK Dharmanagar (North Tripura) with zero walk-in delays.",
+      },
+      {
+        step: 3,
+        title: "Jackson Gate / HPO Biometrics",
+        duration: "30–45 Mins",
+        description:
+          "Attend PSK Agartala (Lenin Sarani – 799001) or POPSK Dharmanagar (799250) with your complete verified checklist.",
+      },
+      {
+        step: 4,
+        title: "Tripura Police PV & RPO Dispatch",
+        duration: "7–18 Days",
+        description:
+          "District Police verification completes cleanly via local Thana and RPO Kolkata before Speed Post dispatch.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where are the active Passport Seva centers in Tripura, and which RPO governs them?",
+        a: "All 8 districts of Tripura fall under RPO Kolkata (4, Brabourne Road, Kolkata – 700001). Locally, Tripura has PSK Agartala (PSLK Agartala at 1st Floor, Jackson Gate Building, Lenin Sarani, Dhaleswar – 799001) and POPSK Dharmanagar (Head Post Office Complex, Post Office Road, North Tripura – 799250).",
+      },
+      {
+        q: "Which districts should book at POPSK Dharmanagar vs. PSK Agartala?",
+        a: "Residents of North Tripura (Dharmanagar) and Unakoti (Kailashahar) have convenient access to POPSK Dharmanagar for Normal Fresh, Re-issue, Minor, and PCC filings. Residents of West Tripura, Sepahijala, Khowai, Gomati (Udaipur), South Tripura (Belonia), and Dhalai generally use PSK Agartala (Dhaleswar).",
+      },
+      {
+        q: "Is there any URL conflict between Udaipur in Tripura and Udaipur in Rajasthan?",
+        a: "No. On our platform, Gomati district's HQ routes to `/passport-agent-udaipur-tripura` under RPO Kolkata, keeping it cleanly separated from Rajasthan's `/passport-agent-udaipur` under RPO Jaipur.",
+      },
+      {
+        q: "Can Tripura residents apply without flying to Kolkata for RPO enquiries?",
+        a: "Most biometric, PCC, and re-issue submissions finish right at PSK Agartala or POPSK Dharmanagar. If RPO Kolkata places an old file on hold, we prepare your formal clarification dossier and objection response remotely.",
+      },
+      {
+        q: "Do you handle MEA Apostille for NIT Agartala, Tripura University & AGMC degrees?",
+        a: "Yes. We provide pan-Tripura pickup across Agartala, Udaipur, Dharmanagar, Kailashahar, and Belonia for State authentication and MEA Hague Apostille of university degrees and civil birth/marriage certificates.",
       },
     ],
   },

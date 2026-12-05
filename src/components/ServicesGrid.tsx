@@ -32,7 +32,7 @@ export default function ServicesGrid({
       </div>
 
       {/* Partition II: Government Official Document Services (Open Booklet) */}
-      <div className="mt-10 pt-8 sm:mt-12 sm:pt-10 border-t border-neutral-200">
+      <div id="govt-services" className="mt-10 pt-8 sm:mt-12 sm:pt-10 border-t border-neutral-200">
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 text-black border border-neutral-300 text-xs font-mono font-bold mb-3 shadow-sm">
             <ShieldCheck className="w-3.5 h-3.5 text-black" />

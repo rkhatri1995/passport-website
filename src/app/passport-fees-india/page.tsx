@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     type: "website",
     siteName: "The Passport Experts",
-    images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
+    images: [{ url: LOGO_URL, alt: "The Passport Experts" }],
   },
 };
 

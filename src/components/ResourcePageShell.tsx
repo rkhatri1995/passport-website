@@ -61,10 +61,10 @@ export default function ResourcePageShell({
               </nav>
 
               <div className="max-w-4xl space-y-4">
-                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-black tracking-tight leading-[1.12] uppercase">
+                <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
                   {title}
                 </h1>
-                <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-medium max-w-[68ch] text-pretty">
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed font-normal max-w-[68ch] text-pretty">
                   {subtitle}
                 </p>
 
@@ -74,7 +74,7 @@ export default function ResourcePageShell({
                     onClick={() => actions.openWizard(wizardService)}
                     className="min-h-[44px] px-5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md cursor-pointer transition-colors"
                   >
-                    <Zap className="w-4 h-4 fill-white shrink-0" />
+                    <Zap className="w-4 h-4 shrink-0" />
                     <span>{primaryCtaLabel}</span>
                   </button>
 

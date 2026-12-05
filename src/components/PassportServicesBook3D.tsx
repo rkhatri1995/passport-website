@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import Link from "next/link";
 
 export interface ServiceItem {
   id: string;
@@ -566,14 +567,13 @@ export default function PassportServicesBook3D({
                 <span>Start Application</span> <ArrowIcon />
               </button>
 
-              {activeService.id === "tatkaal-passport" && onOpenTatkaalChecker && (
-                <button
-                  type="button"
-                  onClick={onOpenTatkaalChecker}
-                  className="mt-2.5 w-full py-2 px-3 rounded-lg bg-white border border-neutral-300 text-xs font-bold text-black hover:bg-neutral-100 transition-colors"
+              {activeService.id === "tatkaal-passport" && (
+                <Link
+                  href="/tatkaal-3-out-of-13-documents-rule"
+                  className="mt-2.5 w-full py-2 px-3 rounded-lg bg-white border border-neutral-300 text-xs font-bold text-black hover:bg-neutral-100 transition-colors block text-center"
                 >
-                  Check 3-of-13 Document Rule
-                </button>
+                  Read 3-of-13 Document Rule
+                </Link>
               )}
 
               <div className="page-bottom-row">
@@ -694,14 +694,13 @@ function renderRightPage(
           <span>Start Application</span> <ArrowIcon />
         </button>
 
-        {service.id === "tatkaal-passport" && onOpenTatkaalChecker && (
-          <button
-            type="button"
-            onClick={onOpenTatkaalChecker}
-            className="mt-2 w-full py-1.5 px-3 rounded-md bg-white border border-neutral-300 text-[11px] font-bold text-black hover:bg-neutral-100 transition-colors cursor-pointer"
+        {service.id === "tatkaal-passport" && (
+          <Link
+            href="/tatkaal-3-out-of-13-documents-rule"
+            className="mt-2 w-full py-1.5 px-3 rounded-md bg-white border border-neutral-300 text-[11px] font-bold text-black hover:bg-neutral-100 transition-colors block text-center"
           >
-            Check 3-of-13 Document Rule
-          </button>
+            Read 3-of-13 Document Rule
+          </Link>
         )}
 
         <div className="page-bottom-row">
