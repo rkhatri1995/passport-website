@@ -10,7 +10,6 @@ import {
   LOGO_URL,
   getStateServiceJsonLd,
   getMetroCityJsonLd,
-  getFaqJsonLd,
   getBreadcrumbJsonLd,
 } from "@/lib/jsonLd";
 
@@ -53,8 +52,8 @@ export async function generateMetadata({
         description: state.seoDescription,
         url: canonicalUrl,
         type: "website",
-        siteName: "The Passport Experts",
-        images: [{ url: LOGO_URL, alt: "The Passport Experts" }],
+        siteName: "The Passports Experts",
+        images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
       },
     };
   }
@@ -74,8 +73,8 @@ export async function generateMetadata({
         description: city.metaDescription,
         url: canonicalUrl,
         type: "website",
-        siteName: "The Passport Experts",
-        images: [{ url: LOGO_URL, alt: "The Passport Experts" }],
+        siteName: "The Passports Experts",
+        images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
       },
     };
   }
@@ -105,7 +104,6 @@ export default async function DynamicLocationPage({
         description: s.description,
       })),
     });
-    const faqSchema = getFaqJsonLd(state.faqs);
     const breadcrumbSchema = getBreadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: `Passport Services in ${state.name}`, path: `/${slug}` },
@@ -116,10 +114,6 @@ export default async function DynamicLocationPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
         <script
           type="application/ld+json"
@@ -141,7 +135,6 @@ export default async function DynamicLocationPage({
       stateOrRegion: city.stateName,
       description: city.metaDescription,
     });
-    const cityFaqSchema = getFaqJsonLd(city.faqs);
     const breadcrumbSchema = getBreadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: city.stateName, path: `/passport-services-in-${city.stateSlug}` },
@@ -156,10 +149,6 @@ export default async function DynamicLocationPage({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(cityFaqSchema) }}
-        />
-        <script
-          type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
         <CityPageTemplate
@@ -171,7 +160,7 @@ export default async function DynamicLocationPage({
           metaDescription={city.metaDescription}
           heroHeadline={city.heroHeadline}
           heroDescription={city.heroDescription}
-          faqs={city.faqs}
+          faqSlug={slug}
         />
       </>
     );

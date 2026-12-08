@@ -1,12 +1,10 @@
 import React from "react";
 import { Metadata } from "next";
 import PoliceVerificationClient from "@/components/PoliceVerificationClient";
-import { POLICE_VERIFICATION_DATA } from "@/data/knowledgeHub";
 import {
   BASE_URL,
   LOGO_URL,
   getGenericServiceJsonLd,
-  getFaqJsonLd,
   getBreadcrumbJsonLd,
 } from "@/lib/jsonLd";
 
@@ -18,12 +16,12 @@ export const metadata: Metadata = {
     "Understand Pre-Police Verification vs. Post-PV (Tatkaal), documents required during home or Thana inspection, and how to track your 15-character File Number / ARN.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Passport Police Verification & ARN Tracking Guide | The Passport Experts",
+    title: "Passport Police Verification & ARN Tracking Guide | The Passports Experts",
     description:
       "Clear walkthrough of India's passport police verification rules, neighbor witnesses, and RPO hold resolution.",
     url: PAGE_URL,
     type: "website",
-    siteName: "The Passport Experts",
+    siteName: "The Passports Experts",
     images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
   },
 };
@@ -36,7 +34,6 @@ const serviceSchema = getGenericServiceJsonLd({
     "Guidance for Pre-PV, Post-PV, address discrepancy clearance, and RPO adverse police report resolution across India.",
 });
 
-const faqSchema = getFaqJsonLd(POLICE_VERIFICATION_DATA.faqs);
 const breadcrumbSchema = getBreadcrumbJsonLd([
   { name: "Home", path: "/" },
   { name: "Resources", path: "/passport-annexures" },
@@ -49,10 +46,6 @@ export default function PassportPoliceVerificationGuidePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"

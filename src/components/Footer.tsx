@@ -137,17 +137,17 @@ export default function Footer({
               <div className="w-12 h-12 rounded-2xl bg-white border border-neutral-300 p-1.5 flex items-center justify-center shrink-0 shadow-sm">
                 <img 
                   src="/logo.png" 
-                  alt="The Passport Experts Logo" 
+                  alt="The Passports Experts India Logo" 
                   className="h-full w-auto object-contain" 
                 />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-base font-black text-black tracking-wider uppercase block">
-                    The Passport <span className="text-black">Experts</span>
+                    The Passports Experts <span className="text-black">India</span>
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] bg-black text-white font-mono font-bold">
-                    AGENT
+                  <span className="px-2 py-0.5 rounded text-[11px] bg-black text-white font-mono font-bold">
+                    Experts
                   </span>
                 </div>
                 <span className="block text-[10px] text-neutral-600 font-mono font-bold tracking-tight">
@@ -249,8 +249,8 @@ export default function Footer({
               <div className="flex items-center justify-between pt-1 text-[11px] text-neutral-600">
                 <div className="flex items-center gap-1.5">
                   <Mail className="w-3 h-3 text-black shrink-0" />
-                  <a href="mailto:rahulcs690@gmail.com" className="font-mono text-black hover:underline font-medium">
-                    rahulcs690@gmail.com
+                  <a href="mailto:infotech@thepassportsexperts.com" className="font-mono text-black hover:underline font-medium">
+                    infotech@thepassportsexperts.com
                   </a>
                 </div>
                 <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-neutral-500">
@@ -1023,7 +1023,7 @@ export default function Footer({
             <span>STATUTORY COMPLIANCE &amp; MANDATORY LEGAL DISCLAIMER</span>
           </div>
           <p>
-            The Passport Experts is an independent premier private documentation, advisory, and facilitation consultancy. We provide professional document vetting, error-free form filing assistance, affidavit drafting, and expedited appointment orientation services for citizens across India. <strong>We are not a government agency and are not affiliated with the Ministry of External Affairs (MEA), Regional Passport Offices (RPO), or the Government of India.</strong> Official government passport applications can be filed directly by citizens at the official government portal{" "}
+            The Passports Experts is an independent premier private documentation, advisory, and facilitation consultancy. We provide professional document vetting, error-free form filing assistance, affidavit drafting, and expedited appointment orientation services for citizens across India. <strong>We are not a government agency and are not affiliated with the Ministry of External Affairs (MEA), Regional Passport Offices (RPO), or the Government of India.</strong> Official government passport applications can be filed directly by citizens at the official government portal{" "}
             <a 
               href="https://www.passportindia.gov.in" 
               target="_blank" 
@@ -1039,7 +1039,7 @@ export default function Footer({
         {/* 6. ELEVATED BOTTOM FOOTER STRIP WITH FLOATING WIDGET CLEARANCE */}
         <div className="pt-6 border-t border-neutral-300 flex flex-col md:flex-row items-center justify-between gap-3 text-neutral-600 text-[11px] px-2 sm:px-12 md:px-20 text-center md:text-left">
           <div>
-            &copy; 2026 The Passport Experts. All rights reserved. Registered Private Documentation Hub, Sonipat, Haryana.
+            &copy; 2026 The Passports Experts. All rights reserved. Registered Private Documentation Hub, Sonipat, Haryana.
           </div>
           
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 font-medium">

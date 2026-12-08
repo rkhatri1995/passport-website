@@ -265,7 +265,7 @@ export default function PassportServicesBook3D({
   onSelectService,
   onOpenTatkaalChecker
 }: PassportServicesBook3DProps) {
-  const [currentSpread, setCurrentSpread] = useState(0); // 0 = Cover, 1..8 = Service Spreads
+  const [currentSpread, setCurrentSpread] = useState(1); // 1..8 = Service Spreads (always open like Govt booklet)
   const [turningLeaf, setTurningLeaf] = useState<number | null>(null);
 
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -273,7 +273,7 @@ export default function PassportServicesBook3D({
   const turningTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const goToSpread = useCallback((nextVal: number) => {
-    const clamped = Math.max(0, Math.min(SERVICES.length, nextVal));
+    const clamped = Math.max(1, Math.min(SERVICES.length, nextVal));
     if (clamped === currentSpread) return;
 
     if (bookRef.current) {
@@ -348,15 +348,15 @@ export default function PassportServicesBook3D({
       <div className="stage-header">
         <button
           className="brand-text hover:opacity-80 transition-opacity cursor-pointer text-left"
-          onClick={() => goToSpread(0)}
+          onClick={() => goToSpread(1)}
           type="button"
         >
           Passport Services Book
         </button>
         <p className="status-text font-mono">
-          {isOpen && activeService
+          {activeService
             ? `Page 0${activeService.pageNumber} of 0${SERVICES.length} · ${activeService.title}`
-            : "Select Open on the cover to browse all 8 services"}
+            : "Browse all 8 official passport services"}
         </p>
       </div>
 
@@ -385,7 +385,7 @@ export default function PassportServicesBook3D({
               pointerEvents: currentSpread === SERVICES.length ? "auto" : "none"
             }}
           >
-            {renderRightPage(SERVICES[SERVICES.length - 1], true, onSelectService, onOpenTatkaalChecker, () => goToSpread(0))}
+            {renderRightPage(SERVICES[SERVICES.length - 1], true, onSelectService, onOpenTatkaalChecker, () => goToSpread(1))}
           </div>
 
           {/* 8 Turning Leaves */}
@@ -578,20 +578,21 @@ export default function PassportServicesBook3D({
 
               <div className="page-bottom-row">
                 <button
-                  className="page-nav-link"
+                  className="page-nav-link disabled:opacity-40 disabled:cursor-not-allowed"
                   type="button"
+                  disabled={currentSpread <= 1}
                   onClick={() => goToSpread(currentSpread - 1)}
                 >
-                  &lsaquo; {currentSpread === 1 ? "Cover" : "Previous"}
+                  &lsaquo; Previous
                 </button>
                 <button
                   className="page-nav-link"
                   type="button"
                   onClick={() =>
-                    goToSpread(currentSpread === SERVICES.length ? 0 : currentSpread + 1)
+                    goToSpread(currentSpread === SERVICES.length ? 1 : currentSpread + 1)
                   }
                 >
-                  {currentSpread === SERVICES.length ? "Close Book" : "Next Page \u203a"}
+                  {currentSpread === SERVICES.length ? "First Page \u203a" : "Next Page \u203a"}
                 </button>
               </div>
             </article>
@@ -604,20 +605,13 @@ export default function PassportServicesBook3D({
         <button
           className="rail-btn"
           type="button"
-          disabled={currentSpread === 0}
+          disabled={currentSpread <= 1}
           onClick={() => goToSpread(currentSpread - 1)}
         >
-          {currentSpread <= 1 ? "← Back to Cover" : "← Previous Page"}
+          ← Previous Page
         </button>
 
         <div className="page-dots">
-          <button
-            className={`dot-btn ${currentSpread === 0 ? "active" : ""}`}
-            type="button"
-            onClick={() => goToSpread(0)}
-          >
-            Cover
-          </button>
           {SERVICES.map((s) => (
             <button
               key={s.id}
@@ -637,7 +631,7 @@ export default function PassportServicesBook3D({
           disabled={currentSpread === SERVICES.length}
           onClick={() => goToSpread(currentSpread + 1)}
         >
-          {currentSpread === 0 ? "Open Page 1 →" : "Next Page →"}
+          Next Page →
         </button>
       </nav>
     </div>
@@ -708,7 +702,7 @@ function renderRightPage(
             {isFinal ? "End of Booklet" : `Page 0${service.pageNumber} / 0${SERVICES.length}`}
           </span>
           <button className="page-nav-link" type="button" onClick={onNext}>
-            {isFinal ? "Close Book" : "Next Page \u203a"}
+            {isFinal ? "First Page \u203a" : "Next Page \u203a"}
           </button>
         </div>
       </div>
@@ -724,7 +718,7 @@ function renderLeftPage(service: ServiceItem, isFirst: boolean, onPrev: () => vo
       <div style={{ position: "relative", zIndex: 2 }}>
         <div className="page-top-meta font-mono">
           <span>
-            OFFICIAL RECORD · 0{service.pageNumber} / 0${SERVICES.length}
+            OFFICIAL RECORD · 0{service.pageNumber} / 0{SERVICES.length}
           </span>
           <span>{service.code}</span>
         </div>
@@ -761,9 +755,15 @@ function renderLeftPage(service: ServiceItem, isFirst: boolean, onPrev: () => vo
 
       <div style={{ position: "relative", zIndex: 2 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <button className="page-nav-link" type="button" onClick={onPrev}>
-            &lsaquo; {isFirst ? "Cover" : "Previous"}
-          </button>
+          {isFirst ? (
+            <span className="font-mono" style={{ fontSize: 10, color: "#787062", letterSpacing: "0.08em" }}>
+              PAGE 01 · INDEX
+            </span>
+          ) : (
+            <button className="page-nav-link" type="button" onClick={onPrev}>
+              &lsaquo; Previous
+            </button>
+          )}
           <span className="font-mono" style={{ fontSize: 10, color: "#787062", letterSpacing: "0.08em" }}>
             CONSULAR ENDORSEMENT
           </span>

@@ -213,13 +213,13 @@
 
 .welcome-zoom {
   color: #6B7280;
-  animation: zoomEffect 7s ease-in-out forwards;
+  animation: zoomEffect 4.6s ease-in-out forwards;
 }
 
 .welcome-reveal {
   color: #000000;
   clip-path: inset(48% 0 48% 0);
-  animation: revealEffect 7s ease-in-out forwards;
+  animation: revealEffect 4.6s ease-in-out forwards;
 }
 
 @keyframes zoomEffect {
@@ -227,16 +227,16 @@
     transform: scale(0.65);
     opacity: 0;
   }
-  12% {
+  15% {
     transform: scale(1);
     opacity: 1;
   }
   55% {
-    transform: scale(2.8);
+    transform: scale(2.6);
     opacity: 0.65;
   }
   75% {
-    transform: scale(2.8);
+    transform: scale(2.6);
     opacity: 0.2;
   }
   100% {
@@ -246,7 +246,7 @@
 }
 
 @keyframes revealEffect {
-  0%, 65% {
+  0%, 62% {
     clip-path: inset(48% 0 48% 0);
     transform: scale(1);
     opacity: 0;
@@ -273,20 +273,82 @@
   text-transform: uppercase;
   color: #000000;
   opacity: 0;
-  animation: taglineFadeIn 7s ease-in-out forwards;
+  animation: taglineFadeIn 4.6s ease-in-out forwards;
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 @keyframes taglineFadeIn {
-  0%, 68% {
+  0%, 64% {
     opacity: 0;
     transform: translateY(12px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Flying Aeroplane & Flight Contrail across Welcome Stage */
+.welcome-plane-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.welcome-flight-arc {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: drawFlightArc 4.4s cubic-bezier(0.25, 0.6, 0.35, 1) forwards;
+}
+
+@keyframes drawFlightArc {
+  0% {
+    stroke-dashoffset: 1600;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+.welcome-plane {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  color: #0f172a;
+  filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.22));
+  animation: flyAcrossScreen 4.2s cubic-bezier(0.25, 0.6, 0.35, 1) forwards;
+}
+
+@keyframes flyAcrossScreen {
+  0% {
+    transform: translate3d(-16vw, 22vh, 0) rotate(-18deg) scale(0.85);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(46vw, -5vh, 0) rotate(-11deg) scale(1.15);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(114vw, -30vh, 0) rotate(-6deg) scale(0.9);
+    opacity: 0;
   }
 }
 

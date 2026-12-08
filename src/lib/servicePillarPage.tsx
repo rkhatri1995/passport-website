@@ -6,7 +6,6 @@ import {
   BASE_URL,
   LOGO_URL,
   getGenericServiceJsonLd,
-  getFaqJsonLd,
   getBreadcrumbJsonLd,
 } from "@/lib/jsonLd";
 
@@ -19,12 +18,12 @@ export function buildServicePillarMetadata(slug: string): Metadata {
     description: data.seoDescription,
     alternates: { canonical: pageUrl },
     openGraph: {
-      title: `${data.seoTitle} | The Passport Experts`,
+      title: `${data.seoTitle} | The Passports Experts`,
       description: data.seoDescription,
       url: pageUrl,
       type: "website",
-      siteName: "The Passport Experts",
-      images: [{ url: LOGO_URL, alt: "The Passport Experts" }],
+      siteName: "The Passports Experts",
+      images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
     },
   };
 }
@@ -39,8 +38,6 @@ export function ServicePillarPageView({ slug }: { slug: string }) {
     description: data.seoDescription,
   });
 
-  const faqSchema = getFaqJsonLd(data.faqs);
-
   const breadcrumbSchema = getBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: data.breadcrumbLabel, path: `/${slug}` },
@@ -51,10 +48,6 @@ export function ServicePillarPageView({ slug }: { slug: string }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"

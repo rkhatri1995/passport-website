@@ -7,9 +7,7 @@ import {
   Phone,
   MessageSquare,
   CheckCircle2,
-  ChevronDown,
   Star,
-  HelpCircle,
   Zap,
   Search,
   Building2,
@@ -19,6 +17,7 @@ import {
   Clock,
 } from "lucide-react";
 import SitePageShell from "./SitePageShell";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { StateBlueprint, RpoName, PassportCenter } from "@/data/states";
 import { METRO_CITIES } from "@/data/cities";
 
@@ -79,7 +78,6 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
   const [activeChecklistId, setActiveChecklistId] = useState(
     state.documentChecklist[0]?.id ?? ""
   );
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   // Quick consultation hero lead state
   const [selectedService, setSelectedService] = useState(
@@ -179,7 +177,7 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
     state.documentChecklist[0];
 
   const whatsappLeadHref = `https://wa.me/917082942901?text=${encodeURIComponent(
-    `Hello Passport Experts, I need assistance with ${selectedService} from ${selectedDistrict}, ${state.name}.`
+    `Hello The Passports Experts, I need assistance with ${selectedService} from ${selectedDistrict}, ${state.name}.`
   )}`;
 
   return (
@@ -842,62 +840,11 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
               </div>
             </section>
 
-            {/* 8. Haryana-Specific FAQs */}
-            <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-              <div className="text-center max-w-3xl mx-auto mb-8">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black text-white text-xs font-mono font-bold mb-3">
-                  <HelpCircle className="w-3.5 h-3.5 text-white" />
-                  <span>{state.name.toUpperCase()} FAQS</span>
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-black tracking-tight">
-                  {state.name} Passport &amp; RPO Questions
-                </h2>
-              </div>
-
-              <div className="max-w-3xl mx-auto space-y-3">
-                {state.faqs.map((faq, idx) => {
-                  const isOpen = openFaqIdx === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                        isOpen
-                          ? "bg-white border-black shadow-md"
-                          : "bg-white border-neutral-200 hover:border-neutral-400"
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                        aria-expanded={isOpen}
-                        className="w-full min-h-[48px] flex items-center justify-between gap-4 p-4 text-left cursor-pointer"
-                      >
-                        <span className="text-sm font-bold text-neutral-900 leading-snug">
-                          {faq.q}
-                        </span>
-                        <ChevronDown
-                          className={`w-4 h-4 text-neutral-600 shrink-0 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-black" : ""
-                          }`}
-                        />
-                      </button>
-
-                      <div
-                        className={`grid transition-all duration-200 ease-out ${
-                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                        }`}
-                      >
-                        <div className="overflow-hidden">
-                          <div className="px-4 pb-4 pt-2 text-xs sm:text-[13px] text-neutral-700 leading-relaxed border-t border-neutral-200/70">
-                            <p className="max-w-[68ch] text-pretty">{faq.a}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+            {/* 8. Dedicated State FAQ Link */}
+            <CheckOutFaqsLink
+              href={`/faqs/passport-services-in-${state.slug}`}
+              contextLabel={`${state.name} Passport & RPO Services`}
+            />
           </main>
 
           {/* Footer */}
@@ -906,7 +853,7 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                   <div className="font-black text-sm text-black uppercase">
-                    The Passport Experts — {state.name} Desk
+                    The Passports Experts — {state.name} Desk
                   </div>
                   <p className="text-neutral-600 mt-1">{state.hqNote}</p>
                 </div>
@@ -932,16 +879,19 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
 
               <div className="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-neutral-600">
                 <div>
-                  © {new Date().getFullYear()} The Passport Experts. Private Passport Consultancy across India.
+                  © {new Date().getFullYear()} The Passports Experts. Private Passport Consultancy across India.
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link href="/" className="min-h-[44px] flex items-center hover:text-black font-semibold">
                     Home
                   </Link>
-                  <Link href="/#services" className="min-h-[44px] flex items-center hover:text-black font-semibold">
+                  <Link href="/services" className="min-h-[44px] flex items-center hover:text-black font-semibold">
                     Services
                   </Link>
-                  <Link href="/#faq" className="min-h-[44px] flex items-center hover:text-black font-semibold">
+                  <Link
+                    href={`/faqs/passport-services-in-${state.slug}`}
+                    className="min-h-[44px] flex items-center hover:text-black font-semibold"
+                  >
                     FAQ
                   </Link>
                 </div>

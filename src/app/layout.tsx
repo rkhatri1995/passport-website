@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://thepassportsexperts.com"),
   title: {
     default: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
-    template: "%s | The Passport Experts",
+    template: "%s | The Passports Experts",
   },
   description:
     "Online passport form filing, document pre-checks & PSK/POPSK slot guidance across India for Fresh, Renewal, Tatkaal & Lost applications. Govt fees separate.",
@@ -38,21 +38,21 @@ export const metadata: Metadata = {
     "Lost Passport Reissue India",
     "PCC Police Clearance Certificate India",
     "Passport Document Pre-Check",
-    "The Passport Experts",
+    "The Passports Experts",
   ],
-  authors: [{ name: "The Passport Experts" }],
+  authors: [{ name: "The Passports Experts" }],
   openGraph: {
     title: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
     description:
       "Error-free passport form filing, document verification & PSK/POPSK appointment guidance across all Indian states and UTs.",
     url: "https://thepassportsexperts.com",
-    siteName: "The Passport Experts",
+    siteName: "The Passports Experts",
     locale: "en_IN",
     type: "website",
     images: [
       {
         url: "/logo.png",
-        alt: "The Passport Experts",
+        alt: "The Passports Experts",
       },
     ],
   },

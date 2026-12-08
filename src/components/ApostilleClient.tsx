@@ -10,7 +10,7 @@ import {
   FileCheck2,
 } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
-import FaqAccordion from "./FaqAccordion";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { APOSTILLE_DATA } from "@/data/knowledgeHub";
 
 export default function ApostilleClient() {
@@ -18,12 +18,12 @@ export default function ApostilleClient() {
     <ResourcePageShell
       breadcrumbs={[
         { name: "Home", href: "/" },
-        { name: "Services", href: "/#services" },
+        { name: "Services", href: "/services" },
         { name: "MEA Apostille Services India" },
       ]}
       title="MEA Apostille & Document Attestation Services Across India"
       subtitle="End-to-end Hague Convention Apostille sticker legalization and State HRD / Home Dept / SDM / Chamber of Commerce pre-authentication for Personal, Educational, and Commercial documents—with pan-India pickup and doorstep delivery."
-      whatsappText="Hello Passport Experts, I need MEA Apostille / Attestation service for my documents."
+      whatsappText="Hello The Passports Experts, I need MEA Apostille / Attestation service for my documents."
       wizardService="PCC (Police Clearance)"
       primaryCtaLabel="Request Apostille Pickup"
     >
@@ -157,11 +157,10 @@ export default function ApostilleClient() {
             </div>
           </section>
 
-          {/* 4. Apostille FAQs */}
-          <FaqAccordion
-            title="MEA Apostille & Attestation FAQs"
-            badgeText="APOSTILLE FAQS"
-            items={APOSTILLE_DATA.faqs}
+          {/* 4. Dedicated Apostille FAQ Link */}
+          <CheckOutFaqsLink
+            href="/faqs/apostille-services-india"
+            contextLabel="MEA Apostille Services"
           />
         </>
       )}

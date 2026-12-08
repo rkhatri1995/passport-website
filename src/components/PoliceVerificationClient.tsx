@@ -3,7 +3,7 @@
 import React from "react";
 import { ShieldCheck, CheckCircle2, Search } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
-import FaqAccordion from "./FaqAccordion";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { POLICE_VERIFICATION_DATA } from "@/data/knowledgeHub";
 
 export default function PoliceVerificationClient() {
@@ -16,7 +16,7 @@ export default function PoliceVerificationClient() {
       ]}
       title="Passport Police Verification & Status Tracking Guide"
       subtitle="Understand Pre-PV vs. Post-PV (Tatkaal), keep the exact original documents ready for your home or Thana visit, and track your 15-character File Number / ARN cleanly."
-      whatsappText="Hello Passport Experts, I need help with passport police verification or an 'On Hold' status."
+      whatsappText="Hello The Passports Experts, I need help with passport police verification or an 'On Hold' status."
       wizardService="Fresh Passport"
       primaryCtaLabel="Resolve Verification / File Hold"
     >
@@ -106,10 +106,9 @@ export default function PoliceVerificationClient() {
             </div>
           </section>
 
-          <FaqAccordion
-            title="Police Verification & Hold Resolution FAQs"
-            badgeText="POLICE VERIFICATION"
-            items={POLICE_VERIFICATION_DATA.faqs}
+          <CheckOutFaqsLink
+            href="/faqs/passport-police-verification-guide"
+            contextLabel="Police Verification"
           />
         </>
       )}

@@ -12,7 +12,7 @@ import {
   Square,
 } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
-import FaqAccordion from "./FaqAccordion";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { ANNEXURE_J_DATA } from "@/data/knowledgeHub";
 
 export default function AnnexureJClient() {
@@ -36,7 +36,7 @@ export default function AnnexureJClient() {
       ]}
       title="Passport Annexure J — Joint Declaration by Spouse"
       subtitle="Complete guide to filling Annexure J (Joint Declaration in lieu of Marriage Certificate) for adding a spouse's name or updating post-marriage details on your Indian passport without counter rejection."
-      whatsappText="Hello Passport Experts, I need assistance filling and verifying Annexure J (Joint Declaration) for my passport."
+      whatsappText="Hello The Passports Experts, I need assistance filling and verifying Annexure J (Joint Declaration) for my passport."
       wizardService="Passport Renewal"
       primaryCtaLabel="Get Annexure J Filing Help"
     >
@@ -215,12 +215,10 @@ export default function AnnexureJClient() {
             </div>
           </section>
 
-          {/* 4. Annexure J FAQs */}
-          <FaqAccordion
-            title="Annexure J Frequently Asked Questions"
-            subtitle="Answers to common questions about joint photographs, stamp paper, and surname updates."
-            badgeText="ANNEXURE J FAQS"
-            items={ANNEXURE_J_DATA.faqs}
+          {/* 4. Dedicated Annexure J FAQ Link */}
+          <CheckOutFaqsLink
+            href="/faqs/passport-annexure-j"
+            contextLabel="Annexure J"
           />
         </>
       )}

@@ -1,12 +1,10 @@
 import React from "react";
 import { Metadata } from "next";
 import AnnexureJClient from "@/components/AnnexureJClient";
-import { ANNEXURE_J_DATA } from "@/data/knowledgeHub";
 import {
   BASE_URL,
   LOGO_URL,
   getGenericServiceJsonLd,
-  getFaqJsonLd,
   getBreadcrumbJsonLd,
 } from "@/lib/jsonLd";
 
@@ -23,7 +21,7 @@ export const metadata: Metadata = {
       "Learn who needs Annexure J, how to sign the joint photograph, required supporting proofs, and common PSK rejection mistakes.",
     url: PAGE_URL,
     type: "website",
-    siteName: "The Passport Experts",
+    siteName: "The Passports Experts",
     images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
   },
 };
@@ -36,7 +34,6 @@ const serviceSchema = getGenericServiceJsonLd({
     "Form-filling assistance, spelling audit, and pre-verification for Passport Annexure J (Joint Declaration in lieu of Marriage Certificate).",
 });
 
-const faqSchema = getFaqJsonLd(ANNEXURE_J_DATA.faqs);
 const breadcrumbSchema = getBreadcrumbJsonLd([
   { name: "Home", path: "/" },
   { name: "Passport Annexures", path: "/passport-annexures" },
@@ -49,10 +46,6 @@ export default function PassportAnnexureJPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"

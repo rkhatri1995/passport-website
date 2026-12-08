@@ -59,7 +59,6 @@ export default function Navbar({
   const stateContext = useMemo(() => getStateContextFromPath(pathname), [pathname]);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [metroDropdownOpen, setMetroDropdownOpen] = useState(false);
   const [stateDropdownOpen, setStateDropdownOpen] = useState(false);
@@ -72,7 +71,6 @@ export default function Navbar({
   const [mobileContextCityOpen, setMobileContextCityOpen] = useState(true);
   const [stateQuery, setStateQuery] = useState("");
 
-  const servicesRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
   const metroRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<HTMLDivElement>(null);
@@ -87,7 +85,6 @@ export default function Navbar({
   }, [stateQuery]);
 
   const closeAllDesktopMenus = () => {
-    setServicesOpen(false);
     setResourcesOpen(false);
     setMetroDropdownOpen(false);
     setStateDropdownOpen(false);
@@ -102,7 +99,6 @@ export default function Navbar({
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
-      if (servicesRef.current && !servicesRef.current.contains(target)) setServicesOpen(false);
       if (resourcesRef.current && !resourcesRef.current.contains(target)) setResourcesOpen(false);
       if (metroRef.current && !metroRef.current.contains(target)) setMetroDropdownOpen(false);
       if (stateRef.current && !stateRef.current.contains(target)) setStateDropdownOpen(false);
@@ -127,21 +123,21 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-50 w-full bg-[#F8FAFC]/95 backdrop-blur-md border-b border-[#E2E8F0] transition-all">
       {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 lg:gap-5">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3 lg:gap-5">
         {/* Brand Emblem & Logo */}
-        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+        <Link href="/" className="flex items-center gap-1.5 sm:gap-2.5 group flex-1 lg:flex-initial min-w-0">
           <img
             src="/logo.png"
-            alt="The Passport Experts"
-            className="h-9 sm:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
+            alt="The Passports Experts India"
+            className="h-8 sm:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-nowrap">
-              <span className="text-[12px] sm:text-base xl:text-lg font-black tracking-tight sm:tracking-wide text-black uppercase leading-tight whitespace-nowrap truncate">
-                The Passport Experts
+              <span className="text-[11px] sm:text-sm xl:text-base font-black tracking-tight sm:tracking-wide text-black uppercase leading-[1.15] sm:leading-tight sm:whitespace-nowrap">
+                The Passports Experts India
               </span>
               <span className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[11px] bg-black text-white font-mono font-bold shrink-0">
-                AGENT
+                Experts
               </span>
             </div>
             <p className="text-[11px] text-neutral-600 tracking-wider uppercase font-mono font-semibold hidden sm:block truncate">
@@ -153,84 +149,45 @@ export default function Navbar({
         {/* Desktop Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex flex-1 items-center justify-start pl-2 xl:pl-4 gap-3.5 xl:gap-5 text-xs xl:text-sm font-semibold text-black min-w-0"
+          className="hidden lg:flex flex-1 items-center justify-start pl-1 xl:pl-3 gap-2.5 xl:gap-4 text-xs xl:text-[13px] font-semibold text-black min-w-0"
         >
-          {/* 1. Services Dropdown */}
-          <div className="relative shrink-0" ref={servicesRef}>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !servicesOpen;
-                closeAllDesktopMenus();
-                setServicesOpen(next);
-              }}
-              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
-              aria-expanded={servicesOpen}
-              aria-haspopup="true"
-            >
-              <span>Services</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} />
-            </button>
+          {/* 1. Services Direct Tab (/services) */}
+          <Link
+            href="/services"
+            onClick={closeAllDesktopMenus}
+            className={`py-2 px-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+              pathname === "/services"
+                ? "bg-black text-white font-bold px-2.5"
+                : "text-black hover:opacity-75 font-semibold"
+            }`}
+          >
+            Services
+          </Link>
 
-            <div
-              className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
-                servicesOpen
-                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
-              }`}
-            >
-              <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
-                Passport &amp; Legalization Services
-              </div>
-              <div className="mt-1 space-y-1">
-                {SERVICE_NAV_LINKS.map((srv) => {
-                  const isCurrent = pathname === srv.href;
-                  if (srv.action === "tatkaal") {
-                    return (
-                      <button
-                        key={srv.name}
-                        type="button"
-                        onClick={() => {
-                          setServicesOpen(false);
-                          onOpenTatkaalChecker();
-                        }}
-                        className="w-full text-left flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors hover:bg-neutral-100 text-neutral-900 cursor-pointer"
-                      >
-                        <div className="min-w-0 pr-2">
-                          <div className="text-xs font-bold truncate">{srv.name}</div>
-                          <div className="text-[11px] truncate text-neutral-500">
-                            {srv.desc}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  }
-                  return (
-                    <Link
-                      key={srv.name}
-                      href={srv.href}
-                      onClick={() => setServicesOpen(false)}
-                      className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
-                        isCurrent ? "bg-black text-white" : "hover:bg-neutral-100 text-neutral-900"
-                      }`}
-                    >
-                      <div className="min-w-0 pr-2">
-                        <div className="text-xs font-bold truncate">{srv.name}</div>
-                        <div className={`text-[11px] truncate ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
-                          {srv.desc}
-                        </div>
-                      </div>
-                      {srv.badge && (
-                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 shrink-0">
-                          {srv.badge}
-                        </span>
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+          {/* Articles & Blog Direct Tabs */}
+          <Link
+            href="/articles"
+            onClick={closeAllDesktopMenus}
+            className={`py-2 px-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+              pathname === "/articles"
+                ? "bg-black text-white font-bold px-2.5"
+                : "text-black hover:opacity-75 font-semibold"
+            }`}
+          >
+            Articles
+          </Link>
+
+          <Link
+            href="/blog"
+            onClick={closeAllDesktopMenus}
+            className={`py-2 px-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+              pathname === "/blog"
+                ? "bg-black text-white font-bold px-2.5"
+                : "text-black hover:opacity-75 font-semibold"
+            }`}
+          >
+            Blog
+          </Link>
 
           {/* 2. Resources Dropdown */}
           <div className="relative shrink-0" ref={resourcesRef}>
@@ -563,6 +520,54 @@ export default function Navbar({
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-neutral-200 px-4 py-4 space-y-2.5 w-full max-w-full max-h-[82vh] overflow-y-auto shadow-xl">
+          {/* Primary Mobile Quick Navigation Tabs */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <Link
+              href="/services"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
+                pathname === "/services"
+                  ? "bg-black text-white border-black"
+                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
+              }`}
+            >
+              Our Services
+            </Link>
+            <Link
+              href="/articles"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
+                pathname === "/articles"
+                  ? "bg-black text-white border-black"
+                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
+              }`}
+            >
+              Articles
+            </Link>
+            <Link
+              href="/blog"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
+                pathname === "/blog"
+                  ? "bg-black text-white border-black"
+                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
+              }`}
+            >
+              Blog
+            </Link>
+            <Link
+              href="/faqs"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
+                pathname?.startsWith("/faqs")
+                  ? "bg-black text-white border-black"
+                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
+              }`}
+            >
+              FAQs
+            </Link>
+          </div>
+
           {/* Contextual Accordion: Select City in [State] */}
           {stateContext && (
             <div className="rounded-xl border border-neutral-300 bg-[#FAF7F2] overflow-hidden">

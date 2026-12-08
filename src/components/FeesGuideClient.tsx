@@ -3,23 +3,8 @@
 import React, { useState } from "react";
 import { Info, Calculator, CheckCircle2 } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
-import FaqAccordion from "./FaqAccordion";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { PASSPORT_FEES_INDIA } from "@/data/knowledgeHub";
-
-const FEES_FAQS = [
-  {
-    q: "How much extra does a Tatkaal passport cost compared to Normal?",
-    a: "Under Passport Seva fee rules, Tatkaal adds a ₹2,500 priority surcharge on top of the standard Normal booklet fee (e.g., ₹2,500 Normal + ₹2,500 Tatkaal = ₹5,000 for a 36-page adult passport).",
-  },
-  {
-    q: "Is the Passport Seva fee refundable if my application is rejected or I miss my appointment?",
-    a: "No. Statutory fees paid on the Passport Seva portal are non-refundable. However, you can reschedule an existing appointment up to the permitted limit within 1 year of fee payment—which is why pre-auditing documents before booking is critical.",
-  },
-  {
-    q: "Do senior citizens or minors pay a different fee?",
-    a: "Minors under 15 (or 15–18 opting for validity till age 18) pay ₹1,750 Normal (₹4,250 Tatkaal) for a 36-page booklet. Minors aged 15–18 who choose a full 10-year validity passport pay the adult fee structure (₹2,500 for 36p / ₹3,500 for 60p Normal).",
-  },
-];
 
 export default function FeesGuideClient() {
   const [applicantType, setApplicantType] = useState<"adult" | "minor" | "lost" | "pcc">("adult");
@@ -59,7 +44,7 @@ export default function FeesGuideClient() {
       ]}
       title="Indian Passport Fees Structure (Normal vs. Tatkaal)"
       subtitle="Clear statutory fee breakdown across 36-page vs. 60-page booklets, Adult vs. Minor passports, Lost/Damaged replacement, and Police Clearance Certificates (PCC)."
-      whatsappText="Hello Passport Experts, I want to check passport fees and book my PSK appointment."
+      whatsappText="Hello The Passports Experts, I want to check passport fees and book my PSK appointment."
       wizardService="Fresh Passport"
       primaryCtaLabel="Book Appointment With Fee Audit"
     >
@@ -223,10 +208,9 @@ export default function FeesGuideClient() {
             </div>
           </section>
 
-          <FaqAccordion
-            title="Passport Fee & Rescheduling FAQs"
-            badgeText="FEE RULES"
-            items={FEES_FAQS}
+          <CheckOutFaqsLink
+            href="/faqs/passport-fees-india"
+            contextLabel="Passport Fees & Rescheduling"
           />
         </>
       )}

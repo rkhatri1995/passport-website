@@ -359,7 +359,7 @@ export default function ApplicationWizard({
 
   const getWhatsAppMessage = () => {
     return encodeURIComponent(
-      `Hello The Passport Experts,\n\n` +
+      `Hello The Passports Experts,\n\n` +
       `I have submitted an intake application on your website.\n` +
       `Reference Code: ${generatedRefId}\n` +
       `Service: ${currentServiceObj.name} (${bookletPages} Pages)\n` +

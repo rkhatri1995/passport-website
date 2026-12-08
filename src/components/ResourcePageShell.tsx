@@ -108,7 +108,7 @@ export default function ResourcePageShell({
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="font-black text-sm uppercase">
-                  The Passport Experts — Pan-India Guide &amp; Consultancy
+                  The Passports Experts — Pan-India Guide &amp; Consultancy
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link href="/passport-annexures" className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-neutral-300 hover:border-black font-semibold flex items-center">
@@ -130,7 +130,7 @@ export default function ResourcePageShell({
               </div>
 
               <p className="text-[11px] text-neutral-600 leading-relaxed border-t border-neutral-200 pt-4 max-w-[95ch]">
-                <strong>Independent Consultancy Disclaimer:</strong> The Passport Experts is an independent private passport and documentation consultancy, not affiliated with the Ministry of External Affairs (MEA), Passport Seva, or the Government of India. Official passport applications and fee rules can always be verified directly on{" "}
+                <strong>Independent Consultancy Disclaimer:</strong> The Passports Experts is an independent private passport and documentation consultancy, not affiliated with the Ministry of External Affairs (MEA), Passport Seva, or the Government of India. Official passport applications and fee rules can always be verified directly on{" "}
                 <a
                   href="https://www.passportindia.gov.in"
                   target="_blank"

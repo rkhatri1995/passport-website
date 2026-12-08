@@ -4,25 +4,10 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { FileText, ArrowRight, CheckCircle2, Search } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
-import FaqAccordion from "./FaqAccordion";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { ANNEXURES_CATALOG, AnnexureSummaryItem } from "@/data/knowledgeHub";
 
 type AnnexureFilter = "ALL" | AnnexureSummaryItem["category"];
-
-const HUB_FAQS = [
-  {
-    q: "Do all passport annexures need to be printed on non-judicial stamp paper?",
-    a: "No. Most current Passport Seva declarations—including Annexure C, Annexure D, Annexure E, and Annexure J—are submitted on plain white A4 paper with self-attestation. Only specific court/name-change affidavits or special RPO directives require stamp paper or notarization.",
-  },
-  {
-    q: "Which annexure is needed to add a spouse's name without a Marriage Certificate?",
-    a: "You need Annexure J (Joint Declaration in lieu of Marriage Certificate), signed by both husband and wife with a latest joint photograph cross-signed by both spouses.",
-  },
-  {
-    q: "Which annexure applies for a minor child's passport?",
-    a: "Use Annexure D when both parents (or the legal guardian) give consent, or Annexure C when one parent has not given consent or in single-parent custody scenarios.",
-  },
-];
 
 export default function AnnexuresHubClient() {
   const [categoryFilter, setCategoryFilter] = useState<AnnexureFilter>("ALL");
@@ -58,7 +43,7 @@ export default function AnnexuresHubClient() {
       ]}
       title="Indian Passport Annexures & Declarations Hub (C to J)"
       subtitle="Clear, plain-English explanations of official MEA Passport Seva annexures—including Annexure J for spouses, Annexure D/C for minors, Annexure F for lost passports, and NOC formats for government staff."
-      whatsappText="Hello Passport Experts, I need help preparing the right passport Annexure/Affidavit for my application."
+      whatsappText="Hello The Passports Experts, I need help preparing the right passport Annexure/Affidavit for my application."
       wizardService="Fresh Passport"
       primaryCtaLabel="Get Affidavit Drafting Help"
     >
@@ -162,10 +147,9 @@ export default function AnnexuresHubClient() {
             </div>
           </section>
 
-          <FaqAccordion
-            title="Passport Annexures FAQs"
-            badgeText="ANNEXURE RULES"
-            items={HUB_FAQS}
+          <CheckOutFaqsLink
+            href="/faqs/passport-annexures"
+            contextLabel="Passport Annexures"
           />
         </>
       )}

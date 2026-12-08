@@ -97,7 +97,7 @@ export default function TestimonialsAndTrust() {
             <div className="relative w-full rounded-2xl overflow-hidden border border-neutral-200 shadow-xl group">
               <img
                 src="/assets/passport-advantage.png"
-                alt="The Passport Experts Boardroom Presentation"
+                alt="The Passports Experts Boardroom Presentation"
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
@@ -211,7 +211,7 @@ export default function TestimonialsAndTrust() {
               </div>
 
               <p className="text-xs text-neutral-700 leading-relaxed italic mb-4">
-                &quot;I was stuck with my PAN card correction for months. The Passport Experts team resolved it in one week. They also helped my mother with her Birth Certificate application. Very professional.&quot;
+                &quot;I was stuck with my PAN card correction for months. The Passports Experts team resolved it in one week. They also helped my mother with her Birth Certificate application. Very professional.&quot;
               </p>
             </div>
 
@@ -229,7 +229,7 @@ export default function TestimonialsAndTrust() {
               name: "Vikram Malhotra",
               city: "Sonipat, Haryana",
               type: "Tatkaal Passport (36 Pages)",
-              quote: "Had an emergency flight for my job in Dubai. My previous application was stalled due to address proof confusion. The Passport Experts team in Model Town audited my files, booked my POPSK slot, and my passport was in my hand in 48 hours!",
+              quote: "Had an emergency flight for my job in Dubai. My previous application was stalled due to address proof confusion. The Passports Experts team in Model Town audited my files, booked my POPSK slot, and my passport was in my hand in 48 hours!",
               tag: "DISPATCHED IN 48 HOURS",
             },
             {
@@ -243,7 +243,7 @@ export default function TestimonialsAndTrust() {
               name: "Rajeshwar Singh",
               city: "Panipat, Haryana",
               type: "Major Name Change Gazette",
-              quote: "My surname had a 3-letter mismatch between my 10th certificate and Aadhaar. The Passport Experts drafted my newspaper publications and Central Gazette filing. The PSK approved it on the first attempt without questions.",
+              quote: "My surname had a 3-letter mismatch between my 10th certificate and Aadhaar. The Passports Experts drafted my newspaper publications and Central Gazette filing. The PSK approved it on the first attempt without questions.",
               tag: "GAZETTE RESOLVED",
             },
           ].map((rev, idx) => (
@@ -459,7 +459,7 @@ export default function TestimonialsAndTrust() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
-                title="The Passport Experts Sonipat Location"
+                title="The Passports Experts Sonipat Location"
               />
             ) : (
               <iframe
@@ -471,7 +471,7 @@ export default function TestimonialsAndTrust() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
-                title="The Passport Experts Delhi Location"
+                title="The Passports Experts Delhi Location"
               />
             )}
           </div>

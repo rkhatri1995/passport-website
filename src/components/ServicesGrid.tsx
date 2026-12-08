@@ -19,7 +19,7 @@ export default function ServicesGrid({
       {/* Section Header */}
       <div className="mb-6 sm:mb-8 pb-3 border-b border-neutral-200">
         <h2 className="text-2xl sm:text-4xl font-black text-black tracking-tight leading-tight">
-          Our Services
+          Passports & Govt. Official Document Services
         </h2>
       </div>
 

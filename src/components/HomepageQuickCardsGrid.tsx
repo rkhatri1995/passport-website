@@ -1,0 +1,290 @@
+"use client";
+
+import React, { useState } from "react";
+import {
+  BookOpenCheck,
+  CalendarClock,
+  SearchCheck,
+  FileBadge2,
+  ShieldCheck,
+  FileSignature,
+  Scale,
+  ScrollText,
+  PlaneTakeoff,
+  CreditCard,
+  ChevronDown,
+  ArrowRight,
+  Clock,
+} from "lucide-react";
+
+interface QuickSubItem {
+  label: string;
+  wizardKey: string;
+}
+
+interface QuickCardItem {
+  id: string;
+  title: string;
+  shortDesc: string;
+  status: "ACTIVE" | "COMING SOON";
+  icon: React.ComponentType<{ className?: string }>;
+  items?: QuickSubItem[];
+  comingSoonText?: string;
+}
+
+const QUICK_SERVICE_CARDS: QuickCardItem[] = [
+  {
+    id: "apply-passport",
+    title: "Apply for Passport",
+    shortDesc: "End-to-end form filing & slot support",
+    status: "ACTIVE",
+    icon: BookOpenCheck,
+    items: [
+      { label: "Fresh", wizardKey: "fresh" },
+      { label: "Tatkaal", wizardKey: "tatkaal" },
+      { label: "Minor passports", wizardKey: "minor" },
+      { label: "Corrections in passports", wizardKey: "renewal" },
+      { label: "Lost or damaged passports", wizardKey: "lost_damaged" },
+      { label: "NRI passports", wizardKey: "renewal" },
+    ],
+  },
+  {
+    id: "check-appointment",
+    title: "Check Appointment Availability",
+    shortDesc: "Live PSK & POPSK slot tracker",
+    status: "COMING SOON",
+    icon: CalendarClock,
+    comingSoonText: "Coming soon.",
+  },
+  {
+    id: "track-application",
+    title: "Track Passport application",
+    shortDesc: "ARN & file dispatch tracking desk",
+    status: "COMING SOON",
+    icon: SearchCheck,
+    comingSoonText: "Coming soon",
+  },
+  {
+    id: "apostilles",
+    title: "Apostilles",
+    shortDesc: "MEA Hague legalization services",
+    status: "COMING SOON",
+    icon: FileBadge2,
+    comingSoonText: "Coming soon.",
+  },
+  {
+    id: "pcc",
+    title: "PCC",
+    shortDesc: "Police Clearance Certificate desk",
+    status: "COMING SOON",
+    icon: ShieldCheck,
+    comingSoonText: "Coming soon.",
+  },
+  {
+    id: "annexures-affidavits",
+    title: "Annexures & Affidavits",
+    shortDesc: "Official declaration templates & drafts",
+    status: "COMING SOON",
+    icon: FileSignature,
+    comingSoonText: "Coming soon.",
+  },
+  {
+    id: "passport-acts-rules",
+    title: "Passport Acts & Rules",
+    shortDesc: "MEA statutory guidelines directory",
+    status: "COMING SOON",
+    icon: Scale,
+    comingSoonText: "Coming soon.",
+  },
+  {
+    id: "vital-certificates",
+    title: "Vital Certificates",
+    shortDesc: "Municipal, revenue & citizen records",
+    status: "ACTIVE",
+    icon: ScrollText,
+    items: [
+      { label: "Birth certificate application", wizardKey: "gazette" },
+      { label: "Death certificate application", wizardKey: "gazette" },
+      { label: "Marriage certificate", wizardKey: "gazette" },
+      { label: "Voter ID card", wizardKey: "pan_aadhaar" },
+      { label: "Income, caste, domicile certificate", wizardKey: "gazette" },
+      { label: "Jeevan Pramaan Patra (Life Certificate)", wizardKey: "gazette" },
+      { label: "Ration card application", wizardKey: "gazette" },
+    ],
+  },
+  {
+    id: "visa-frro",
+    title: "Visa Assistance & FRRO/Immigration Compliance",
+    shortDesc: "Visa documentation & FRRO compliance support",
+    status: "COMING SOON",
+    icon: PlaneTakeoff,
+    comingSoonText: "Coming soon.",
+  },
+  {
+    id: "pan-aadhaar",
+    title: "PAN & Aadhaar Card Services",
+    shortDesc: "New issuance, lost reprint & demographic fixes",
+    status: "ACTIVE",
+    icon: CreditCard,
+    items: [
+      { label: "New PAN card", wizardKey: "pan_aadhaar" },
+      { label: "Lost PAN card", wizardKey: "pan_aadhaar" },
+      { label: "Correction in PAN card", wizardKey: "pan_aadhaar" },
+      { label: "New Aadhaar card", wizardKey: "pan_aadhaar" },
+      { label: "Lost Aadhaar card", wizardKey: "pan_aadhaar" },
+      { label: "Correction in Aadhaar card", wizardKey: "pan_aadhaar" },
+    ],
+  },
+];
+
+interface HomepageQuickCardsGridProps {
+  onSelectService: (serviceName: string) => void;
+}
+
+export default function HomepageQuickCardsGrid({
+  onSelectService,
+}: HomepageQuickCardsGridProps) {
+  const [tappedId, setTappedId] = useState<string | null>(null);
+
+  const handleToggle = (
+    id: string,
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    setTappedId((prev) => (prev === id ? null : id));
+    e.currentTarget.blur();
+  };
+
+  return (
+    <section
+      aria-label="Quick Passport and Citizen Services Directory"
+      className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+    >
+      <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span className="inline-block px-3 py-1 rounded-full bg-white border border-neutral-300 text-[11px] font-mono font-bold tracking-wider uppercase text-black mb-2">
+            QUICK SERVICE ACCESS
+          </span>
+          <h2 className="text-xl sm:text-3xl font-black text-[#0F172A] tracking-tight leading-tight">
+            Explore Our Documentation &amp; Portal Hubs
+          </h2>
+        </div>
+        <p className="text-xs sm:text-sm text-neutral-600">
+          Hover or tap any card to view included services.
+        </p>
+      </div>
+
+      {/* 4 Columns x 3 Rows Expandable Hover Card Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+        {QUICK_SERVICE_CARDS.map((card, idx) => {
+          const Icon = card.icon;
+          const isExpanded = tappedId === card.id;
+          const isActive = card.status === "ACTIVE";
+          const isWideRow3 = idx >= 8;
+
+          return (
+            <div
+              key={card.id}
+              className={`group rounded-2xl bg-white border border-neutral-300 [@media(hover:hover)]:hover:border-black shadow-xs [@media(hover:hover)]:hover:shadow-xl transition-all duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 overflow-hidden ${
+                isWideRow3 ? "lg:col-span-2" : ""
+              } ${isExpanded ? "border-black shadow-lg" : ""}`}
+            >
+              {/* Card Header Trigger (tap on mobile / hover on desktop) */}
+              <button
+                type="button"
+                onClick={(e) => handleToggle(card.id, e)}
+                aria-expanded={isExpanded}
+                className="w-full lg:min-h-[156px] p-5 text-left flex flex-col justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset"
+              >
+                <div className="w-full flex items-center justify-between gap-2">
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                      isActive
+                        ? "bg-black text-white"
+                        : "bg-[#FAF7F2] text-black border border-neutral-300 [@media(hover:hover)]:group-hover:bg-black [@media(hover:hover)]:group-hover:text-white"
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span
+                      className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                        isActive
+                          ? "bg-emerald-100 text-emerald-900 border-emerald-200"
+                          : "bg-amber-100 text-amber-900 border-amber-200"
+                      }`}
+                    >
+                      {card.status}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-neutral-500 transition-transform duration-300 [@media(hover:hover)]:group-hover:rotate-180 [@media(hover:hover)]:group-hover:text-black ${
+                        isExpanded ? "rotate-180 text-black" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <h3 className="text-base font-black text-[#0F172A] leading-snug">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-neutral-600 leading-relaxed">
+                    {card.shortDesc}
+                  </p>
+                </div>
+              </button>
+
+              {/* Smooth Expandable Hover / Tap Drawer */}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  isExpanded
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="px-5 pb-5 pt-3 border-t border-neutral-200 bg-[#FAF7F2]/80">
+                    {card.items && card.items.length > 0 ? (
+                      <ul
+                        className={`gap-1.5 ${
+                          isWideRow3
+                            ? "grid grid-cols-1 sm:grid-cols-2"
+                            : "flex flex-col"
+                        }`}
+                      >
+                        {card.items.map((subItem) => (
+                          <li key={subItem.label}>
+                            <button
+                              type="button"
+                              onClick={() => onSelectService(subItem.wizardKey)}
+                              className="w-full px-3 py-2 rounded-xl bg-white hover:bg-black hover:text-white border border-neutral-200 hover:border-black text-xs font-bold text-[#0F172A] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
+                            >
+                              <span className="leading-snug">{subItem.label}</span>
+                              <ArrowRight
+                                className="w-3.5 h-3.5 shrink-0 opacity-75"
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className="flex items-center gap-2 py-2 px-3 rounded-xl bg-white border border-amber-200 text-amber-950 text-xs font-bold">
+                        <Clock
+                          className="w-4 h-4 text-amber-700 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{card.comingSoonText || "Coming soon."}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

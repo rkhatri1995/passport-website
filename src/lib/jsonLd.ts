@@ -1,5 +1,5 @@
 /**
- * JSON-LD Structured Data Generators for The Passport Experts
+ * JSON-LD Structured Data Generators for The Passports Experts
  * Compliant with schema.org specifications for SEO and Google Rich Results
  */
 
@@ -15,7 +15,7 @@ export function getHomepageJsonLd() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${BASE_URL}/#organization`,
-    name: "The Passport Experts",
+    name: "The Passports Experts",
     url: BASE_URL,
     logo: LOGO_URL,
     image: LOGO_URL,
@@ -96,7 +96,7 @@ export function getHubCityJsonLd(params: HubCitySchemaParams) {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${pageUrl}/#localbusiness`,
-    name: `The Passport Experts - ${params.cityName}`,
+    name: `The Passports Experts - ${params.cityName}`,
     url: pageUrl,
     logo: LOGO_URL,
     image: LOGO_URL,
@@ -168,7 +168,7 @@ export function getMetroCityJsonLd(params: MetroCitySchemaParams) {
     description: params.description,
     provider: {
       "@type": "ProfessionalService",
-      name: "The Passport Experts",
+      name: "The Passports Experts",
       url: BASE_URL,
       logo: LOGO_URL,
       telephone: SUPPORT_PHONE
@@ -251,7 +251,7 @@ export function getStateServiceJsonLd(params: StateServiceSchemaParams) {
     provider: {
       "@type": "ProfessionalService",
       "@id": `${BASE_URL}/#organization`,
-      name: "The Passport Experts",
+      name: "The Passports Experts",
       url: BASE_URL,
       logo: LOGO_URL,
       telephone: SUPPORT_PHONE,
@@ -311,7 +311,7 @@ export function getGenericServiceJsonLd(params: GenericServiceSchemaParams) {
     provider: {
       "@type": "ProfessionalService",
       "@id": `${BASE_URL}/#organization`,
-      name: "The Passport Experts",
+      name: "The Passports Experts",
       url: BASE_URL,
       logo: LOGO_URL,
       telephone: SUPPORT_PHONE,

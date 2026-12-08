@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { CheckCircle2, FileCheck2, ArrowRight, HelpCircle, Globe } from "lucide-react";
+import { CheckCircle2, FileCheck2, ArrowRight, Globe } from "lucide-react";
 import ResourcePageShell from "@/components/ResourcePageShell";
+import CheckOutFaqsLink from "@/components/CheckOutFaqsLink";
 import type { ServicePillarData } from "@/data/servicePillars";
 
 export default function ServicePillarClient({ data }: { data: ServicePillarData }) {
@@ -11,7 +12,7 @@ export default function ServicePillarClient({ data }: { data: ServicePillarData 
     <ResourcePageShell
       breadcrumbs={[
         { name: "Home", href: "/" },
-        { name: "Services", href: "/#services" },
+        { name: "Services", href: "/services" },
         { name: data.breadcrumbLabel },
       ]}
       title={data.h1}
@@ -114,27 +115,6 @@ export default function ServicePillarClient({ data }: { data: ServicePillarData 
             </div>
           </section>
 
-          {/* FAQs */}
-          <section className="space-y-4">
-            <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-black" aria-hidden="true" />
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
-                Frequently Asked Questions
-              </h2>
-            </div>
-            <div className="space-y-3">
-              {data.faqs.map((faq, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-2xl bg-white border border-[#CBD5E1] p-5 space-y-1.5"
-                >
-                  <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">{faq.q}</h3>
-                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* Internal Links */}
           <section className="rounded-2xl bg-white border border-[#CBD5E1] p-5 sm:p-6 space-y-3">
             <h2 className="text-sm font-bold uppercase tracking-wider text-[#475569]">
@@ -152,6 +132,11 @@ export default function ServicePillarClient({ data }: { data: ServicePillarData 
               ))}
             </div>
           </section>
+
+          <CheckOutFaqsLink
+            href={`/faqs/${data.slug}`}
+            contextLabel={data.breadcrumbLabel}
+          />
         </div>
       )}
     </ResourcePageShell>

@@ -1,12 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
 import TatkaalGuideClient from "@/components/TatkaalGuideClient";
-import { TATKAAL_GUIDE_FAQS } from "@/data/tatkaalGuide";
 import {
   BASE_URL,
   LOGO_URL,
   getGenericServiceJsonLd,
-  getFaqJsonLd,
   getBreadcrumbJsonLd,
 } from "@/lib/jsonLd";
 
@@ -23,8 +21,8 @@ export const metadata: Metadata = {
       "Complete guide to the Indian Tatkaal passport 3-out-of-13 documents rule. Check the official 13 eligible documents, exceptions, and FAQs for fast-track passport approval.",
     url: PAGE_URL,
     type: "article",
-    siteName: "The Passport Experts",
-    images: [{ url: LOGO_URL, alt: "The Passport Experts" }],
+    siteName: "The Passports Experts",
+    images: [{ url: LOGO_URL, alt: "The Passports Experts" }],
   },
 };
 
@@ -35,8 +33,6 @@ const serviceSchema = getGenericServiceJsonLd({
   description:
     "Official MEA 3-out-of-13 documents list, minor 2-of-6 rule, ineligible category exceptions, and Tatkaal guidance across India.",
 });
-
-const faqSchema = getFaqJsonLd(TATKAAL_GUIDE_FAQS);
 
 const breadcrumbSchema = getBreadcrumbJsonLd([
   { name: "Home", path: "/" },
@@ -50,10 +46,6 @@ export default function Tatkaal3OutOf13Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"

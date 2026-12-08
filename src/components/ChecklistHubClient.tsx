@@ -4,23 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, FileCheck2, ShieldCheck, ArrowRight } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
-import FaqAccordion from "./FaqAccordion";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { CHECKLIST_GROUPS } from "@/data/knowledgeHub";
-
-const CHECKLIST_FAQS = [
-  {
-    q: "Is Aadhaar Card alone enough for an Indian passport application?",
-    a: "Aadhaar is widely accepted as both identity and present address proof, and can count as 1 of the 3 documents under Tatkaal. However, you also need a valid Date of Birth proof (such as a 10th Certificate or Municipal Birth Certificate) and, for Non-ECR status, your 10th pass marksheet or higher degree.",
-  },
-  {
-    q: "What if I live on rent and my Aadhaar still shows my hometown address?",
-    a: "You can apply using your present rental address by submitting a Registered Rent Agreement (or updated bank passbook / utility bill / Aadhaar updated to the rental address), and you must declare all addresses where you stayed during the past 1 year.",
-  },
-  {
-    q: "What is the 3-of-13 rule for Tatkaal passports?",
-    a: "Under MEA Tatkaal guidelines, adult applicants must submit 3 acceptable documents from the official 13-document list (e.g., Aadhaar + PAN + 10th Certificate or Voter ID + Bank Passbook + Driving License) with identical name, father's name, and DOB.",
-  },
-];
 
 export default function ChecklistHubClient() {
   const [activeId, setActiveId] = useState(CHECKLIST_GROUPS[0].id);
@@ -36,7 +21,7 @@ export default function ChecklistHubClient() {
       ]}
       title="Indian Passport Document Checklist (2026 Rules)"
       subtitle="Interactive, plain-language checklist covering Fresh Adult, Renewal/Re-issue, Minor (<18), Tatkaal 3-of-13, and Non-ECR (ECNR) eligibility proofs."
-      whatsappText="Hello Passport Experts, please verify my document checklist before I book my PSK appointment."
+      whatsappText="Hello The Passports Experts, please verify my document checklist before I book my PSK appointment."
       wizardService="Fresh Passport"
       primaryCtaLabel="Audit My Documents"
     >
@@ -156,10 +141,9 @@ export default function ChecklistHubClient() {
             </div>
           </section>
 
-          <FaqAccordion
-            title="Document Checklist FAQs"
-            badgeText="DOCUMENT RULES"
-            items={CHECKLIST_FAQS}
+          <CheckOutFaqsLink
+            href="/faqs/passport-document-checklist"
+            contextLabel="Passport Document Checklist"
           />
         </>
       )}

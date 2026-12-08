@@ -1,8 +1,15 @@
 import { MetadataRoute } from "next";
 import { getActiveStateSlugs } from "@/data/states";
 import { ALL_CITIES } from "@/data/cities";
+import { getAllFaqSlugs } from "@/data/faqRegistry";
 
 const DEDICATED_RESOURCE_ROUTES = [
+  { path: "/services", priority: 0.95 },
+  { path: "/apostilles", priority: 0.8 },
+  { path: "/pcc", priority: 0.8 },
+  { path: "/articles", priority: 0.85 },
+  { path: "/blog", priority: 0.85 },
+  { path: "/faqs", priority: 0.9 },
   { path: "/tatkaal-passport-assistance", priority: 0.95 },
   { path: "/tatkaal-3-out-of-13-documents-rule", priority: 0.95 },
   { path: "/passport-renewal-india", priority: 0.95 },
@@ -42,6 +49,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: city.isPhysicalHub || city.isMetro ? 0.9 : 0.8,
   }));
 
+  const faqRoutes = getAllFaqSlugs().map((faqSlug) => ({
+    url: `${baseUrl}/faqs/${faqSlug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
   return [
     {
       url: baseUrl,
@@ -52,5 +66,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...resourceRoutes,
     ...stateRoutes,
     ...cityRoutes,
+    ...faqRoutes,
   ];
 }

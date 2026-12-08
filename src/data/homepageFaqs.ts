@@ -25,7 +25,7 @@ export const HOMEPAGE_FAQ_DATA: HomepageFAQCategory[] = [
       },
       {
         q: "Are you a government website or affiliated with passportindia.gov.in?",
-        a: "No. The Passport Experts is an independent private documentation consultancy. Official passport applications can always be submitted directly at passportindia.gov.in. Our consultancy fee is separate from statutory government fees.",
+        a: "No. The Passports Experts is an independent private documentation consultancy. Official passport applications can always be submitted directly at passportindia.gov.in. Our consultancy fee is separate from statutory government fees.",
       },
       {
         q: "Do I still need to visit the Passport Seva Kendra (PSK/POPSK) in person?",

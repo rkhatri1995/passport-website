@@ -13,8 +13,10 @@ import { HOMEPAGE_FAQ_DATA, type HomepageFAQCategory } from "@/data/homepageFaqs
 
 export default function FaqSection({
   onOpenWizard,
+  isPrimaryHeading = false,
 }: {
   onOpenWizard?: (srv?: string) => void;
+  isPrimaryHeading?: boolean;
 }) {
   const [activeCategoryId, setActiveCategoryId] = useState<string>(HOMEPAGE_FAQ_DATA[0].id);
   const [openQuestionIdx, setOpenQuestionIdx] = useState<number | null>(0);
@@ -40,9 +42,15 @@ export default function FaqSection({
           <span>PAN-INDIA PASSPORT KNOWLEDGE BASE</span>
         </div>
 
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-          Frequently Asked Questions
-        </h2>
+        {isPrimaryHeading ? (
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            Frequently Asked Questions
+          </h1>
+        ) : (
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            Frequently Asked Questions
+          </h2>
+        )}
         <p className="text-xs sm:text-sm text-[#475569] mt-2 leading-relaxed">
           Clear answers on online Pan-India filings, Tatkaal 3-of-13 eligibility, passport renewals, lost booklets, and police verification rules.
         </p>

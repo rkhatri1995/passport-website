@@ -422,3 +422,48 @@ export const CHECKLIST_GROUPS = [
     ],
   },
 ];
+
+export const CHECKLIST_FAQS = [
+  {
+    q: "Is Aadhaar Card alone enough for an Indian passport application?",
+    a: "Aadhaar is widely accepted as both identity and present address proof, and can count as 1 of the 3 documents under Tatkaal. However, you also need a valid Date of Birth proof (such as a 10th Certificate or Municipal Birth Certificate) and, for Non-ECR status, your 10th pass marksheet or higher degree.",
+  },
+  {
+    q: "What if I live on rent and my Aadhaar still shows my hometown address?",
+    a: "You can apply using your present rental address by submitting a Registered Rent Agreement (or updated bank passbook / utility bill / Aadhaar updated to the rental address), and you must declare all addresses where you stayed during the past 1 year.",
+  },
+  {
+    q: "What is the 3-of-13 rule for Tatkaal passports?",
+    a: "Under MEA Tatkaal guidelines, adult applicants must submit 3 acceptable documents from the official 13-document list (e.g., Aadhaar + PAN + 10th Certificate or Voter ID + Bank Passbook + Driving License) with identical name, father's name, and DOB.",
+  },
+];
+
+export const ANNEXURES_HUB_FAQS = [
+  {
+    q: "Do all passport annexures need to be printed on non-judicial stamp paper?",
+    a: "No. Most current Passport Seva declarations—including Annexure C, Annexure D, Annexure E, and Annexure J—are submitted on plain white A4 paper with self-attestation. Only specific court/name-change affidavits or special RPO directives require stamp paper or notarization.",
+  },
+  {
+    q: "Which annexure is needed to add a spouse's name without a Marriage Certificate?",
+    a: "You need Annexure J (Joint Declaration in lieu of Marriage Certificate), signed by both husband and wife with a latest joint photograph cross-signed by both spouses.",
+  },
+  {
+    q: "Which annexure applies for a minor child's passport?",
+    a: "Use Annexure D when both parents (or the legal guardian) give consent, or Annexure C when one parent has not given consent or in single-parent custody scenarios.",
+  },
+];
+
+export const FEES_GUIDE_FAQS = [
+  {
+    q: "How much extra does a Tatkaal passport cost compared to Normal?",
+    a: "Under Passport Seva fee rules, Tatkaal adds a ₹2,500 priority surcharge on top of the standard Normal booklet fee (e.g., ₹2,500 Normal + ₹2,500 Tatkaal = ₹5,000 for a 36-page adult passport).",
+  },
+  {
+    q: "Is the Passport Seva fee refundable if my application is rejected or I miss my appointment?",
+    a: "No. Statutory fees paid on the Passport Seva portal are non-refundable. However, you can reschedule an existing appointment up to the permitted limit within 1 year of fee payment—which is why pre-auditing documents before booking is critical.",
+  },
+  {
+    q: "Do senior citizens or minors pay a different fee?",
+    a: "Minors under 15 (or 15–18 opting for validity till age 18) pay ₹1,750 Normal (₹4,250 Tatkaal) for a 36-page booklet. Minors aged 15–18 who choose a full 10-year validity passport pay the adult fee structure (₹2,500 for 36p / ₹3,500 for 60p Normal).",
+  },
+];

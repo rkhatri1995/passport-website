@@ -3,10 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import ServicesGrid from "@/components/ServicesGrid";
+import SocialMediaBar from "@/components/SocialMediaBar";
+import HomepageQuickCardsGrid from "@/components/HomepageQuickCardsGrid";
 import PassportTypesSection from "@/components/PassportTypesSection";
 import TestimonialsAndTrust from "@/components/TestimonialsAndTrust";
-import FaqSection from "@/components/FaqSection";
+import CheckOutFaqsLink from "@/components/CheckOutFaqsLink";
+import LoadingScreen from "@/components/LoadingScreen";
+import WelcomeServicesPopup from "@/components/WelcomeServicesPopup";
 import Footer from "@/components/Footer";
 
 import ApplicationWizard from "@/components/ApplicationWizard";
@@ -21,6 +24,7 @@ export default function HomeClient() {
   const [isTatkaalCheckerOpen, setIsTatkaalCheckerOpen] = useState(false);
   const [isAIOpen, setIsAIOpen] = useState(false);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
+  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,20 +64,20 @@ export default function HomeClient() {
           onOpenAI={() => setIsAIOpen(true)}
         />
 
-        {/* 3. Definitive Services Catalog */}
-        <ServicesGrid
-          onSelectService={openWizardWithService}
-          onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
-        />
+        {/* 2.5 Official Social Media Handles */}
+        <SocialMediaBar />
+
+        {/* 3. Expandable 4x3 Quick Service Cards Grid */}
+        <HomepageQuickCardsGrid onSelectService={openWizardWithService} />
 
         {/* 4. Understanding Official Passport Types (Regular Blue, Official White, Diplomatic Maroon) */}
         <PassportTypesSection />
 
-        {/* 5. Pan-India Online Coverage, Reviews & Walk-In HQ */}
+        {/* 4. Pan-India Online Coverage, Reviews & Walk-In HQ */}
         <TestimonialsAndTrust />
 
-        {/* 6. Pan-India Passport FAQs */}
-        <FaqSection onOpenWizard={openWizardWithService} />
+        {/* 5. Dedicated Homepage FAQs Link */}
+        <CheckOutFaqsLink href="/faqs" contextLabel="Indian Passport Services" />
       </main>
 
       {/* 7. Footer & Legal Disclaimers */}
@@ -121,7 +125,13 @@ export default function HomeClient() {
         </a>
       </div>
 
-      {/* Modals & Dialogs */}
+      {/* Modals & Welcome Sequence */}
+      <LoadingScreen onComplete={() => setShowWelcomePopup(true)} />
+      <WelcomeServicesPopup
+        isOpen={showWelcomePopup}
+        onClose={() => setShowWelcomePopup(false)}
+      />
+
       <ApplicationWizard
         isOpen={isWizardOpen}
         onClose={() => setIsWizardOpen(false)}

@@ -2,13 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
-import { ShieldAlert, ArrowRight, FileText, HelpCircle, CheckCircle2 } from "lucide-react";
+import { ShieldAlert, ArrowRight, FileText, CheckCircle2 } from "lucide-react";
 import ResourcePageShell from "@/components/ResourcePageShell";
+import CheckOutFaqsLink from "@/components/CheckOutFaqsLink";
 import {
   TATKAAL_OFFICIAL_13_DOCUMENTS,
   TATKAAL_INELIGIBLE_GENERAL,
   TATKAAL_INELIGIBLE_REISSUE,
-  TATKAAL_GUIDE_FAQS,
 } from "@/data/tatkaalGuide";
 
 export default function TatkaalGuideClient() {
@@ -143,31 +143,11 @@ export default function TatkaalGuideClient() {
             </div>
           </section>
 
-          {/* 4. FAQs Section */}
-          <section className="space-y-4">
-            <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-black shrink-0" aria-hidden="true" />
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
-                Tatkaal 3-of-13 Documents FAQs
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {TATKAAL_GUIDE_FAQS.map((faq, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-2xl bg-white border border-[#CBD5E1] p-5 space-y-1.5"
-                >
-                  <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">
-                    {faq.q}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                    {faq.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+          {/* 4. Dedicated Tatkaal Rule FAQ Link */}
+          <CheckOutFaqsLink
+            href="/faqs/tatkaal-3-out-of-13-documents-rule"
+            contextLabel="the Tatkaal 3-of-13 Rule"
+          />
 
           {/* 5. Explore Services CTA Bar */}
           <section className="rounded-3xl bg-[#0F172A] text-white border border-[#1E293B] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-lg">
@@ -182,7 +162,7 @@ export default function TatkaalGuideClient() {
             </div>
 
             <Link
-              href="/#services"
+              href="/services"
               className="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-white hover:bg-neutral-100 text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors shrink-0 shadow-md"
             >
               <span>Explore Services</span>

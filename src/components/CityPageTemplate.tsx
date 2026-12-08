@@ -1,19 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { 
   MapPin, 
   Phone, 
   MessageSquare, 
   CheckCircle2, 
-  ChevronDown, 
   Globe, 
   Star,
-  HelpCircle,
   Zap
 } from "lucide-react";
 import SitePageShell from "./SitePageShell";
+import CheckOutFaqsLink from "./CheckOutFaqsLink";
 
 export interface CityPageProps {
   cityName: string;
@@ -25,7 +25,8 @@ export interface CityPageProps {
   metaDescription?: string;
   heroHeadline: string;
   heroDescription: string;
-  faqs: { q: string; a: string }[];
+  faqs?: { q: string; a: string }[];
+  faqSlug?: string;
 }
 
 const STATE_HUB_ROUTES: Record<string, { label: string; href: string }> = {
@@ -84,13 +85,14 @@ export default function CityPageTemplate({
   pskList,
   heroHeadline,
   heroDescription,
-  faqs
+  faqSlug
 }: CityPageProps) {
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-
-  const toggleFaq = (idx: number) => {
-    setOpenFaqIdx(openFaqIdx === idx ? null : idx);
-  };
+  const pathname = usePathname();
+  const cityFaqHref = faqSlug
+    ? `/faqs/${faqSlug}`
+    : pathname && pathname !== "/"
+    ? `/faqs${pathname}`
+    : "/faqs";
 
   return (
     <SitePageShell
@@ -223,7 +225,7 @@ export default function CityPageTemplate({
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="strict-origin-when-cross-origin"
-                        title={`The Passport Experts ${cityName} Map`}
+                        title={`The Passports Experts ${cityName} Map`}
                       />
                     </div>
                   ) : (
@@ -279,79 +281,18 @@ export default function CityPageTemplate({
               </div>
             </section>
 
-            {/* City Specific FAQs */}
-            <section className="py-8 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
-              <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black text-white text-xs font-mono font-bold mb-3 shadow-xs">
-                  <HelpCircle className="w-3.5 h-3.5 text-white" />
-                  <span>FREQUENTLY ASKED QUESTIONS</span>
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-black text-black tracking-tight leading-tight">
-                  {cityName} Passport Assistance FAQs
-                </h2>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
-                  Common questions answered by our documentation experts regarding passport procedures in {cityName}.
-                </p>
-              </div>
-
-              <div className="max-w-3xl mx-auto space-y-3">
-                {faqs.map((faq, idx) => {
-                  const isOpen = openFaqIdx === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
-                        isOpen
-                          ? "bg-white border-black shadow-md"
-                          : "bg-white border-neutral-200 hover:border-neutral-400"
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleFaq(idx)}
-                        className="w-full min-h-[48px] flex items-center justify-between gap-4 p-4 text-left transition-colors cursor-pointer group"
-                        aria-expanded={isOpen}
-                      >
-                        <div className="flex items-start gap-3">
-                          <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md shrink-0 mt-0.5 transition-colors duration-200 ${
-                            isOpen ? "bg-black text-white" : "bg-neutral-100 text-neutral-600 group-hover:bg-neutral-200"
-                          }`}>
-                            0{idx + 1}
-                          </span>
-                          <span className="text-sm font-bold text-neutral-900 leading-snug">
-                            {faq.q}
-                          </span>
-                        </div>
-                        <ChevronDown
-                          className={`w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-300 ease-in-out ${
-                            isOpen ? "rotate-180 text-black" : "group-hover:text-black"
-                          }`}
-                        />
-                      </button>
-
-                      <div
-                        className={`grid transition-all duration-300 ease-in-out ${
-                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                        }`}
-                      >
-                        <div className="overflow-hidden">
-                          <div className="px-4 pb-4 pt-2 text-xs sm:text-[13px] text-neutral-700 leading-relaxed font-sans border-t border-neutral-200/60 sm:ml-9">
-                            <p>{faq.a}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+            {/* Dedicated City FAQ Link */}
+            <CheckOutFaqsLink
+              href={cityFaqHref}
+              contextLabel={`${cityName} Passport Services`}
+            />
           </main>
 
           {/* Footer */}
           <footer className="w-full bg-[#FAF7F2] border-t border-neutral-300 text-black text-xs pt-8 pb-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-600">
               <div>
-                © {new Date().getFullYear()} The Passport Experts ({cityName} Desk). India&apos;s Trusted Document Consultancy.
+                © {new Date().getFullYear()} The Passports Experts ({cityName} Desk). India&apos;s Trusted Document Consultancy.
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <Link href="/" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Home</Link>
@@ -363,9 +304,9 @@ export default function CityPageTemplate({
                     {STATE_HUB_ROUTES[stateOrRegion].label}
                   </Link>
                 )}
-                <Link href="/#services" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Services</Link>
+                <Link href="/services" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Services</Link>
                 <Link href="/#why-us" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Reviews</Link>
-                <Link href="/#faq" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">FAQ</Link>
+                <Link href={cityFaqHref} className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">FAQ</Link>
               </div>
             </div>
           </footer>

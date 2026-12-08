@@ -45,7 +45,7 @@ const PASSPORT_TYPES: PassportTypeItem[] = [
     who: "All regular Indian citizens traveling abroad for personal, non-official reasons—including students, tourists, private employees, businessmen, and minors.",
     why: "Universally accepted worldwide across all international borders, consulates, and embassies with standard 10-year validity (5 years for minors).",
     speciality: "Available in Normal (10-20 days) and Tatkaal fast-track (1-3 days dispatch); options for 36-page or 60-page jumbo booklet; Non-ECR eligible.",
-    whatsappText: "Hello The Passport Experts Team, I need assistance regarding Regular Passport (Blue Cover).",
+    whatsappText: "Hello The Passports Experts Team, I need assistance regarding Regular Passport (Blue Cover).",
   },
   {
     id: "official",
@@ -63,7 +63,7 @@ const PASSPORT_TYPES: PassportTypeItem[] = [
     who: "Government officers, civil servants, authorized delegates, autonomous body executives, and armed forces personnel traveling strictly on official duty.",
     why: "Grants official state recognition during overseas transit, expediting official visa issuances and ensuring priority administrative support.",
     speciality: "Strictly non-personal; requires line-ministry political clearance, official Identity Certificate, and approval from the CPV Division, MEA.",
-    whatsappText: "Hello The Passport Experts Team, I have an inquiry regarding Official Passport (White Cover).",
+    whatsappText: "Hello The Passports Experts Team, I have an inquiry regarding Official Passport (White Cover).",
   },
   {
     id: "diplomatic",
@@ -81,7 +81,7 @@ const PASSPORT_TYPES: PassportTypeItem[] = [
     who: "Indian Foreign Service (IFS) officers, Union Cabinet Ministers, Members of Parliament, Supreme Court & High Court judges, and statutory dignitaries.",
     why: "Bestows diplomatic immunity under the Vienna Convention on Diplomatic Relations, priority VIP processing, and visa-free access to select nations.",
     speciality: "Directly issued by the CPV Division at Patiala House, New Delhi; strictly prohibited for unauthorized personal or commercial travel.",
-    whatsappText: "Hello The Passport Experts Team, I have an inquiry regarding Diplomatic Passport (Maroon Cover).",
+    whatsappText: "Hello The Passports Experts Team, I have an inquiry regarding Diplomatic Passport (Maroon Cover).",
   },
 ];
 
