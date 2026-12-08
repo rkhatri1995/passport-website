@@ -26,6 +26,8 @@ interface QuickCardItem {
   id: string;
   title: string;
   shortDesc: string;
+  imageSrc: string;
+  imageAlt: string;
   status: "ACTIVE" | "COMING SOON";
   icon: React.ComponentType<{ className?: string }>;
   items?: QuickSubItem[];
@@ -37,6 +39,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "apply-passport",
     title: "Apply for Passport",
     shortDesc: "End-to-end form filing & slot support",
+    imageSrc: "/images/quick-cards/apply-passport.jpg",
+    imageAlt: "Republic of India Passport booklet with Indian flag",
     status: "ACTIVE",
     icon: BookOpenCheck,
     items: [
@@ -52,6 +56,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "check-appointment",
     title: "Check Appointment Availability",
     shortDesc: "Live PSK & POPSK slot tracker",
+    imageSrc: "/images/quick-cards/check-appointment.jpg",
+    imageAlt: "Check Passport Appointment Availability portal guide",
     status: "COMING SOON",
     icon: CalendarClock,
     comingSoonText: "Coming soon.",
@@ -60,6 +66,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "track-application",
     title: "Track Passport application",
     shortDesc: "ARN & file dispatch tracking desk",
+    imageSrc: "/images/quick-cards/track-application.jpg",
+    imageAlt: "Track Your Passport Application status stages",
     status: "COMING SOON",
     icon: SearchCheck,
     comingSoonText: "Coming soon",
@@ -68,6 +76,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "apostilles",
     title: "Apostilles",
     shortDesc: "MEA Hague legalization services",
+    imageSrc: "/images/quick-cards/apostilles.jpg",
+    imageAlt: "MEA Apostille Services for Personal, Educational & Commercial Documents",
     status: "COMING SOON",
     icon: FileBadge2,
     comingSoonText: "Coming soon.",
@@ -76,6 +86,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "pcc",
     title: "PCC",
     shortDesc: "Police Clearance Certificate desk",
+    imageSrc: "/images/quick-cards/pcc.jpg",
+    imageAlt: "Police Clearance Certificate (PCC) across India",
     status: "COMING SOON",
     icon: ShieldCheck,
     comingSoonText: "Coming soon.",
@@ -84,6 +96,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "annexures-affidavits",
     title: "Annexures & Affidavits",
     shortDesc: "Official declaration templates & drafts",
+    imageSrc: "/images/quick-cards/annexures-affidavits.jpg",
+    imageAlt: "Annexure Preparation Service for Passport & Visa applications",
     status: "COMING SOON",
     icon: FileSignature,
     comingSoonText: "Coming soon.",
@@ -92,6 +106,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "passport-acts-rules",
     title: "Passport Acts & Rules",
     shortDesc: "MEA statutory guidelines directory",
+    imageSrc: "/images/quick-cards/passport-acts-rules.jpg",
+    imageAlt: "Passport Act, 1967 and MEA Statutory Rules",
     status: "COMING SOON",
     icon: Scale,
     comingSoonText: "Coming soon.",
@@ -100,6 +116,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "vital-certificates",
     title: "Vital Certificates",
     shortDesc: "Municipal, revenue & citizen records",
+    imageSrc: "/images/quick-cards/vital-certificates.jpg",
+    imageAlt: "Vital Certificates & Documents Services — Marriage, Death, Birth, Ration & Voter ID",
     status: "ACTIVE",
     icon: ScrollText,
     items: [
@@ -116,6 +134,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "visa-frro",
     title: "Visa Assistance & FRRO/Immigration Compliance",
     shortDesc: "Visa documentation & FRRO compliance support",
+    imageSrc: "/images/quick-cards/visa-frro.jpg",
+    imageAlt: "Visa Assistance Services for Tourist, Business, Student & Work Visas",
     status: "COMING SOON",
     icon: PlaneTakeoff,
     comingSoonText: "Coming soon.",
@@ -124,6 +144,8 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "pan-aadhaar",
     title: "PAN & Aadhaar Card Services",
     shortDesc: "New issuance, lost reprint & demographic fixes",
+    imageSrc: "/images/quick-cards/pan-aadhaar.jpg",
+    imageAlt: "PAN Card & Aadhaar Card Application, Update & Correction Services",
     status: "ACTIVE",
     icon: CreditCard,
     items: [
@@ -188,50 +210,73 @@ export default function HomepageQuickCardsGrid({
                 isWideRow3 ? "lg:col-span-2" : ""
               } ${isExpanded ? "border-black shadow-lg" : ""}`}
             >
-              {/* Card Header Trigger (tap on mobile / hover on desktop) */}
+              {/* Card Header Trigger (Image Banner + Title + Status) */}
               <button
                 type="button"
                 onClick={(e) => handleToggle(card.id, e)}
                 aria-expanded={isExpanded}
-                className="w-full lg:min-h-[156px] p-5 text-left flex flex-col justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset"
+                className="w-full text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset"
               >
-                <div className="w-full flex items-center justify-between gap-2">
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                      isActive
-                        ? "bg-black text-white"
-                        : "bg-[#FAF7F2] text-black border border-neutral-300 [@media(hover:hover)]:group-hover:bg-black [@media(hover:hover)]:group-hover:text-white"
+                {/* Dedicated Artwork Banner */}
+                <div
+                  className={`relative w-full overflow-hidden border-b border-neutral-200 ${
+                    isWideRow3
+                      ? "aspect-[3/2] lg:aspect-auto lg:h-[195px] bg-[#F1F5F9] flex items-center justify-center"
+                      : "aspect-[3/2] bg-[#FAF7F2]"
+                  }`}
+                >
+                  <img
+                    src={card.imageSrc}
+                    alt={card.imageAlt}
+                    loading="lazy"
+                    className={`transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105 ${
+                      isWideRow3
+                        ? "w-full h-full object-cover lg:object-contain"
+                        : "w-full h-full object-cover"
                     }`}
-                  >
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span
-                      className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${
-                        isActive
-                          ? "bg-emerald-100 text-emerald-900 border-emerald-200"
-                          : "bg-amber-100 text-amber-900 border-amber-200"
-                      }`}
-                    >
-                      {card.status}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-neutral-500 transition-transform duration-300 [@media(hover:hover)]:group-hover:rotate-180 [@media(hover:hover)]:group-hover:text-black ${
-                        isExpanded ? "rotate-180 text-black" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </div>
+                  />
                 </div>
 
-                <div className="space-y-1">
-                  <h3 className="text-base font-black text-[#0F172A] leading-snug">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
-                    {card.shortDesc}
-                  </p>
+                {/* Card Meta & Heading */}
+                <div className="w-full lg:min-h-[146px] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+                  <div className="w-full flex items-center justify-between gap-2">
+                    <div
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                        isActive
+                          ? "bg-black text-white"
+                          : "bg-[#FAF7F2] text-black border border-neutral-300 [@media(hover:hover)]:group-hover:bg-black [@media(hover:hover)]:group-hover:text-white"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span
+                        className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                          isActive
+                            ? "bg-emerald-100 text-emerald-900 border-emerald-200"
+                            : "bg-amber-100 text-amber-900 border-amber-200"
+                        }`}
+                      >
+                        {card.status}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-neutral-500 transition-transform duration-300 [@media(hover:hover)]:group-hover:rotate-180 [@media(hover:hover)]:group-hover:text-black ${
+                          isExpanded ? "rotate-180 text-black" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h3 className="text-base font-black text-[#0F172A] leading-snug">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-neutral-600 leading-relaxed">
+                      {card.shortDesc}
+                    </p>
+                  </div>
                 </div>
               </button>
 
@@ -244,7 +289,7 @@ export default function HomepageQuickCardsGrid({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="px-5 pb-5 pt-3 border-t border-neutral-200 bg-[#FAF7F2]/80">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-neutral-200 bg-[#FAF7F2]/80">
                     {card.items && card.items.length > 0 ? (
                       <ul
                         className={`gap-1.5 ${
