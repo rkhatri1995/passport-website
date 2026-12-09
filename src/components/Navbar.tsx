@@ -48,6 +48,7 @@ const RESOURCE_NAV_LINKS = [
   { name: "Document Checklist", href: "/passport-document-checklist", desc: "Fresh, Renewal, Minor, Tatkaal, ECNR" },
   { name: "Passport Fees India", href: "/passport-fees-india", desc: "Normal vs. Tatkaal 36p & 60p tables" },
   { name: "Police Verification Guide", href: "/passport-police-verification-guide", desc: "Pre-PV vs. Post-PV & ARN tracking" },
+  { name: "Passport Acts & Rules", href: "/passport-acts-and-rules", desc: "Act 1967, Rules 1980 & circulars (EN/HI)" },
 ];
 
 export default function Navbar({

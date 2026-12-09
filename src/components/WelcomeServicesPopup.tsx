@@ -20,6 +20,8 @@ const MAJOR_SERVICES = [
   {
     title: "Passport Services",
     subtitle: "Fresh, Renewal, Tatkaal & Govt Documents",
+    imageSrc: "/images/quick-cards/apply-passport.jpg",
+    imageAlt: "Republic of India Passport booklet and Indian flag",
     badge: "ACTIVE PAN-INDIA",
     badgeClass: "bg-emerald-100 text-emerald-900 border-emerald-200",
     href: "/services",
@@ -30,6 +32,8 @@ const MAJOR_SERVICES = [
   {
     title: "Apostilles",
     subtitle: "MEA Document Legalization & Attestation",
+    imageSrc: "/images/quick-cards/apostilles.jpg",
+    imageAlt: "MEA Apostille Services for Personal, Educational & Commercial Documents",
     badge: "COMING SOON",
     badgeClass: "bg-amber-100 text-amber-900 border-amber-200",
     href: "/apostilles",
@@ -39,11 +43,13 @@ const MAJOR_SERVICES = [
   },
   {
     title: "PCC",
-    subtitle: "Police Clearance Certificate Assistance",
-    badge: "COMING SOON",
-    badgeClass: "bg-amber-100 text-amber-900 border-amber-200",
+    subtitle: "MEA PCC Guidelines & Document Checklist",
+    imageSrc: "/images/quick-cards/pcc.jpg",
+    imageAlt: "Police Clearance Certificate (PCC) for International Travel & Employment",
+    badge: "ACTIVE PAN-INDIA",
+    badgeClass: "bg-emerald-100 text-emerald-900 border-emerald-200",
     href: "/pcc",
-    cta: "View PCC Page",
+    cta: "Open PCC Guidelines",
     icon: ShieldCheck,
     accent: "bg-[#F8FAFC] text-black border border-neutral-300",
   },
@@ -81,7 +87,7 @@ export default function WelcomeServicesPopup({
       onClick={handleClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF7F2] border border-neutral-300 shadow-2xl p-5 sm:p-8 text-black"
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF7F2] border border-neutral-300 shadow-2xl p-5 sm:p-7 text-black"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -109,7 +115,7 @@ export default function WelcomeServicesPopup({
           </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {MAJOR_SERVICES.map((item) => {
             const Icon = item.icon;
             return (
@@ -117,33 +123,43 @@ export default function WelcomeServicesPopup({
                 key={item.title}
                 href={item.href}
                 onClick={handleClose}
-                className="group rounded-2xl bg-white border border-neutral-300 hover:border-black p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-all"
+                className="group rounded-2xl bg-white border border-neutral-300 hover:border-black overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${item.accent}`}
-                    >
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <span
-                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${item.badgeClass}`}
-                    >
-                      {item.badge}
-                    </span>
+                <div className="flex flex-col">
+                  <div className="relative w-full aspect-[3/2] overflow-hidden border-b border-neutral-200 bg-[#FAF7F2]">
+                    <img
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
 
-                  <div>
-                    <h3 className="text-base sm:text-lg font-black text-black leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                      {item.subtitle}
-                    </p>
+                  <div className="p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${item.accent}`}
+                      >
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <span
+                        className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${item.badgeClass}`}
+                      >
+                        {item.badge}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base sm:text-lg font-black text-black leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
+                        {item.subtitle}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-black group-hover:translate-x-0.5 transition-transform">
+                <div className="px-4 sm:px-5 pb-4 sm:pb-5 inline-flex items-center gap-1.5 text-xs font-extrabold text-black group-hover:translate-x-0.5 transition-transform">
                   <span>{item.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   BookOpenCheck,
   CalendarClock,
@@ -30,6 +31,8 @@ interface QuickCardItem {
   imageAlt: string;
   status: "ACTIVE" | "COMING SOON";
   icon: React.ComponentType<{ className?: string }>;
+  href?: string;
+  hrefLabel?: string;
   items?: QuickSubItem[];
   comingSoonText?: string;
 }
@@ -85,12 +88,13 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
   {
     id: "pcc",
     title: "PCC",
-    shortDesc: "Police Clearance Certificate desk",
+    shortDesc: "MEA PCC guidelines, 17 ECR countries & checklist (EN / HI)",
     imageSrc: "/images/quick-cards/pcc.jpg",
     imageAlt: "Police Clearance Certificate (PCC) across India",
-    status: "COMING SOON",
+    status: "ACTIVE",
+    href: "/pcc",
+    hrefLabel: "Open PCC Guidelines (EN / HI)",
     icon: ShieldCheck,
-    comingSoonText: "Coming soon.",
   },
   {
     id: "annexures-affidavits",
@@ -105,12 +109,13 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
   {
     id: "passport-acts-rules",
     title: "Passport Acts & Rules",
-    shortDesc: "MEA statutory guidelines directory",
+    shortDesc: "MEA statutory guidelines & Gazette rules (EN / HI)",
     imageSrc: "/images/quick-cards/passport-acts-rules.jpg",
     imageAlt: "Passport Act, 1967 and MEA Statutory Rules",
-    status: "COMING SOON",
+    status: "ACTIVE",
     icon: Scale,
-    comingSoonText: "Coming soon.",
+    href: "/passport-acts-and-rules",
+    hrefLabel: "Open All 8 Acts & Rules",
   },
   {
     id: "vital-certificates",
@@ -211,74 +216,141 @@ export default function HomepageQuickCardsGrid({
               } ${isExpanded ? "border-black shadow-lg" : ""}`}
             >
               {/* Card Header Trigger (Image Banner + Title + Status) */}
-              <button
-                type="button"
-                onClick={(e) => handleToggle(card.id, e)}
-                aria-expanded={isExpanded}
-                className="w-full text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset"
-              >
-                {/* Dedicated Artwork Banner */}
-                <div
-                  className={`relative w-full overflow-hidden border-b border-neutral-200 ${
-                    isWideRow3
-                      ? "aspect-[3/2] lg:aspect-auto lg:h-[195px] bg-[#F1F5F9] flex items-center justify-center"
-                      : "aspect-[3/2] bg-[#FAF7F2]"
-                  }`}
+              {card.href ? (
+                <Link
+                  href={card.href}
+                  className="w-full text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset"
                 >
-                  <img
-                    src={card.imageSrc}
-                    alt={card.imageAlt}
-                    loading="lazy"
-                    className={`transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105 ${
+                  {/* Dedicated Artwork Banner */}
+                  <div
+                    className={`relative w-full overflow-hidden border-b border-neutral-200 ${
                       isWideRow3
-                        ? "w-full h-full object-cover lg:object-contain"
-                        : "w-full h-full object-cover"
+                        ? "aspect-[3/2] lg:aspect-auto lg:h-[195px] bg-[#F1F5F9] flex items-center justify-center"
+                        : "aspect-[3/2] bg-[#FAF7F2]"
                     }`}
-                  />
-                </div>
-
-                {/* Card Meta & Heading */}
-                <div className="w-full lg:min-h-[146px] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
-                  <div className="w-full flex items-center justify-between gap-2">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                        isActive
-                          ? "bg-black text-white"
-                          : "bg-[#FAF7F2] text-black border border-neutral-300 [@media(hover:hover)]:group-hover:bg-black [@media(hover:hover)]:group-hover:text-white"
+                  >
+                    <img
+                      src={card.imageSrc}
+                      alt={card.imageAlt}
+                      loading="lazy"
+                      className={`transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105 ${
+                        isWideRow3
+                          ? "w-full h-full object-cover lg:object-contain"
+                          : "w-full h-full object-cover"
                       }`}
-                    >
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </div>
+                    />
+                  </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span
-                        className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                  {/* Card Meta & Heading */}
+                  <div className="w-full lg:min-h-[146px] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+                    <div className="w-full flex items-center justify-between gap-2">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
                           isActive
-                            ? "bg-emerald-100 text-emerald-900 border-emerald-200"
-                            : "bg-amber-100 text-amber-900 border-amber-200"
+                            ? "bg-black text-white"
+                            : "bg-[#FAF7F2] text-black border border-neutral-300 [@media(hover:hover)]:group-hover:bg-black [@media(hover:hover)]:group-hover:text-white"
                         }`}
                       >
-                        {card.status}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-neutral-500 transition-transform duration-300 [@media(hover:hover)]:group-hover:rotate-180 [@media(hover:hover)]:group-hover:text-black ${
-                          isExpanded ? "rotate-180 text-black" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span
+                          className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                            isActive
+                              ? "bg-emerald-100 text-emerald-900 border-emerald-200"
+                              : "bg-amber-100 text-amber-900 border-amber-200"
+                          }`}
+                        >
+                          {card.status}
+                        </span>
+                        <ArrowRight
+                          className="w-4 h-4 text-neutral-600 transition-transform duration-300 [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:text-black"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <h3 className="text-base font-black text-[#0F172A] leading-snug">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs text-neutral-600 leading-relaxed">
+                        {card.shortDesc}
+                      </p>
                     </div>
                   </div>
-
-                  <div className="space-y-1">
-                    <h3 className="text-base font-black text-[#0F172A] leading-snug">
-                      {card.title}
-                    </h3>
-                    <p className="text-xs text-neutral-600 leading-relaxed">
-                      {card.shortDesc}
-                    </p>
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={(e) => handleToggle(card.id, e)}
+                  aria-expanded={isExpanded}
+                  className="w-full text-left flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset"
+                >
+                  {/* Dedicated Artwork Banner */}
+                  <div
+                    className={`relative w-full overflow-hidden border-b border-neutral-200 ${
+                      isWideRow3
+                        ? "aspect-[3/2] lg:aspect-auto lg:h-[195px] bg-[#F1F5F9] flex items-center justify-center"
+                        : "aspect-[3/2] bg-[#FAF7F2]"
+                    }`}
+                  >
+                    <img
+                      src={card.imageSrc}
+                      alt={card.imageAlt}
+                      loading="lazy"
+                      className={`transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105 ${
+                        isWideRow3
+                          ? "w-full h-full object-cover lg:object-contain"
+                          : "w-full h-full object-cover"
+                      }`}
+                    />
                   </div>
-                </div>
-              </button>
+
+                  {/* Card Meta & Heading */}
+                  <div className="w-full lg:min-h-[146px] p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+                    <div className="w-full flex items-center justify-between gap-2">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                          isActive
+                            ? "bg-black text-white"
+                            : "bg-[#FAF7F2] text-black border border-neutral-300 [@media(hover:hover)]:group-hover:bg-black [@media(hover:hover)]:group-hover:text-white"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span
+                          className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                            isActive
+                              ? "bg-emerald-100 text-emerald-900 border-emerald-200"
+                              : "bg-amber-100 text-amber-900 border-amber-200"
+                          }`}
+                        >
+                          {card.status}
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-neutral-500 transition-transform duration-300 [@media(hover:hover)]:group-hover:rotate-180 [@media(hover:hover)]:group-hover:text-black ${
+                            isExpanded ? "rotate-180 text-black" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <h3 className="text-base font-black text-[#0F172A] leading-snug">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs text-neutral-600 leading-relaxed">
+                        {card.shortDesc}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              )}
 
               {/* Smooth Expandable Hover / Tap Drawer */}
               <div
@@ -290,7 +362,15 @@ export default function HomepageQuickCardsGrid({
               >
                 <div className="overflow-hidden">
                   <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-neutral-200 bg-[#FAF7F2]/80">
-                    {card.items && card.items.length > 0 ? (
+                    {card.href ? (
+                      <Link
+                        href={card.href}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white text-xs font-bold flex items-center justify-between gap-2 transition-colors"
+                      >
+                        <span>{card.hrefLabel || "Open Dedicated Page"}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </Link>
+                    ) : card.items && card.items.length > 0 ? (
                       <ul
                         className={`gap-1.5 ${
                           isWideRow3

@@ -1,18 +1,21 @@
 import React from "react";
 import { Metadata } from "next";
-import ComingSoonServiceClient from "@/components/ComingSoonServiceClient";
+import PccHubClient from "@/components/PccHubClient";
 import { BASE_URL, LOGO_URL, getBreadcrumbJsonLd } from "@/lib/jsonLd";
 
 const PAGE_URL = `${BASE_URL}/pcc`;
 
 export const metadata: Metadata = {
-  title: "PCC (Police Clearance Certificate) — Coming Soon",
+  title:
+    "Police Clearance Certificate (PCC) — Official Guidelines & Document Checklist",
   description:
-    "Our dedicated PCC intake portal at The Passports Experts is coming soon. Check our Passport Services or Police Clearance FAQs in the meantime.",
+    "Read the official MEA Police Clearance Certificate (PCC) guidelines, 17 ECR countries checklist, Non-ECR & Dependent Family rules, and Indians Abroad requirements in English or Hindi.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "PCC — Coming Soon | The Passports Experts",
-    description: "Police Clearance Certificate (PCC) portal launching soon.",
+    title:
+      "Police Clearance Certificate (PCC) — Official Guidelines | The Passports Experts",
+    description:
+      "Complete MEA Police Clearance Certificate (PCC) eligibility, ECR vs Non-ECR document checklist, and dependent/abroad applicant rules in English & Hindi.",
     url: PAGE_URL,
     type: "website",
     siteName: "The Passports Experts",
@@ -22,25 +25,17 @@ export const metadata: Metadata = {
 
 const breadcrumbSchema = getBreadcrumbJsonLd([
   { name: "Home", path: "/" },
-  { name: "Services", path: "/services" },
-  { name: "PCC", path: "/pcc" },
+  { name: "PCC Guidelines", path: "/pcc" },
 ]);
 
-export default function PccComingSoonPage() {
+export default function PccPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ComingSoonServiceClient
-        serviceTitle="PCC"
-        badgeText="COMING SOON"
-        description="Our dedicated standalone intake portal for Police Clearance Certificates (PCC) for work permits, PR, and global immigration is coming soon."
-        faqHref="/faqs/pcc"
-        guideHref="/police-clearance-certificate-pcc"
-        guideLabel="View PCC Documentation Guide"
-      />
+      <PccHubClient />
     </>
   );
 }

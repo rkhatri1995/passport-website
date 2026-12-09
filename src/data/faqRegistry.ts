@@ -10,6 +10,7 @@ import {
   FEES_GUIDE_FAQS,
 } from "./knowledgeHub";
 import { TATKAAL_GUIDE_FAQS } from "./tatkaalGuide";
+import { PASSPORT_ACTS_RULES_FAQS } from "./passportActsAndRules";
 import { HOMEPAGE_FAQ_SCHEMA_ITEMS } from "./homepageFaqs";
 import { STATIC_CITY_FAQS, STATIC_CITY_FAQS_BY_SLUG } from "./staticCityFaqs";
 
@@ -143,6 +144,16 @@ const STATIC_TOPIC_FAQS: Record<string, FaqEntryConfig> = {
     backHref: "/tatkaal-3-out-of-13-documents-rule",
     backLabel: "Back to Tatkaal 3-of-13 Guide",
     faqs: TATKAAL_GUIDE_FAQS,
+  },
+  "passport-acts-and-rules": {
+    slug: "passport-acts-and-rules",
+    title: "Passport Acts & Rules — Frequently Asked Questions",
+    subtitle:
+      "Clear answers on the Passports Act 1967, Passports Rules 1980, G.S.R. 570(E), DOB proof rules, and 2026 fee revisions.",
+    badgeText: "PASSPORT ACTS & RULES FAQS",
+    backHref: "/passport-acts-and-rules",
+    backLabel: "Back to Passport Acts & Rules",
+    faqs: PASSPORT_ACTS_RULES_FAQS,
   },
 };
 

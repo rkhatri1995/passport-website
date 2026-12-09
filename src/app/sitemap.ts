@@ -2,14 +2,18 @@ import { MetadataRoute } from "next";
 import { getActiveStateSlugs } from "@/data/states";
 import { ALL_CITIES } from "@/data/cities";
 import { getAllFaqSlugs } from "@/data/faqRegistry";
+import { PASSPORT_ACTS_AND_RULES } from "@/data/passportActsAndRules";
 
 const DEDICATED_RESOURCE_ROUTES = [
   { path: "/services", priority: 0.95 },
   { path: "/apostilles", priority: 0.8 },
-  { path: "/pcc", priority: 0.8 },
+  { path: "/pcc", priority: 0.9 },
+  { path: "/pcc/english", priority: 0.85 },
+  { path: "/pcc/hindi", priority: 0.85 },
   { path: "/articles", priority: 0.85 },
   { path: "/blog", priority: 0.85 },
   { path: "/faqs", priority: 0.9 },
+  { path: "/passport-acts-and-rules", priority: 0.9 },
   { path: "/tatkaal-passport-assistance", priority: 0.95 },
   { path: "/tatkaal-3-out-of-13-documents-rule", priority: 0.95 },
   { path: "/passport-renewal-india", priority: 0.95 },
@@ -56,6 +60,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const actRuleRoutes = PASSPORT_ACTS_AND_RULES.flatMap((doc) => [
+    {
+      url: `${baseUrl}/passport-acts-and-rules/${doc.slug}/english`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/passport-acts-and-rules/${doc.slug}/hindi`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    },
+  ]);
+
   return [
     {
       url: baseUrl,
@@ -64,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     ...resourceRoutes,
+    ...actRuleRoutes,
     ...stateRoutes,
     ...cityRoutes,
     ...faqRoutes,
