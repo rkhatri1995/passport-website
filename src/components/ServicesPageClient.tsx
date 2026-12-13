@@ -40,12 +40,12 @@ export default function ServicesPageClient() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-black text-black">Apostilles</span>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
-                        COMING SOON
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+                        ACTIVE
                       </span>
                     </div>
                     <div className="text-xs text-neutral-600 truncate">
-                      Dedicated Apostille Desk
+                      MEA Apostille Guidelines &amp; Fees (EN / HI)
                     </div>
                   </div>
                 </div>

@@ -70,7 +70,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`light ${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`light ${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `html.intro-pending,html.intro-pending body{background:#070D19!important;background-color:#070D19!important;overflow:hidden!important}html.intro-pending body>*:not(#welcome-loading-screen){opacity:0!important;pointer-events:none!important}`,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('site_theme')==='passport'){document.documentElement.setAttribute('data-theme','passport');}}catch(e){}try{if(window.location.pathname==='/'&&!sessionStorage.getItem('intro_seen')){document.documentElement.classList.add('intro-pending');}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased bg-[#F8FAFC] text-[#0F172A] min-h-screen font-sans">
         {children}
       </body>

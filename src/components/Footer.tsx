@@ -26,13 +26,16 @@ import {
   ChevronRight,
   Copy,
   Check,
-  Navigation
+  Navigation,
+  Calendar,
 } from "lucide-react";
+import type { CalendlyContext } from "@/lib/calendly";
 
 interface FooterProps {
   onOpenWizard: (service?: string) => void;
   onOpenTatkaalChecker: () => void;
   onOpenAI: () => void;
+  onOpenCalendly?: (context?: CalendlyContext) => void;
 }
 
 const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=THE+PASSPORT+EXPERTS+PASSPORT+AGENT+CSC+PASSPORT+SEVA+KENDRA&oq=THE+PASSPORT+EXPERTS+PASSPORT+AGENT+CSC+PASSPORT+SEVA+KENDRA&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRigATIHCAQQIRiSAzIHCAUQIRiSAzIHCAYQIRiSAzIHCAcQIRiSA9IBBzkyNmowajeoAgCwAgA&sourceid=chrome&ie=UTF-8#sv=CAwS8gMKBmxjbF9wdhJ2CgNwdnESb0NnMHZaeTh4TVd4ek5HSTJiR0o0SWtJS1BGUklSU0JRUVZOVFVFOVNWQ0JGV0ZCRlVsUlRJRkJCVTFOUVQxSlVJRUZIUlU1VUlFTlRReUJRUVZOVFVFOVNWQ0JUUlZaQklFdEZUa1JTUVJBQ0dBTRKEAgoDbHFpEvwBQ2p4VVNFVWdVRUZUVTFCUFVsUWdSVmhRUlZKVVV5QlFRVk5UVUU5U1ZDQkJSMFZPVkNCRFUwTWdVRUZUVTFCUFVsUWdVMFZXUVNCTFJVNUVVa0ZJM0pLTnhlQ3lnSUFJV21JUUFCQUJFQUlRQXhBRUVBVVFCaEFIRUFnWUFCZ0JHQUlZQXhnRUdBVVlCaGdIR0FnaVBIUm9aU0J3WVhOemNHOXlkQ0JsZUhCbGNuUnpJSEJoYzNOd2IzSjBJR0ZuWlc1MElHTnpZeUJ3WVhOemNHOXlkQ0J6WlhaaElHdGxibVJ5WVpJQkRuQmhjM053YjNKMFgyRm5aVzUwEhIKA3RicxILbHJmOiEzc0lBRT0SQQoBcRI8VEhFIFBBU1NQT1JUIEVYUEVSVFMgUEFTU1BPUlQgQUdFTlQgQ1NDIFBBU1NQT1JUIFNFVkEgS0VORFJBGhJsb2NhbC1wbGFjZS12aWV3ZXIYCiD89rT6Cg";
@@ -65,6 +68,7 @@ const GoogleMapsAppIcon = ({ className = "w-4 h-4" }: { className?: string }) =>
 export default function Footer({
   onOpenWizard,
   onOpenAI,
+  onOpenCalendly,
 }: FooterProps) {
   const [copiedPhone, setCopiedPhone] = useState(false);
 
@@ -243,6 +247,25 @@ export default function Footer({
                     <Copy className="w-3 h-3" />
                   </button>
                 </div>
+              </div>
+
+              {/* Book a Call (Calendly) Trigger */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => onOpenCalendly?.({ source: "footer" })}
+                  className="w-full min-h-[40px] py-2 px-3 rounded-lg bg-black hover:bg-neutral-800 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Book a Call</span>
+                </button>
+                <Link
+                  href="/book-call"
+                  className="w-full min-h-[40px] py-2 px-3 rounded-lg bg-white hover:bg-neutral-100 text-black font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors border border-neutral-300"
+                >
+                  <span>Schedule Page</span>
+                  <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                </Link>
               </div>
 
               {/* Email & Hours */}

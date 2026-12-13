@@ -4,7 +4,8 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import UrgentCallbackModal from "./UrgentCallbackModal";
-import { Zap, ArrowRight, ChevronDown, Check, Lock, Globe, Users, Info, ShieldCheck } from "lucide-react";
+import PassportCardStack from "./PassportCardStack";
+import { Zap, ArrowRight, ChevronDown, Check, Info, ShieldCheck } from "lucide-react";
 
 const Passport3DViewer = dynamic(() => import("./Passport3DViewer"), {
   ssr: false,
@@ -323,50 +324,8 @@ export default function HeroSection({
             </Link>
           </div>
 
-          {/* 6. Pan-India Highlights Strip */}
-          <div className="mt-2 p-3.5 sm:p-4 rounded-2xl bg-[#0F172A] text-white shadow-lg border border-[#1E293B]">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-center">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#1E293B] border border-[#334155] flex items-center justify-center shrink-0">
-                  <Lock className="w-4 h-4 text-white" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm sm:text-base font-extrabold text-white leading-tight">Pre-Checked</div>
-                  <div className="text-[11px] text-[#CBD5E1] leading-tight mt-0.5">Error-Free Forms</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#1E293B] border border-[#334155] flex items-center justify-center shrink-0">
-                  <Zap className="w-4 h-4 text-amber-300" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm sm:text-base font-extrabold text-white leading-tight">99.8%</div>
-                  <div className="text-[11px] text-[#CBD5E1] leading-tight mt-0.5">Counter Readiness</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#1E293B] border border-[#334155] flex items-center justify-center shrink-0">
-                  <Globe className="w-4 h-4 text-white" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm sm:text-base font-extrabold text-white leading-tight">All 36</div>
-                  <div className="text-[11px] text-[#CBD5E1] leading-tight mt-0.5">States &amp; UTs Online</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#1E293B] border border-[#334155] flex items-center justify-center shrink-0">
-                  <Users className="w-4 h-4 text-emerald-300" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm sm:text-base font-extrabold text-white leading-tight">37 RPOs</div>
-                  <div className="text-[11px] text-[#CBD5E1] leading-tight mt-0.5">PSK/POPSK Support</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* 6. Indian Passport Infinite Card Stack */}
+          <PassportCardStack />
         </div>
 
         {/* Right Column: 3D Passport Concept Stage */}

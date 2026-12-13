@@ -16,14 +16,19 @@ import {
   Navigation,
   BookOpen,
   Briefcase,
+  Calendar,
+  Palette,
+  Check,
 } from "lucide-react";
 import { ALL_INDIA_STATES } from "@/data/states";
 import { METRO_CITIES, getStateContextFromPath } from "@/data/cities";
+import type { CalendlyContext } from "@/lib/calendly";
 
 interface NavbarProps {
   onOpenWizard: (service?: string) => void;
   onOpenTatkaalChecker: () => void;
   onOpenAI: () => void;
+  onOpenCalendly?: (context?: CalendlyContext) => void;
 }
 
 const SERVICE_NAV_LINKS: {
@@ -55,6 +60,7 @@ export default function Navbar({
   onOpenWizard,
   onOpenTatkaalChecker,
   onOpenAI,
+  onOpenCalendly,
 }: NavbarProps) {
   const pathname = usePathname();
   const stateContext = useMemo(() => getStateContextFromPath(pathname), [pathname]);
@@ -64,6 +70,8 @@ export default function Navbar({
   const [metroDropdownOpen, setMetroDropdownOpen] = useState(false);
   const [stateDropdownOpen, setStateDropdownOpen] = useState(false);
   const [contextCityDropdownOpen, setContextCityDropdownOpen] = useState(false);
+  const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
+  const [theme, setTheme] = useState<"classic" | "passport">("classic");
 
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
@@ -76,6 +84,7 @@ export default function Navbar({
   const metroRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<HTMLDivElement>(null);
   const contextCityRef = useRef<HTMLDivElement>(null);
+  const themeRef = useRef<HTMLDivElement>(null);
 
   const filteredStates = useMemo(() => {
     const q = stateQuery.trim().toLowerCase();
@@ -90,6 +99,35 @@ export default function Navbar({
     setMetroDropdownOpen(false);
     setStateDropdownOpen(false);
     setContextCityDropdownOpen(false);
+    setThemeDropdownOpen(false);
+  };
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("site_theme");
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (saved === "passport" || attr === "passport") {
+        setTheme("passport");
+        document.documentElement.setAttribute("data-theme", "passport");
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleSelectTheme = (nextTheme: "classic" | "passport") => {
+    setTheme(nextTheme);
+    if (nextTheme === "passport") {
+      document.documentElement.setAttribute("data-theme", "passport");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      localStorage.setItem("site_theme", nextTheme);
+    } catch {
+      // ignore storage errors
+    }
+    setThemeDropdownOpen(false);
   };
 
   useEffect(() => {
@@ -104,6 +142,7 @@ export default function Navbar({
       if (metroRef.current && !metroRef.current.contains(target)) setMetroDropdownOpen(false);
       if (stateRef.current && !stateRef.current.contains(target)) setStateDropdownOpen(false);
       if (contextCityRef.current && !contextCityRef.current.contains(target)) setContextCityDropdownOpen(false);
+      if (themeRef.current && !themeRef.current.contains(target)) setThemeDropdownOpen(false);
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -124,24 +163,24 @@ export default function Navbar({
   return (
     <header className="sticky top-0 z-50 w-full bg-[#F8FAFC]/95 backdrop-blur-md border-b border-[#E2E8F0] transition-all">
       {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3 lg:gap-5">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-2.5 lg:gap-3">
         {/* Brand Emblem & Logo */}
-        <Link href="/" className="flex items-center gap-1.5 sm:gap-2.5 group flex-1 lg:flex-initial min-w-0">
+        <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group flex-1 lg:flex-initial min-w-0">
           <img
             src="/logo.png"
             alt="The Passports Experts India"
-            className="h-8 sm:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
+            className="h-8 sm:h-10 xl:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-nowrap">
               <span className="text-[11px] sm:text-sm xl:text-base font-black tracking-tight sm:tracking-wide text-black uppercase leading-[1.15] sm:leading-tight sm:whitespace-nowrap">
                 The Passports Experts India
               </span>
-              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[11px] bg-black text-white font-mono font-bold shrink-0">
+              <span className="hidden xl:inline-block px-1.5 py-0.5 rounded text-[11px] bg-black text-white font-mono font-bold shrink-0">
                 Experts
               </span>
             </div>
-            <p className="text-[11px] text-neutral-600 tracking-wider uppercase font-mono font-semibold hidden sm:block truncate">
+            <p className="text-[10px] xl:text-[11px] text-neutral-600 tracking-wider uppercase font-mono font-semibold hidden sm:block truncate">
               Pan-India Document Consultancy
             </p>
           </div>
@@ -150,7 +189,7 @@ export default function Navbar({
         {/* Desktop Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex flex-1 items-center justify-start pl-1 xl:pl-3 gap-2.5 xl:gap-4 text-xs xl:text-[13px] font-semibold text-black min-w-0"
+          className="hidden lg:flex flex-1 items-center justify-start pl-1 xl:pl-2 gap-1.5 xl:gap-2.5 text-xs xl:text-[13px] font-semibold text-black min-w-0"
         >
           {/* 1. Services Direct Tab (/services) */}
           <Link
@@ -495,12 +534,100 @@ export default function Navbar({
           )}
         </nav>
 
-        {/* Action Buttons: Apply Now + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Action Buttons: Theme + Book a Call + Apply Now + Mobile Menu Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Theme Switcher Dropdown */}
+          <div className="relative shrink-0" ref={themeRef}>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !themeDropdownOpen;
+                closeAllDesktopMenus();
+                setThemeDropdownOpen(next);
+              }}
+              aria-label="Theme"
+              aria-expanded={themeDropdownOpen}
+              aria-haspopup="menu"
+              data-theme-toggle="true"
+              className="px-2.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 hover:border-black text-black font-bold text-[11px] sm:text-xs tracking-wide shadow-xs transition-colors flex items-center justify-center gap-1 cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+            >
+              <Palette className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Theme</span>
+              <ChevronDown
+                className={`hidden sm:inline-block w-3 h-3 shrink-0 transition-transform duration-200 ${
+                  themeDropdownOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {themeDropdownOpen && (
+              <div
+                role="menu"
+                aria-label="Select website theme"
+                data-theme-dropdown="true"
+                className="absolute right-0 mt-2 w-60 rounded-2xl bg-white border border-neutral-200 shadow-xl p-1.5 z-[80]"
+              >
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={theme === "classic"}
+                  onClick={() => handleSelectTheme("classic")}
+                  className={`w-full px-3 py-2.5 rounded-xl text-left text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                    theme === "classic"
+                      ? "bg-black text-white"
+                      : "text-neutral-900 hover:bg-neutral-100"
+                  }`}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="w-3.5 h-3.5 rounded-full border border-neutral-400 shrink-0"
+                      style={{ background: "linear-gradient(135deg, #000000 50%, #FFFFFF 50%)" }}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">Classic (Black &amp; White)</span>
+                  </span>
+                  {theme === "classic" && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={theme === "passport"}
+                  onClick={() => handleSelectTheme("passport")}
+                  className={`w-full mt-1 px-3 py-2.5 rounded-xl text-left text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                    theme === "passport"
+                      ? "bg-black text-white"
+                      : "text-neutral-900 hover:bg-neutral-100"
+                  }`}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="w-3.5 h-3.5 rounded-full border border-[#D4AF37] shrink-0"
+                      style={{ background: "linear-gradient(135deg, #0B1D3A 50%, #D4AF37 50%)" }}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">Passport (Navy &amp; Gold)</span>
+                  </span>
+                  {theme === "passport" && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onOpenCalendly?.({ source: "navbar-header" })}
+            className="px-2.5 sm:px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 hover:border-black text-black font-bold text-[11px] sm:text-xs xl:text-sm tracking-wide shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+          >
+            <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Book a Call</span>
+          </button>
+
           <button
             type="button"
             onClick={() => onOpenWizard()}
-            className="px-4 sm:px-5 py-2 min-h-[44px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md transition-colors flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+            className="px-3 sm:px-4 py-2 min-h-[44px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-[11px] sm:text-xs xl:text-sm tracking-wide shadow-md transition-colors flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
           >
             <span>Apply Now</span>
           </button>
@@ -844,6 +971,18 @@ export default function Navbar({
               <CheckCircle2 className="w-4 h-4 text-black shrink-0" />
               <span>Tatkaal 3-of-13 Documents Rule Guide</span>
             </Link>
+
+            <button
+              type="button"
+              onClick={() => {
+                onOpenCalendly?.({ source: "navbar-mobile-drawer" });
+                setMobileMenuOpen(false);
+              }}
+              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF7F2] text-black border border-neutral-300 hover:border-black text-xs font-bold text-left cursor-pointer"
+            >
+              <Calendar className="w-4 h-4 text-black shrink-0" />
+              <span>Book a Direct Call (Calendly)</span>
+            </button>
 
             <button
               type="button"

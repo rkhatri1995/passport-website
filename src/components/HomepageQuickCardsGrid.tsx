@@ -42,7 +42,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "apply-passport",
     title: "Apply for Passport",
     shortDesc: "End-to-end form filing & slot support",
-    imageSrc: "/images/quick-cards/apply-passport.jpg",
+    imageSrc: "/images/quick-cards/apply-passport.jpg?v=2",
     imageAlt: "Republic of India Passport booklet with Indian flag",
     status: "ACTIVE",
     icon: BookOpenCheck,
@@ -59,7 +59,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "check-appointment",
     title: "Check Appointment Availability",
     shortDesc: "Live PSK & POPSK slot tracker",
-    imageSrc: "/images/quick-cards/check-appointment.jpg",
+    imageSrc: "/images/quick-cards/check-appointment.jpg?v=2",
     imageAlt: "Check Passport Appointment Availability portal guide",
     status: "COMING SOON",
     icon: CalendarClock,
@@ -69,7 +69,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "track-application",
     title: "Track Passport application",
     shortDesc: "ARN & file dispatch tracking desk",
-    imageSrc: "/images/quick-cards/track-application.jpg",
+    imageSrc: "/images/quick-cards/track-application.jpg?v=2",
     imageAlt: "Track Your Passport Application status stages",
     status: "COMING SOON",
     icon: SearchCheck,
@@ -78,18 +78,19 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
   {
     id: "apostilles",
     title: "Apostilles",
-    shortDesc: "MEA Hague legalization services",
-    imageSrc: "/images/quick-cards/apostilles.jpg",
+    shortDesc: "MEA Hague Apostille, Attestation & fees (EN / HI)",
+    imageSrc: "/images/quick-cards/apostilles.jpg?v=2",
     imageAlt: "MEA Apostille Services for Personal, Educational & Commercial Documents",
-    status: "COMING SOON",
+    status: "ACTIVE",
+    href: "/apostilles",
+    hrefLabel: "Open Apostille Guidelines (EN / HI)",
     icon: FileBadge2,
-    comingSoonText: "Coming soon.",
   },
   {
     id: "pcc",
     title: "PCC",
     shortDesc: "MEA PCC guidelines, 17 ECR countries & checklist (EN / HI)",
-    imageSrc: "/images/quick-cards/pcc.jpg",
+    imageSrc: "/images/quick-cards/pcc.jpg?v=2",
     imageAlt: "Police Clearance Certificate (PCC) across India",
     status: "ACTIVE",
     href: "/pcc",
@@ -100,7 +101,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "annexures-affidavits",
     title: "Annexures & Affidavits",
     shortDesc: "Official declaration templates & drafts",
-    imageSrc: "/images/quick-cards/annexures-affidavits.jpg",
+    imageSrc: "/images/quick-cards/annexures-affidavits.jpg?v=2",
     imageAlt: "Annexure Preparation Service for Passport & Visa applications",
     status: "COMING SOON",
     icon: FileSignature,
@@ -110,7 +111,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "passport-acts-rules",
     title: "Passport Acts & Rules",
     shortDesc: "MEA statutory guidelines & Gazette rules (EN / HI)",
-    imageSrc: "/images/quick-cards/passport-acts-rules.jpg",
+    imageSrc: "/images/quick-cards/passport-acts-rules.jpg?v=2",
     imageAlt: "Passport Act, 1967 and MEA Statutory Rules",
     status: "ACTIVE",
     icon: Scale,
@@ -121,7 +122,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "vital-certificates",
     title: "Vital Certificates",
     shortDesc: "Municipal, revenue & citizen records",
-    imageSrc: "/images/quick-cards/vital-certificates.jpg",
+    imageSrc: "/images/quick-cards/vital-certificates.jpg?v=2",
     imageAlt: "Vital Certificates & Documents Services — Marriage, Death, Birth, Ration & Voter ID",
     status: "ACTIVE",
     icon: ScrollText,
@@ -149,7 +150,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
     id: "pan-aadhaar",
     title: "PAN & Aadhaar Card Services",
     shortDesc: "New issuance, lost reprint & demographic fixes",
-    imageSrc: "/images/quick-cards/pan-aadhaar.jpg",
+    imageSrc: "/images/quick-cards/pan-aadhaar.jpg?v=2",
     imageAlt: "PAN Card & Aadhaar Card Application, Update & Correction Services",
     status: "ACTIVE",
     icon: CreditCard,
@@ -234,7 +235,7 @@ export default function HomepageQuickCardsGrid({
                       alt={card.imageAlt}
                       loading="lazy"
                       className={`transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105 ${
-                        isWideRow3
+                        isWideRow3 && card.id === "visa-frro"
                           ? "w-full h-full object-cover lg:object-contain"
                           : "w-full h-full object-cover"
                       }`}
@@ -301,7 +302,7 @@ export default function HomepageQuickCardsGrid({
                       alt={card.imageAlt}
                       loading="lazy"
                       className={`transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105 ${
-                        isWideRow3
+                        isWideRow3 && card.id === "visa-frro"
                           ? "w-full h-full object-cover lg:object-contain"
                           : "w-full h-full object-cover"
                       }`}

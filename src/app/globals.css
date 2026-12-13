@@ -37,6 +37,19 @@
   }
 }
 
+/* Prevent homepage flash before Welcome Intro hydrates on a new session */
+html.intro-pending,
+html.intro-pending body {
+  background: #070D19 !important;
+  background-color: #070D19 !important;
+  overflow: hidden !important;
+}
+
+html.intro-pending body > *:not(#welcome-loading-screen) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Clean Slate Surface for High-Contrast Readability (WCAG AA/AAA) */
 .guilloche-pattern {
   background-color: #F8FAFC;
@@ -1237,4 +1250,319 @@
   .passport-leaf {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ============================================================================
+   INDIAN PASSPORT THEME (Navy, Gold & Matte Obsidian Black)
+   Activated via <html data-theme="passport">. Classic theme remains untouched.
+   ============================================================================ */
+
+html[data-theme="passport"] {
+  --background: #060B14;
+  --foreground: #F8FAFC;
+  --color-primary: #0B1D3A;
+  --color-accent: #D4AF37;
+  --color-accent-hover: #F5D061;
+  --color-surface: #0F213E;
+  --color-border: rgba(212, 175, 55, 0.28);
+  color-scheme: dark;
+}
+
+html[data-theme="passport"],
+html[data-theme="passport"] body {
+  background-color: #060B14 !important;
+  color: #F8FAFC !important;
+}
+
+/* Main container & subtle passport security-line + fine dot-grid texture */
+html[data-theme="passport"] .guilloche-pattern {
+  background-color: #060B14 !important;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(16, 38, 75, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(212, 175, 55, 0.07) 0%, transparent 42%),
+    radial-gradient(rgba(212, 175, 55, 0.09) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.025) 0px,
+      rgba(212, 175, 55, 0.025) 1px,
+      transparent 1px,
+      transparent 18px
+    ) !important;
+  background-size: 100% 100%, 100% 100%, 24px 24px, auto !important;
+  color: #F8FAFC !important;
+}
+
+/* Alternating section backgrounds */
+html[data-theme="passport"] main > section:nth-of-type(odd) {
+  background-color: rgba(6, 11, 20, 0.92);
+}
+
+html[data-theme="passport"] main > section:nth-of-type(even) {
+  background-color: rgba(11, 29, 58, 0.78);
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+/* Navbar & Header */
+html[data-theme="passport"] header {
+  background-color: rgba(6, 11, 20, 0.92) !important;
+  border-bottom-color: rgba(212, 175, 55, 0.28) !important;
+}
+
+html[data-theme="passport"] header img[src="/logo.png"],
+html[data-theme="passport"] footer img[src="/logo.png"] {
+  mix-blend-mode: normal !important;
+  background-color: rgba(248, 250, 252, 0.96);
+  border-radius: 0.5rem;
+  padding: 2px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+/* Footer */
+html[data-theme="passport"] footer {
+  background-color: #060B14 !important;
+  border-top-color: rgba(212, 175, 55, 0.28) !important;
+}
+
+/* Surface & Card Containers (preserve Welcome Intro & 3D Passport Book internals) */
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-white,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#FAF7F2\],
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#F8FAFC\],
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#FFFBEB\],
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-neutral-50,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-neutral-100,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-slate-50,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-slate-100 {
+  background-color: #0F213E !important;
+  border-color: rgba(212, 175, 55, 0.28) !important;
+}
+
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).bg-neutral-200,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).bg-\[\#E2E8F0\] {
+  background-color: #13294B !important;
+  border-color: rgba(212, 175, 55, 0.28) !important;
+}
+
+/* Elevated surfaces: Modals, Dropdowns, Forms */
+html[data-theme="passport"] [role="dialog"] > div,
+html[data-theme="passport"] [data-theme-dropdown="true"] {
+  background-color: #0F213E !important;
+  border-color: rgba(212, 175, 55, 0.42) !important;
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(212, 175, 55, 0.2) !important;
+}
+
+/* Subtle gold border highlight & depth shadow on card hover */
+html[data-theme="passport"] main .rounded-2xl:hover,
+html[data-theme="passport"] main .rounded-3xl:hover {
+  border-color: rgba(245, 208, 97, 0.5) !important;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65), 0 0 18px -6px rgba(212, 175, 55, 0.18);
+}
+
+/* Borders */
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-neutral-200,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-neutral-300,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-\[\#E2E8F0\],
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-\[\#CBD5E1\],
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-slate-200,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-slate-300 {
+  border-color: rgba(212, 175, 55, 0.26) !important;
+}
+
+/* Typography Hierarchy */
+html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h1,
+html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h2,
+html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h3,
+html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h4,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-black,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-\[\#0F172A\],
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-900,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-900 {
+  color: #F8FAFC !important;
+}
+
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-800,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-700,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-600,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-800,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-700,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-600 {
+  color: #CBD5E1 !important;
+}
+
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-500,
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-500 {
+  color: #B4C2D4 !important;
+}
+
+/* Primary Accent: Brushed Metallic Gold for CTAs, Active Nav & Badges */
+html[data-theme="passport"] button.bg-black,
+html[data-theme="passport"] a.bg-black,
+html[data-theme="passport"] span.bg-black {
+  background: linear-gradient(135deg, #D4AF37 0%, #F5D061 100%) !important;
+  color: #071122 !important;
+  border-color: #F5D061 !important;
+}
+
+html[data-theme="passport"] button.bg-black:hover,
+html[data-theme="passport"] a.bg-black:hover {
+  background: linear-gradient(135deg, #F5D061 0%, #E3BC4D 100%) !important;
+  color: #071122 !important;
+}
+
+html[data-theme="passport"] button.bg-black *,
+html[data-theme="passport"] a.bg-black *,
+html[data-theme="passport"] span.bg-black * {
+  color: #071122 !important;
+}
+
+/* Secondary Buttons & Theme Toggle */
+html[data-theme="passport"] button.bg-white,
+html[data-theme="passport"] a.bg-white,
+html[data-theme="passport"] [data-theme-toggle="true"] {
+  background-color: #13294B !important;
+  color: #F8FAFC !important;
+  border-color: rgba(212, 175, 55, 0.38) !important;
+}
+
+html[data-theme="passport"] button.bg-white:hover,
+html[data-theme="passport"] a.bg-white:hover,
+html[data-theme="passport"] [data-theme-toggle="true"]:hover {
+  background-color: #1A3661 !important;
+  border-color: #F5D061 !important;
+}
+
+html[data-theme="passport"] [data-theme-toggle="true"] svg {
+  color: #F5D061 !important;
+}
+
+/* Form Inputs, Selects & Textareas */
+html[data-theme="passport"] input,
+html[data-theme="passport"] select,
+html[data-theme="passport"] textarea {
+  background-color: #0B1D3A !important;
+  color: #F8FAFC !important;
+  border-color: rgba(212, 175, 55, 0.34) !important;
+}
+
+html[data-theme="passport"] input::placeholder,
+html[data-theme="passport"] textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+html[data-theme="passport"] input:focus,
+html[data-theme="passport"] select:focus,
+html[data-theme="passport"] textarea:focus {
+  border-color: #F5D061 !important;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
+}
+
+/* Key Icons & Highlights */
+html[data-theme="passport"] :not(button.bg-black):not(a.bg-black):not(span.bg-black) > svg.text-black,
+html[data-theme="passport"] svg.text-\[\#b8963e\] {
+  color: #F5D061 !important;
+}
+
+/* ============================================================================
+   PASSPORT THEME REFINEMENTS (Drawers, Badges, Hero Contrast, Social Bar)
+   ============================================================================ */
+
+/* 1. Expanded / Hover Card Drawers (Deep Obsidian Navy #081428 + Gold Hairline) */
+html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 {
+  background-color: #081428 !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+/* Multi-link list buttons inside drawers */
+html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white {
+  background-color: #0F213E !important;
+  border-color: rgba(212, 175, 55, 0.2) !important;
+  color: #F8FAFC !important;
+}
+
+html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white:hover {
+  background-color: #13294B !important;
+  border-color: rgba(245, 208, 97, 0.65) !important;
+  color: #F8FAFC !important;
+}
+
+html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white:hover svg {
+  color: #F5D061 !important;
+  opacity: 1 !important;
+}
+
+/* "Coming soon." notices inside drawers */
+html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 .border-amber-200 {
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  color: #F5D061 !important;
+}
+
+html[data-theme="passport"] .text-amber-950,
+html[data-theme="passport"] .text-amber-700,
+html[data-theme="passport"] .text-amber-600 {
+  color: #F5D061 !important;
+}
+
+/* 2. Replace Clashing Light-Green & Pastel-Yellow Badges */
+html[data-theme="passport"] .bg-emerald-100 {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #6EE7B7 !important;
+  border-color: rgba(110, 231, 183, 0.3) !important;
+}
+
+html[data-theme="passport"] .bg-amber-100 {
+  background: rgba(212, 175, 55, 0.14) !important;
+  color: #F5D061 !important;
+  border-color: rgba(212, 175, 55, 0.35) !important;
+}
+
+/* 3. Hero Text, Micro-labels & Disclaimer Contrast */
+html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-\[\#475569\] {
+  color: #CBD5E1 !important;
+}
+
+html[data-theme="passport"] .text-\[\#B45309\] {
+  color: #F5D061 !important;
+}
+
+html[data-theme="passport"] .text-\[\#92400E\] {
+  color: #CBD5E1 !important;
+}
+
+html[data-theme="passport"] svg.text-\[\#92400E\] {
+  color: #F5D061 !important;
+}
+
+html[data-theme="passport"] .text-\[\#92400E\] a {
+  color: #F5D061 !important;
+  text-decoration: none;
+}
+
+html[data-theme="passport"] .text-\[\#92400E\] a:hover {
+  color: #F5D061 !important;
+  text-decoration: underline !important;
+}
+
+/* 4. Unify "Follow Us" Social Bar */
+html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a {
+  background: #0F213E !important;
+  background-color: #0F213E !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a svg {
+  color: #F8FAFC !important;
+}
+
+html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a:hover {
+  border-color: #F5D061 !important;
+  color: #F5D061 !important;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.28) !important;
+}
+
+html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a:hover svg {
+  color: #F5D061 !important;
 }

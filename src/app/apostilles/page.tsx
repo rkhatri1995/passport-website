@@ -1,18 +1,21 @@
 import React from "react";
 import { Metadata } from "next";
-import ComingSoonServiceClient from "@/components/ComingSoonServiceClient";
+import ApostillesHubClient from "@/components/ApostillesHubClient";
 import { BASE_URL, LOGO_URL, getBreadcrumbJsonLd } from "@/lib/jsonLd";
 
 const PAGE_URL = `${BASE_URL}/apostilles`;
 
 export const metadata: Metadata = {
-  title: "Apostilles — Coming Soon",
+  title:
+    "Attestation / Apostille — Official MEA Guidelines & Fee Structure",
   description:
-    "MEA Apostilles portal desk at The Passports Experts is coming soon. Explore our available passport services or view Apostille FAQs in the meantime.",
+    "Read official MEA guidelines for Hague Apostille, Normal Attestation, e-Sanad, RAC authentication, authorized outsource centres, decentralized RPOs, and fee structure in English or Hindi.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Apostilles — Coming Soon | The Passports Experts",
-    description: "MEA Apostilles service desk launching soon.",
+    title:
+      "Attestation / Apostille — Official MEA Guidelines | The Passports Experts",
+    description:
+      "Complete MEA Consular Services guidelines for Apostille & Normal Attestation, authorized outsource service providers, 16 decentralized RPOs, and official fees in English & Hindi.",
     url: PAGE_URL,
     type: "website",
     siteName: "The Passports Experts",
@@ -22,25 +25,17 @@ export const metadata: Metadata = {
 
 const breadcrumbSchema = getBreadcrumbJsonLd([
   { name: "Home", path: "/" },
-  { name: "Services", path: "/services" },
   { name: "Apostilles", path: "/apostilles" },
 ]);
 
-export default function ApostillesComingSoonPage() {
+export default function ApostillesPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ComingSoonServiceClient
-        serviceTitle="Apostilles"
-        badgeText="LAUNCHING SOON"
-        description="Our dedicated digital intake portal for MEA Hague Apostilles, HRD/Home Department state legalization, and Embassy Attestation is coming soon."
-        faqHref="/faqs/apostilles"
-        guideHref="/apostille-services-india"
-        guideLabel="Read MEA Apostille Guide"
-      />
+      <ApostillesHubClient />
     </>
   );
 }

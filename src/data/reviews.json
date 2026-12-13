@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sapna-sharma",
+    "name": "Sapna Sharma",
+    "rating": 5,
+    "text": "THE PASSPORT AND DOCUMENTS EXPERT team has provided exceptional service. Their process is smooth, professional, and highly efficient. Every detail was handled with care and accuracy. The staff is knowledgeable and always ready to assist. Truly a reliable and trustworthy service!",
+    "badge": "",
+    "location": "",
+    "service": "",
+    "source": "google"
+  },
+  {
+    "id": "diptiman-banerji",
+    "name": "Diptiman Banerji",
+    "rating": 5,
+    "text": "I was stuck with my PAN card correction for months. The Passports Experts team resolved it in one week. They also helped my mother with her Birth Certificate application. Very professional.",
+    "badge": "",
+    "location": "",
+    "service": "",
+    "source": "google"
+  },
+  {
+    "id": "vikram-malhotra",
+    "name": "Vikram Malhotra",
+    "rating": 5,
+    "text": "Had an emergency flight for my job in Dubai. My previous application was stalled due to address proof confusion. The Passports Experts team in Model Town audited my files, booked my POPSK slot, and my passport was in my hand in 48 hours!",
+    "badge": "DISPATCHED IN 48 HOURS",
+    "location": "Sonipat, Haryana",
+    "service": "Tatkaal Passport (36 Pages)",
+    "source": "case_study"
+  },
+  {
+    "id": "pooja-amit-verma",
+    "name": "Pooja & Amit Verma",
+    "rating": 5,
+    "text": "Getting our infant son's passport seemed daunting with all the Annexure D requirements. They prepared all legal affidavits, walked us through the exact counter process, and we were out of the Kendra in 25 minutes.",
+    "badge": "ZERO DEFECT FIRST PASS",
+    "location": "Delhi NCR",
+    "service": "Minor Passport (<15 Yrs)",
+    "source": "case_study"
+  },
+  {
+    "id": "rajeshwar-singh",
+    "name": "Rajeshwar Singh",
+    "rating": 5,
+    "text": "My surname had a 3-letter mismatch between my 10th certificate and Aadhaar. The Passports Experts drafted my newspaper publications and Central Gazette filing. The PSK approved it on the first attempt without questions.",
+    "badge": "GAZETTE RESOLVED",
+    "location": "Panipat, Haryana",
+    "service": "Major Name Change Gazette",
+    "source": "case_study"
+  }
+]

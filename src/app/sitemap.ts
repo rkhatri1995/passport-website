@@ -6,7 +6,10 @@ import { PASSPORT_ACTS_AND_RULES } from "@/data/passportActsAndRules";
 
 const DEDICATED_RESOURCE_ROUTES = [
   { path: "/services", priority: 0.95 },
-  { path: "/apostilles", priority: 0.8 },
+  { path: "/book-call", priority: 0.9 },
+  { path: "/apostilles", priority: 0.9 },
+  { path: "/apostilles/english", priority: 0.85 },
+  { path: "/apostilles/hindi", priority: 0.85 },
   { path: "/pcc", priority: 0.9 },
   { path: "/pcc/english", priority: 0.85 },
   { path: "/pcc/hindi", priority: 0.85 },

@@ -10,7 +10,8 @@ import {
   CheckCircle2, 
   Globe, 
   Star,
-  Zap
+  Zap,
+  Calendar
 } from "lucide-react";
 import SitePageShell from "./SitePageShell";
 import CheckOutFaqsLink from "./CheckOutFaqsLink";
@@ -98,7 +99,7 @@ export default function CityPageTemplate({
     <SitePageShell
       whatsappContext={`Hi, I need passport guidance in ${cityName} (${stateOrRegion}).`}
     >
-      {({ openWizard }) => (
+      {({ openWizard, openCalendly }) => (
         <>
           <main className="flex-1">
             {/* Hero Section */}
@@ -143,6 +144,14 @@ export default function CityPageTemplate({
                   >
                     <Zap className="w-3.5 h-3.5 fill-white" />
                     <span>Start {cityName} Application</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openCalendly({ source: `city-${cityName}` })}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 hover:border-black text-black text-xs font-bold shadow-xs cursor-pointer transition-colors"
+                  >
+                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Book a Call</span>
                   </button>
                 </div>
               </div>
@@ -307,6 +316,14 @@ export default function CityPageTemplate({
                 <Link href="/services" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Services</Link>
                 <Link href="/#why-us" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Reviews</Link>
                 <Link href={cityFaqHref} className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">FAQ</Link>
+                <button
+                  type="button"
+                  onClick={() => openCalendly({ source: `city-footer-${cityName}` })}
+                  className="min-h-[44px] px-3 py-1.5 rounded-xl bg-black text-white font-bold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Book a Call</span>
+                </button>
               </div>
             </div>
           </footer>

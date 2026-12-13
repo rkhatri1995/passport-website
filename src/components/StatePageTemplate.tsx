@@ -15,6 +15,7 @@ import {
   FileCheck2,
   ArrowRight,
   Clock,
+  Calendar,
 } from "lucide-react";
 import SitePageShell from "./SitePageShell";
 import CheckOutFaqsLink from "./CheckOutFaqsLink";
@@ -184,7 +185,7 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
     <SitePageShell
       whatsappContext={`Hello, I need passport assistance in ${state.name}.`}
     >
-      {({ openWizard, openTatkaalChecker }) => (
+      {({ openWizard, openTatkaalChecker, openCalendly }) => (
         <>
           <main className="flex-1">
             {/* 1. Above-the-Fold Hero + Compact Consultation Lead Card */}
@@ -322,13 +323,23 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
                     </div>
 
                     <div className="pt-2 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-600">
-                      <a
-                        href="tel:+917082942901"
-                        className="inline-flex items-center gap-1.5 font-bold text-black hover:underline min-h-[36px]"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>+91 70829-42901</span>
-                      </a>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <a
+                          href="tel:+917082942901"
+                          className="inline-flex items-center gap-1.5 font-bold text-black hover:underline min-h-[36px]"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>+91 70829-42901</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => openCalendly({ service: selectedService, source: `state-${state.slug}` })}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-neutral-300 hover:border-black font-bold text-black cursor-pointer min-h-[34px] transition-colors"
+                        >
+                          <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Book a Call</span>
+                        </button>
+                      </div>
                       <button
                         type="button"
                         onClick={openTatkaalChecker}
@@ -894,6 +905,14 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
                   >
                     FAQ
                   </Link>
+                  <button
+                    type="button"
+                    onClick={() => openCalendly({ source: `state-footer-${state.slug}` })}
+                    className="min-h-[44px] px-3 py-1.5 rounded-xl bg-black text-white font-bold flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Book a Call</span>
+                  </button>
                 </div>
               </div>
             </div>
