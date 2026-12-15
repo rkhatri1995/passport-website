@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { FooterSocialLinks, BackToTopButton } from "./FooterExtras";
 import { 
   Phone, 
   Mail, 
@@ -1060,18 +1061,21 @@ export default function Footer({
         </div>
 
         {/* 6. ELEVATED BOTTOM FOOTER STRIP WITH FLOATING WIDGET CLEARANCE */}
-        <div className="pt-6 border-t border-neutral-300 flex flex-col md:flex-row items-center justify-between gap-3 text-neutral-600 text-[11px] px-2 sm:px-12 md:px-20 text-center md:text-left">
+        <div className="pt-6 border-t border-neutral-300 flex flex-col lg:flex-row items-center justify-between gap-4 text-neutral-600 text-[11px] px-2 sm:px-12 md:px-20 text-center lg:text-left">
           <div>
             &copy; 2026 The Passports Experts. All rights reserved. Registered Private Documentation Hub, Sonipat, Haryana.
           </div>
+
+          <FooterSocialLinks />
           
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 font-medium">
+          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 font-medium">
             <span className="font-mono text-black font-bold">SCO 2, MODEL TOWN, SONIPAT – 131001</span>
             <span className="text-neutral-400">·</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold font-mono">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               <span>POPSK Sonipat Active Desk (Mon–Sat 9AM–7PM)</span>
             </span>
+            <BackToTopButton />
           </div>
         </div>
 

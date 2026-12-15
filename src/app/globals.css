@@ -1542,27 +1542,3 @@ html[data-theme="passport"] .text-\[\#92400E\] a:hover {
   color: #F5D061 !important;
   text-decoration: underline !important;
 }
-
-/* 4. Unify "Follow Us" Social Bar */
-html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a {
-  background: #0F213E !important;
-  background-color: #0F213E !important;
-  color: #F8FAFC !important;
-  border: 1px solid rgba(212, 175, 55, 0.3) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
-  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a svg {
-  color: #F8FAFC !important;
-}
-
-html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a:hover {
-  border-color: #F5D061 !important;
-  color: #F5D061 !important;
-  box-shadow: 0 0 18px rgba(212, 175, 55, 0.28) !important;
-}
-
-html[data-theme="passport"] section[aria-label="Official Social Media Channels"] a:hover svg {
-  color: #F5D061 !important;
-}

@@ -17,8 +17,6 @@ import {
   BookOpen,
   Briefcase,
   Calendar,
-  Palette,
-  Check,
 } from "lucide-react";
 import { ALL_INDIA_STATES } from "@/data/states";
 import { METRO_CITIES, getStateContextFromPath } from "@/data/cities";
@@ -70,8 +68,6 @@ export default function Navbar({
   const [metroDropdownOpen, setMetroDropdownOpen] = useState(false);
   const [stateDropdownOpen, setStateDropdownOpen] = useState(false);
   const [contextCityDropdownOpen, setContextCityDropdownOpen] = useState(false);
-  const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
-  const [theme, setTheme] = useState<"classic" | "passport">("classic");
 
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
@@ -79,12 +75,12 @@ export default function Navbar({
   const [mobileStateOpen, setMobileStateOpen] = useState(false);
   const [mobileContextCityOpen, setMobileContextCityOpen] = useState(true);
   const [stateQuery, setStateQuery] = useState("");
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const resourcesRef = useRef<HTMLDivElement>(null);
   const metroRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<HTMLDivElement>(null);
   const contextCityRef = useRef<HTMLDivElement>(null);
-  const themeRef = useRef<HTMLDivElement>(null);
 
   const filteredStates = useMemo(() => {
     const q = stateQuery.trim().toLowerCase();
@@ -99,40 +95,42 @@ export default function Navbar({
     setMetroDropdownOpen(false);
     setStateDropdownOpen(false);
     setContextCityDropdownOpen(false);
-    setThemeDropdownOpen(false);
-  };
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("site_theme");
-      const attr = document.documentElement.getAttribute("data-theme");
-      if (saved === "passport" || attr === "passport") {
-        setTheme("passport");
-        document.documentElement.setAttribute("data-theme", "passport");
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
-  const handleSelectTheme = (nextTheme: "classic" | "passport") => {
-    setTheme(nextTheme);
-    if (nextTheme === "passport") {
-      document.documentElement.setAttribute("data-theme", "passport");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-    try {
-      localStorage.setItem("site_theme", nextTheme);
-    } catch {
-      // ignore storage errors
-    }
-    setThemeDropdownOpen(false);
   };
 
   useEffect(() => {
     setMobileMenuOpen(false);
     closeAllDesktopMenus();
+  }, [pathname]);
+
+  useEffect(() => {
+    let rafId: number | null = null;
+
+    const updateProgress = () => {
+      rafId = null;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      setScrollProgress(pct);
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -142,7 +140,6 @@ export default function Navbar({
       if (metroRef.current && !metroRef.current.contains(target)) setMetroDropdownOpen(false);
       if (stateRef.current && !stateRef.current.contains(target)) setStateDropdownOpen(false);
       if (contextCityRef.current && !contextCityRef.current.contains(target)) setContextCityDropdownOpen(false);
-      if (themeRef.current && !themeRef.current.contains(target)) setThemeDropdownOpen(false);
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -534,87 +531,8 @@ export default function Navbar({
           )}
         </nav>
 
-        {/* Action Buttons: Theme + Book a Call + Apply Now + Mobile Menu Toggle */}
+        {/* Action Buttons: Book a Call + Apply Now + Mobile Menu Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Theme Switcher Dropdown */}
-          <div className="relative shrink-0" ref={themeRef}>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !themeDropdownOpen;
-                closeAllDesktopMenus();
-                setThemeDropdownOpen(next);
-              }}
-              aria-label="Theme"
-              aria-expanded={themeDropdownOpen}
-              aria-haspopup="menu"
-              data-theme-toggle="true"
-              className="px-2.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 hover:border-black text-black font-bold text-[11px] sm:text-xs tracking-wide shadow-xs transition-colors flex items-center justify-center gap-1 cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
-            >
-              <Palette className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">Theme</span>
-              <ChevronDown
-                className={`hidden sm:inline-block w-3 h-3 shrink-0 transition-transform duration-200 ${
-                  themeDropdownOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden="true"
-              />
-            </button>
-
-            {themeDropdownOpen && (
-              <div
-                role="menu"
-                aria-label="Select website theme"
-                data-theme-dropdown="true"
-                className="absolute right-0 mt-2 w-60 rounded-2xl bg-white border border-neutral-200 shadow-xl p-1.5 z-[80]"
-              >
-                <button
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={theme === "classic"}
-                  onClick={() => handleSelectTheme("classic")}
-                  className={`w-full px-3 py-2.5 rounded-xl text-left text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                    theme === "classic"
-                      ? "bg-black text-white"
-                      : "text-neutral-900 hover:bg-neutral-100"
-                  }`}
-                >
-                  <span className="flex items-center gap-2 min-w-0">
-                    <span
-                      className="w-3.5 h-3.5 rounded-full border border-neutral-400 shrink-0"
-                      style={{ background: "linear-gradient(135deg, #000000 50%, #FFFFFF 50%)" }}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">Classic (Black &amp; White)</span>
-                  </span>
-                  {theme === "classic" && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
-                </button>
-
-                <button
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={theme === "passport"}
-                  onClick={() => handleSelectTheme("passport")}
-                  className={`w-full mt-1 px-3 py-2.5 rounded-xl text-left text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                    theme === "passport"
-                      ? "bg-black text-white"
-                      : "text-neutral-900 hover:bg-neutral-100"
-                  }`}
-                >
-                  <span className="flex items-center gap-2 min-w-0">
-                    <span
-                      className="w-3.5 h-3.5 rounded-full border border-[#D4AF37] shrink-0"
-                      style={{ background: "linear-gradient(135deg, #0B1D3A 50%, #D4AF37 50%)" }}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">Passport (Navy &amp; Gold)</span>
-                  </span>
-                  {theme === "passport" && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
-                </button>
-              </div>
-            )}
-          </div>
-
           <button
             type="button"
             onClick={() => onOpenCalendly?.({ source: "navbar-header" })}
@@ -998,6 +916,17 @@ export default function Navbar({
           </div>
         </div>
       )}
+
+      {/* Gold Scroll Progress Bar */}
+      <div
+        aria-hidden="true"
+        data-scroll-progress="true"
+        className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] z-10"
+        style={{
+          width: `${scrollProgress}%`,
+          background: "linear-gradient(90deg, #D4AF37, #F3D078)",
+        }}
+      />
     </header>
   );
 }

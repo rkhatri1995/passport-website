@@ -72,6 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="passport"
       className={`light ${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
@@ -83,11 +84,11 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('site_theme')==='passport'){document.documentElement.setAttribute('data-theme','passport');}}catch(e){}try{if(window.location.pathname==='/'&&!sessionStorage.getItem('intro_seen')){document.documentElement.classList.add('intro-pending');}}catch(e){}`,
+            __html: `try{if(window.location.pathname==='/'&&!sessionStorage.getItem('intro_seen')){document.documentElement.classList.add('intro-pending');}}catch(e){}`,
           }}
         />
       </head>
-      <body className="antialiased bg-[#F8FAFC] text-[#0F172A] min-h-screen font-sans">
+      <body className="antialiased bg-[#060B14] text-[#F8FAFC] min-h-screen font-sans">
         {children}
       </body>
     </html>

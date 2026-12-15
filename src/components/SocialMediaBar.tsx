@@ -53,7 +53,11 @@ const SOCIAL_LINKS: SocialLinkItem[] = [
     name: "X",
     href: "https://x.com/thepassportsexp",
     ariaLabel: "Follow The Passports Experts on X",
-    bgClass: "bg-black text-white",
+    bgStyle: {
+      backgroundColor: "#000000",
+      border: "1px solid rgba(255, 255, 255, 0.25)",
+    },
+    bgClass: "text-white",
     icon: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
@@ -77,14 +81,14 @@ export default function SocialMediaBar() {
   return (
     <section
       aria-label="Official Social Media Channels"
-      className="pt-0 pb-4 sm:pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+      className="w-full border-b border-[rgba(212,175,55,0.22)]"
     >
-      <div className="rounded-2xl bg-white border border-neutral-300 shadow-xs px-4 py-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-xs sm:text-sm font-extrabold text-[#0F172A] leading-snug">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p className="text-xs sm:text-sm font-extrabold text-[#F8FAFC] leading-snug">
           Follow Us to stay updated with every Service and new updates
         </p>
 
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-3 shrink-0">
           {SOCIAL_LINKS.map((item) => (
             <a
               key={item.name}
@@ -93,8 +97,9 @@ export default function SocialMediaBar() {
               rel="noopener noreferrer"
               aria-label={item.ariaLabel}
               title={item.name}
+              data-social-brand="true"
               style={item.bgStyle}
-              className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 ${
+              className={`w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:brightness-110 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D061] focus-visible:ring-offset-2 ${
                 item.bgClass || ""
               }`}
             >

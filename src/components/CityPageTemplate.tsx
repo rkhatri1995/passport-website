@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import SitePageShell from "./SitePageShell";
 import CheckOutFaqsLink from "./CheckOutFaqsLink";
+import GoogleReviewBanner from "./GoogleReviewBanner";
+import { FooterSocialLinks, BackToTopButton } from "./FooterExtras";
 
 export interface CityPageProps {
   cityName: string;
@@ -89,6 +91,7 @@ export default function CityPageTemplate({
   faqSlug
 }: CityPageProps) {
   const pathname = usePathname();
+  const [mapInteractive, setMapInteractive] = useState(false);
   const cityFaqHref = faqSlug
     ? `/faqs/${faqSlug}`
     : pathname && pathname !== "/"
@@ -105,8 +108,11 @@ export default function CityPageTemplate({
             {/* Hero Section */}
             <section className="pt-8 sm:pt-12 pb-10 px-4 sm:px-8 max-w-7xl mx-auto">
               <div className="max-w-4xl mx-auto text-center space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/40 text-amber-950 text-xs font-mono font-bold">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(212,175,55,0.08)] border border-[rgba(212,175,55,0.35)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] text-[11px] font-semibold tracking-[0.08em] uppercase text-[#F3D078]">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-[#F3D078] shadow-[0_0_6px_rgba(243,208,120,0.85)] shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>
                     {isPhysicalHub ? `WALK-IN & EXPEDITED CORRIDOR: ${cityName.toUpperCase()}` : `100% ONLINE SERVICES: ${cityName.toUpperCase()}`}
                   </span>
@@ -222,20 +228,31 @@ export default function CityPageTemplate({
                 </div>
 
                 {/* Right Column: Google Map Embed or Digital Online Dashboard */}
-                <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-neutral-300 shadow-xl bg-white flex flex-col justify-between">
+                <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[rgba(255,255,255,0.12)] shadow-xl bg-[#0B1D3A] flex flex-col justify-between min-h-[360px] lg:min-h-0 h-full">
                   {mapEmbedUrl ? (
-                    <div className="w-full h-full min-h-[380px] sm:min-h-[420px] relative">
+                    <div
+                      onClick={() => setMapInteractive(true)}
+                      onMouseLeave={() => setMapInteractive(false)}
+                      className="w-full h-full min-h-[360px] lg:min-h-full relative cursor-pointer"
+                    >
                       <iframe
                         src={mapEmbedUrl}
                         width="100%"
                         height="100%"
-                        className="w-full h-full min-h-[380px] sm:min-h-[420px] border-0"
+                        className={`w-full h-full min-h-[360px] lg:min-h-full border-0 block ${
+                          mapInteractive ? "pointer-events-auto" : "pointer-events-none"
+                        }`}
                         style={{ border: 0 }}
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="strict-origin-when-cross-origin"
                         title={`The Passports Experts ${cityName} Map`}
                       />
+                      {!mapInteractive && (
+                        <div className="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#060B14]/85 border border-[rgba(212,175,55,0.35)] text-[11px] font-semibold text-[#F3D078] shadow-md">
+                          Click map to zoom &amp; pan
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="p-6 sm:p-8 flex flex-col justify-between h-full bg-gradient-to-b from-[#0f172a] to-[#1e293b] text-white">
@@ -290,6 +307,9 @@ export default function CityPageTemplate({
               </div>
             </section>
 
+            {/* Full-Width Google My Business Review Strip */}
+            <GoogleReviewBanner />
+
             {/* Dedicated City FAQ Link */}
             <CheckOutFaqsLink
               href={cityFaqHref}
@@ -298,11 +318,12 @@ export default function CityPageTemplate({
           </main>
 
           {/* Footer */}
-          <footer className="w-full bg-[#FAF7F2] border-t border-neutral-300 text-black text-xs pt-8 pb-8">
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-600">
-              <div>
+          <footer className="w-full bg-[#FAF7F2] border-t border-neutral-300 text-black text-xs pt-8 pb-[88px]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col lg:flex-row items-center justify-between gap-5 text-neutral-600">
+              <div className="text-center lg:text-left">
                 © {new Date().getFullYear()} The Passports Experts ({cityName} Desk). India&apos;s Trusted Document Consultancy.
               </div>
+              <FooterSocialLinks />
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <Link href="/" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Home</Link>
                 {STATE_HUB_ROUTES[stateOrRegion] && (
@@ -316,6 +337,7 @@ export default function CityPageTemplate({
                 <Link href="/services" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Services</Link>
                 <Link href="/#why-us" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Reviews</Link>
                 <Link href={cityFaqHref} className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">FAQ</Link>
+                <BackToTopButton />
                 <button
                   type="button"
                   onClick={() => openCalendly({ source: `city-footer-${cityName}` })}
