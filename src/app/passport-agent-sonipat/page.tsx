@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Trusted Passport Agent in Sonipat | Beside POPSK Model Town",
   description:
     "Trusted Passport Agent in Sonipat beside Model Town POPSK. Fast Tatkaal, Fresh, Renewal & Minor passport assistance across all Sonipat sectors, Kundli, Murthal & Gohana.",
+  alternates: { canonical: "/passport-agent-sonipat" },
 };
 
 const SONIPAT_FAQS: SonipatFaqItem[] = [

@@ -6,6 +6,7 @@ import { getMetroCityJsonLd } from "@/lib/jsonLd";
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Pune | 100% Digital Assistance",
   description: "100% Online passport assistance for Pune IT & auto professionals. Fast appointments for PSK Mundhwa and RPO Pune (Senapati Bapat Road).",
+  alternates: { canonical: "/passport-agent-pune" },
 };
 
 const puneServiceSchema = getMetroCityJsonLd({

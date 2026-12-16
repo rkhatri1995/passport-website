@@ -6,6 +6,7 @@ import { getMetroCityJsonLd } from "@/lib/jsonLd";
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Chennai | 100% Digital Services",
   description: "100% Online passport assistance for Chennai and Tamil Nadu residents. Expedited appointments for PSK Saligramam, Aminjikarai, and Tambaram.",
+  alternates: { canonical: "/passport-agent-chennai" },
 };
 
 const chennaiServiceSchema = getMetroCityJsonLd({

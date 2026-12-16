@@ -6,6 +6,7 @@ import { getMetroCityJsonLd } from "@/lib/jsonLd";
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Mumbai | 100% Digital Assistance",
   description: "100% Online passport consultancy for Mumbai applicants. Remote document vetting, Tatkaal priority booking for PSK Lower Parel, Andheri, and Malad.",
+  alternates: { canonical: "/passport-agent-mumbai" },
 };
 
 const mumbaiServiceSchema = getMetroCityJsonLd({

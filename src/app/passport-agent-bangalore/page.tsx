@@ -6,6 +6,7 @@ import { getMetroCityJsonLd } from "@/lib/jsonLd";
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Bangalore | 100% Digital Assistance",
   description: "100% Online passport assistance for Bangalore IT professionals and residents. Fast-track appointments for PSK Lalbagh, PSK Whitefield (GM Tech Park, EPIP Zone), and POPSK Jalahalli.",
+  alternates: { canonical: "/passport-agent-bangalore" },
 };
 
 const bangaloreServiceSchema = getMetroCityJsonLd({

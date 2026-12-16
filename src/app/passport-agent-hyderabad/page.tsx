@@ -6,6 +6,7 @@ import { getMetroCityJsonLd } from "@/lib/jsonLd";
 export const metadata: Metadata = {
   title: "Online Passport Agent & Consultant for Hyderabad | 100% Digital Services",
   description: "100% Online passport assistance for Hyderabad and Secunderabad residents. Expedited appointments for PSK Ameerpet, Begumpet, and Tolichowki.",
+  alternates: { canonical: "/passport-agent-hyderabad" },
 };
 
 const hyderabadServiceSchema = getMetroCityJsonLd({

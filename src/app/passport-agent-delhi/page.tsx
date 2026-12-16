@@ -6,6 +6,7 @@ import { getHubCityJsonLd } from "@/lib/jsonLd";
 export const metadata: Metadata = {
   title: "Trusted Passport Agent in Delhi NCR | Tatkaal & Normal Passport Consultant",
   description: "Fast-track passport assistance in Delhi NCR. Serving RPO Delhi, PSK ITO Herald House, PSK Shalimar Place, and Gurugram. 100% error-free Tatkaal filings.",
+  alternates: { canonical: "/passport-agent-delhi" },
 };
 
 const delhiHubSchema = getHubCityJsonLd({
