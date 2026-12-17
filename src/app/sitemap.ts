@@ -3,6 +3,7 @@ import { getActiveStateSlugs } from "@/data/states";
 import { ALL_CITIES } from "@/data/cities";
 import { getAllFaqSlugs } from "@/data/faqRegistry";
 import { PASSPORT_ACTS_AND_RULES } from "@/data/passportActsAndRules";
+import { SONIPAT_PLACES } from "@/app/sonipat/sonipat_places/placesData";
 
 const DEDICATED_RESOURCE_ROUTES = [
   { path: "/services", priority: 0.95 },
@@ -89,6 +90,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...actRuleRoutes,
     ...stateRoutes,
     ...cityRoutes,
+    ...SONIPAT_PLACES.map((p) => ({
+      url: `${baseUrl}/sonipat/sonipat_places/${p.slug}`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority:
+        p.category === "Industrial Estate" || p.category === "Urban Sector & Locality"
+          ? 0.8
+          : 0.7,
+    })),
     ...faqRoutes,
   ];
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import SonipatPageClient, { type SonipatFaqItem } from "@/components/SonipatPageClient";
+import SonipatTemplate, { type SonipatFaqItem } from "@/app/sonipat/sonipat";
 import { BASE_URL, LOGO_URL, SUPPORT_PHONE } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
@@ -114,7 +114,7 @@ export default function SonipatPassportPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(sonipatStructuredData) }}
       />
-      <SonipatPageClient faqs={SONIPAT_FAQS} />
+      <SonipatTemplate faqs={SONIPAT_FAQS} />
     </>
   );
 }
