@@ -15,8 +15,6 @@ import Footer from "@/components/Footer";
 import ApplicationWizard from "@/components/ApplicationWizard";
 import TatkaalCheckerModal from "@/components/TatkaalCheckerModal";
 import AeroPassAI from "@/components/AeroPassAI";
-import CalendlyBookingModal from "@/components/CalendlyBookingModal";
-import type { CalendlyContext } from "@/lib/calendly";
 
 import { Sparkles, MessageCircle } from "lucide-react";
 
@@ -25,15 +23,8 @@ export default function HomeClient() {
   const [wizardInitialService, setWizardInitialService] = useState("Fresh Passport");
   const [isTatkaalCheckerOpen, setIsTatkaalCheckerOpen] = useState(false);
   const [isAIOpen, setIsAIOpen] = useState(false);
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const [calendlyContext, setCalendlyContext] = useState<CalendlyContext | undefined>(undefined);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
   const [showWelcomePopup, setShowWelcomePopup] = useState(false);
-
-  const openCalendly = (context?: CalendlyContext) => {
-    setCalendlyContext(context);
-    setIsCalendlyOpen(true);
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,7 +54,6 @@ export default function HomeClient() {
         onOpenWizard={openWizardWithService}
         onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
         onOpenAI={() => setIsAIOpen(true)}
-        onOpenCalendly={openCalendly}
       />
 
       <main id="main-content" className="flex-1 flex flex-col">
@@ -95,7 +85,6 @@ export default function HomeClient() {
         onOpenWizard={openWizardWithService}
         onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
         onOpenAI={() => setIsAIOpen(true)}
-        onOpenCalendly={openCalendly}
       />
 
       {/* 8. Non-Obscuring Floating Triggers: Visible across all viewports once scrolled past Hero */}
@@ -162,12 +151,6 @@ export default function HomeClient() {
         isOpen={isAIOpen}
         onClose={() => setIsAIOpen(false)}
         onOpenWizard={openWizardWithService}
-      />
-
-      <CalendlyBookingModal
-        isOpen={isCalendlyOpen}
-        onClose={() => setIsCalendlyOpen(false)}
-        context={calendlyContext}
       />
     </div>
   );

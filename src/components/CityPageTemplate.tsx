@@ -102,7 +102,7 @@ export default function CityPageTemplate({
     <SitePageShell
       whatsappContext={`Hi, I need passport guidance in ${cityName} (${stateOrRegion}).`}
     >
-      {({ openWizard, openCalendly }) => (
+      {({ openWizard }) => (
         <>
           <main className="flex-1">
             {/* Hero Section */}
@@ -151,14 +151,13 @@ export default function CityPageTemplate({
                     <Zap className="w-3.5 h-3.5 fill-white" />
                     <span>Start {cityName} Application</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => openCalendly({ source: `city-${cityName}` })}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 hover:border-black text-black text-xs font-bold shadow-xs cursor-pointer transition-colors"
+                  <Link
+                    href="/book-call"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 hover:border-black text-black text-xs font-bold shadow-xs transition-colors"
                   >
                     <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Book a Call</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </section>
@@ -338,14 +337,13 @@ export default function CityPageTemplate({
                 <Link href="/#why-us" className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">Reviews</Link>
                 <Link href={cityFaqHref} className="min-h-[44px] px-2 flex items-center hover:text-black font-semibold">FAQ</Link>
                 <BackToTopButton />
-                <button
-                  type="button"
-                  onClick={() => openCalendly({ source: `city-footer-${cityName}` })}
-                  className="min-h-[44px] px-3 py-1.5 rounded-xl bg-black text-white font-bold flex items-center gap-1.5 cursor-pointer"
+                <Link
+                  href="/book-call"
+                  className="min-h-[44px] px-3 py-1.5 rounded-xl bg-black text-white font-bold flex items-center gap-1.5"
                 >
                   <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Book a Call</span>
-                </button>
+                </Link>
               </div>
             </div>
           </footer>

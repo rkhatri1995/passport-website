@@ -20,13 +20,11 @@ import {
 } from "lucide-react";
 import { ALL_INDIA_STATES } from "@/data/states";
 import { METRO_CITIES, getStateContextFromPath } from "@/data/cities";
-import type { CalendlyContext } from "@/lib/calendly";
 
 interface NavbarProps {
   onOpenWizard: (service?: string) => void;
   onOpenTatkaalChecker: () => void;
   onOpenAI: () => void;
-  onOpenCalendly?: (context?: CalendlyContext) => void;
 }
 
 const SERVICE_NAV_LINKS: {
@@ -58,7 +56,6 @@ export default function Navbar({
   onOpenWizard,
   onOpenTatkaalChecker,
   onOpenAI,
-  onOpenCalendly,
 }: NavbarProps) {
   const pathname = usePathname();
   const stateContext = useMemo(() => getStateContextFromPath(pathname), [pathname]);
@@ -533,14 +530,13 @@ export default function Navbar({
 
         {/* Action Buttons: Book a Call + Apply Now + Mobile Menu Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => onOpenCalendly?.({ source: "navbar-header" })}
-            className="px-2.5 sm:px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 hover:border-black text-black font-bold text-[11px] sm:text-xs xl:text-sm tracking-wide shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+          <Link
+            href="/book-call"
+            className="px-2.5 sm:px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 hover:border-black text-black font-bold text-[11px] sm:text-xs xl:text-sm tracking-wide shadow-xs transition-colors flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
           >
             <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Book a Call</span>
-          </button>
+          </Link>
 
           <button
             type="button"
@@ -890,17 +886,14 @@ export default function Navbar({
               <span>Tatkaal 3-of-13 Documents Rule Guide</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => {
-                onOpenCalendly?.({ source: "navbar-mobile-drawer" });
-                setMobileMenuOpen(false);
-              }}
-              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF7F2] text-black border border-neutral-300 hover:border-black text-xs font-bold text-left cursor-pointer"
+            <Link
+              href="/book-call"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF7F2] text-black border border-neutral-300 hover:border-black text-xs font-bold text-left"
             >
               <Calendar className="w-4 h-4 text-black shrink-0" />
-              <span>Book a Direct Call (Calendly)</span>
-            </button>
+              <span>Book a 10-Min Call</span>
+            </Link>
 
             <button
               type="button"

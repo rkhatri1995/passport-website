@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight, Phone, MessageSquare, Zap, Calendar } from "lucide-react";
 import SitePageShell from "./SitePageShell";
-import type { CalendlyContext } from "@/lib/calendly";
 
 export interface BreadcrumbItem {
   name: string;
@@ -22,7 +21,6 @@ interface ResourcePageShellProps {
     openWizard: (serviceName?: string) => void;
     openTatkaalChecker: () => void;
     openAI: () => void;
-    openCalendly: (context?: CalendlyContext) => void;
   }) => React.ReactNode;
 }
 
@@ -98,14 +96,13 @@ export default function ResourcePageShell({
                     <span>+91 70829-42901</span>
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => actions.openCalendly({ service: wizardService, source: "resource-top-bar" })}
-                    className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-neutral-300 hover:border-black text-black font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-xs cursor-pointer transition-colors"
+                  <Link
+                    href="/book-call"
+                    className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-neutral-300 hover:border-black text-black font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-xs transition-colors"
                   >
                     <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Book a Call</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </section>
@@ -137,14 +134,13 @@ export default function ResourcePageShell({
                   <Link href="/passport-services-in-haryana" className="min-h-[44px] px-3 py-2 rounded-xl bg-black text-white font-bold flex items-center">
                     Haryana Hub
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => actions.openCalendly({ service: wizardService, source: "resource-footer" })}
-                    className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-neutral-300 hover:border-black font-bold flex items-center gap-1.5 cursor-pointer"
+                  <Link
+                    href="/book-call"
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-neutral-300 hover:border-black font-bold flex items-center gap-1.5"
                   >
                     <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Book a Call</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
 

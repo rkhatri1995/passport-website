@@ -144,7 +144,7 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
 
   return (
     <SitePageShell whatsappContext="Hi, I need passport guidance in Sonipat (Haryana).">
-      {({ openWizard, openCalendly }) => (
+      {({ openWizard }) => (
         <>
           <main className="flex-1">
             {/* 1. Hero Section */}
@@ -199,10 +199,9 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
                     <span>(250+ Verified Reviews)</span>
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => openCalendly({ source: "city-hero-sonipat" })}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-bold shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 cursor-pointer"
+                  <Link
+                    href="/book-call"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-bold shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
                     style={{
                       background: "linear-gradient(135deg, #D4AF37 0%, #F5D061 100%)",
                       color: "#071122",
@@ -210,7 +209,7 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
                   >
                     <Calendar className="w-4 h-4 shrink-0" style={{ color: "#071122" }} aria-hidden="true" />
                     <span>Book a Call</span>
-                  </button>
+                  </Link>
 
                   <button
                     type="button"
@@ -287,10 +286,9 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
                         </svg>
                       </a>
 
-                      <button
-                        type="button"
-                        onClick={() => openCalendly({ source: "city-office-sonipat" })}
-                        className="flex-1 min-h-[44px] py-2.5 px-5 rounded-[10px] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 shadow-md cursor-pointer"
+                      <Link
+                        href="/book-call"
+                        className="flex-1 min-h-[44px] py-2.5 px-5 rounded-[10px] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 shadow-md"
                         style={{
                           background: "linear-gradient(135deg, #D4AF37 0%, #F5D061 100%)",
                           color: "#071122",
@@ -298,7 +296,7 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
                       >
                         <Calendar className="w-4 h-4 shrink-0" style={{ color: "#071122" }} aria-hidden="true" />
                         <span>Book a Call</span>
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -383,14 +381,13 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
                           </svg>
                         </a>
 
-                        <button
-                          type="button"
-                          onClick={() => openCalendly({ source: `city-service-sonipat-${srv.title}` })}
-                          className="px-3.5 py-2 min-h-[38px] rounded-[10px] bg-[#13294B] border border-[rgba(212,175,55,0.45)] text-[#F3D078] hover:bg-[#D4AF37] hover:text-[#071122] hover:border-[#F5D061] text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer whitespace-nowrap"
+                        <Link
+                          href="/book-call"
+                          className="px-3.5 py-2 min-h-[38px] rounded-[10px] bg-[#13294B] border border-[rgba(212,175,55,0.45)] text-[#F3D078] hover:bg-[#D4AF37] hover:text-[#071122] hover:border-[#F5D061] text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 whitespace-nowrap"
                         >
                           <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>Book a Call</span>
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   );
@@ -640,10 +637,9 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
                   FAQ
                 </Link>
                 <BackToTopButton />
-                <button
-                  type="button"
-                  onClick={() => openCalendly({ source: "city-footer-Sonipat" })}
-                  className="min-h-[44px] px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 cursor-pointer"
+                <Link
+                  href="/book-call"
+                  className="min-h-[44px] px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5"
                   style={{
                     background: "linear-gradient(135deg, #D4AF37 0%, #F5D061 100%)",
                     color: "#071122",
@@ -651,7 +647,7 @@ export default function SonipatPageClient({ faqs }: SonipatPageClientProps) {
                 >
                   <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: "#071122" }} aria-hidden="true" />
                   <span>Book a Call</span>
-                </button>
+                </Link>
               </div>
             </div>
           </footer>

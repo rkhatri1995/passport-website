@@ -29,7 +29,7 @@ export default function GeneralFaqsPageClient() {
 
   return (
     <SitePageShell whatsappContext="Hello The Passports Experts, I have a question about Indian passport documentation.">
-      {({ openCalendly }) => (
+      {() => (
         <>
           <main className="flex-1">
             {/* Header / Breadcrumb Actions */}
@@ -212,10 +212,9 @@ export default function GeneralFaqsPageClient() {
                     </svg>
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => openCalendly({ source: "faqs-bottom-cta" })}
-                    className="px-5 py-2.5 min-h-[44px] rounded-[10px] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 shadow-md cursor-pointer whitespace-nowrap"
+                  <Link
+                    href="/book-call"
+                    className="px-5 py-2.5 min-h-[44px] rounded-[10px] font-bold text-xs flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 shadow-md whitespace-nowrap"
                     style={{
                       background: "linear-gradient(135deg, #D4AF37 0%, #F5D061 100%)",
                       color: "#071122",
@@ -223,7 +222,7 @@ export default function GeneralFaqsPageClient() {
                   >
                     <Calendar className="w-4 h-4 shrink-0" style={{ color: "#071122" }} aria-hidden="true" />
                     <span>Book a Call</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </section>

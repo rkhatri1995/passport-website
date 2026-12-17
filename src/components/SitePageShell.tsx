@@ -5,8 +5,6 @@ import Navbar from "./Navbar";
 import ApplicationWizard from "./ApplicationWizard";
 import TatkaalCheckerModal from "./TatkaalCheckerModal";
 import AeroPassAI from "./AeroPassAI";
-import CalendlyBookingModal from "./CalendlyBookingModal";
-import type { CalendlyContext } from "@/lib/calendly";
 import { Sparkles, MessageCircle } from "lucide-react";
 
 interface SitePageShellProps {
@@ -14,7 +12,6 @@ interface SitePageShellProps {
     openWizard: (serviceName?: string) => void;
     openTatkaalChecker: () => void;
     openAI: () => void;
-    openCalendly: (context?: CalendlyContext) => void;
   }) => React.ReactNode;
   whatsappContext?: string;
   hasStickyMobileBar?: boolean;
@@ -29,17 +26,10 @@ export default function SitePageShell({
   const [wizardInitialService, setWizardInitialService] = useState("Fresh Passport");
   const [isTatkaalCheckerOpen, setIsTatkaalCheckerOpen] = useState(false);
   const [isAIOpen, setIsAIOpen] = useState(false);
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const [calendlyContext, setCalendlyContext] = useState<CalendlyContext | undefined>(undefined);
 
   const openWizard = (serviceName?: string) => {
     if (serviceName) setWizardInitialService(serviceName);
     setIsWizardOpen(true);
-  };
-
-  const openCalendly = (context?: CalendlyContext) => {
-    setCalendlyContext(context);
-    setIsCalendlyOpen(true);
   };
 
   return (
@@ -55,7 +45,6 @@ export default function SitePageShell({
         onOpenWizard={openWizard}
         onOpenTatkaalChecker={() => setIsTatkaalCheckerOpen(true)}
         onOpenAI={() => setIsAIOpen(true)}
-        onOpenCalendly={openCalendly}
       />
 
       <div id="main-content" className="flex-1 flex flex-col">
@@ -63,7 +52,6 @@ export default function SitePageShell({
           openWizard,
           openTatkaalChecker: () => setIsTatkaalCheckerOpen(true),
           openAI: () => setIsAIOpen(true),
-          openCalendly,
         })}
       </div>
 
@@ -116,12 +104,6 @@ export default function SitePageShell({
         isOpen={isAIOpen}
         onClose={() => setIsAIOpen(false)}
         onOpenWizard={openWizard}
-      />
-
-      <CalendlyBookingModal
-        isOpen={isCalendlyOpen}
-        onClose={() => setIsCalendlyOpen(false)}
-        context={calendlyContext}
       />
     </div>
   );
