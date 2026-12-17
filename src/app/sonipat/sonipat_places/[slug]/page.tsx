@@ -1,12 +1,12 @@
 import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import SonipatTemplate from "../../sonipat";
+import SonipatTemplate from "@/components/SonipatTemplate";
 import {
   SONIPAT_PLACES,
   SONIPAT_PLACES_BY_SLUG,
   DEFAULT_SONIPAT_FAQS,
-} from "../placesData";
+} from "@/data/sonipatPlaces";
 import { BASE_URL, LOGO_URL, SUPPORT_PHONE } from "@/lib/jsonLd";
 
 export const dynamicParams = false;

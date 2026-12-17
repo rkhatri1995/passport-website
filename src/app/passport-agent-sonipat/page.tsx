@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import SonipatTemplate, { type SonipatFaqItem } from "@/app/sonipat/sonipat";
+import SonipatTemplate, { type SonipatFaqItem } from "@/components/SonipatTemplate";
 import { BASE_URL, LOGO_URL, SUPPORT_PHONE } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {

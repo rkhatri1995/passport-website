@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
-import SonipatTemplate from "./sonipat";
-import { DEFAULT_SONIPAT_FAQS } from "./sonipat_places/placesData";
+import SonipatTemplate from "@/components/SonipatTemplate";
+import { DEFAULT_SONIPAT_FAQS } from "@/data/sonipatPlaces";
 
 export const metadata: Metadata = {
   title: "Trusted Passport Agent in Sonipat | Beside POPSK Model Town",

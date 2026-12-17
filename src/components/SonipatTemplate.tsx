@@ -29,7 +29,7 @@ import {
   DEFAULT_SONIPAT_FAQS,
   type SonipatPlace,
   type SonipatFaqItem,
-} from "./sonipat_places/placesData";
+} from "@/data/sonipatPlaces";
 
 export type { SonipatFaqItem };
 
