@@ -68,7 +68,7 @@ export const DETAILED_FAQS: DetailedFaqItem[] = [
       "Once biometrics and counter verification succeed at the PSK, Tatkaal passports are typically printed and dispatched within 1 to 3 working days.",
     bullets: [
       "Police Verification for Tatkaal cases is normally conducted on a Post-PV basis after the passport is issued.",
-      "Urgent travel slots are routed through major PSKs like Herald House ITO, Shalimar Place, or your nearest RPO-enabled PSK.",
+      "Urgent travel slots are routed through major PSKs like PSK Jhandewalan, Shalimar Place, or your nearest RPO-enabled PSK.",
       "Total turnaround depends on slot availability and clean, pre-audited documentation on appointment day.",
     ],
   },

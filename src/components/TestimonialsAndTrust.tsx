@@ -404,7 +404,7 @@ export default function TestimonialsAndTrust() {
                   Priority Tatkaal &amp; RPO Delhi Liaison Desk
                 </h4>
                 <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  Dedicated expedited support across Delhi NCR, serving applicants visiting RPO Delhi (Bhikaji Cama Place), PSK Herald House ITO, PSK Shalimar Place, and PSK Gurugram. Fast-track Tatkaal appointments and complex mismatch clearance.
+                  Dedicated expedited support across Delhi NCR, serving applicants visiting RPO Delhi (Bhikaji Cama Place), PSK Jhandewalan, PSK Shalimar Place, and PSK Gurugram. Fast-track Tatkaal appointments and complex mismatch clearance.
                 </p>
 
                 <div className="space-y-3 pt-2 text-xs text-black">

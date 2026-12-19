@@ -139,7 +139,7 @@ const HELPFUL_GUIDES = [
 const SONIPAT_PSK_LIST = [
   "POPSK Sonipat, Head Post Office",
   "PSK Ambala / RPO Chandigarh Liaison",
-  "PSK Herald House, ITO (Tatkaal)",
+  "PSK Jhandewalan (Tatkaal)",
   "PSK Shalimar Place, Delhi",
 ];
 

@@ -71,7 +71,7 @@ export const STATIC_CITY_FAQS: StaticCityFaqConfig[] = [
     faqs: [
       {
         q: "Which Regional Passport Office (RPO) and PSKs handle applications in Delhi NCR?",
-        a: "RPO Delhi (Hudco Vishala Building, Bhikaji Cama Place) oversees jurisdictions across Delhi and adjoining areas. Biometric appointments are processed at PSK Herald House (ITO), PSK Shalimar Place (Outer Ring Road), and PSK Gurugram.",
+        a: "RPO Delhi (Hudco Vishala Building, Bhikaji Cama Place) oversees jurisdictions across Delhi and adjoining areas. Biometric appointments are processed at PSK Jhandewalan, PSK Shalimar Place (Outer Ring Road), and PSK Gurugram.",
       },
       {
         q: "How fast can I get a Tatkaal passport appointment in Delhi?",

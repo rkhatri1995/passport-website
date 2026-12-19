@@ -4438,14 +4438,14 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
       // 3 Updated Full-Service PSKs in Delhi
       {
         id: "delhi-jhandewalan-psk",
-        name: "PSK Jhandewalan (Shifted from Herald House, ITO)",
+        name: "PSK Jhandewalan (Videocon Tower)",
         city: "Central Delhi / Jhandewalan",
         citySlug: "delhi",
         type: "PSK",
         rpo: "RPO Delhi",
         address: "Ground Floor, Videocon Tower, Block-E, Jhandewalan Extension, New Delhi (Metro: Jhandewalan)",
         pincode: "110055",
-        notes: "Primary Central Delhi PSK (shifted from Herald House, ITO) handling Fresh, Tatkaal, Minor & urgent diplomatic/corporate slots.",
+        notes: "Primary Central Delhi PSK at Videocon Tower, Jhandewalan Extension handling Fresh, Tatkaal, Minor & urgent diplomatic/corporate slots.",
       },
       {
         id: "delhi-defence-colony-psk",
@@ -4715,7 +4715,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
     faqs: [
       {
         q: "What are the updated Delhi PSK locations vs. RPO Delhi at Bhikaji Cama Place?",
-        a: "Delhi's three main PSKs have shifted to new premises: PSK Herald House (ITO) shifted to Ground Floor, Videocon Tower, Block-E, Jhandewalan Extension (110055); PSK R.K. Puram / Bhikaji Cama Place shifted to E-12, Defence Colony (110024); and PSK Shalimar Place shifted from Aggarwal Auto Mall to G-1B, Vardhman Mega Plaza, Plot No. 4, Shalimar Bagh (110088). However, RPO Delhi headquarters remains at Ground Floor, HUDCO Trikoot-3, Bhikaji Cama Place (110066) specifically for prior-appointment enquiries and on-hold file resolution.",
+        a: "Delhi's three full-service PSKs are: PSK Jhandewalan at Ground Floor, Videocon Tower, Block-E, Jhandewalan Extension (110055); PSK Defence Colony at E-12, Defence Colony (110024); and PSK Shalimar Place at G-1B, Vardhman Mega Plaza, Plot No. 4, Shalimar Bagh (110088). However, RPO Delhi headquarters remains at Ground Floor, HUDCO Trikoot-3, Bhikaji Cama Place (110066) specifically for prior-appointment enquiries and on-hold file resolution.",
       },
       {
         q: "Which 5 POPSKs are operational across Delhi neighborhoods?",

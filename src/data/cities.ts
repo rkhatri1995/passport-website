@@ -749,7 +749,7 @@ export const ALL_CITIES: CityEntry[] = [
     rpoName: "RPO Delhi",
     badgeLabel: "HQ",
     addressOrCoverage: "SCO 2, Model Town, Old DC Road, Beside Post Office & POPSK, Sonipat, Haryana – 131001",
-    pskList: ["POPSK Sonipat, Head Post Office", "PSK Gurugram / RPO Delhi", "PSK Herald House, ITO (Tatkaal)"],
+    pskList: ["POPSK Sonipat, Head Post Office", "PSK Gurugram / RPO Delhi", "PSK Jhandewalan (Tatkaal)"],
     metaTitle: "Trusted Passport Agent in Sonipat | Beside POPSK Model Town",
     metaDescription: "Walk-in passport consultancy directly adjacent to POPSK Sonipat.",
     heroHeadline: "Trusted Passport Agent in Sonipat (Private Consultant)",
@@ -895,7 +895,7 @@ export const ALL_CITIES: CityEntry[] = [
     isPhysicalHub: true,
     badgeLabel: "PSK",
     addressOrCoverage: "DLF Phases 1–5, Udyog Vihar, Cyber City, Sohna Road, Manesar & Pataudi (RPO Delhi)",
-    pskList: ["PSK Gurugram (Udyog Vihar Phase IV)", "RPO Delhi (Bhikaji Cama Place)", "PSK Herald House, ITO"],
+    pskList: ["PSK Gurugram (Udyog Vihar Phase IV)", "RPO Delhi (Bhikaji Cama Place)", "PSK Jhandewalan"],
     localNote: "PSK Gurugram handles full Normal & Tatkaal appointments for corporate and family applicants.",
   }),
   createHaryanaCity({

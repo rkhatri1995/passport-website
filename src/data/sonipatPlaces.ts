@@ -502,7 +502,7 @@ export const DEFAULT_SONIPAT_FAQS: SonipatFaqItem[] = [
   },
   {
     q: "How fast can I get a Tatkaal passport in Sonipat?",
-    a: "Under the Tatkaal scheme, once your 3-of-13 MEA documents are verified and your PSK slot (such as PSK Herald House ITO, PSK Shalimar Place, or PSK Ambala) is completed, dispatch typically takes 1 to 3 working days.",
+    a: "Under the Tatkaal scheme, once your 3-of-13 MEA documents are verified and your PSK slot (such as PSK Jhandewalan, PSK Shalimar Place, or PSK Ambala) is completed, dispatch typically takes 1 to 3 working days.",
   },
   {
     q: "Do you assist applicants from HUDA Sectors, Kundli, Murthal, and Rai?",
