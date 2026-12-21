@@ -126,7 +126,7 @@ export default function Footer({
         {/* Highlight Banner (Live Weekly Counter) */}
         <div className="flex justify-center my-4">
           <div className="highlight-banner">
-            More than 93 applications done in the last week!
+            Pan-India passport and document support
           </div>
         </div>
 
@@ -159,7 +159,7 @@ export default function Footer({
             </div>
 
             <p className="text-xs text-neutral-700 leading-relaxed font-medium">
-              India&apos;s premier private documentation and statutory compliance consultancy. We ensure your critical passport, biometric, and government applications pass through official channels on the very first attempt with zero rejection risk.
+              India&apos;s premier private documentation and statutory compliance consultancy. We carefully pre-check your passport, biometric, and government applications to help reduce avoidable errors before your official appointment.
             </p>
 
             {/* Google Rating Badge with Official Multi-Color Google G */}
@@ -215,7 +215,7 @@ export default function Footer({
               </a>
 
               {/* Hotlines Grid with Copy Trigger */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-neutral-100">
+              <div className="grid grid-cols-1 gap-2 pt-1 border-t border-neutral-100">
                 <div className="flex items-center justify-between p-2 rounded-lg bg-[#FAF7F2] border border-neutral-200">
                   <a href="tel:+917082942901" className="flex items-center gap-1.5 text-black hover:underline">
                     <Phone className="w-3 h-3 text-black shrink-0" />
@@ -231,20 +231,6 @@ export default function Footer({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between p-2 rounded-lg bg-[#FAF7F2] border border-neutral-200">
-                  <a href="tel:+917082140257" className="flex items-center gap-1.5 text-black hover:underline">
-                    <Phone className="w-3 h-3 text-black shrink-0" />
-                    <span className="font-mono font-bold text-[11px]">+91-70821-40257</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyPhone("+917082140257")}
-                    title="Copy phone number"
-                    className="p-1 hover:bg-white rounded text-neutral-500 hover:text-black transition-colors"
-                  >
-                    <Copy className="w-3 h-3" />
-                  </button>
-                </div>
               </div>
 
               {/* Book a Call (/book-call) Link */}

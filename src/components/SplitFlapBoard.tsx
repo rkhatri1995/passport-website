@@ -28,9 +28,9 @@ const FLIGHT_STATUSES = [
   {
     code: "TPE 404",
     label: "RENEWAL & REISSUE",
-    status: "ZERO DELAY RISK",
+    status: "CAREFUL PRE-CHECK",
     icon: Plane,
-    badge: "GUARANTEED",
+    badge: "SUPPORTED",
   },
 ];
 
