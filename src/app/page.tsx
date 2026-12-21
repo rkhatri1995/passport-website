@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import HomeClient from "@/components/HomeClient";
 import TrustCorner from "@/components/TrustCorner";
@@ -129,12 +130,12 @@ export default function Home() {
             Example: Normal fresh passport = ₹2,500 govt fee + ₹499 hamari
             charge. Tatkaal fresh = ₹5,000 govt fee + ₹999 hamari charge.
             Poori detail:{" "}
-            <a
+            <Link
               className="font-bold text-blue-800 underline"
               href="/guide/passport-government-fees-table"
             >
               Passport Government Fees Table
-            </a>
+            </Link>
             .
           </p>
         </div>
