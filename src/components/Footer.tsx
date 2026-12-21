@@ -1055,9 +1055,9 @@ export default function Footer({
 
           <FooterSocialLinks />
           <div className="flex flex-wrap items-center justify-center gap-3 font-medium">
-            <a href="/about" className="hover:text-black font-semibold">About</a>
-            <a href="/privacy-policy" className="hover:text-black font-semibold">Privacy Policy</a>
-            <a href="/terms" className="hover:text-black font-semibold">Terms</a>
+            <Link href="/about" className="hover:text-black font-semibold">About</Link>
+            <Link href="/privacy-policy" className="hover:text-black font-semibold">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-black font-semibold">Terms</Link>
           </div>
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 font-medium">
             <span className="font-mono text-black font-bold">SCO 2, MODEL TOWN, SONIPAT – 131001</span>
