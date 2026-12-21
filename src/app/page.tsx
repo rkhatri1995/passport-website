@@ -40,13 +40,16 @@ export default function Home() {
             <tbody>
               <tr><td className="border px-3 py-2">Fresh / Renewal Passport (36 pages)</td><td className="border px-3 py-2">₹2,500</td><td className="border px-3 py-2">₹5,000</td></tr>
               <tr><td className="border px-3 py-2">Fresh / Renewal Passport (60 pages)</td><td className="border px-3 py-2">₹3,500</td><td className="border px-3 py-2">₹6,000</td></tr>
-              <tr><td className="border px-3 py-2">Minor Passport (18 saal se kam)</td><td className="border px-3 py-2">₹1,750</td><td className="border px-3 py-2">₹4,250</td></tr>
+              <tr><td className="border px-3 py-2">Minor Passport — Fresh (18 saal se kam)</td><td className="border px-3 py-2">₹1,750</td><td className="border px-3 py-2">₹4,250</td></tr>
               <tr><td className="border px-3 py-2">Lost / Damaged Passport (36 pages)</td><td className="border px-3 py-2">₹5,000</td><td className="border px-3 py-2">₹7,500</td></tr>
-              <tr><td className="border px-3 py-2">Police Clearance Certificate (PCC)</td><td className="border px-3 py-2" colSpan={2}>₹750</td></tr>
+              <tr><td className="border px-3 py-2">Lost / Damaged Passport (60 pages)</td><td className="border px-3 py-2">₹6,000</td><td className="border px-3 py-2">₹8,500</td></tr>
+              <tr><td className="border px-3 py-2">Minor Lost / Damaged Passport</td><td className="border px-3 py-2">₹4,250</td><td className="border px-3 py-2">₹6,750</td></tr>
+              <tr><td className="border px-3 py-2">Police Clearance Certificate (PCC) / Surrender / Misc. services</td><td className="border px-3 py-2" colSpan={2}>₹750</td></tr>
+              <tr><td className="border px-3 py-2">Certificate of Identity</td><td className="border px-3 py-2" colSpan={2}>₹1,000</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-center text-sm text-gray-500">Fees 1 July 2026 se revised government rates ke hisaab se hain. Poori detail: <a className="underline" href="/guide/passport-government-fees-table">Passport Government Fees Table</a>. Sawal ho to WhatsApp karein: 7082942901.</p>
+        <p className="mt-3 text-center text-sm text-gray-500">Fees Gazette Notification GSR 516(E) dated 20 June 2026 ke hisaab se hain, jo 1 July 2026 se lagu hain. Poori detail: <a className="underline" href="/guide/passport-government-fees-table">Passport Government Fees Table</a>. Sawal ho to WhatsApp karein: 7082942901.</p>
       </section>
 
     </>

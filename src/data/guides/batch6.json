@@ -16,6 +16,10 @@
    {
     "h": "Senior citizen aur minor",
     "b": "Senior citizens ko kuch cases mein fee mein riyayat mil sakti hai aur minor ki fee adult se kam hai, jaisa table mein diya hai. Apni exact category ke hisaab se fee official portal par payment se pehle confirm karein."
+   },
+   {
+    "h": "Gazette GSR 516(E) — 1 July 2026 se lagu exact fees",
+    "b": "Government Gazette Notification GSR 516(E) dated 20 June 2026 ke hisaab se 1 July 2026 se fees yeh hain: Adult fresh/re-issue 36 pages Normal ₹2,500, Tatkaal ₹5,000; 60 pages Normal ₹3,500, Tatkaal ₹6,000. Lost/damaged 36 pages Normal ₹5,000, Tatkaal ₹7,500; lost/damaged 60 pages Normal ₹6,000, Tatkaal ₹8,500. Minor fresh Normal ₹1,750, Tatkaal ₹4,250; minor lost/damaged Normal ₹4,250, Tatkaal ₹6,750. PCC, surrender certificate aur miscellaneous services ₹750. Certificate of Identity ₹1,000. Yeh sirf government fee hai, hamari consultancy charge isse alag hai aur govt fee non-refundable hoti hai."
    }
   ],
   "faqs": [
@@ -26,6 +30,10 @@
    {
     "q": "Kya consultancy charge government fee mein shamil hai?",
     "a": "Nahi. Government fee alag hai aur consultancy charge alag, jo kaam se pehle saaf bataya jaata hai."
+   },
+   {
+    "q": "Fees kab se badli hain?",
+    "a": "Gazette GSR 516(E) 20 June 2026 ke hisaab se nayi fees 1 July 2026 se lagu hain."
    }
   ],
   "source": "https://www.passportindia.gov.in/psp/onlineHtml/feeDocument"
