@@ -14,6 +14,16 @@ const LANGUAGES = [
   { code: "ml", label: "മലയാളം" },
   { code: "kn", label: "ಕನ್ನಡ" },
   { code: "pa", label: "ਪੰਜਾਬੀ" },
+  { code: "de", label: "Deutsch" },
+  { code: "fr", label: "Français" },
+  { code: "es", label: "Español" },
+  { code: "ar", label: "العربية" },
+  { code: "it", label: "Italiano" },
+  { code: "pt", label: "Português" },
+  { code: "nl", label: "Nederlands" },
+  { code: "ja", label: "日本語" },
+  { code: "ko", label: "한국어" },
+  { code: "zh-CN", label: "中文" },
 ] as const;
 
 type LanguageCode = (typeof LANGUAGES)[number]["code"];
@@ -33,7 +43,7 @@ declare global {
 }
 
 function readCurrentLanguage(): LanguageCode {
-  const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([a-z]{2})/);
+  const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([A-Za-z-]+)/);
   const code = match?.[1];
   return LANGUAGES.some((language) => language.code === code)
     ? (code as LanguageCode)
