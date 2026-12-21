@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Our Charges | Passport ₹499, Tatkaal ₹999 — The Passports Experts",
   description:
-    "Transparent charges by The Passports Experts: New Passport ₹499, Tatkaal ₹999, Lost/Damaged ₹499, Voter Card ₹199, Aadhaar update ₹75, New PAN ₹107 including government fee. Pay After Work.",
+    "Transparent charges by The Passports Experts: New Passport ₹499, Renewal ₹499, Minor Passport ₹499, Tatkaal ₹999, PCC ₹249, Lost/Damaged ₹499, Voter Card ₹199, Aadhaar update ₹75, New PAN ₹107 including government fee. Pay After Work.",
   alternates: { canonical: "https://thepassportsexperts.com/charges" },
   openGraph: {
     title: "Our Charges | The Passports Experts",
@@ -21,6 +21,8 @@ type Charge = { service: string; charge: string; note: string };
 
 const PASSPORT_CHARGES: Charge[] = [
   { service: "New / Fresh Passport", charge: "₹499", note: "Our assistance charge. Government fee separate." },
+  { service: "Passport Renewal / Reissue", charge: "₹499", note: "Our assistance charge. Government fee separate." },
+  { service: "Minor Passport", charge: "₹499", note: "Our assistance charge. Government fee separate." },
   { service: "Tatkaal Passport", charge: "₹999", note: "Our assistance charge. Government fee separate." },
   { service: "Lost Passport", charge: "₹499", note: "Our assistance charge. Government fee separate." },
   { service: "Damaged Passport", charge: "₹499", note: "Our assistance charge. Government fee separate." },
@@ -29,6 +31,36 @@ const PASSPORT_CHARGES: Charge[] = [
     service: "Correction in Passport — Spouse / Father / Mother Name",
     charge: "₹1,999",
     note: "Our assistance charge. Government fee separate.",
+  },
+  {
+    service: "PCC — Police Clearance Certificate",
+    charge: "₹249",
+    note: "Our assistance charge. Government fee separate.",
+  },
+  {
+    service: "Annexure C / D — Form Filling",
+    charge: "₹99",
+    note: "Form filling charge.",
+  },
+  {
+    service: "Gazette / Major Name Change",
+    charge: "₹2,999",
+    note: "Our assistance charge. Government / publication charges separate.",
+  },
+  {
+    service: "MEA Apostille",
+    charge: "As per document",
+    note: "Charge depends on the document. First call is FREE — ask us.",
+  },
+  {
+    service: "NRI Passport",
+    charge: "As per passport",
+    note: "Charge depends on the passport category and case. First call is FREE — ask us.",
+  },
+  {
+    service: "Visa Assistance / FRRO",
+    charge: "As per visa",
+    note: "Charge depends on the visa type and case. First call is FREE — ask us.",
   },
   {
     service: "Emergency Certificate (EC) Case",
@@ -52,6 +84,18 @@ const DOCUMENT_CHARGES: Charge[] = [
     charge: "₹107",
     note: "Including government fee.",
   },
+  {
+    service: "PAN Card Correction",
+    charge: "₹99 + ₹107",
+    note: "Our charge ₹99. Government fee ₹107 separate.",
+  },
+  {
+    service: "Aadhaar PVC Card Order",
+    charge: "₹75 + ₹25",
+    note: "Our charge ₹75. Government fee ₹25 separate for PVC card order.",
+  },
+  { service: "Marriage Certificate", charge: "₹4,999", note: "Our charge." },
+  { service: "Income Certificate", charge: "₹99", note: "Our charge." },
   { service: "MSME Certificate", charge: "₹499", note: "Our charge." },
   { service: "MSME Certificate Reprint", charge: "₹199", note: "Our charge." },
   {
