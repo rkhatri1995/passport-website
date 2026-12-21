@@ -3,38 +3,75 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { BASE_URL } from "@/lib/jsonLd";
 import { GUIDES } from "@/data/guides";
+import TrustCorner from "@/components/TrustCorner";
 
 export const metadata: Metadata = {
   title: "Passport Guide India — Fees, Documents, Tatkaal, Police Verification",
   description:
-    "Genuine passport information guides: fees, documents, Tatkaal rules, police verification, PSK vs POPSK, corrections, PCC and more, with official sources.",
+    "Genuine passport information guides: fees, documents, Tatkaal rules, police verification, PSK vs POPSK, corrections, PCC and more, with official sources. Normal passport work ₹499, Tatkaal ₹999, govt fee separate.",
   alternates: { canonical: `${BASE_URL}/guide` },
 };
 
 export default function GuideIndexPage() {
   return (
-    <main className="max-w-4xl mx-auto px-4 sm:px-8 py-12 space-y-6">
-      <h1 className="text-3xl font-black">Passport Guide — India</h1>
-      <p>
-        Practical information on Indian passport fees, documents, Tatkaal,
-        police verification, corrections and related services. Information
-        checked on 21 December 2026 against official sources. The Passports
-        Experts is a private consultancy, not a government website.
-      </p>
-      <ul className="space-y-3">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
+      <header className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 px-5 py-8 text-white shadow-xl sm:px-8">
+        <div className="flex flex-wrap items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="The Passports Experts logo"
+            width={64}
+            height={64}
+            className="h-16 w-16 rounded-2xl bg-white object-contain p-1"
+          />
+          <div>
+            <h1 className="text-3xl font-black leading-tight sm:text-4xl">
+              Passport Guide — India
+            </h1>
+            <p className="text-sm font-semibold text-blue-200">
+              THE PASSPORTS EXPERTS · MSME Registered · Since 2011
+            </p>
+          </div>
+        </div>
+        <p className="mt-4 max-w-3xl text-blue-100">
+          Passport fees, documents, Tatkaal rules, police verification,
+          corrections aur related services ki sahi jaankari — official
+          sources ke saath, 21 December 2026 ko checked. Ye private
+          consultancy hai, government website nahi.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+          <span className="rounded-full bg-white/15 px-3 py-1.5">
+            {GUIDES.length} guides
+          </span>
+          <span className="rounded-full bg-white/15 px-3 py-1.5">
+            Normal kaam ₹499
+          </span>
+          <span className="rounded-full bg-amber-400 px-3 py-1.5 text-blue-950">
+            Tatkaal kaam ₹999
+          </span>
+          <span className="rounded-full bg-white/15 px-3 py-1.5">
+            Govt fee alag
+          </span>
+        </div>
+      </header>
+
+      <div className="grid gap-3 sm:grid-cols-2">
         {GUIDES.map((g) => (
-          <li key={g.slug}>
-            <Link href={`/guide/${g.slug}`} className="font-semibold underline">
-              {g.title}
-            </Link>
-            <p className="text-sm">{g.description}</p>
-          </li>
+          <Link
+            key={g.slug}
+            href={`/guide/${g.slug}`}
+            className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm transition hover:border-blue-300 hover:shadow"
+          >
+            <span className="font-bold text-blue-950">{g.title}</span>
+            <span className="mt-1 block text-sm text-gray-600">
+              {g.description}
+            </span>
+          </Link>
         ))}
-      </ul>
-      <p>
-        Need help with your application? Call or WhatsApp{" "}
-        <a href="https://wa.me/917082942901">7082942901</a>.
-      </p>
+      </div>
+
+      <TrustCorner />
     </main>
   );
 }

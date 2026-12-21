@@ -1,12 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
 import HomeClient from "@/components/HomeClient";
+import TrustCorner from "@/components/TrustCorner";
 import { BASE_URL, LOGO_URL, getHomepageJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
   title: "Passport Agent India | Passport Renewal, Tatkal & Passport Seva Help",
   description:
-    "The Passports Experts — pan-India passport agent consultancy for passport renewal, tatkal passport, fresh, lost, damaged and correction cases. Passport Seva form filing, document pre-check and PSK/POPSK appointment guidance. Govt fees separate.",
+    "The Passports Experts — pan-India passport agent consultancy for passport renewal, tatkal passport, fresh, lost, damaged and correction cases. Normal passport work ₹499, Tatkaal ₹999, govt fees separate. Passport Seva form filing, document pre-check and PSK/POPSK appointment guidance.",
   alternates: {
     canonical: BASE_URL,
   },
@@ -21,6 +22,17 @@ export const metadata: Metadata = {
   },
 };
 
+const GOVT_FEES: Array<[string, string, string]> = [
+  ["Fresh / Renewal Passport (36 pages)", "₹2,500", "₹5,000"],
+  ["Fresh / Renewal Passport (60 pages)", "₹3,500", "₹6,000"],
+  ["Minor Passport — Fresh (18 saal se kam)", "₹1,750", "₹4,250"],
+  ["Lost / Damaged Passport (36 pages)", "₹5,000", "₹7,500"],
+  ["Lost / Damaged Passport (60 pages)", "₹6,000", "₹8,500"],
+  ["Minor Lost / Damaged Passport", "₹4,250", "₹6,750"],
+  ["Police Clearance Certificate (PCC) / Surrender / Misc.", "₹750", "—"],
+  ["Certificate of Identity", "₹1,000", "—"],
+];
+
 export default function Home() {
   const homepageJsonLd = getHomepageJsonLd();
 
@@ -31,27 +43,104 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
       />
       <HomeClient />
-      <section aria-label="Passport government fees" className="mx-auto max-w-5xl px-4 py-12">
-        <h2 className="text-2xl font-bold text-center">Passport Government Fees (Sarkari Fee)</h2>
-        <p className="mt-2 text-center text-gray-600">Neeche sirf Government of India ki fee hai. Hamari consultancy charge isse alag hai — kaam shuru karne se pehle saaf bata di jati hai. Govt fee non-refundable hoti hai.</p>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full border-collapse text-left">
-            <thead><tr className="bg-gray-100"><th className="border px-3 py-2">Service</th><th className="border px-3 py-2">Normal</th><th className="border px-3 py-2">Tatkaal</th></tr></thead>
-            <tbody>
-              <tr><td className="border px-3 py-2">Fresh / Renewal Passport (36 pages)</td><td className="border px-3 py-2">₹2,500</td><td className="border px-3 py-2">₹5,000</td></tr>
-              <tr><td className="border px-3 py-2">Fresh / Renewal Passport (60 pages)</td><td className="border px-3 py-2">₹3,500</td><td className="border px-3 py-2">₹6,000</td></tr>
-              <tr><td className="border px-3 py-2">Minor Passport — Fresh (18 saal se kam)</td><td className="border px-3 py-2">₹1,750</td><td className="border px-3 py-2">₹4,250</td></tr>
-              <tr><td className="border px-3 py-2">Lost / Damaged Passport (36 pages)</td><td className="border px-3 py-2">₹5,000</td><td className="border px-3 py-2">₹7,500</td></tr>
-              <tr><td className="border px-3 py-2">Lost / Damaged Passport (60 pages)</td><td className="border px-3 py-2">₹6,000</td><td className="border px-3 py-2">₹8,500</td></tr>
-              <tr><td className="border px-3 py-2">Minor Lost / Damaged Passport</td><td className="border px-3 py-2">₹4,250</td><td className="border px-3 py-2">₹6,750</td></tr>
-              <tr><td className="border px-3 py-2">Police Clearance Certificate (PCC) / Surrender / Misc. services</td><td className="border px-3 py-2" colSpan={2}>₹750</td></tr>
-              <tr><td className="border px-3 py-2">Certificate of Identity</td><td className="border px-3 py-2" colSpan={2}>₹1,000</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-center text-sm text-gray-500">Fees Gazette Notification GSR 516(E) dated 20 June 2026 ke hisaab se hain, jo 1 July 2026 se lagu hain. Poori detail: <a className="underline" href="/guide/passport-government-fees-table">Passport Government Fees Table</a>. Sawal ho to WhatsApp karein: 7082942901.</p>
-      </section>
 
+      <section
+        aria-label="Passport charges and government fees"
+        className="mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-8"
+      >
+        <div className="text-center">
+          <p className="text-sm font-black uppercase tracking-widest text-blue-700">
+            Saaf Charges · Koi Hidden Fee Nahi
+          </p>
+          <h2 className="mt-2 text-3xl font-black text-blue-950 sm:text-4xl">
+            Passport Government Fees + Hamare Charges
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-gray-600">
+            Pehle hi sab saaf: neeche sarkar ki fee hai jo seedha Government
+            of India ko jati hai, aur hamari standard consultancy charge
+            usse alag hai. Govt fee non-refundable hoti hai.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-3xl border-2 border-blue-200 bg-blue-50 p-6 text-center shadow-sm">
+            <p className="text-xs font-black uppercase tracking-widest text-blue-700">
+              Normal Category — Hamari Charge
+            </p>
+            <p className="mt-2 text-5xl font-black text-blue-950">₹499</p>
+            <p className="mt-2 text-sm text-gray-700">
+              Fresh, renewal, correction, lost, damaged, minor, Annexure
+              C/D, government employee — normal category ka koi bhi passport
+              kaam.
+            </p>
+          </div>
+          <div className="rounded-3xl border-2 border-amber-300 bg-amber-50 p-6 text-center shadow-sm">
+            <p className="text-xs font-black uppercase tracking-widest text-amber-700">
+              Tatkaal Category — Hamari Charge
+            </p>
+            <p className="mt-2 text-5xl font-black text-blue-950">₹999</p>
+            <p className="mt-2 text-sm text-gray-700">
+              Tatkaal category ka koi bhi passport kaam — form filling,
+              document pre-check aur appointment guidance ke saath.
+            </p>
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-xl shadow-blue-100">
+          <div className="bg-gradient-to-r from-blue-950 to-blue-700 px-5 py-4 text-white sm:px-7">
+            <h3 className="text-xl font-black">
+              Sarkari Fee Table (Government of India)
+            </h3>
+            <p className="text-sm text-blue-200">
+              Gazette Notification GSR 516(E), 20 June 2026 — 1 July 2026 se
+              lagu
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="bg-blue-50 text-sm uppercase tracking-wide text-blue-950">
+                  <th className="px-5 py-3 font-black">Service</th>
+                  <th className="px-5 py-3 font-black">Normal Govt Fee</th>
+                  <th className="px-5 py-3 font-black">Tatkaal Govt Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                {GOVT_FEES.map(([service, normal, tatkaal], i) => (
+                  <tr
+                    key={service}
+                    className={i % 2 ? "bg-gray-50" : "bg-white"}
+                  >
+                    <td className="px-5 py-3 font-semibold text-gray-800">
+                      {service}
+                    </td>
+                    <td className="px-5 py-3 font-black text-blue-950">
+                      {normal}
+                    </td>
+                    <td className="px-5 py-3 font-black text-amber-700">
+                      {tatkaal}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="px-5 py-4 text-sm text-gray-600 sm:px-7">
+            Example: Normal fresh passport = ₹2,500 govt fee + ₹499 hamari
+            charge. Tatkaal fresh = ₹5,000 govt fee + ₹999 hamari charge.
+            Poori detail:{" "}
+            <a
+              className="font-bold text-blue-800 underline"
+              href="/guide/passport-government-fees-table"
+            >
+              Passport Government Fees Table
+            </a>
+            .
+          </p>
+        </div>
+
+        <TrustCorner />
+      </section>
     </>
   );
 }

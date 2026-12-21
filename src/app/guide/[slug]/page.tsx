@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BASE_URL } from "@/lib/jsonLd";
 import { GUIDES, getGuide } from "@/data/guides";
+import TrustCorner from "@/components/TrustCorner";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -49,71 +50,116 @@ export default async function GuidePage({
     })),
   };
 
-  const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 5);
+  const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 6);
 
   return (
-    <main className="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-6">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <p className="text-sm">
-        <Link href="/guide" className="underline">
-          Passport Guide
-        </Link>
-      </p>
-      <h1 className="text-3xl font-black">{guide.title}</h1>
-      <p>{guide.intro}</p>
-      {guide.sections.map((s) => (
-        <section key={s.h} className="space-y-2">
-          <h2 className="text-xl font-bold">{s.h}</h2>
-          <p>{s.b}</p>
-        </section>
-      ))}
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold">Frequently Asked Questions</h2>
-        {guide.faqs.map((f) => (
-          <div key={f.q}>
-            <h3 className="font-semibold">{f.q}</h3>
-            <p>{f.a}</p>
-          </div>
+
+      <header className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 px-5 py-8 text-white shadow-xl sm:px-8">
+        <p className="text-sm font-semibold text-blue-200">
+          <Link href="/guide" className="underline decoration-amber-300 decoration-2">
+            Passport Guide
+          </Link>{" "}
+          · The Passports Experts · MSME Registered
+        </p>
+        <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">
+          {guide.title}
+        </h1>
+        <p className="mt-3 max-w-3xl text-blue-100">{guide.intro}</p>
+        <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+          <span className="rounded-full bg-white/15 px-3 py-1.5">
+            Normal kaam ₹499
+          </span>
+          <span className="rounded-full bg-amber-400 px-3 py-1.5 text-blue-950">
+            Tatkaal kaam ₹999
+          </span>
+          <span className="rounded-full bg-white/15 px-3 py-1.5">
+            Govt fee alag
+          </span>
+          <span className="rounded-full bg-white/15 px-3 py-1.5">
+            ★ 4.8 · 496 Google reviews
+          </span>
+        </div>
+      </header>
+
+      <div className="grid gap-4">
+        {guide.sections.map((s, i) => (
+          <section
+            key={s.h}
+            className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7"
+          >
+            <h2 className="flex items-start gap-3 text-xl font-black text-blue-950">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-sm font-black text-amber-300">
+                {i + 1}
+              </span>
+              {s.h}
+            </h2>
+            <p className="mt-3 leading-relaxed text-gray-700">{s.b}</p>
+          </section>
         ))}
+      </div>
+
+      <TrustCorner />
+
+      <section className="rounded-3xl border border-blue-100 bg-blue-50 p-5 sm:p-7">
+        <h2 className="text-2xl font-black text-blue-950">
+          Aksar Poochhe Jaane Wale Sawaal (FAQ)
+        </h2>
+        <div className="mt-4 grid gap-3">
+          {guide.faqs.map((f) => (
+            <div key={f.q} className="rounded-2xl bg-white p-4 shadow-sm">
+              <h3 className="font-bold text-blue-950">❓ {f.q}</h3>
+              <p className="mt-1 text-gray-700">{f.a}</p>
+            </div>
+          ))}
+        </div>
       </section>
-      <section className="space-y-2 text-sm">
-        <h2 className="text-lg font-bold">Source and Disclaimer</h2>
-        <p>
+
+      <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-gray-700 sm:p-7">
+        <h2 className="text-lg font-black text-blue-950">
+          Source aur Disclaimer
+        </h2>
+        <p className="mt-2">
           Information checked on 21 December 2026. Official source:{" "}
-          <a href={guide.source} rel="noopener noreferrer" className="underline">
+          <a
+            href={guide.source}
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-800 underline"
+          >
             {guide.source}
           </a>
-          . Rules and fees can change; please confirm on the official portal
-          before applying or paying.
+          . Rules aur fees badal sakti hain; apply ya payment karne se pehle
+          official portal par confirm karein.
         </p>
-        <p>
-          The Passports Experts is a private passport consultancy and is not
-          affiliated with the Ministry of External Affairs, any Regional
-          Passport Office, or the Government of India. We provide guidance
-          only and do not guarantee approval.
-        </p>
-        <p>
-          Need help? Call or WhatsApp{" "}
-          <a href="https://wa.me/917082942901" className="underline">
-            7082942901
-          </a>
-          .
+        <p className="mt-2">
+          The Passports Experts ek private passport consultancy hai — MSME
+          Registered, lekin Ministry of External Affairs, kisi Regional
+          Passport Office ya Government of India se affiliated nahi hai. Hum
+          guidance dete hain; approval ki guarantee nahi dete. Final decision
+          hamesha passport authority ka hota hai.
         </p>
       </section>
-      <section className="space-y-2">
-        <h2 className="text-lg font-bold">Related Guides</h2>
-        <ul className="list-disc pl-5">
+
+      <section>
+        <h2 className="text-2xl font-black text-blue-950">Related Guides</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((r) => (
-            <li key={r.slug}>
-              <Link href={`/guide/${r.slug}`} className="underline">
-                {r.title}
-              </Link>
-            </li>
+            <Link
+              key={r.slug}
+              href={`/guide/${r.slug}`}
+              className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm transition hover:border-blue-300 hover:shadow"
+            >
+              <span className="font-bold text-blue-950">{r.title}</span>
+              <span className="mt-1 block text-sm text-gray-600">
+                {r.description}
+              </span>
+            </Link>
           ))}
-        </ul>
+        </div>
       </section>
     </main>
   );
