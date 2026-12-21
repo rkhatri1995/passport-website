@@ -68,6 +68,17 @@ export default function AboutPage() {
         passportindia.gov.in. Issuance of a passport is solely the decision
         of the passport authority.
       </p>
+      <h2 className="text-xl font-bold">One official identity — no branches elsewhere</h2>
+      <p>
+        The Passports Experts (note the S in Passports) is one business run by
+        Rohit Khatri from Sonipat, Haryana, serving clients pan-India online.
+        We have no branch in Bombay/Mumbai, Gujarat, the UK or anywhere else,
+        and similarly named businesses in those places are not connected with
+        us. Our only official website is thepassportsexperts.com, our only
+        official number is 7082942901, and our official social handles are
+        Instagram @passportsexperts, Facebook @THEPASSPORTSEXPERTS, YouTube
+        @thepassportsexpert and Threads @thepassportsexperts.
+      </p>
       <p>
         Call or WhatsApp: <a href="tel:+917082942901">7082942901</a>
         <br />
