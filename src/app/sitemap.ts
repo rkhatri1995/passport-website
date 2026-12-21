@@ -11,6 +11,7 @@ const DEDICATED_RESOURCE_ROUTES = [
   { path: "/privacy-policy", priority: 0.5 },
   { path: "/terms", priority: 0.5 },
   { path: "/services", priority: 0.95 },
+  { path: "/charges", priority: 0.95 },
   { path: "/book-call", priority: 0.9 },
   { path: "/apostilles", priority: 0.9 },
   { path: "/apostilles/english", priority: 0.85 },
