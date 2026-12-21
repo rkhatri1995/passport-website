@@ -173,7 +173,7 @@ export default function PassportCardStack() {
   return (
     <div
       className="mt-2 w-full select-none"
-      aria-label="Passport Experts Support Card Stack"
+      aria-label="The Passports Experts Support Card Stack"
     >
       <div className="relative w-full h-[230px] sm:h-[246px]">
         {order.map((cardIdx, stackPos) => {
@@ -288,7 +288,7 @@ export default function PassportCardStack() {
               {/* Header Row: Uppercase Label | Gold-Bordered Category Pill */}
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#E5C158] truncate">
-                  PASSPORT EXPERTS • SUPPORT
+                  THE PASSPORTS EXPERTS • SUPPORT
                 </span>
 
                 <span className="shrink-0 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/10 text-[#F5E199] text-[10px] font-mono font-bold tracking-wider uppercase">
