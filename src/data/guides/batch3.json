@@ -1,0 +1,312 @@
+[
+  {
+    "slug": "psk-vs-popsk-difference",
+    "title": "PSK vs POPSK: What Is the Difference?",
+    "description": "Difference between a Passport Seva Kendra and a Post Office Passport Seva Kendra, and which services each centre offers to applicants.",
+    "intro": "Passport applications in India are accepted at Passport Seva Kendras (PSKs) and at Post Office Passport Seva Kendras (POPSKs) located in head post offices. Both are part of the same Passport Seva system, but they differ in size, services and the range of applications they handle.",
+    "sections": [
+      {
+        "h": "What a PSK offers",
+        "b": "A Passport Seva Kendra is a full-service centre where applications are accepted, documents verified, photographs and biometrics captured, and queries handled. PSKs generally handle the complete range of services, including Tatkaal and more complex cases referred for additional scrutiny."
+      },
+      {
+        "h": "What a POPSK offers",
+        "b": "A Post Office Passport Seva Kendra works from a post office premises and accepts passport applications closer to applicants' homes, especially in smaller towns. It captures documents and biometrics and forwards the application to the linked PSK or Regional Passport Office for processing."
+      },
+      {
+        "h": "Choosing between the two",
+        "b": "Choose the centre that shows an available appointment and is convenient to reach; the application itself is the same. Some services or cases may be directed to a PSK, so if the system or staff advise a PSK visit for your case, follow that guidance."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is a passport issued from a POPSK different in any way?",
+        "a": "No. The passport is issued by the same authority and is identical; only the place where you submit documents differs."
+      },
+      {
+        "q": "Can I walk in without an appointment?",
+        "a": "Appointments are generally required and booked online after submitting the form and paying the fee. Certain categories may have walk-in facilities at some centres — check the notice for your centre."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "police-verification-pre-post",
+    "title": "Pre and Post Police Verification for Passport",
+    "description": "Difference between pre-police verification and post-police verification, when each applies, and what applicants should expect during verification.",
+    "intro": "Police verification confirms an applicant's identity, address and background for passport issuance. Depending on the applicant's category and documents, verification may happen before the passport is issued (pre-verification) or after it is issued (post-verification).",
+    "sections": [
+      {
+        "h": "Pre-police verification",
+        "b": "In pre-verification, the passport is printed and dispatched only after a clear police report is received. This is common for first-time applicants and cases where details have changed, such as a new address."
+      },
+      {
+        "h": "Post-police verification",
+        "b": "In post-verification, the passport is issued first and verification follows. This facility is extended to certain categories — for example, re-issue cases with no change in details, government employees with an Identity Certificate, and minors whose parents hold valid passports — as per the applicable rules."
+      },
+      {
+        "h": "What happens during verification",
+        "b": "A police officer usually visits the address given in the application, checks your documents and may speak to neighbours. Keep originals ready, be reachable on the mobile number given, and ensure the address in the form is complete so the visit is not missed."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How long does police verification take?",
+        "a": "Timelines vary by local police station workload. You can track the status of your application online, which shows whether verification is pending, completed or under review."
+      },
+      {
+        "q": "What if I am not home when the officer visits?",
+        "a": "The officer may revisit or ask you to visit the police station with documents. Respond promptly to any call or notice so the report is not delayed or sent as incomplete."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "police-verification-adverse-report",
+    "title": "Adverse Police Verification Report: What to Do",
+    "description": "What an adverse or incomplete police verification report means for your passport application and the steps to resolve it with the passport office.",
+    "intro": "An adverse police verification report does not always mean the end of a passport application. It often arises from a missed visit, an incomplete address, or a discrepancy that can be explained with documents. Understanding the reason is the first step to resolving it.",
+    "sections": [
+      {
+        "h": "Common reasons for an adverse report",
+        "b": "Typical reasons include the applicant not being found at the address, insufficient stay at the address, a mismatch in name or date of birth, or a pending criminal case. The status shown online and the communication from the Regional Passport Office usually indicate the nature of the issue."
+      },
+      {
+        "h": "How to respond",
+        "b": "Visit the Regional Passport Office or the PSK as directed, carrying documents that address the objection — for example, stronger address proof or proof of longer residence. You may be asked to submit a written explanation, and a re-verification may be ordered."
+      },
+      {
+        "h": "Cases involving criminal proceedings",
+        "b": "If a criminal case is pending, passport issuance is governed by the Passports Act and court directions; permission from the concerned court may be required. Such cases need careful legal handling rather than repeated applications."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I reapply after an adverse report?",
+        "a": "Usually the existing application is taken forward through explanation and re-verification rather than a fresh application. Follow the instructions given by the passport office for your file."
+      },
+      {
+        "q": "Will I be informed about the adverse report?",
+        "a": "Yes, the application status and communication from the passport office generally indicate that clarification is needed. Keep your mobile number and email updated to receive it."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "passport-appointment-booking",
+    "title": "How to Book a Passport Appointment",
+    "description": "Step-by-step overview of booking a Passport Seva Kendra appointment after filling the online form and paying the fee.",
+    "intro": "Booking an appointment is the step that converts your online passport application into an in-person visit. The appointment can be scheduled only after the application form is submitted and the fee is paid online through the Passport Seva portal.",
+    "sections": [
+      {
+        "h": "Before you book",
+        "b": "Register on the Passport Seva portal, fill the application form carefully, and pay the fee online. Keep your Application Reference Number (ARN) safe; it identifies your application at every stage, including at the centre."
+      },
+      {
+        "h": "Scheduling the appointment",
+        "b": "After payment, choose a Passport Seva Kendra or Post Office Passport Seva Kendra and pick an available date and time slot. You will receive an appointment confirmation, and an SMS is generally sent to your registered mobile number."
+      },
+      {
+        "h": "On the day of the visit",
+        "b": "Reach the centre a little before your reporting time with original documents and self-attested copies. The appointment receipt can be shown on your mobile or as a printout, as per the current instructions, along with a valid identity proof."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can someone else attend the appointment for me?",
+        "a": "No. The applicant must attend in person for photograph and biometrics, except that minors attend with a parent or guardian as prescribed."
+      },
+      {
+        "q": "What if no slots are available at my centre?",
+        "a": "Check other nearby centres or look again later, as slots are released periodically. Booking at a centre covering your address is important for police verification."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "passport-appointment-reschedule",
+    "title": "Rescheduling a Passport Appointment",
+    "description": "How to reschedule or cancel a Passport Seva Kendra appointment, the limits on rescheduling, and what happens to your fee.",
+    "intro": "Plans change, and the Passport Seva system allows an appointment to be rescheduled or cancelled within limits. Knowing the rules in advance helps you avoid losing your fee or your slot when you cannot attend on the booked date.",
+    "sections": [
+      {
+        "h": "How rescheduling works",
+        "b": "Log in to your Passport Seva account, open your submitted application and choose the reschedule option to pick a new date and centre where slots are available. The new appointment confirmation replaces the old one."
+      },
+      {
+        "h": "Limits to keep in mind",
+        "b": "The system permits only a limited number of reschedules or cancellations within a defined period from the first appointment date, as per current rules. If you exhaust the permitted attempts, you may need to apply afresh and pay the fee again."
+      },
+      {
+        "h": "Fee and validity",
+        "b": "The fee paid is generally linked to the application and remains valid for a defined period. If you do not attend and do not reschedule within the allowed window, the application may lapse, so act before the appointment date passes."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I change the centre while rescheduling?",
+        "a": "Yes, subject to slot availability, you can usually choose a different Passport Seva Kendra while rescheduling, keeping your address jurisdiction in mind."
+      },
+      {
+        "q": "What if I simply miss my appointment?",
+        "a": "Log in and reschedule if attempts remain. If the permitted reschedules are exhausted or the validity period has passed, a fresh application and fee may be needed."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "passport-application-status-meaning",
+    "title": "Passport Application Status: What Each Status Means",
+    "description": "Understanding common Passport Seva application statuses such as police verification pending, granted, printed and dispatched.",
+    "intro": "Tracking your passport application online shows a series of status messages that reflect where your file is in the process. Knowing what each status means helps you judge whether you need to do anything or simply wait.",
+    "sections": [
+      {
+        "h": "Early-stage statuses",
+        "b": "After your visit, statuses indicate that the application has been submitted and is under processing at the Passport Seva Kendra or Regional Passport Office. If police verification is required, the status shows that verification has been initiated or is pending with the police."
+      },
+      {
+        "h": "Granting and printing",
+        "b": "When the passport is approved, the status moves to granted, and then to printed once the booklet is produced. In some cases the status may show that the application is under review or that additional documents or clarification are needed."
+      },
+      {
+        "h": "Dispatch and delivery",
+        "b": "Once dispatched, the status shows the Speed Post tracking reference. You can follow the consignment on the India Post tracking system until delivery, and the passport is delivered to the address given in the application."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where do I check my application status?",
+        "a": "On the Passport Seva portal using your file number and date of birth, or by logging into your account. SMS updates are also sent to the registered mobile number at key stages."
+      },
+      {
+        "q": "My status has not changed for a long time. What should I do?",
+        "a": "Check whether any action is pending from your side, such as a police visit or a document submission. If nothing is pending, contact the passport office or the national call centre with your file number."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "passport-dispatch-delivery-tracking",
+    "title": "Passport Dispatch and Delivery Tracking",
+    "description": "How passports are dispatched by Speed Post, how to track delivery, and what to do if delivery fails or the passport is returned.",
+    "intro": "Issued passports are sent to applicants by Speed Post through India Post, to the address given in the application. Delivery is made against signature, and undelivered passports are returned to the Regional Passport Office.",
+    "sections": [
+      {
+        "h": "Tracking your passport",
+        "b": "When the passport is dispatched, the application status shows a tracking number. Use it on the India Post website or app to see the movement of the consignment and the expected delivery stage."
+      },
+      {
+        "h": "Receiving the passport",
+        "b": "Keep an identity proof ready, as the postman may verify identity before handing over the passport. Check the printed details as soon as you receive it and report any error to the passport office promptly."
+      },
+      {
+        "h": "If delivery fails",
+        "b": "If the passport cannot be delivered — for example, because the address was incomplete or no one was available — it is returned to the Regional Passport Office. You may then need to collect it from there with identity proof, within the period specified, after which it may be cancelled as per rules."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can the passport be delivered to a different address?",
+        "a": "Passports are delivered to the address given in the application. If you have moved, contact the Regional Passport Office promptly with your file details."
+      },
+      {
+        "q": "What should I check on receiving my passport?",
+        "a": "Verify your name, date of birth, place of birth and other printed details, and confirm the booklet has no printing damage. Report discrepancies to the passport office without delay."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "regional-passport-office-rpo-contact",
+    "title": "Regional Passport Office (RPO): Role and Contact",
+    "description": "What a Regional Passport Office does, when you need to visit the RPO instead of a PSK, and how to find the correct office and contact details.",
+    "intro": "Regional Passport Offices (RPOs) are the decision-making authorities for passport issuance in their jurisdictions, headed by a Passport Officer. Passport Seva Kendras accept and process applications, but complex cases, clarifications and grievances are handled at the RPO.",
+    "sections": [
+      {
+        "h": "What the RPO does",
+        "b": "The RPO examines applications referred from PSKs, decides cases involving adverse police reports or document discrepancies, and handles services such as surrender certificates and certain clearances. Final granting authority rests with the Passport Officer."
+      },
+      {
+        "h": "When you may need to visit the RPO",
+        "b": "You may be directed to the RPO if your police report is adverse, if additional documents or explanation are needed, or to collect an undelivered passport. Some services require an RPO appointment, which is booked through the Passport Seva system."
+      },
+      {
+        "h": "Finding the right RPO and contact details",
+        "b": "The Passport Seva portal lists all Regional Passport Offices with their addresses and the districts they cover. Use the official listing to identify your RPO and its contact details rather than relying on unofficial websites, and carry your file number for any enquiry."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I walk into the RPO without an appointment?",
+        "a": "Many RPOs work through appointments booked online, especially for enquiry and grievance redressal. Check the arrangement for your RPO on the Passport Seva portal before visiting."
+      },
+      {
+        "q": "Is the RPO the same as the PSK?",
+        "a": "No. The PSK accepts applications and captures documents and biometrics; the RPO is the authority that decides referred or complex cases for its region."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "tatkaal-rules-eligibility",
+    "title": "Tatkaal Passport: Rules and Eligibility",
+    "description": "Who can apply for a Tatkaal passport, the additional documents and fee involved, and cases where Tatkaal is not available.",
+    "intro": "Tatkaal is the expedited passport service for applicants who need a passport urgently. It involves an additional fee and a stricter document set, and it is not available for every type of application or every applicant.",
+    "sections": [
+      {
+        "h": "Who Tatkaal is meant for",
+        "b": "Tatkaal is generally available for fresh passports and re-issue in defined situations, such as expiry or exhaustion of pages, where the applicant's documents are straightforward. Applicants must meet the document requirements prescribed for the scheme, which are checked at the counter."
+      },
+      {
+        "h": "Documents and verification",
+        "b": "Tatkaal applicants typically need a set of identity and address documents from the prescribed list, in addition to the standard proofs. Police verification in Tatkaal cases is usually done after the passport is issued, subject to the applicable rules."
+      },
+      {
+        "h": "When Tatkaal may not be available",
+        "b": "Cases involving certain changes in personal particulars, adverse police reports, lost or damaged passports in some situations, or pending criminal proceedings may not be eligible for Tatkaal. The passport office decides eligibility based on the current rules and your documents."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does Tatkaal cost extra?",
+        "a": "Yes, an additional Tatkaal fee is charged over the normal passport fee. Check the current fee table on Passport Seva for the exact amount for your category."
+      },
+      {
+        "q": "Is Tatkaal available for minors?",
+        "a": "Tatkaal can be available for minors when the prescribed conditions and parental documents are in order. Confirm eligibility for your child's case before booking."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "passport-validity-10-years",
+    "title": "Passport Validity: 10 Years for Adults, 5 for Minors",
+    "description": "How long an Indian passport is valid, validity for minors and senior citizens, and when you should apply for renewal before expiry.",
+    "intro": "An ordinary Indian passport issued to an adult is generally valid for ten years, while a minor's passport is valid for five years or until the child turns 18, whichever is earlier. Planning renewal in time matters because many countries require at least six months' validity for travel.",
+    "sections": [
+      {
+        "h": "Validity by category",
+        "b": "Adults receive a passport with ten years' validity. Minors receive five years or up to the age of 18, whichever is earlier. Shorter validity may be granted in specific circumstances under the rules, for example in certain court-related cases."
+      },
+      {
+        "h": "Why six months' validity matters",
+        "b": "Many countries and airlines require your passport to be valid for at least six months beyond your travel dates. A passport that is technically unexpired can still be refused for a visa or boarding if its remaining validity is too short."
+      },
+      {
+        "h": "When to renew",
+        "b": "You can apply for re-issue before expiry, and it is sensible to do so when validity falls below a year if you travel often. Applying early avoids last-minute Tatkaal dependence and gives time for police verification if required."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I travel on a passport that expires in three months?",
+        "a": "It depends on the destination's rules; many countries require six months' validity. Check the requirement for your destination and renew early if needed."
+      },
+      {
+        "q": "Does the remaining validity carry over on renewal?",
+        "a": "No. A re-issued passport gets a fresh validity period from its date of issue; unused validity of the old passport is not added."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  }
+]

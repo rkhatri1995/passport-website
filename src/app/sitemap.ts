@@ -4,6 +4,7 @@ import { ALL_CITIES } from "@/data/cities";
 import { getAllFaqSlugs } from "@/data/faqRegistry";
 import { PASSPORT_ACTS_AND_RULES } from "@/data/passportActsAndRules";
 import { SONIPAT_PLACES } from "@/data/sonipatPlaces";
+import { GUIDES } from "@/data/guides";
 
 const DEDICATED_RESOURCE_ROUTES = [
   { path: "/services", priority: 0.95 },
@@ -100,5 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : 0.7,
     })),
     ...faqRoutes,
+    { url: `${baseUrl}/guide`, lastModified: currentDate, changeFrequency: "weekly" as const, priority: 0.9 },
+    ...GUIDES.map((g) => ({ url: `${baseUrl}/guide/${g.slug}`, lastModified: currentDate, changeFrequency: "monthly" as const, priority: 0.8 })),
   ];
 }
