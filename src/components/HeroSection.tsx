@@ -144,10 +144,10 @@ export default function HeroSection({
           {/* 2. Pan-India Title-Case H1 & Subheadline */}
           <div className="space-y-1.5 sm:space-y-2">
             <h1 className="text-[26px] sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
-              Online Passport Services &amp; Assistance in India
+              Passport Agent in India — Passport Renewal, Tatkal &amp; Passport Seva Help
             </h1>
             <p className="text-sm sm:text-base text-[#475569] max-w-xl leading-relaxed font-normal">
-              Fast, error-free online form filing, document pre-checks, and PSK/POPSK appointment support for Fresh Passports, Renewals, Tatkaal, Lost Passports, Police Clearance (PCC), and MEA Apostille—across all 28 States &amp; 8 UTs.
+              Looking for a passport agent near you, anywhere in India? The Passports Experts helps with passport renewal, tatkal passport, fresh, lost, damaged and correction applications — error-free Passport Seva form filing, document pre-checks and PSK/POPSK appointment guidance across all 28 States &amp; 8 UTs.
             </p>
           </div>
 

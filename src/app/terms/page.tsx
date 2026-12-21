@@ -27,11 +27,43 @@ export default function TermsPage() {
         any Regional Passport Office, or the Government of India. Issuance
         of a passport is solely the decision of the passport authority.
       </p>
-      <h2 className="text-xl font-bold">Fees</h2>
+      <h2 className="text-xl font-bold">Fees and payment terms</h2>
       <p>
         Our consultancy fees are separate from government fees. Government
         fees are paid by the applicant on the official portal,
         passportindia.gov.in, or as directed by the authority.
+      </p>
+      <p>
+        Government fees are non-refundable. Our consultancy fee is also
+        non-refundable once work on your case has started, as it covers
+        guidance, form filling, document checking and appointment support
+        already provided.
+      </p>
+      <h2 className="text-xl font-bold">Government decisions and appointments</h2>
+      <p>
+        We work strictly as per the rules, regulations and SOPs of the
+        Government of India and the passport authority. If the government
+        cancels your appointment, rejects or cancels any document, or
+        refuses issuance for any reason, we are not responsible for that
+        decision. Rescheduling an appointment, where permitted, is
+        chargeable as per the applicable government and consultancy
+        charges.
+      </p>
+      <h2 className="text-xl font-bold">Delivery of documents</h2>
+      <p>
+        Delivery of passport, PAN card, Aadhaar card, voter card or any
+        other government document is done by the issuing authority and
+        India Post / the appointed courier. If a document is not
+        delivered, returned, or lost in transit, it is outside our
+        control and we cannot be held responsible. Re-ordering or
+        re-dispatch assistance, where available, is chargeable.
+      </p>
+      <h2 className="text-xl font-bold">No guarantee or warranty</h2>
+      <p>
+        We are a private consultancy. We can only guide and assist you
+        with the process; we do not guarantee or warrant approval,
+        appointment availability, processing time, police verification
+        outcome, or delivery of any government document.
       </p>
       <h2 className="text-xl font-bold">Client responsibility</h2>
       <p>

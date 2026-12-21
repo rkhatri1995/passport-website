@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://thepassportsexperts.com"),
   title: {
-    default: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
+    default: "Passport Agent India | Passport Renewal, Tatkal & Passport Seva Help",
     template: "%s | The Passports Experts",
   },
   description:

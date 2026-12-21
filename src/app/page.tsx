@@ -4,16 +4,16 @@ import HomeClient from "@/components/HomeClient";
 import { BASE_URL, LOGO_URL, getHomepageJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
-  title: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
+  title: "Passport Agent India | Passport Renewal, Tatkal & Passport Seva Help",
   description:
-    "Online passport form filing, document pre-checks & PSK/POPSK slot guidance across India for Fresh, Renewal, Tatkaal & Lost applications. Govt fees separate.",
+    "The Passports Experts — pan-India passport agent consultancy for passport renewal, tatkal passport, fresh, lost, damaged and correction cases. Passport Seva form filing, document pre-check and PSK/POPSK appointment guidance. Govt fees separate.",
   alternates: {
     canonical: BASE_URL,
   },
   openGraph: {
-    title: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
+    title: "Passport Agent India | Passport Renewal, Tatkal & Passport Seva Help",
     description:
-      "Error-free passport form filing, document pre-checks & PSK/POPSK appointment guidance across all 28 Indian states & UTs.",
+      "Pan-India passport renewal, tatkal passport and fresh passport guidance — Passport Seva form filing, document pre-checks & PSK/POPSK appointment support across all 28 Indian states & UTs.",
     url: BASE_URL,
     type: "website",
     siteName: "The Passports Experts",
