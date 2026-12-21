@@ -3,10 +3,17 @@ import { Metadata } from "next";
 import { BASE_URL } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: "Terms of Service & Payment Terms",
   description:
     "Terms of service of The Passports Experts, a private pan-India passport and document consultancy based in Sonipat, Haryana.",
   alternates: { canonical: `${BASE_URL}/terms` },
+  openGraph: {
+    title: "Terms of Service & Payment Terms — The Passports Experts",
+    description:
+      "Payment and service terms: government and consultancy fees are non-refundable, government decisions are outside our control, private consultancy guidance only, no guarantee.",
+    url: `${BASE_URL}/terms`,
+    type: "website",
+  },
 };
 
 export default function TermsPage() {
@@ -17,7 +24,7 @@ export default function TermsPage() {
         The Passports Experts, Shop No 2, near POPSK, Jeewan Nagar, Model
         Town, Sonipat, Haryana 131001, is a private consultancy providing
         guidance and documentation assistance for passport and related
-        document services across India.
+        document services across India. Last updated: 21 December 2026.
       </p>
       <h2 className="text-xl font-bold">Nature of service</h2>
       <p>

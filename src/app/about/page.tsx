@@ -3,10 +3,17 @@ import { Metadata } from "next";
 import { BASE_URL } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
-  title: "About Us — Pan-India Passport Consultancy",
+  title: "About Us — Passport Agent in India Since 2011",
   description:
-    "The Passports Experts is a private passport and document consultancy based in Sonipat, Haryana, helping clients across India with fresh, Tatkaal, renewal, lost, damaged and correction passport applications.",
+    "Meet Rohit Khatri of The Passports Experts: passport and document consultancy work since 2011, full-fledged since 2016, helping thousands of clients across India with fresh, Tatkaal, renewal, lost, damaged and correction passport cases.",
   alternates: { canonical: `${BASE_URL}/about` },
+  openGraph: {
+    title: "About The Passports Experts — Passport Agent in India Since 2011",
+    description:
+      "Private pan-India passport and document consultancy based in Sonipat, Haryana. Experience since 2011, full-fledged since 2016.",
+    url: `${BASE_URL}/about`,
+    type: "website",
+  },
 };
 
 export default function AboutPage() {
@@ -15,23 +22,36 @@ export default function AboutPage() {
       <h1 className="text-3xl font-black">About The Passports Experts</h1>
       <p>
         The Passports Experts is a private passport and document-services
-        consultancy. We help clients across India with new passport
-        applications, Tatkaal, reissue and renewal, lost or damaged passport
-        cases, name and address corrections, ECNR, police verification
-        guidance and related document services.
+        consultancy run by Rohit Khatri. Rohit started this work in 2011,
+        while he was still in the 9th standard, learning the passport process
+        case by case — forms, documents, appointments and police
+        verification. Since 2016 he has been doing this work full-fledged,
+        and over the years he has guided thousands of clients from across
+        India.
+      </p>
+      <p>
+        We help clients across India with new passport applications, Tatkaal,
+        reissue and renewal, lost or damaged passport cases, name and address
+        corrections, ECNR, police verification guidance, PCC and related
+        document services such as PAN, Aadhaar and voter card updates.
+      </p>
+      <p>
+        Most of our work is handled online, so clients from any state in
+        India can take guidance from home. Since 2022 we have maintained
+        proper digital records of our client work, which helps us follow up
+        on cases, appointments and document requirements in an organised way.
       </p>
       <p>
         Our office is at Shop No 2, near Post Office Passport Seva Kendra
         (POPSK), opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar,
-        Model Town, Sonipat, Haryana 131001. Most services are handled
-        online, so clients from any state in India can take guidance from
-        home.
+        Model Town, Sonipat, Haryana 131001.
       </p>
       <p>
-        We are a private consultancy and are not affiliated with the
-        Ministry of External Affairs, any Regional Passport Office, or the
-        Government of India. Government fees are paid separately on the
-        official portal, passportindia.gov.in.
+        We are a private consultancy and are not affiliated with the Ministry
+        of External Affairs, any Regional Passport Office, or the Government
+        of India. Government fees are paid separately on the official portal,
+        passportindia.gov.in. Issuance of a passport is solely the decision
+        of the passport authority.
       </p>
       <p>
         Call or WhatsApp: <a href="tel:+917082942901">7082942901</a>
