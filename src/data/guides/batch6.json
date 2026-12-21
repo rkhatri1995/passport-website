@@ -95,7 +95,7 @@
  {
   "slug": "passport-form-filling-instructions",
   "title": "Passport Form Filling Instructions: Galti Se Kaise Bachein",
-  "description": "Passport application form bharne ke niyam simple bhasha mein: capital letters, naam, address, parents/spouse details, common mistakes.",
+  "description": "Passport form bharne ke niyam simple bhasha mein: tatkaal kin cases mein nahi hota (lost/damaged, Annexure C, correction), naam, address, parents/spouse details aur common mistakes.",
   "intro": "Passport form mein chhoti galti bhi correction aur delay ka kaaran banti hai. Yeh guide official instruction booklet ki baaton ko aasan shabdon mein samjhati hai.",
   "sections": [
    {
@@ -109,6 +109,38 @@
    {
     "h": "Address aur police verification",
     "b": "Present address wahi dein jahan aap rehte hain, kyunki police verification usi par hoti hai. Galat ya purana address dene se adverse report aa sakti hai. Jhoothi jaankari dena Passports Act, 1967 ke tahat apradh hai."
+   },
+   {
+    "h": "Tatkaal kin cases mein consider NAHI hota — pehle yeh samjhein",
+    "b": "Ground rule: har case mein tatkaal nahi milta. Lost passport, stolen passport, ya damaged-beyond-recognition (passport number padha na jaye) category mein tatkaal apply nahi karna chahiye — RPO, PSK aur POPSK aise case tatkaal mein consider nahi karte, file normal process mein jati hai aur tatkaal ki extra fee ka fayda nahi milta. Sirf woh damaged passport jiska number readable ho, naam saaf ho aur photo intact ho, wahi tatkaal ke liye consider ho sakta hai. Isliye lost/damaged case mein pehle humse case check karwayein, phir category chunein."
+   },
+   {
+    "h": "Annexure C wala case tatkaal mein nahi chalta",
+    "b": "Minor ke case mein jab ek parent ki consent nahi hoti ya Annexure C declaration lagta hai (one parent not giving consent / single parent type cases), to aisa case bhi tatkaal mein consider nahi hota. Adopted child, parents separated but not divorced, single parent, aur ek parent deceased wale minor cases mein bhi official booklet ke hisaab se tatkaal allowed nahi hai. In cases mein normal apply karna hi sahi raasta hai."
+   },
+   {
+    "h": "Correction category mein bhi tatkaal consider nahi hota",
+    "b": "Agar passport mein correction hai — apne naam ki correction, father name correction, mother name correction ya spouse name correction/change — to correction category mein tatkaal consider nahi hota, khaaskar major name change, father/mother name change, sex change aur signature change mein official booklet saaf kehta hai: Cannot apply under Tatkaal Scheme. Chhoti spelling correction (minor change) alag baat hai, lekin bada badlav ho to normal process hi lagega. Galat category mein tatkaal bharne se time aur paisa dono barbaad hote hain."
+   },
+   {
+    "h": "Aur kin cases mein tatkaal nahi hota (booklet ke hisaab se)",
+    "b": "Official instruction booklet ke Table 2 ke hisaab se in cases mein bhi tatkaal nahi hota: Short Validity Passport renewal, Jammu & Kashmir aur Nagaland residents, MHA se citizenship mile hue applicants, aur upar wale lost/damaged, Annexure C aur major correction cases. Tatkaal mein urgency ka proof nahi manga jata, lekin police verification post-issuance har tatkaal case mein hoti hai."
+   },
+   {
+    "h": "Photo aur signature ke niyam",
+    "b": "PSK/POPSK par photo le jaane ki zaroorat nahi, wahan live photo hota hai. Minor ke liye white background photo lagega. Signature box ke andar hi karein, boundary na chhuein, kyunki wahi scan hokar passport par chhapta hai. Jo sign nahi kar sakta, woh left thumb impression lagaye; minor ke box mein parents sign na karein, minor ka hi sign/thumb lagega."
+   },
+   {
+    "h": "Naam likhne ka sahi tareeka",
+    "b": "Given name aur surname alag-alag likhein, initials na likhein (P.K. Jain galat, Piyush Kumar Jain sahi). Doctor/Major jaise title na likhein. Surname nahi hai to woh column khaali chhodein aur poora naam given name mein likhein. Dusra naam (alias) hai ya kabhi naam badla hai — shaadi ke baad surname badla ho tab bhi — to Yes mark karke supplementary form mein purana naam likhein, chhupayein nahi."
+   },
+   {
+    "h": "Family, address aur purana passport",
+    "b": "Parents aur spouse ke naam documents wali spelling mein bharein. Present address wahi dein jahan sach mein rehte hain, police verification usi par hoti hai. Re-issue/lost/damaged case mein purane passport ka number aur detail column 6 mein zaroor bharein. Emergency contact ka number sahi dein. Government employee hain to organization ka naam aur NOC/identity certificate ka case pehle check karein."
+   },
+   {
+    "h": "Jhoothi jaankari ka nuksan",
+    "b": "Galat ya chhupai hui jaankari dena Passports Act, 1967 ki Section 12 ke tahat apradh hai — jurmana ya jail ho sakti hai. Passport kho jaye to turant police station aur passport office ko batayein. Passport ko post/courier se dusre desh na bhejein."
    }
   ],
   "faqs": [
@@ -119,6 +151,18 @@
    {
     "q": "Kya NA likhna chahiye?",
     "a": "Nahi, jo column lagu nahi use khaali chhod dein."
+   },
+   {
+    "q": "Lost passport mein tatkaal apply kar sakte hain?",
+    "a": "Nahi. Lost/stolen/damaged-beyond-recognition case tatkaal mein consider nahi hota. Normal apply karein, FIR aur Annexure F affidavit lagega."
+   },
+   {
+    "q": "Naam correction mein tatkaal hoga?",
+    "a": "Major name change aur father/mother/spouse name correction mein tatkaal consider nahi hota. Pehle case check karwayein ki correction minor hai ya major."
+   },
+   {
+    "q": "Annexure C lage to tatkaal milega?",
+    "a": "Nahi, Annexure C / single parent type minor cases tatkaal mein consider nahi hote, normal process lagta hai."
    }
   ],
   "source": "https://www.passportindia.gov.in/psp"
