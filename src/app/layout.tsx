@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { getHomepageJsonLd } from "@/lib/jsonLd";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -83,6 +84,11 @@ export default function RootLayout({
             __html: `html.intro-pending,html.intro-pending body{background:#070D19!important;background-color:#070D19!important;overflow:hidden!important}html.intro-pending body>*:not(#welcome-loading-screen){opacity:0!important;pointer-events:none!important}`,
           }}
         />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(getHomepageJsonLd()) }}
@@ -94,6 +100,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-[#060B14] text-[#F8FAFC] min-h-screen font-sans">
+        <LanguageSwitcher />
         {children}
         {/* Sticky trust/contact bar: WhatsApp + Call hamesha dikhe */}
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#060B14]/95 px-3 py-2 backdrop-blur sm:left-auto sm:right-4 sm:bottom-4 sm:rounded-full sm:border sm:px-2">
