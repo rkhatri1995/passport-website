@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ReviewVoiceHelper, { GOOGLE_WRITE_REVIEW_URL } from "./ReviewVoiceHelper";
 
 /**
  * Trust section built only on verifiable facts: the real Google rating
@@ -48,14 +49,25 @@ export default function TrustReviewsSection() {
         <p className="mx-auto mt-3 max-w-2xl text-blue-100">
           This rating is not written by us — these are genuine customer reviews on Google. Please read them and decide for yourself.
         </p>
-        <a
-          href="https://maps.app.goo.gl/2HPLLq5uEwEEz75s9"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-block rounded-full bg-amber-400 px-6 py-3 text-sm font-black text-blue-950 shadow hover:bg-amber-300"
-        >
-          Read Reviews on Google →
-        </a>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="https://maps.app.goo.gl/2HPLLq5uEwEEz75s9"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-amber-400 px-6 py-3 text-sm font-black text-blue-950 shadow hover:bg-amber-300"
+          >
+            Read Latest Reviews on Google →
+          </a>
+          <a
+            href={GOOGLE_WRITE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-white px-6 py-3 text-sm font-black text-blue-950 shadow hover:bg-blue-50"
+          >
+            ✍️ Write a Review
+          </a>
+        </div>
+        <ReviewVoiceHelper />
         <p className="mt-4 text-sm font-semibold text-blue-200">
           MSME Registered · Since 2011 · The Passports Experts, Sonipat ·
           Pan-India Service
