@@ -52,9 +52,9 @@ export default function GoogleReviewBanner() {
 
           <div className="flex items-center gap-2">
             <span className="text-xl sm:text-2xl font-black text-[#F8FAFC] font-mono leading-none">
-              4.9
+              4.8
             </span>
-            <div className="flex text-amber-400 gap-0.5" aria-label="4.9 out of 5 stars">
+            <div className="flex text-amber-400 gap-0.5" aria-label="4.8 out of 5 stars">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
               ))}
@@ -62,7 +62,7 @@ export default function GoogleReviewBanner() {
           </div>
 
           <span className="text-xs font-semibold text-[#CBD5E1]">
-            Based on 250+ Verified Reviews
+            Based on 496 Google Reviews
           </span>
         </div>
 

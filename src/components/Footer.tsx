@@ -176,10 +176,10 @@ export default function Footer({
                     <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <span className="font-mono font-black text-xs text-black ml-1">4.9 / 5.0</span>
+                <span className="font-mono font-black text-xs text-black ml-1">4.8 / 5.0</span>
               </div>
               <span className="text-[11px] text-neutral-500 font-medium group-hover:text-black transition-colors">
-                (250+ Google Reviews ↗)
+                (496 Google Reviews ↗)
               </span>
             </a>
 
@@ -266,7 +266,7 @@ export default function Footer({
                 </div>
                 <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-neutral-500">
                   <Clock className="w-3 h-3 text-neutral-500" />
-                  <span>Mon–Sat (9am–7pm)</span>
+                  <span>Mon–Sun (6am–10pm)</span>
                 </div>
               </div>
             </div>
@@ -568,11 +568,11 @@ export default function Footer({
                     Google Reviews
                   </span>
                   <span className="shrink-0 font-mono text-amber-600 font-bold text-[10px] whitespace-nowrap">
-                    4.9 ★
+                    4.8 ★
                   </span>
                 </div>
                 <span className="text-[10px] text-neutral-600 block mt-0.5 leading-snug">
-                  250+ Verified Testimonials ↗
+                  496 Google Reviews ↗
                 </span>
               </div>
             </a>
@@ -1001,7 +1001,7 @@ export default function Footer({
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
             <div>
-              <div className="font-bold text-xs text-black leading-tight">100% Error-Free Pass</div>
+              <div className="font-bold text-xs text-black leading-tight">Document Pre-Check</div>
               <div className="text-[10px] text-neutral-500 font-mono">Pre-Vetted Counter Clearance</div>
             </div>
           </div>
@@ -1021,7 +1021,7 @@ export default function Footer({
               <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
             </div>
             <div>
-              <div className="font-bold text-xs text-black leading-tight">150K+ Happy Clients</div>
+              <div className="font-bold text-xs text-black leading-tight">Trusted by Clients</div>
               <div className="text-[10px] text-neutral-500 font-mono">All-India Jurisdiction</div>
             </div>
           </div>
@@ -1054,13 +1054,17 @@ export default function Footer({
           </div>
 
           <FooterSocialLinks />
-          
+          <div className="flex flex-wrap items-center justify-center gap-3 font-medium">
+            <a href="/about" className="hover:text-black font-semibold">About</a>
+            <a href="/privacy-policy" className="hover:text-black font-semibold">Privacy Policy</a>
+            <a href="/terms" className="hover:text-black font-semibold">Terms</a>
+          </div>
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 font-medium">
             <span className="font-mono text-black font-bold">SCO 2, MODEL TOWN, SONIPAT – 131001</span>
             <span className="text-neutral-400">·</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold font-mono">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>POPSK Sonipat Active Desk (Mon–Sat 9AM–7PM)</span>
+              <span>POPSK Sonipat Active Desk (Mon–Sun 6AM–10PM)</span>
             </span>
             <BackToTopButton />
           </div>

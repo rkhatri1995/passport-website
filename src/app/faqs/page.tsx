@@ -7,7 +7,7 @@ import { BASE_URL, LOGO_URL, getFaqJsonLd, getBreadcrumbJsonLd } from "@/lib/jso
 const PAGE_URL = `${BASE_URL}/faqs`;
 
 export const metadata: Metadata = {
-  title: "Passport & Document FAQs — Complete Guide | The Passports Experts",
+  title: "Passport & Document FAQs — Complete Guide",
   description:
     "Complete guide to Indian Passport & Document FAQs: Tatkaal 3-of-13 rules, name/address corrections, POPSK appointments, police verification, minor & lost passport re-issue.",
   alternates: { canonical: PAGE_URL },

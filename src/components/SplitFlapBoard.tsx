@@ -14,7 +14,7 @@ const FLIGHT_STATUSES = [
   {
     code: "MEA 202",
     label: "GOVT COMPLIANCE",
-    status: "99.8% FIRST PASS",
+    status: "DOCUMENT PRE-CHECK",
     icon: ShieldCheck,
     badge: "VERIFIED",
   },
