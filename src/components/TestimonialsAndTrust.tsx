@@ -372,7 +372,7 @@ export default function TestimonialsAndTrust() {
                     <div>
                       <strong className="text-black">Physical Address:</strong>
                       <div className="font-mono text-neutral-700 mt-0.5">
-                        SCO 2, Model Town, Old DC Road, Near Passport and Post Office, Sonipat, Haryana – 131001, India
+                        Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001
                       </div>
                     </div>
                   </div>

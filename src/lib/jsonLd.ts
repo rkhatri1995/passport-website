@@ -50,7 +50,7 @@ export function getHomepageJsonLd() {
     address: {
       "@type": "PostalAddress",
       streetAddress:
-        "Shop No 2, near Post Office Passport Seva Kendra (POPSK), opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town",
+        "Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town",
       addressLocality: "Sonipat",
       addressRegion: "Haryana",
       postalCode: "131001",

@@ -891,7 +891,7 @@ export default function ApplicationWizard({
                 {
                   id: "office_walkin",
                   title: "Walk-in to Sonipat Hub (Next to POPSK)",
-                  desc: "Visit our office at SCO 2, Model Town, Old DC Road, Sonipat. We physically review and notarize all documents.",
+                  desc: "Visit our office at Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001. We physically review and notarize all documents.",
                   icon: MapPin,
                   badge: "LOCAL HUB",
                 },

@@ -197,7 +197,7 @@ export default function Footer({
                       </span>
                     </div>
                     <p className="font-mono text-neutral-700 text-[11px] leading-snug mt-0.5">
-                      SCO 2, Model Town, Old DC Road, Beside Post Office &amp; POPSK, Sonipat, Haryana – 131001
+                      Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001
                     </p>
                   </div>
                 </div>
@@ -998,7 +998,7 @@ export default function Footer({
             </div>
             <div>
               <div className="font-bold text-xs text-black leading-tight">POPSK Adjacent Hub</div>
-              <div className="text-[10px] text-neutral-500 font-mono">SCO 2, Model Town Sonipat</div>
+              <div className="text-[10px] text-neutral-500 font-mono">Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001</div>
             </div>
           </div>
 
@@ -1046,7 +1046,7 @@ export default function Footer({
             <Link href="/terms" className="hover:text-black font-semibold">Terms</Link>
           </div>
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 font-medium">
-            <span className="font-mono text-black font-bold">SCO 2, MODEL TOWN, SONIPAT – 131001</span>
+            <span className="font-mono text-black font-bold">Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001</span>
             <span className="text-neutral-400">·</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold font-mono">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>

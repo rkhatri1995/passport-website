@@ -21,9 +21,7 @@ export default function PrivacyPolicyPage() {
     <main className="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-6">
       <h1 className="text-3xl font-black">Privacy Policy</h1>
       <p>
-        The Passports Experts, Shop No 2, near Post Office Passport Seva
-        Kendra (POPSK), opposite Mid Town Indian Oil Petrol Pump, Jeewan
-        Nagar, Model Town, Sonipat, Haryana 131001, respects your privacy.
+        The Passports Experts, Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001, respects your privacy.
         This page explains what information we collect, why we collect it,
         and how you can control it. Last updated: 21 December 2026.
       </p>

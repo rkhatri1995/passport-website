@@ -191,7 +191,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
     heroHeadline: "Passport Agent & Consultancy Services Across All 22 Districts of Haryana",
     heroSubheadline:
       "Headquartered beside POPSK Sonipat in Model Town. Complete pre-audit, Tatkaal priority scheduling, and zero-rejection compliance across RPO Delhi and RPO Chandigarh jurisdictions.",
-    hqNote: "Walk-In HQ: SCO 2, Model Town, Old DC Road, Beside Post Office & POPSK, Sonipat – 131001",
+    hqNote: "Walk-In HQ: Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001",
     rpoJurisdictions: [
       {
         name: "RPO Delhi",
@@ -231,7 +231,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         rpo: "RPO Delhi",
         address: "Head / Women Post Office Complex, Model Town, Old DC Road, Sonipat, Haryana",
         pincode: "131001",
-        notes: "Our walk-in consultancy office (SCO 2) is directly adjacent for same-day document audits.",
+        notes: "Our walk-in consultancy office is at Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001 for same-day document audits.",
       },
       {
         id: "faridabad-popsk",

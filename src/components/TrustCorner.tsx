@@ -117,9 +117,7 @@ export default function TrustCorner() {
           <div className="rounded-2xl bg-gray-50 p-4 text-sm text-gray-700">
             <p className="font-bold text-blue-950">📍 Office Address</p>
             <p>
-              Shop No 2, near Post Office Passport Seva Kendra (POPSK),
-              opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model
-              Town, Sonipat, Haryana 131001
+              Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001
             </p>
             <p className="mt-1">🕕 Open daily: 6 AM – 10 PM</p>
             <p className="mt-2">
