@@ -30,6 +30,8 @@ const DEDICATED_RESOURCE_ROUTES = [
   { path: "/passport-document-checklist", priority: 0.85 },
   { path: "/passport-fees-india", priority: 0.85 },
   { path: "/passport-police-verification-guide", priority: 0.85 },
+  { path: "/sonipat/newborn-baby-aadhaar-card", priority: 0.9 },
+  { path: "/sonipat/marriage-certificate", priority: 0.9 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

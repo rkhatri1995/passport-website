@@ -8,6 +8,7 @@ import {
   Calendar,
   ChevronDown,
   ChevronRight,
+  ArrowLeft,
   ArrowRight,
   FileCheck2,
   Zap,
@@ -20,6 +21,8 @@ import {
   Factory,
   Building2,
   Landmark,
+  FileText,
+  Users,
 } from "lucide-react";
 import SitePageShell from "@/components/SitePageShell";
 import GoogleReviewBanner from "@/components/GoogleReviewBanner";
@@ -170,14 +173,45 @@ const TEHSIL_GROUPS = [
   ),
 }));
 
+type DirectoryTabId = "industrial" | "urban" | "tehsils";
+
+function getNearbyPlaces(current: SonipatPlace, limit = 8): SonipatPlace[] {
+  const seen = new Set<string>([current.slug]);
+  const picked: SonipatPlace[] = [];
+
+  const addFrom = (candidates: SonipatPlace[]) => {
+    for (const item of candidates) {
+      if (picked.length >= limit) break;
+      if (seen.has(item.slug)) continue;
+      seen.add(item.slug);
+      picked.push(item);
+    }
+  };
+
+  addFrom(SONIPAT_PLACES.filter((p) => p.tehsilOrZone === current.tehsilOrZone));
+  addFrom(SONIPAT_PLACES.filter((p) => p.category === current.category));
+  addFrom(SONIPAT_PLACES);
+
+  return picked;
+}
+
 export default function SonipatTemplate({
   faqs = DEFAULT_SONIPAT_FAQS,
   place,
 }: SonipatTemplateProps) {
   const [mapInteractive, setMapInteractive] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeDirectoryTab, setActiveDirectoryTab] =
+    useState<DirectoryTabId>("industrial");
+  const [openTehsilUnit, setOpenTehsilUnit] = useState<string | null>(null);
 
   const areaLabel = place ? `${place.name}, ${place.tehsilOrZone}` : "Sonipat (Haryana)";
+  const industrialAndZonePlaces = [...INDUSTRIAL_PLACES, ...NANGAL_PLACES];
+  const totalTehsilVillages = TEHSIL_GROUPS.reduce(
+    (sum, grp) => sum + grp.places.length,
+    0
+  );
+  const nearbyPlaces = place ? getNearbyPlaces(place, 8) : [];
 
   return (
     <SitePageShell whatsappContext={`Hi, I need passport guidance in ${areaLabel}.`}>
@@ -470,6 +504,123 @@ export default function SonipatTemplate({
               </div>
             </section>
 
+            {/* 3B. Essential Documents in Sonipat (Highlighted on Main Hub) */}
+            {!place && (
+              <section className="py-6 sm:py-8 px-4 sm:px-8 max-w-7xl mx-auto">
+                <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#F8FAFC] tracking-tight">
+                      Essential Documents in Sonipat
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1">
+                      Dedicated Model Town desk assistance for high-demand family &amp; identity registrations before your passport application.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Top 2 Highlighted Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                  <Link
+                    href="/sonipat/newborn-baby-aadhaar-card"
+                    className="group p-6 rounded-2xl bg-[#0F213E] border border-[rgba(212,175,55,0.38)] hover:border-[#F5D061] flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="w-10 h-10 rounded-xl bg-[#13294B] border border-[rgba(212,175,55,0.35)] flex items-center justify-center">
+                          <Baby className="w-5 h-5 text-[#F5D061]" aria-hidden="true" />
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full bg-[rgba(212,175,55,0.12)] border border-[rgba(212,175,55,0.38)] text-[10px] font-mono font-bold uppercase tracking-wider text-[#F3D078]">
+                          UNDER 5 YEARS • NO BIOMETRICS
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-extrabold text-[#F8FAFC]">
+                        Newborn Baby Aadhaar Card (Baal Aadhaar)
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                        Zero fingerprint or iris biometrics until age 5. Hospital birth certificate &amp; parent Aadhaar pre-audit in Sonipat so spellings align with future child passports.
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5D061]">
+                      <span>View Documents &amp; Process</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+
+                  <Link
+                    href="/sonipat/marriage-certificate"
+                    className="group p-6 rounded-2xl bg-[#0F213E] border border-[rgba(212,175,55,0.38)] hover:border-[#F5D061] flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="w-10 h-10 rounded-xl bg-[#13294B] border border-[rgba(212,175,55,0.35)] flex items-center justify-center">
+                          <Users className="w-5 h-5 text-[#F5D061]" aria-hidden="true" />
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full bg-[rgba(212,175,55,0.12)] border border-[rgba(212,175,55,0.38)] text-[10px] font-mono font-bold uppercase tracking-wider text-[#F3D078]">
+                          NORMAL &amp; URGENT FILING
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-extrabold text-[#F8FAFC]">
+                        Marriage Certificate Registration
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                        Haryana Marriage Certificate registration in Sonipat for spouse visas and passport spouse-name updates — covering witness rules, wedding proofs, and affidavits.
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5D061]">
+                      <span>View Normal vs. Urgent Guide</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </div>
+
+                {/* Compact Other Documents Row */}
+                <div className="mt-4 p-4 sm:px-5 rounded-2xl bg-[#081428] border border-[rgba(212,175,55,0.22)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#F3D078] shrink-0">
+                    <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Other Documents:</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href="/book-call"
+                      className="px-3 py-1.5 rounded-lg bg-[#0F213E] border border-[rgba(212,175,55,0.25)] hover:border-[#F5D061] text-xs font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
+                    >
+                      Birth Certificate
+                    </Link>
+                    <Link
+                      href="/police-clearance-certificate-pcc"
+                      className="px-3 py-1.5 rounded-lg bg-[#0F213E] border border-[rgba(212,175,55,0.25)] hover:border-[#F5D061] text-xs font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
+                    >
+                      PCC
+                    </Link>
+                    <Link
+                      href="/apostille-services-india"
+                      className="px-3 py-1.5 rounded-lg bg-[#0F213E] border border-[rgba(212,175,55,0.25)] hover:border-[#F5D061] text-xs font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
+                    >
+                      Apostille
+                    </Link>
+                    <Link
+                      href="/book-call"
+                      className="px-3 py-1.5 rounded-lg bg-[#0F213E] border border-[rgba(212,175,55,0.25)] hover:border-[#F5D061] text-xs font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
+                    >
+                      PAN / ID Assistance
+                    </Link>
+                    <Link
+                      href="/passport-annexures"
+                      className="px-3 py-1.5 rounded-lg bg-[#0F213E] border border-[rgba(212,175,55,0.25)] hover:border-[#F5D061] text-xs font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
+                    >
+                      Annexures &amp; Affidavits
+                    </Link>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* 4. Quick Document & Timeline Guide */}
             <section className="py-8 sm:py-10 px-4 sm:px-8 max-w-7xl mx-auto">
               <div className="mb-5">
@@ -639,117 +790,226 @@ export default function SonipatTemplate({
               </div>
             </section>
 
-            {/* 8. Sonipat District Internal-Linking Directory (Industrial, Urban & Tehsils/Villages) */}
-            <section
-              id="sonipat-directory"
-              className="py-8 sm:py-10 px-4 sm:px-8 max-w-7xl mx-auto"
-            >
-              <div className="mb-6">
-                <h2 className="text-2xl sm:text-3xl font-black text-[#F8FAFC] tracking-tight">
-                  Sonipat District Local Coverage Directory
-                </h2>
-                <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1">
-                  Explore dedicated passport guidance across all {SONIPAT_PLACES.length} Sonipat industrial zones, urban sectors, colonies, and revenue villages.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                {/* Group 1: Industrial Areas & Nangal Villages */}
+            {/* 8. Sonipat Local Coverage: Compact Nearby Navigation on Sub-Pages vs Full Tabbed/Collapsible Directory on Hub */}
+            {place ? (
+              <section
+                id="sonipat-nearby"
+                className="py-6 sm:py-8 px-4 sm:px-8 max-w-7xl mx-auto"
+              >
                 <div className="p-5 sm:p-6 rounded-2xl bg-[#0F213E] border border-[rgba(212,175,55,0.28)] space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Factory className="w-4 h-4 text-[#F5D061] shrink-0" aria-hidden="true" />
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#F8FAFC]">
-                      Industrial Areas &amp; Special Zones ({INDUSTRIAL_PLACES.length + NANGAL_PLACES.length})
-                    </h3>
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3.5 border-b border-[rgba(212,175,55,0.16)]">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F3D078]">
+                        Nearby Sonipat Coverage
+                      </p>
+                      <h2 className="text-base sm:text-lg font-extrabold text-[#F8FAFC] mt-0.5">
+                        Areas Around {place.name} ({place.tehsilOrZone})
+                      </h2>
+                    </div>
+                    <Link
+                      href="/passport-agent-sonipat"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0B1D3A] hover:bg-[#13294B] border border-[rgba(212,175,55,0.4)] text-xs font-bold text-[#F3D078] transition-colors shrink-0 self-start sm:self-auto"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Back to Sonipat Passport Services Hub</span>
+                    </Link>
                   </div>
+
                   <div className="flex flex-wrap gap-2">
-                    {[...INDUSTRIAL_PLACES, ...NANGAL_PLACES].map((item) => (
+                    {nearbyPlaces.map((item) => (
                       <Link
                         key={item.slug}
                         href={`/sonipat/sonipat_places/${item.slug}`}
-                        className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
-                          place?.slug === item.slug
-                            ? "bg-[#D4AF37] text-[#071122] border-[#F5D061]"
-                            : "bg-[#0B1D3A] text-[#CBD5E1] border-[rgba(212,175,55,0.22)] hover:border-[#F5D061] hover:text-[#F8FAFC]"
-                        }`}
+                        className="px-3 py-1.5 rounded-lg bg-[#0B1D3A] border border-[rgba(212,175,55,0.22)] hover:border-[#F5D061] text-xs font-semibold text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors"
                       >
                         {item.name}
                       </Link>
                     ))}
                   </div>
                 </div>
-
-                {/* Group 2: City Sectors & Colonies */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#0F213E] border border-[rgba(212,175,55,0.28)] space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-[#F5D061] shrink-0" aria-hidden="true" />
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#F8FAFC]">
-                      City Sectors, Townships &amp; Colonies ({URBAN_PLACES.length})
-                    </h3>
+              </section>
+            ) : (
+              <section
+                id="sonipat-directory"
+                className="py-8 sm:py-10 px-4 sm:px-8 max-w-7xl mx-auto"
+              >
+                <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#F8FAFC] tracking-tight">
+                      Sonipat District Local Coverage Directory
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1">
+                      Explore dedicated passport guidance across {SONIPAT_PLACES.length} Sonipat industrial zones, urban sectors, colonies, and revenue villages.
+                    </p>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {URBAN_PLACES.map((item) => (
-                      <Link
-                        key={item.slug}
-                        href={`/sonipat/sonipat_places/${item.slug}`}
-                        className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
-                          place?.slug === item.slug
-                            ? "bg-[#D4AF37] text-[#071122] border-[#F5D061]"
-                            : "bg-[#0B1D3A] text-[#CBD5E1] border-[rgba(212,175,55,0.22)] hover:border-[#F5D061] hover:text-[#F8FAFC]"
-                        }`}
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[rgba(212,175,55,0.10)] border border-[rgba(212,175,55,0.35)] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F3D078] shrink-0 self-start sm:self-auto">
+                    {SONIPAT_PLACES.length} Locations
+                  </span>
                 </div>
 
-                {/* Group 3: Tehsils & Villages (All 6 Revenue Units) */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#0F213E] border border-[rgba(212,175,55,0.28)] space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Landmark className="w-4 h-4 text-[#F5D061] shrink-0" aria-hidden="true" />
-                    <h3 className="text-base sm:text-lg font-extrabold text-[#F8FAFC]">
-                      Tehsils &amp; Revenue Villages (All 6 Revenue Units)
-                    </h3>
+                <div className="rounded-2xl bg-[#0F213E] border border-[rgba(212,175,55,0.28)] overflow-hidden">
+                  {/* Category Tabs */}
+                  <div
+                    role="tablist"
+                    aria-label="Sonipat Coverage Categories"
+                    className="flex flex-wrap gap-2 p-4 sm:px-6 bg-[#081428] border-b border-[rgba(212,175,55,0.22)]"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeDirectoryTab === "industrial"}
+                      onClick={() => setActiveDirectoryTab("industrial")}
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        activeDirectoryTab === "industrial"
+                          ? "bg-[#D4AF37] text-[#071122] border-[#F5D061]"
+                          : "bg-[#0B1D3A] text-[#CBD5E1] border-[rgba(212,175,55,0.22)] hover:border-[rgba(212,175,55,0.5)] hover:text-[#F8FAFC]"
+                      }`}
+                    >
+                      <Factory className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Industrial Areas &amp; Zones</span>
+                      <span className="opacity-80">({industrialAndZonePlaces.length})</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeDirectoryTab === "urban"}
+                      onClick={() => setActiveDirectoryTab("urban")}
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        activeDirectoryTab === "urban"
+                          ? "bg-[#D4AF37] text-[#071122] border-[#F5D061]"
+                          : "bg-[#0B1D3A] text-[#CBD5E1] border-[rgba(212,175,55,0.22)] hover:border-[rgba(212,175,55,0.5)] hover:text-[#F8FAFC]"
+                      }`}
+                    >
+                      <Building2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Urban Sectors &amp; Colonies</span>
+                      <span className="opacity-80">({URBAN_PLACES.length})</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeDirectoryTab === "tehsils"}
+                      onClick={() => setActiveDirectoryTab("tehsils")}
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        activeDirectoryTab === "tehsils"
+                          ? "bg-[#D4AF37] text-[#071122] border-[#F5D061]"
+                          : "bg-[#0B1D3A] text-[#CBD5E1] border-[rgba(212,175,55,0.22)] hover:border-[rgba(212,175,55,0.5)] hover:text-[#F8FAFC]"
+                      }`}
+                    >
+                      <Landmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Tehsils &amp; Villages</span>
+                      <span className="opacity-80">({totalTehsilVillages})</span>
+                    </button>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {TEHSIL_GROUPS.map((grp, idx) => (
-                      <details
-                        key={grp.unit}
-                        open={idx === 0 || place?.tehsilOrZone === grp.unit}
-                        className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.22)] p-4 group"
-                      >
-                        <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#F3D078]">
-                          <span>
-                            {grp.unit} ({grp.places.length} villages)
-                          </span>
-                          <ChevronDown
-                            className="w-4 h-4 text-[#F5D061] shrink-0 transition-transform group-open:rotate-180"
-                            aria-hidden="true"
-                          />
-                        </summary>
-                        <div className="pt-3 mt-3 border-t border-[rgba(212,175,55,0.14)] flex flex-wrap gap-1.5 max-h-60 overflow-y-auto pr-1">
-                          {grp.places.map((v) => (
-                            <Link
-                              key={v.slug}
-                              href={`/sonipat/sonipat_places/${v.slug}`}
-                              className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors ${
-                                place?.slug === v.slug
-                                  ? "bg-[#D4AF37] text-[#071122] border-[#F5D061] font-bold"
-                                  : "bg-[#0F213E] text-[#CBD5E1] border-[rgba(212,175,55,0.18)] hover:border-[#F5D061] hover:text-[#F8FAFC]"
+                  {/* All 3 panels stay mounted in the DOM so every /sonipat/sonipat_places/[slug] link remains crawlable */}
+                  <div className="p-4 sm:p-6">
+                    {/* Panel 1: Industrial Areas & Zones */}
+                    <div
+                      role="tabpanel"
+                      className={activeDirectoryTab === "industrial" ? "block" : "hidden"}
+                    >
+                      <div className="flex flex-wrap gap-2">
+                        {industrialAndZonePlaces.map((item) => (
+                          <Link
+                            key={item.slug}
+                            href={`/sonipat/sonipat_places/${item.slug}`}
+                            className="px-3 py-1.5 rounded-lg bg-[#0B1D3A] text-[#CBD5E1] border border-[rgba(212,175,55,0.22)] hover:border-[#F5D061] hover:text-[#F8FAFC] text-xs font-semibold transition-colors"
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Panel 2: Urban Sectors & Colonies */}
+                    <div
+                      role="tabpanel"
+                      className={activeDirectoryTab === "urban" ? "block" : "hidden"}
+                    >
+                      <div className="flex flex-wrap gap-2">
+                        {URBAN_PLACES.map((item) => (
+                          <Link
+                            key={item.slug}
+                            href={`/sonipat/sonipat_places/${item.slug}`}
+                            className="px-3 py-1.5 rounded-lg bg-[#0B1D3A] text-[#CBD5E1] border border-[rgba(212,175,55,0.22)] hover:border-[#F5D061] hover:text-[#F8FAFC] text-xs font-semibold transition-colors"
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Panel 3: Tehsils & Villages (Collapsed by default) */}
+                    <div
+                      role="tabpanel"
+                      className={activeDirectoryTab === "tehsils" ? "block" : "hidden"}
+                    >
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {TEHSIL_GROUPS.map((grp) => {
+                          const isOpen = openTehsilUnit === grp.unit;
+                          return (
+                            <div
+                              key={grp.unit}
+                              className={`rounded-xl bg-[#0B1D3A] border transition-colors duration-300 ${
+                                isOpen
+                                  ? "border-[rgba(212,175,55,0.45)]"
+                                  : "border-[rgba(212,175,55,0.20)] hover:border-[rgba(212,175,55,0.35)]"
                               }`}
                             >
-                              {v.name}
-                            </Link>
-                          ))}
-                        </div>
-                      </details>
-                    ))}
+                              <button
+                                type="button"
+                                aria-expanded={isOpen}
+                                onClick={() =>
+                                  setOpenTehsilUnit(isOpen ? null : grp.unit)
+                                }
+                                className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
+                              >
+                                <span className="text-xs sm:text-sm font-bold text-[#F3D078]">
+                                  {grp.unit}{" "}
+                                  <span className="text-[#94A3B8] font-semibold">
+                                    ({grp.places.length})
+                                  </span>
+                                </span>
+                                <ChevronDown
+                                  className={`w-4 h-4 text-[#F5D061] shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                    isOpen ? "rotate-180" : "rotate-0"
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                              </button>
+
+                              <div
+                                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                  isOpen
+                                    ? "grid-rows-[1fr] opacity-100"
+                                    : "grid-rows-[0fr] opacity-0"
+                                }`}
+                              >
+                                <div className="overflow-hidden">
+                                  <div className="px-4 pb-3.5 pt-2.5 border-t border-[rgba(212,175,55,0.14)] flex flex-wrap gap-1.5 max-h-60 overflow-y-auto">
+                                    {grp.places.map((v) => (
+                                      <Link
+                                        key={v.slug}
+                                        href={`/sonipat/sonipat_places/${v.slug}`}
+                                        className="px-2.5 py-1 rounded-md bg-[#0F213E] text-[#CBD5E1] border border-[rgba(212,175,55,0.18)] hover:border-[#F5D061] hover:text-[#F8FAFC] text-[11px] font-medium transition-colors"
+                                      >
+                                        {v.name}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             {/* 9. Helpful Guides Strip */}
             <section className="pb-10 sm:pb-12 px-4 sm:px-8 max-w-7xl mx-auto">
