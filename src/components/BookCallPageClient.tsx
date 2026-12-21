@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import TurnstileWidget from "./TurnstileWidget";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -156,6 +157,9 @@ export default function BookCallPageClient() {
 
   // Warm gold/amber notice (never red error text)
   const [notice, setNotice] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const onTurnstileToken = useCallback((t: string) => setTurnstileToken(t), []);
 
   const runEligibilityCheck = async (rawPhone: string): Promise<EligibilityResult | null> => {
     const digits = rawPhone.replace(/\D/g, "");
@@ -235,6 +239,8 @@ export default function BookCallPageClient() {
 
   const handleStep1Continue = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot) return; // bot trap
+    if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) { setNotice("Please complete the security verification."); return; }
     setNotice(null);
 
     if (name.trim().length < 2) {
@@ -280,6 +286,7 @@ export default function BookCallPageClient() {
           slotStart: selectedSlot.start,
           slotEnd: selectedSlot.end,
           paymentRef: isFollowUp ? paymentRef.trim() : undefined,
+          turnstileToken: turnstileToken || undefined,
         }),
       });
       const data = (await res.json()) as ConfirmedBooking & { error?: string };
@@ -554,7 +561,7 @@ export default function BookCallPageClient() {
                           <ArrowRight className="w-4 h-4 shrink-0" style={{ color: "#071122" }} aria-hidden="true" />
                         </button>
                       </div>
-                    </form>
+                    <input type="text" name="company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" /><TurnstileWidget onToken={onTurnstileToken} /></form>
                   )}
 
                   {/* STEP 2: DATE & 10-MINUTE SLOT PICKER */}
