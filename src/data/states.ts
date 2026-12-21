@@ -7340,7 +7340,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         timeline: "12–21 Working Days",
         badge: "STANDARD",
         description:
-          "First-time passport filing across all 38 Bihar districts with BSEB/CBSE marksheet vs Aadhaar audit and guaranteed nearest PSK or POPSK slot lock.",
+          "First-time passport filing across all 38 Bihar districts with BSEB/CBSE marksheet vs Aadhaar audit and help booking the nearest available PSK or POPSK appointment.",
         highlights: [
           "BSEB 10th vs Aadhaar spelling alignment",
           "Father/mother name exact sync",
@@ -9390,7 +9390,7 @@ export const STATE_BLUEPRINTS: Record<string, StateBlueprint> = {
         timeline: "10–21 Working Days",
         badge: "STANDARD",
         description:
-          "End-to-end online filing across all 35 Assam districts with SEBA marksheet vs Aadhaar spelling check and guaranteed pre-booked appointment at PSK Guwahati or 15 POPSKs.",
+          "End-to-end online filing across all 35 Assam districts with SEBA marksheet vs Aadhaar spelling check and help booking an available appointment at PSK Guwahati or a POPSK.",
         highlights: [
           "SEBA HSLC vs Aadhaar name alignment",
           "Dispur/Beltola/Zoo Rd rental compliance",
