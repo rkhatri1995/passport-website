@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { getHomepageJsonLd } from "@/lib/jsonLd";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import GoldenAirplaneScroll from "@/components/GoldenAirplaneScroll";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -100,6 +101,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-[#060B14] text-[#F8FAFC] min-h-screen font-sans">
+        <GoldenAirplaneScroll />
         <LanguageSwitcher />
         {children}
         {/* Sticky trust/contact bar: WhatsApp + Call hamesha dikhe */}

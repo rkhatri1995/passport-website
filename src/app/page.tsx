@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import HomeClient from "@/components/HomeClient";
 import TrustCorner from "@/components/TrustCorner";
+import TrustReviewsSection from "@/components/TrustReviewsSection";
 import { BASE_URL, LOGO_URL, getHomepageJsonLd } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
@@ -139,6 +140,8 @@ export default function Home() {
             .
           </p>
         </div>
+
+        <TrustReviewsSection />
 
         <TrustCorner />
       </section>
