@@ -1050,7 +1050,7 @@ export default function Footer({
         {/* 6. ELEVATED BOTTOM FOOTER STRIP WITH FLOATING WIDGET CLEARANCE */}
         <div className="pt-6 border-t border-neutral-300 flex flex-col lg:flex-row items-center justify-between gap-4 text-neutral-600 text-[11px] px-2 sm:px-12 md:px-20 text-center lg:text-left">
           <div>
-            &copy; 2026 The Passports Experts. All rights reserved. Registered Private Documentation Hub, Sonipat, Haryana.
+            &copy; 2026 The Passports Experts. All rights reserved. MSME Registered Private Documentation Hub, Sonipat, Haryana.
           </div>
 
           <FooterSocialLinks />

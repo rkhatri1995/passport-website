@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import { BASE_URL } from "@/lib/jsonLd";
+import { FOUNDER_PHOTO } from "@/lib/founderPhoto";
 
 export const metadata: Metadata = {
   title: "About Us — Passport Agent in India Since 2011",
@@ -20,9 +21,23 @@ export default function AboutPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-6">
       <h1 className="text-3xl font-black">About The Passports Experts</h1>
+      <figure className="max-w-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={FOUNDER_PHOTO}
+          alt="Rohit Khatri, Founder of The Passports Experts — passport agent in India since 2011"
+          width={800}
+          height={1000}
+          className="rounded-2xl w-full h-auto"
+          loading="eager"
+        />
+        <figcaption className="mt-2 text-sm font-semibold">
+          Rohit Khatri, Founder — The Passports Experts (MSME Registered)
+        </figcaption>
+      </figure>
       <p>
-        The Passports Experts is a private passport and document-services
-        consultancy run by Rohit Khatri. Rohit started this work in 2011,
+        The Passports Experts is an MSME Registered private passport and
+        document-services consultancy run by Rohit Khatri. Rohit started this work in 2011,
         while he was still in the 9th standard, learning the passport process
         case by case — forms, documents, appointments and police
         verification. Since 2016 he has been doing this work full-fledged,
