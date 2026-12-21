@@ -892,7 +892,7 @@ export default function Navbar({
               className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF7F2] text-black border border-neutral-300 hover:border-black text-xs font-bold text-left"
             >
               <Calendar className="w-4 h-4 text-black shrink-0" />
-              <span>Book a 10-Min Call</span>
+              <span>Book FREE First Call</span>
             </Link>
 
             <button

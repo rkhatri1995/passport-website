@@ -6,14 +6,14 @@ import { BASE_URL, LOGO_URL, getBreadcrumbJsonLd } from "@/lib/jsonLd";
 const PAGE_URL = `${BASE_URL}/book-call`;
 
 export const metadata: Metadata = {
-  title: "Book a 10-Minute Call | Passport, PCC & Apostille Consultation",
+  title: "Book a 30-Minute Call | Passport, PCC & Apostille Consultation",
   description:
-    "Book a 10-minute Google Meet consultation with The Passports Experts (1st call FREE) for Fresh Passport, Renewal, Tatkaal, PCC, or MEA Apostille support across India.",
+    "First call FREE with The Passports Experts — ask anything about passport or documentation. Next calls ₹100 only for 30 minutes. Pay After Work: pay our consultancy after your government form is filled and government payment is done.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Book a 10-Minute Call | The Passports Experts",
+    title: "Book a 30-Minute Call | The Passports Experts",
     description:
-      "Pick a live 10-minute IST slot and get an instant Google Meet link for your passport & documentation query.",
+      "Pick a live 30-minute IST slot and get an instant Google Meet link for your passport & documentation query.",
     url: PAGE_URL,
     type: "website",
     siteName: "The Passports Experts",

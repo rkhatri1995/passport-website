@@ -239,7 +239,7 @@ export default function Footer({
                 className="w-full min-h-[40px] py-2 px-3 rounded-lg bg-black hover:bg-neutral-800 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Book a Call (10-Min Meet)</span>
+                <span>Book FREE First Call</span>
               </Link>
 
               {/* Email & Hours */}
