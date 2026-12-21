@@ -7,6 +7,9 @@ import { SONIPAT_PLACES } from "@/data/sonipatPlaces";
 import { GUIDES } from "@/data/guides";
 
 const DEDICATED_RESOURCE_ROUTES = [
+  { path: "/about", priority: 0.9 },
+  { path: "/privacy-policy", priority: 0.5 },
+  { path: "/terms", priority: 0.5 },
   { path: "/services", priority: 0.95 },
   { path: "/book-call", priority: 0.9 },
   { path: "/apostilles", priority: 0.9 },
