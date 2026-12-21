@@ -41,7 +41,7 @@ export default function GoogleReviewBanner() {
       className="w-full border-y border-[rgba(255,255,255,0.08)] bg-[#0B1D3A]/55"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        {/* Left Side: Google G Icon + Label + 4.9 + Stars + Verified Reviews */}
+        {/* Left Side: Google G Icon + Label + 4.8 + Stars + Verified Reviews */}
         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
           <div className="flex items-center gap-2.5">
             <GoogleGIcon />
