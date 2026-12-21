@@ -24,7 +24,7 @@ export default function ServicesPageClient() {
                   <div className="min-w-0">
                     <div className="text-sm font-black">Passport Services</div>
                     <div className="text-xs text-neutral-300 truncate">
-                      Fresh, Renewal, Tatkaal &amp; Govt Docs
+                      Fresh, Renewal, Tatkaal &amp; Government Documents
                     </div>
                   </div>
                 </div>

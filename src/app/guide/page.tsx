@@ -8,13 +8,13 @@ import TrustCorner from "@/components/TrustCorner";
 export const metadata: Metadata = {
   title: "Passport Guide India — Fees, Documents, Tatkaal, Police Verification",
   description:
-    "Genuine passport information guides: fees, documents, Tatkaal rules, police verification, PSK vs POPSK, corrections, PCC and more, with official sources. Normal passport work ₹499, Tatkaal ₹999, govt fee separate.",
+    "Genuine passport information guides: fees, documents, Tatkaal rules, police verification, PSK vs POPSK, corrections, PCC and more, with official sources. Normal passport work ₹499, Tatkaal ₹999, government fee separate.",
   alternates: { canonical: `${BASE_URL}/guide` },
 };
 
 export default function GuideIndexPage() {
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8"><div aria-hidden className="page-accent page-accent--guide rounded-full" />
       <header className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 px-5 py-8 text-white shadow-xl sm:px-8">
         <div className="flex flex-wrap items-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,22 +36,20 @@ export default function GuideIndexPage() {
         </div>
         <p className="mt-4 max-w-3xl text-blue-100">
           Passport fees, documents, Tatkaal rules, police verification,
-          corrections aur related services ki sahi jaankari — official
-          sources ke saath, 21 December 2026 ko checked. Ye private
-          consultancy hai, government website nahi.
+          corrections and related services — with official sources, checked on 21 December 2026. This is a private consultancy, not a government website.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
           <span className="rounded-full bg-white/15 px-3 py-1.5">
             {GUIDES.length} guides
           </span>
           <span className="rounded-full bg-white/15 px-3 py-1.5">
-            Normal kaam ₹499
+            Normal Work ₹499
           </span>
           <span className="rounded-full bg-amber-400 px-3 py-1.5 text-blue-950">
-            Tatkaal kaam ₹999
+            Tatkaal Work ₹999
           </span>
           <span className="rounded-full bg-white/15 px-3 py-1.5">
-            Govt fee alag
+            Government fee separate
           </span>
         </div>
       </header>

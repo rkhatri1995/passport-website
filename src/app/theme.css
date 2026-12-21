@@ -1,0 +1,10 @@
+/* Own lightweight service theme: CSS only, no images/JS, no load impact.
+   Inspired by clean government-service layouts, original colours. */
+:root{--tpe-navy:#0b2a4a;--tpe-gold:#c9a227;--tpe-teal:#0f766e;--tpe-sky:#0369a1;--tpe-indigo:#4338ca;--tpe-emerald:#047857;--tpe-slate:#475569}
+.page-accent{height:4px;width:100%}
+.page-accent--home{background:linear-gradient(90deg,var(--tpe-navy),var(--tpe-gold))}
+.page-accent--charges{background:linear-gradient(90deg,var(--tpe-emerald),var(--tpe-gold))}
+.page-accent--guide{background:linear-gradient(90deg,var(--tpe-indigo),var(--tpe-sky))}
+.page-accent--services{background:linear-gradient(90deg,var(--tpe-sky),var(--tpe-teal))}
+.page-accent--terms{background:linear-gradient(90deg,var(--tpe-slate),var(--tpe-navy))}
+.page-accent--city{background:linear-gradient(90deg,var(--tpe-teal),var(--tpe-navy))}

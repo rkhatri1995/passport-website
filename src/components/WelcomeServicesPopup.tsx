@@ -19,7 +19,7 @@ interface WelcomeServicesPopupProps {
 const MAJOR_SERVICES = [
   {
     title: "Passport Services",
-    subtitle: "Fresh, Renewal, Tatkaal & Govt Documents",
+    subtitle: "Fresh, Renewal, Tatkaal & Government Documents",
     imageSrc: "/images/quick-cards/apply-passport.jpg?v=2",
     imageAlt: "Republic of India Passport booklet and Indian flag",
     badge: "ACTIVE PAN-INDIA",

@@ -7,28 +7,28 @@ import Link from "next/link";
  */
 const TRUST_POINTS = [
   {
-    title: "Documents pehle, form baad mein",
-    text: "Form bharne se pehle hum aapke documents check karte hain, taaki PSK/POPSK par jaakar koi kagaz kam na pade aur appointment waste na ho.",
+    title: "Documents First, Form Afterwards",
+    text: "We check your documents before filling the form, so that no document is found missing at the PSK/POPSK and your appointment is not wasted.",
   },
   {
-    title: "Charges pehle din se saaf",
-    text: "Normal category ₹499, Tatkaal ₹999 — aur sarkari fee alag, jo seedha Government of India ko jati hai. Koi hidden charge nahi.",
+    title: "Transparent Charges from Day One",
+    text: "Normal category ₹499, Tatkaal ₹999 — the government fee is separate and is paid directly to the Government of India. There are no hidden charges.",
   },
   {
     title: "Pay After Work",
-    text: "Hamari consultancy fee tab dijiye jab aapka government form bhar jaye aur sarkari payment ho jaye. Pehle kaam, phir payment.",
+    text: "Pay our consultancy fee only after your government form has been filled and your government payment is complete. Work first, payment afterwards.",
   },
   {
-    title: "Ground experience, since 2011",
-    text: "2011 se passport aur documentation ka kaam, 2016 se full-fledged. Lost, damaged, correction, minor — mushkil cases mein bhi sahi raasta batate hain.",
+    title: "Practical Experience Since 2011",
+    text: "Passport and documentation work since 2011, full-fledged since 2016. Lost, damaged, correction and minor cases — we guide you correctly even in difficult cases.",
   },
   {
-    title: "Pan-India, ghar baithe guidance",
-    text: "Aap Bharat mein kahin bhi hon, form filling aur document guidance WhatsApp aur call par mil jati hai. Office Sonipat, Haryana mein hai.",
+    title: "Pan-India Guidance from Home",
+    text: "Wherever you are in India, form-filling and document guidance is available on WhatsApp and call. Our office is in Sonipat, Haryana.",
   },
   {
-    title: "Koi jhooti guarantee nahi",
-    text: "Hum private consultancy hain, government se affiliated nahi. Passport approve karna passport authority ka kaam hai — hum aapki file sahi aur saaf taiyaar karte hain.",
+    title: "No False Guarantee",
+    text: "We are a private consultancy and are not affiliated with the government. Passport approval is the responsibility of the passport authority — we prepare your file correctly and completely.",
   },
 ];
 
@@ -40,14 +40,13 @@ export default function TrustReviewsSection() {
     >
       <div className="text-center">
         <p className="text-sm font-black uppercase tracking-widest text-amber-400">
-          Bharosa · Reviews · Sach
+          Trust · Reviews · Transparency
         </p>
         <h2 className="mt-2 text-3xl font-black sm:text-4xl">
           ★ 4.8 Rating · 496 Google Reviews
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-blue-100">
-          Ye rating humne khud nahi likhi — ye Google par hamare asli
-          customers ke reviews hain. Khud padhkar faisla kijiye.
+          This rating is not written by us — these are genuine customer reviews on Google. Please read them and decide for yourself.
         </p>
         <a
           href="https://maps.app.goo.gl/2HPLLq5uEwEEz75s9"
@@ -55,7 +54,7 @@ export default function TrustReviewsSection() {
           rel="noopener noreferrer"
           className="mt-5 inline-block rounded-full bg-amber-400 px-6 py-3 text-sm font-black text-blue-950 shadow hover:bg-amber-300"
         >
-          Google par reviews padho →
+          Read Reviews on Google →
         </a>
         <p className="mt-4 text-sm font-semibold text-blue-200">
           MSME Registered · Since 2011 · The Passports Experts, Sonipat ·
@@ -82,7 +81,7 @@ export default function TrustReviewsSection() {
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="https://wa.me/917082942901?text=Namaste%2C%20mujhe%20passport%20ke%20baare%20mein%20jaankari%20chahiye"
+          href="https://wa.me/917082942901?text=Hello%2C%20I%20need%20information%20about%20a%20passport"
           className="rounded-full bg-green-600 px-6 py-3 text-sm font-black text-white shadow hover:bg-green-700"
         >
           💬 WhatsApp: 7082942901
@@ -91,7 +90,7 @@ export default function TrustReviewsSection() {
           href="/book-call"
           className="rounded-full bg-white px-6 py-3 text-sm font-black text-blue-950 shadow hover:bg-blue-50"
         >
-          First Call FREE — Book Karo
+          First Call FREE — Book Now
         </Link>
       </div>
     </section>

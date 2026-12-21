@@ -128,7 +128,7 @@ export default function HeroSection({
           <div className="flex items-start gap-2 px-3 py-1.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] max-w-2xl">
             <Info className="w-3.5 h-3.5 text-[#92400E] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-[11px] sm:text-xs font-medium leading-snug text-[#92400E]">
-              Private consultancy (not govt-affiliated). Apply directly at{" "}
+              Private consultancy (not government-affiliated). Apply directly at{" "}
               <a
                 href="https://www.passportindia.gov.in/"
                 target="_blank"
@@ -137,7 +137,7 @@ export default function HeroSection({
               >
                 passportindia.gov.in
               </a>{" "}
-              • Govt fees separate.
+              • Government fees separate.
             </p>
           </div>
 
@@ -147,7 +147,7 @@ export default function HeroSection({
               Passport Agent in India — Passport Renewal, Tatkal &amp; Passport Seva Help
             </h1>
             <p className="text-sm sm:text-base text-[#475569] max-w-xl leading-relaxed font-normal">
-              Looking for a passport agent near you, anywhere in India? The Passports Experts helps with passport renewal, tatkal passport, fresh, lost, damaged and correction applications — error-free Passport Seva form filing, document pre-checks and PSK/POPSK appointment guidance across all 28 States &amp; 8 UTs.
+              Looking for a passport agent near you, anywhere in India? The Passports Experts helps with passport renewal, tatkal passport, fresh, lost, damaged and correction applications — error-free Passport Seva form filling, document pre-checks and PSK/POPSK appointment guidance across all 28 States &amp; 8 UTs.
             </p>
           </div>
 

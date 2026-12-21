@@ -15,7 +15,7 @@ const TATKAAL_DOCUMENTS = [
   { id: "pan_card", label: "Permanent Account Number (PAN) Card", popular: true },
   { id: "driving_license", label: "Driving License (Valid in jurisdiction)", popular: true },
   { id: "bank_passbook", label: "Scheduled Commercial Bank / Post Office Passbook (with photo)", popular: true },
-  { id: "govt_id", label: "Service Photo ID issued by State / Central Govt / PSU", popular: false },
+  { id: "govt_id", label: "Service Photo ID issued by State / Central Government / PSU", popular: false },
   { id: "student_id", label: "Student Photo ID Card from recognized educational institution", popular: false },
   { id: "pension_order", label: "Pension Payment Order (PPO)", popular: false },
   { id: "arms_license", label: "Arms License issued under Arms Act", popular: false },

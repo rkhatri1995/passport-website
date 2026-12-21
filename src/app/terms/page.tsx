@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-6">
+    <main className="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-6"><div aria-hidden className="page-accent page-accent--terms" />
       <h1 className="text-3xl font-black">Terms of Service</h1>
       <p>
         The Passports Experts, Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001, is a private consultancy providing
@@ -77,6 +77,24 @@ export default function TermsPage() {
         We are not responsible for delays or refusal caused by incorrect
         documents, police verification reports, or decisions of the
         passport authority.
+      </p>
+      <h2 className="text-xl font-bold">Intellectual property and use of website content</h2>
+      <p>
+        The original text, guides, photographs, videos, logo, design and
+        presentation of charges and services on this website are the
+        intellectual property of The Passports Experts. You may view this
+        website and share links to its pages for personal, non-commercial
+        purposes. Copying, republishing, scraping or using our original
+        content for commercial purposes without our prior written
+        permission is not permitted.
+      </p>
+      <p>
+        Government rules, fees, forms and official information referred to
+        on this website belong to the respective government authorities.
+        Our protection applies to our original writing, photographs,
+        design and arrangement of material, not to government facts or
+        official documents. For permission to reuse any material, please
+        contact us on WhatsApp at 7082942901.
       </p>
       <h2 className="text-xl font-bold">Contact</h2>
       <p>

@@ -21,6 +21,7 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.description,
+    authors: [{ name: "Rohit Khatri", url: `${BASE_URL}/about` }],
     alternates: { canonical: `${BASE_URL}/guide/${guide.slug}` },
     openGraph: {
       title: guide.title,
@@ -50,13 +51,24 @@ export default async function GuidePage({
     })),
   };
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    author: { "@type": "Person", name: "Rohit Khatri" },
+    publisher: { "@type": "Organization", name: "The Passports Experts" },
+    dateModified: "2026-12-21",
+    mainEntityOfPage: `${BASE_URL}/guide/${guide.slug}`,
+  };
+
   const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 6);
 
   return (
     <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqSchema, articleSchema]) }}
       />
 
       <header className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 px-5 py-8 text-white shadow-xl sm:px-8">
@@ -70,15 +82,19 @@ export default async function GuidePage({
           {guide.title}
         </h1>
         <p className="mt-3 max-w-3xl text-blue-100">{guide.intro}</p>
+        <p className="mt-3 text-sm text-blue-100">
+          By <strong>Rohit Khatri</strong>, Founder, The Passports Experts ·
+          Information checked and updated on 21 December 2026
+        </p>
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
           <span className="rounded-full bg-white/15 px-3 py-1.5">
-            Normal kaam ₹499
+            Normal Work ₹499
           </span>
           <span className="rounded-full bg-amber-400 px-3 py-1.5 text-blue-950">
-            Tatkaal kaam ₹999
+            Tatkaal Work ₹999
           </span>
           <span className="rounded-full bg-white/15 px-3 py-1.5">
-            Govt fee alag
+            Government fee separate
           </span>
           <span className="rounded-full bg-white/15 px-3 py-1.5">
             ★ 4.8 · 496 Google reviews
@@ -107,7 +123,7 @@ export default async function GuidePage({
 
       <section className="rounded-3xl border border-blue-100 bg-blue-50 p-5 sm:p-7">
         <h2 className="text-2xl font-black text-blue-950">
-          Aksar Poochhe Jaane Wale Sawaal (FAQ)
+          Frequently Asked Questions (FAQ)
         </h2>
         <div className="mt-4 grid gap-3">
           {guide.faqs.map((f) => (
@@ -121,7 +137,7 @@ export default async function GuidePage({
 
       <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-gray-700 sm:p-7">
         <h2 className="text-lg font-black text-blue-950">
-          Source aur Disclaimer
+          Source and Disclaimer
         </h2>
         <p className="mt-2">
           Information checked on 21 December 2026. Official source:{" "}
@@ -132,15 +148,10 @@ export default async function GuidePage({
           >
             {guide.source}
           </a>
-          . Rules aur fees badal sakti hain; apply ya payment karne se pehle
-          official portal par confirm karein.
+          . Rules and fees may change; please confirm on the official portal before applying or making payment.
         </p>
         <p className="mt-2">
-          The Passports Experts ek private passport consultancy hai — MSME
-          Registered, lekin Ministry of External Affairs, kisi Regional
-          Passport Office ya Government of India se affiliated nahi hai. Hum
-          guidance dete hain; approval ki guarantee nahi dete. Final decision
-          hamesha passport authority ka hota hai.
+          The Passports Experts is a private passport consultancy — MSME Registered, but not affiliated with the Ministry of External Affairs, any Regional Passport Office or the Government of India. We provide guidance; we do not guarantee approval. The final decision always rests with the passport authority.
         </p>
       </section>
 

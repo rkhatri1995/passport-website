@@ -16,7 +16,7 @@ const PASSPORT_CARDS: PassportStackCard[] = [
     id: "work-done",
     title: "End-to-End Support",
     tag: "EXECUTION",
-    desc: "End-to-end handling from error-free form filing to final dispatch.",
+    desc: "End-to-end handling from error-free form filling to final dispatch.",
     proof: "Full Ownership",
   },
   {

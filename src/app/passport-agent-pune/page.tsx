@@ -36,7 +36,7 @@ export default function PunePassportPage() {
       ]}
       metaDescription="100% Online passport assistance for Pune IT & auto professionals."
       heroHeadline="Online Passport Agent & Consultant for Pune (100% Digital)"
-      heroDescription="Fast-track passport assistance in Pune without office visits. 100% online document audit, form filing, and Tatkaal appointment booking for PSK Mundhwa and PCMC POPSK."
+      heroDescription="Fast-track passport assistance in Pune without office visits. 100% online document audit, form filling, and Tatkaal appointment booking for PSK Mundhwa and PCMC POPSK."
       faqSlug="passport-agent-pune"
     />
     </>

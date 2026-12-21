@@ -281,7 +281,7 @@ export default function CityPageTemplate({
                           <div className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
                             <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
                             <div>
-                              <div className="text-xs font-bold text-white">Govt Audit &amp; Form Filing</div>
+                              <div className="text-xs font-bold text-white">Government Audit &amp; Form Filling</div>
                               <p className="text-[11px] text-slate-300">We audit names, spellings, ECR status, and draft mandatory affidavits.</p>
                             </div>
                           </div>

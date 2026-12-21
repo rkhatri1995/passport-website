@@ -30,6 +30,7 @@ const breadcrumbSchema = getBreadcrumbJsonLd([
 export default function ServicesPage() {
   return (
     <>
+      <div aria-hidden className="page-accent page-accent--services" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -37,7 +38,7 @@ export default function ServicesPage() {
       <div className="bg-red-600 px-4 py-3 text-center font-bold text-white">
         Transparent Charges: New Passport ₹499 · Tatkaal ₹999 ·{" "}
         <Link href="/charges" className="underline">
-          Saare Charges Dekho — Pay After Work
+          View All Charges — Pay After Work
         </Link>
       </div>
       <ServicesPageClient />

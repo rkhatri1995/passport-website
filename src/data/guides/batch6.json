@@ -3,37 +3,37 @@
   "slug": "passport-government-fees-table",
   "title": "Passport Government Fees Table 2026: Service-Wise Charges",
   "description": "Official government passport fees in India: fresh, reissue, tatkal passport charges, minor, lost/damaged and PCC. Consultancy charge is separate.",
-  "intro": "Bahut se customers pehle government fee jaanna chahte hain, isliye yahan service-wise official government fee saaf likhi hai. Yeh sirf government fee hai; hamari consultancy charge isse alag hai aur kaam shuru karne se pehle bata di jaati hai.",
+  "intro": "Many customers first wish to know the government fee, so the official government fee is stated clearly here, service by service. This is only the government fee; our consultancy charge is separate from it and is informed before the work begins.",
   "sections": [
    {
     "h": "Government fee table (from 1 July 2026)",
-    "b": "Fresh ya reissue passport 36 pages: Normal Rs 2,500, Tatkaal total Rs 5,000. 60 pages: Normal Rs 3,500, Tatkaal total Rs 6,000. Minor passport (36 pages): Normal Rs 1,750, Tatkaal total Rs 4,250. Lost ya damaged passport reissue: Normal Rs 5,000, Tatkaal total Rs 7,500. Police Clearance Certificate (PCC): Rs 750. Tatkaal mein normal fee ke upar Rs 2,500 extra lagta hai."
+    "b": "Fresh or reissue passport, 36 pages: Normal Rs 2,500, Tatkaal total Rs 5,000. 60 pages: Normal Rs 3,500, Tatkaal total Rs 6,000. Minor passport (36 pages): Normal Rs 1,750, Tatkaal total Rs 4,250. Lost or damaged passport reissue: Normal Rs 5,000, Tatkaal total Rs 7,500. Police Clearance Certificate (PCC): Rs 750. Under Tatkaal, Rs 2,500 is charged extra over the normal fee."
    },
    {
-    "h": "Consultancy charge alag hai",
-    "b": "Upar di gayi rakam government ko jaati hai. The Passports Experts ki guidance/service charge isse alag hai. Government fee non-refundable hoti hai, isliye form bharne se pehle apna case aur documents confirm kar lein."
+    "h": "Consultancy charge is separate",
+    "b": "The amounts given above go to the government. The guidance/service charge of The Passports Experts is separate from this. The government fee is non-refundable, so please confirm your case and documents before the form is filled."
    },
    {
-    "h": "Senior citizen aur minor",
-    "b": "Senior citizens ko kuch cases mein fee mein riyayat mil sakti hai aur minor ki fee adult se kam hai, jaisa table mein diya hai. Apni exact category ke hisaab se fee official portal par payment se pehle confirm karein."
+    "h": "Senior citizens and minors",
+    "b": "Senior citizens may receive a fee concession in some cases, and the fee for a minor is lower than that for an adult, as shown in the table. Please confirm the fee according to your exact category on the official portal before making the payment."
    },
    {
-    "h": "Gazette GSR 516(E) — 1 July 2026 se lagu exact fees",
-    "b": "Government Gazette Notification GSR 516(E) dated 20 June 2026 ke hisaab se 1 July 2026 se fees yeh hain: Adult fresh/re-issue 36 pages Normal ₹2,500, Tatkaal ₹5,000; 60 pages Normal ₹3,500, Tatkaal ₹6,000. Lost/damaged 36 pages Normal ₹5,000, Tatkaal ₹7,500; lost/damaged 60 pages Normal ₹6,000, Tatkaal ₹8,500. Minor fresh Normal ₹1,750, Tatkaal ₹4,250; minor lost/damaged Normal ₹4,250, Tatkaal ₹6,750. PCC, surrender certificate aur miscellaneous services ₹750. Certificate of Identity ₹1,000. Yeh sirf government fee hai, hamari consultancy charge isse alag hai aur govt fee non-refundable hoti hai."
+    "h": "Gazette GSR 516(E) — exact fees applicable from 1 July 2026",
+    "b": "As per Government Gazette Notification GSR 516(E) dated 20 June 2026, the fees from 1 July 2026 are as follows: Adult fresh/re-issue, 36 pages: Normal ₹2,500, Tatkaal ₹5,000; 60 pages: Normal ₹3,500, Tatkaal ₹6,000. Lost/damaged, 36 pages: Normal ₹5,000, Tatkaal ₹7,500; lost/damaged, 60 pages: Normal ₹6,000, Tatkaal ₹8,500. Minor fresh: Normal ₹1,750, Tatkaal ₹4,250; minor lost/damaged: Normal ₹4,250, Tatkaal ₹6,750. PCC, surrender certificate and miscellaneous services: ₹750. Certificate of Identity: ₹1,000. This is only the government fee; our consultancy charge is separate from it, and the government fee is non-refundable."
    }
   ],
   "faqs": [
    {
-    "q": "Tatkal passport charges kitne hain?",
-    "a": "Tatkaal mein normal fee ke upar Rs 2,500 extra hai. 36 pages ka total Rs 5,000 aur 60 pages ka total Rs 6,000 banta hai."
+    "q": "What are the Tatkaal passport charges?",
+    "a": "Under Tatkaal, Rs 2,500 is charged extra over the normal fee. The total comes to Rs 5,000 for 36 pages and Rs 6,000 for 60 pages."
    },
    {
-    "q": "Kya consultancy charge government fee mein shamil hai?",
-    "a": "Nahi. Government fee alag hai aur consultancy charge alag, jo kaam se pehle saaf bataya jaata hai."
+    "q": "Is the consultancy charge included in the government fee?",
+    "a": "No. The government fee is separate and the consultancy charge is separate, which is clearly informed before the work begins."
    },
    {
-    "q": "Fees kab se badli hain?",
-    "a": "Gazette GSR 516(E) 20 June 2026 ke hisaab se nayi fees 1 July 2026 se lagu hain."
+    "q": "From when have the fees changed?",
+    "a": "As per Gazette GSR 516(E) dated 20 June 2026, the new fees are applicable from 1 July 2026."
    }
   ],
   "source": "https://www.passportindia.gov.in/psp/onlineHtml/feeDocument"
@@ -41,30 +41,30 @@
  {
   "slug": "documents-to-carry-psk-popsk-checklist",
   "title": "Documents to Carry at PSK / POPSK / RPO: Complete Checklist",
-  "description": "Passport Seva Kendra ya POPSK jaane se pehle kya-kya le jaana hai aur kya nahi: originals, self-attested copies, appointment SMS, photo rules.",
-  "intro": "Appointment wale din sabse zyada dikkat documents bhoolne se hoti hai. Yeh checklist simple shabdon mein batati hai ki PSK, POPSK ya RPO jaate samay kya le jaana hai aur kya nahi le jaana hai.",
+  "description": "What to carry and what not to carry before going to a Passport Seva Kendra or POPSK: originals, self-attested copies, appointment SMS and photo rules.",
+  "intro": "On the day of the appointment, most difficulties arise from forgetting documents. This checklist explains in simple words what to carry, and what not to carry, when you go to a PSK, POPSK or RPO.",
   "sections": [
    {
-    "h": "Kya le jaana hai",
-    "b": "Appointment ka SMS ya receipt (print zaroori nahi, SMS bhi chalta hai), saare original documents, unki self-attested photocopies, purana passport (reissue/correction case mein), aur jo documents aapke case mein mange gaye hain. Minor applicant (4 saal se kam) ke liye recent passport size photo 4.5 x 3.5 cm, safed background wali le jaayein. Reporting time se pehle pahunchein."
+    "h": "What to carry",
+    "b": "Carry the appointment SMS or receipt (a printout is not compulsory; the SMS is also accepted), all original documents, their self-attested photocopies, the old passport (in reissue/correction cases), and the documents asked for in your case. For a minor applicant (below 4 years of age), carry a recent passport-size photograph of 4.5 x 3.5 cm with a white background. Please reach before the reporting time."
    },
    {
-    "h": "Kya nahi le jaana hai",
-    "b": "Andar sirf applicant ko jaane diya jaata hai; senior citizen, divyang, anpadh ya minor ke saath ek parivar wala ja sakta hai. Corrosive cheezein, hathiyaar ya tez dhaar wali cheezein bilkul na le jaayein. Mobile silent rakhein, andar photo/video mana hai."
+    "h": "What not to carry",
+    "b": "Only the applicant is allowed inside; one family member may accompany a senior citizen, a person with a disability, an applicant who cannot read or write, or a minor. Do not carry corrosive substances, weapons or sharp-edged objects at all. Keep your mobile phone on silent; photography and videography are prohibited inside."
    },
    {
-    "h": "Andar process kaisa hota hai",
-    "b": "Documents check ke baad token milta hai, phir Counter A, B aur C par application process hoti hai. Token screen dekhte rahein. Kaam ke baad acknowledgement slip portal se download kar lein."
+    "h": "How the process works inside",
+    "b": "After the documents are checked, a token is issued, and the application is then processed at Counters A, B and C. Keep watching the token screen. After the work is completed, download the acknowledgement slip from the portal."
    }
   ],
   "faqs": [
    {
-    "q": "Kya appointment receipt ka print le jaana zaroori hai?",
-    "a": "Nahi, appointment details wala SMS bhi proof ke roop mein kabul hota hai."
+    "q": "Is it necessary to carry a printout of the appointment receipt?",
+    "a": "No, the SMS containing the appointment details is also accepted as proof."
    },
    {
-    "q": "Original documents le jaane hain ya sirf copy?",
-    "a": "Dono: original documents aur unki self-attested photocopies le jaayein."
+    "q": "Should original documents be carried, or only copies?",
+    "a": "Both: carry the original documents and their self-attested photocopies."
    }
   ],
   "source": "https://www.passportindia.gov.in/psp"
@@ -72,105 +72,105 @@
  {
   "slug": "passport-with-aadhaar-pan-card-only",
   "title": "Passport with Only Aadhaar Card and PAN Card: Is It Possible?",
-  "description": "Aadhaar address proof aur PAN date of birth/identity proof ke roop mein: sirf Aadhaar+PAN se passport ban sakta hai ya nahi, fees adult/minor/senior.",
-  "intro": "Bahut log poochte hain: mere paas sirf Aadhaar card aur PAN card hai, kya passport ban jayega? Jawab hai: kai cases mein haan, lekin final faisla passport authority ka hota hai.",
+  "description": "Aadhaar as address proof and PAN as proof of date of birth/identity: whether a passport can be made with only Aadhaar and PAN, and the fees for adults, minors and senior citizens.",
+  "intro": "Many people ask: I have only an Aadhaar card and a PAN card; will a passport be made? The answer is: in many cases, yes, but the final decision rests with the passport authority.",
   "sections": [
    {
-    "h": "Aadhaar aur PAN ka role",
-    "b": "Aadhaar card address proof ke roop mein valid document hai. PAN card date of birth aur identity se jude proof mein kaam aata hai. Agar dono par naam, janm tithi aur address sahi aur ek jaise hain, to passport process aasan aur tez ho jaata hai."
+    "h": "Role of Aadhaar and PAN",
+    "b": "The Aadhaar card is a valid document as address proof. The PAN card is useful as proof relating to date of birth and identity. If the name, date of birth and address on both are correct and identical, the passport process becomes easier and faster."
    },
    {
-    "h": "Authority ka faisla final hai",
-    "b": "Documents ki final jaanch PSK/POPSK par adhikari karte hain. Agar koi mismatch hai, naam alag hai ya address purana hai, to extra document manga ja sakta hai. Isliye form bharne se pehle dono card ki details mila lein."
+    "h": "The authority's decision is final",
+    "b": "The final scrutiny of documents is done by the officers at the PSK/POPSK. If there is any mismatch, the name differs, or the address is old, an additional document may be asked for. Therefore, match the details on both cards before the form is filled."
    },
    {
-    "h": "Fees adult, minor, senior",
-    "b": "Adult fresh/reissue 36 pages government fee Rs 2,500 (Tatkaal total Rs 5,000). Minor ki fee Rs 1,750 (Tatkaal Rs 4,250). Senior citizens ko kuch cases mein riyayat mil sakti hai. Consultancy charge government fee se alag hai."
+    "h": "Fees for adults, minors and senior citizens",
+    "b": "Adult fresh/reissue, 36 pages: government fee Rs 2,500 (Tatkaal total Rs 5,000). Minor fee: Rs 1,750 (Tatkaal Rs 4,250). Senior citizens may receive a concession in some cases. The consultancy charge is separate from the government fee."
    }
   ],
   "faqs": [
    {
-    "q": "Sirf Aadhaar aur PAN se passport ban sakta hai?",
-    "a": "Kai cases mein haan, agar details sahi aur match karti hain. Final faisla passport authority ka hota hai."
+    "q": "Can a passport be made with only Aadhaar and PAN?",
+    "a": "In many cases, yes, if the details are correct and match. The final decision rests with the passport authority."
    },
    {
-    "q": "Aadhaar par address purana hai to?",
-    "a": "Pehle Aadhaar address update karwana behtar hai, warna extra address proof manga ja sakta hai."
+    "q": "What if the address on Aadhaar is old?",
+    "a": "It is better to get the Aadhaar address updated first; otherwise, additional address proof may be asked for."
    }
   ],
   "source": "https://www.passportindia.gov.in/psp"
  },
  {
   "slug": "passport-form-filling-instructions",
-  "title": "Passport Form Filling Instructions: Galti Se Kaise Bachein",
-  "description": "Passport form bharne ke niyam simple bhasha mein: tatkaal kin cases mein nahi hota (lost/damaged, Annexure C, correction), naam, address, parents/spouse details aur common mistakes.",
-  "intro": "Passport form mein chhoti galti bhi correction aur delay ka kaaran banti hai. Yeh guide official instruction booklet ki baaton ko aasan shabdon mein samjhati hai.",
+  "title": "Passport Form Filling Instructions: How to Avoid Mistakes",
+  "description": "Passport form filling rules in simple language: cases in which Tatkaal is not available (lost/damaged, Annexure C, correction), name, address, parents'/spouse's details and common mistakes.",
+  "intro": "Even a small mistake in the passport form can lead to a correction and delay. This guide explains the points in the official instruction booklet in simple words.",
   "sections": [
    {
-    "h": "Basic niyam",
-    "b": "Form capital letters mein bharein, saaf likhein, black ya blue pen use karein. Jo column aap par lagu nahi, use khaali chhodein, NA na likhein. Overwriting na karein. Form mein jo likhenge wahi passport par chhapega, isliye naam aur janm tithi documents se mila kar bharein."
+    "h": "Basic rules",
+    "b": "Fill the form in capital letters, write clearly, and use a black or blue pen. Leave a column that does not apply to you blank; do not write NA. Do not overwrite. Whatever you write in the form will be printed in the passport, so fill in the name and date of birth after matching them with your documents."
    },
    {
-    "h": "Naam aur personal details",
-    "b": "Given name aur surname waisa hi likhein jaisa documents mein hai. Parents aur spouse ke naam sahi spelling mein bharein. Janm tithi aur janm sthan birth proof ke hisaab se ho."
+    "h": "Name and personal details",
+    "b": "Write the given name and surname exactly as they appear in your documents. Fill in the names of your parents and spouse with the correct spelling. The date of birth and place of birth should be as per the birth proof."
    },
    {
-    "h": "Address aur police verification",
-    "b": "Present address wahi dein jahan aap rehte hain, kyunki police verification usi par hoti hai. Galat ya purana address dene se adverse report aa sakti hai. Jhoothi jaankari dena Passports Act, 1967 ke tahat apradh hai."
+    "h": "Address and police verification",
+    "b": "Give as your present address the address where you actually live, because police verification is conducted at that address. Giving a wrong or old address may result in an adverse report. Furnishing false information is an offence under the Passports Act, 1967."
    },
    {
-    "h": "Tatkaal kin cases mein consider NAHI hota — pehle yeh samjhein",
-    "b": "Ground rule: har case mein tatkaal nahi milta. Lost passport, stolen passport, ya damaged-beyond-recognition (passport number padha na jaye) category mein tatkaal apply nahi karna chahiye — RPO, PSK aur POPSK aise case tatkaal mein consider nahi karte, file normal process mein jati hai aur tatkaal ki extra fee ka fayda nahi milta. Sirf woh damaged passport jiska number readable ho, naam saaf ho aur photo intact ho, wahi tatkaal ke liye consider ho sakta hai. Isliye lost/damaged case mein pehle humse case check karwayein, phir category chunein."
+    "h": "Cases in which Tatkaal is NOT considered — understand this first",
+    "b": "The ground rule is that Tatkaal is not available in every case. Tatkaal should not be applied for in the lost passport, stolen passport, or damaged-beyond-recognition (passport number not readable) categories — the RPO, PSK and POPSK do not consider such cases under Tatkaal, the file goes through the normal process, and the extra Tatkaal fee brings no benefit. Only a damaged passport whose number is readable, name is clear and photograph is intact may be considered for Tatkaal. Therefore, in a lost/damaged case, first get your case checked by us, and then choose the category."
    },
    {
-    "h": "Annexure C wala case tatkaal mein nahi chalta",
-    "b": "Minor ke case mein jab ek parent ki consent nahi hoti ya Annexure C declaration lagta hai (one parent not giving consent / single parent type cases), to aisa case bhi tatkaal mein consider nahi hota. Adopted child, parents separated but not divorced, single parent, aur ek parent deceased wale minor cases mein bhi official booklet ke hisaab se tatkaal allowed nahi hai. In cases mein normal apply karna hi sahi raasta hai."
+    "h": "An Annexure C case does not proceed under Tatkaal",
+    "b": "In a minor's case where the consent of one parent is not available or an Annexure C declaration is required (one parent not giving consent / single parent type cases), such a case is also not considered under Tatkaal. As per the official booklet, Tatkaal is also not allowed in minor cases involving an adopted child, parents separated but not divorced, a single parent, or one deceased parent. In these cases, applying under the normal process is the correct course."
    },
    {
-    "h": "Correction category mein bhi tatkaal consider nahi hota",
-    "b": "Agar passport mein correction hai — apne naam ki correction, father name correction, mother name correction ya spouse name correction/change — to correction category mein tatkaal consider nahi hota, khaaskar major name change, father/mother name change, sex change aur signature change mein official booklet saaf kehta hai: Cannot apply under Tatkaal Scheme. Chhoti spelling correction (minor change) alag baat hai, lekin bada badlav ho to normal process hi lagega. Galat category mein tatkaal bharne se time aur paisa dono barbaad hote hain."
+    "h": "Tatkaal is not considered in the correction category either",
+    "b": "If there is a correction in the passport — correction of your own name, father name correction, mother name correction, or spouse name correction/change — Tatkaal is not considered in the correction category, particularly in major name change, father/mother name change, sex change and signature change cases, where the official booklet clearly states: Cannot apply under Tatkaal Scheme. A small spelling correction (minor change) is a different matter, but if the change is major, only the normal process will apply. Filling Tatkaal in the wrong category wastes both time and money."
    },
    {
-    "h": "Aur kin cases mein tatkaal nahi hota (booklet ke hisaab se)",
-    "b": "Official instruction booklet ke Table 2 ke hisaab se in cases mein bhi tatkaal nahi hota: Short Validity Passport renewal, Jammu & Kashmir aur Nagaland residents, MHA se citizenship mile hue applicants, aur upar wale lost/damaged, Annexure C aur major correction cases. Tatkaal mein urgency ka proof nahi manga jata, lekin police verification post-issuance har tatkaal case mein hoti hai."
+    "h": "Other cases in which Tatkaal is not available (as per the booklet)",
+    "b": "As per Table 2 of the official instruction booklet, Tatkaal is also not available in these cases: Short Validity Passport renewal, residents of Jammu & Kashmir and Nagaland, applicants who have received citizenship from the MHA, and the lost/damaged, Annexure C and major correction cases mentioned above. Proof of urgency is not asked for under Tatkaal, but post-issuance police verification is conducted in every Tatkaal case."
    },
    {
-    "h": "Photo aur signature ke niyam",
-    "b": "PSK/POPSK par photo le jaane ki zaroorat nahi, wahan live photo hota hai. Minor ke liye white background photo lagega. Signature box ke andar hi karein, boundary na chhuein, kyunki wahi scan hokar passport par chhapta hai. Jo sign nahi kar sakta, woh left thumb impression lagaye; minor ke box mein parents sign na karein, minor ka hi sign/thumb lagega."
+    "h": "Photograph and signature rules",
+    "b": "There is no need to carry a photograph to the PSK/POPSK; a live photograph is taken there. For a minor, a photograph with a white background will be required. Sign only within the signature box and do not touch the boundary, because the same signature is scanned and printed in the passport. A person who cannot sign should affix the left thumb impression; parents should not sign in a minor's box — only the minor's signature/thumb impression should be given."
    },
    {
-    "h": "Naam likhne ka sahi tareeka",
-    "b": "Given name aur surname alag-alag likhein, initials na likhein (P.K. Jain galat, Piyush Kumar Jain sahi). Doctor/Major jaise title na likhein. Surname nahi hai to woh column khaali chhodein aur poora naam given name mein likhein. Dusra naam (alias) hai ya kabhi naam badla hai — shaadi ke baad surname badla ho tab bhi — to Yes mark karke supplementary form mein purana naam likhein, chhupayein nahi."
+    "h": "Correct way to write the name",
+    "b": "Write the given name and surname separately; do not write initials (P.K. Jain is wrong, Piyush Kumar Jain is correct). Do not write titles such as Doctor/Major. If there is no surname, leave that column blank and write the full name in the given name. If you have another name (alias) or have ever changed your name — even if the surname changed after marriage — mark Yes and write the old name in the supplementary form; do not conceal it."
    },
    {
-    "h": "Family, address aur purana passport",
-    "b": "Parents aur spouse ke naam documents wali spelling mein bharein. Present address wahi dein jahan sach mein rehte hain, police verification usi par hoti hai. Re-issue/lost/damaged case mein purane passport ka number aur detail column 6 mein zaroor bharein. Emergency contact ka number sahi dein. Government employee hain to organization ka naam aur NOC/identity certificate ka case pehle check karein."
+    "h": "Family, address and old passport",
+    "b": "Fill in the names of your parents and spouse with the spelling given in the documents. Give as your present address the address where you actually live; police verification is conducted at that address. In re-issue/lost/damaged cases, the old passport number and details must be filled in column 6. Give the correct emergency contact number. If you are a government employee, first check the case regarding the name of the organisation and the NOC/identity certificate."
    },
    {
-    "h": "Jhoothi jaankari ka nuksan",
-    "b": "Galat ya chhupai hui jaankari dena Passports Act, 1967 ki Section 12 ke tahat apradh hai — jurmana ya jail ho sakti hai. Passport kho jaye to turant police station aur passport office ko batayein. Passport ko post/courier se dusre desh na bhejein."
+    "h": "Consequences of false information",
+    "b": "Giving wrong or concealed information is an offence under Section 12 of the Passports Act, 1967 — a fine or imprisonment may follow. If the passport is lost, immediately inform the police station and the passport office. Do not send the passport to another country by post/courier."
    }
   ],
   "faqs": [
    {
-    "q": "Form mein galti ho jaye to kya karein?",
-    "a": "Appointment se pehle form edit/reschedule ke options portal par check karein; PSK par bhi kuch sudhaar sambhav hota hai."
+    "q": "What should be done if a mistake is made in the form?",
+    "a": "Before the appointment, check the form edit/reschedule options on the portal; some corrections are also possible at the PSK."
    },
    {
-    "q": "Kya NA likhna chahiye?",
-    "a": "Nahi, jo column lagu nahi use khaali chhod dein."
+    "q": "Should NA be written?",
+    "a": "No, leave a column that does not apply blank."
    },
    {
-    "q": "Lost passport mein tatkaal apply kar sakte hain?",
-    "a": "Nahi. Lost/stolen/damaged-beyond-recognition case tatkaal mein consider nahi hota. Normal apply karein, FIR aur Annexure F affidavit lagega."
+    "q": "Can Tatkaal be applied for a lost passport?",
+    "a": "No. Lost/stolen/damaged-beyond-recognition cases are not considered under Tatkaal. Apply under the normal process; an FIR and Annexure F affidavit will be required."
    },
    {
-    "q": "Naam correction mein tatkaal hoga?",
-    "a": "Major name change aur father/mother/spouse name correction mein tatkaal consider nahi hota. Pehle case check karwayein ki correction minor hai ya major."
+    "q": "Will Tatkaal be available for a name correction?",
+    "a": "Tatkaal is not considered for a major name change or father/mother/spouse name correction. First get your case checked to determine whether the correction is minor or major."
    },
    {
-    "q": "Annexure C lage to tatkaal milega?",
-    "a": "Nahi, Annexure C / single parent type minor cases tatkaal mein consider nahi hote, normal process lagta hai."
+    "q": "Will Tatkaal be available if Annexure C is required?",
+    "a": "No, Annexure C / single parent type minor cases are not considered under Tatkaal; the normal process applies."
    }
   ],
   "source": "https://www.passportindia.gov.in/psp"
@@ -178,80 +178,80 @@
  {
   "slug": "pan-card-apply-online-sonipat",
   "title": "PAN Card Apply Online in Sonipat: New PAN, Correction, Reprint",
-  "description": "Pan card apply online Sonipat: new PAN card, correction aur reprint ke documents, process aur samay. Pan-India guidance.",
-  "intro": "Sonipat mein pan card apply online karna hai to documents pehle taiyaar rakhein: Aadhaar, photo aur signature. New PAN, correction aur reprint teeno ke niyam alag hain.",
+  "description": "PAN card apply online in Sonipat: documents, process and time required for a new PAN card, correction and reprint. Pan-India guidance.",
+  "intro": "If you wish to apply for a PAN card online in Sonipat, keep your documents ready beforehand: Aadhaar, photograph and signature. The rules for a new PAN, correction and reprint are different.",
   "sections": [
    {
     "h": "New PAN card",
-    "b": "Aadhaar based e-KYC se PAN jaldi banta hai aur e-PAN email par aa jaata hai. Naam aur janm tithi Aadhaar se match honi chahiye."
+    "b": "Through Aadhaar-based e-KYC, the PAN is made quickly and the e-PAN is received by email. The name and date of birth must match the Aadhaar."
    },
    {
-    "h": "Correction aur reprint",
-    "b": "Naam, janm tithi ya photo correction ke liye supporting document chahiye. Khoya hua PAN reprint karwaya ja sakta hai agar PAN number yaad ho."
+    "h": "Correction and reprint",
+    "b": "A supporting document is required for correction of name, date of birth or photograph. A lost PAN can be reprinted if the PAN number is known."
    }
   ],
   "faqs": [
    {
-    "q": "PAN card kitne din mein banta hai?",
-    "a": "Aadhaar e-KYC se e-PAN aksar kuch dinon mein email par aa jaata hai; physical card post se aata hai."
+    "q": "In how many days is a PAN card made?",
+    "a": "Through Aadhaar e-KYC, the e-PAN is often received by email within a few days; the physical card arrives by post."
    },
    {
-    "q": "Kya bina Aadhaar PAN banega?",
-    "a": "Aadhaar PAN ke liye zaroori hai; bina iske application atak sakti hai."
+    "q": "Will a PAN be made without Aadhaar?",
+    "a": "Aadhaar is necessary for a PAN; without it, the application may get stuck."
    }
   ],
   "source": "https://www.incometax.gov.in"
  },
  {
   "slug": "pan-aadhaar-link-online",
-  "title": "PAN Aadhaar Link Online: Status Check aur Late Fee",
-  "description": "Pan aadhaar link online kaise karein, link status kaise check karein aur late fee kitni hai.",
-  "intro": "PAN aur Aadhaar link na ho to PAN inoperative ho sakta hai, jisse bank aur tax ke kaam ruk sakte hain. Link karna online aasan hai.",
+  "title": "PAN Aadhaar Link Online: Status Check and Late Fee",
+  "description": "How to link PAN with Aadhaar online, how to check the link status, and what the late fee is.",
+  "intro": "If PAN and Aadhaar are not linked, the PAN may become inoperative, which can halt banking and tax-related work. Linking them online is easy.",
   "sections": [
    {
-    "h": "Link kaise karein",
-    "b": "Income tax e-filing portal par PAN-Aadhaar link option mein PAN, Aadhaar number aur mobile OTP se link karein. Naam aur janm tithi dono mein match honi chahiye."
+    "h": "How to link",
+    "b": "On the Income Tax e-filing portal, use the PAN-Aadhaar link option and link them with the PAN, Aadhaar number and mobile OTP. The name and date of birth must match in both."
    },
    {
-    "h": "Late fee aur status",
-    "b": "Samay seema ke baad link karne par late fee lagti hai. Link ke baad status portal par check kiya ja sakta hai; update hone mein kuch din lag sakte hain."
+    "h": "Late fee and status",
+    "b": "A late fee is charged for linking after the deadline. After linking, the status can be checked on the portal; it may take a few days to be updated."
    }
   ],
   "faqs": [
    {
-    "q": "PAN Aadhaar link nahi hai to kya hoga?",
-    "a": "PAN inoperative ho sakta hai aur kai financial kaam ruk sakte hain."
+    "q": "What will happen if PAN and Aadhaar are not linked?",
+    "a": "The PAN may become inoperative and many financial tasks may come to a halt."
    },
    {
-    "q": "Link status kaise check karein?",
-    "a": "E-filing portal par PAN-Aadhaar link status option se check karein."
+    "q": "How can the link status be checked?",
+    "a": "Check it through the PAN-Aadhaar link status option on the e-filing portal."
    }
   ],
   "source": "https://www.incometax.gov.in"
  },
  {
   "slug": "aadhaar-card-address-change-online",
-  "title": "Aadhaar Card Address Change Online: Documents aur Process",
-  "description": "Aadhar card address change online: valid address proof, update process, kitna samay lagta hai.",
-  "intro": "Aadhaar par address purana hai to passport, bank aur sarkari kaam mein dikkat aati hai. Address change online ya Aadhaar centre se ho sakta hai.",
+  "title": "Aadhaar Card Address Change Online: Documents and Process",
+  "description": "Aadhaar card address change online: valid address proof, update process, and how much time it takes.",
+  "intro": "If the address on Aadhaar is old, difficulties arise in passport, banking and government work. The address can be changed online or at an Aadhaar centre.",
   "sections": [
    {
     "h": "Online address update",
-    "b": "myAadhaar portal par valid address proof upload karke address update karein. Proof par naam aur naya address saaf hona chahiye."
+    "b": "Update the address on the myAadhaar portal by uploading valid address proof. The name and new address on the proof must be clear."
    },
    {
-    "h": "Documents aur samay",
-    "b": "Bijli bill, bank statement, ration card jaise valid proof chalte hain. Update approve hone mein kuch din lag sakte hain; status SRN se track karein."
+    "h": "Documents and time",
+    "b": "Valid proofs such as an electricity bill, bank statement or ration card are accepted. Approval of the update may take a few days; track the status with the SRN."
    }
   ],
   "faqs": [
    {
-    "q": "Aadhaar address change ke liye kya document chahiye?",
-    "a": "Naye address ka valid proof, jaise bijli bill ya bank statement."
+    "q": "What document is required for an Aadhaar address change?",
+    "a": "Valid proof of the new address, such as an electricity bill or bank statement."
    },
    {
-    "q": "Kitna samay lagta hai?",
-    "a": "Aksar kuch dinon mein update ho jaata hai; status online track karein."
+    "q": "How much time does it take?",
+    "a": "The update is often completed within a few days; track the status online."
    }
   ],
   "source": "https://myaadhaar.uidai.gov.in"
@@ -259,26 +259,26 @@
  {
   "slug": "marriage-certificate-haryana",
   "title": "Marriage Certificate in Haryana: Online Apply, Documents",
-  "description": "Marriage certificate online Haryana: registration process, documents, gawah aur samay.",
-  "intro": "Haryana mein marriage certificate ke liye online apply hota hai. Certificate passport mein spouse name add karne aur kai sarkari kaamon mein kaam aata hai.",
+  "description": "Marriage certificate online in Haryana: registration process, documents, witnesses and time required.",
+  "intro": "In Haryana, application for a marriage certificate is made online. The certificate is useful for adding a spouse's name in a passport and for many government purposes.",
   "sections": [
    {
     "h": "Documents",
-    "b": "Dono ke Aadhaar, photo, janm tithi proof, shaadi ka proof/card aur gawahon ke documents chahiye hote hain."
+    "b": "Aadhaar cards of both parties, photographs, proof of date of birth, proof/card of marriage, and the witnesses' documents are required."
    },
    {
     "h": "Process",
-    "b": "Online application ke baad sambandhit office mein verification hota hai, phir certificate jaari hota hai. Details shaadi ke record se match honi chahiye."
+    "b": "After the online application, verification is conducted at the concerned office, and the certificate is then issued. The details must match the marriage record."
    }
   ],
   "faqs": [
    {
-    "q": "Marriage certificate kyun zaroori hai?",
-    "a": "Spouse name add, visa aur kai legal kaamon mein yeh sabse majboot proof hai."
+    "q": "Why is a marriage certificate necessary?",
+    "a": "It is the strongest proof for adding a spouse's name, for visa purposes and for many legal purposes."
    },
    {
-    "q": "Kitna samay lagta hai?",
-    "a": "Verification ke baad kuch dinon se kuch hafton tak lag sakta hai."
+    "q": "How much time does it take?",
+    "a": "After verification, it may take from a few days to a few weeks."
    }
   ],
   "source": "https://saralharyana.gov.in"
@@ -286,107 +286,107 @@
  {
   "slug": "income-certificate-haryana",
   "title": "Income Certificate Haryana: Online Apply, Documents, Validity",
-  "description": "Income certificate online apply Haryana: documents, process aur validity.",
-  "intro": "Income certificate scholarship, sarkari yojna aur kai kaamon mein chahiye. Haryana mein iske liye online apply hota hai.",
+  "description": "Income certificate online apply in Haryana: documents, process and validity.",
+  "intro": "An income certificate is required for scholarships, government schemes and many other purposes. In Haryana, application for it is made online.",
   "sections": [
    {
     "h": "Documents",
-    "b": "Aadhaar, parivar pehchan patra, address proof aur aay se juda vivaran chahiye hota hai."
+    "b": "Aadhaar, Family Identity Card (Parivar Pehchan Patra), address proof and details relating to income are required."
    },
    {
     "h": "Validity",
-    "b": "Income certificate ki validity seemit samay ke liye hoti hai; purana certificate kai jagah kabul nahi hota, isliye samay par renew karwayein."
+    "b": "An income certificate is valid for a limited period; an old certificate is not accepted at many places, so get it renewed in time."
    }
   ],
   "faqs": [
    {
-    "q": "Income certificate kahan apply karein?",
-    "a": "Haryana ke Saral portal ya CSC ke through online apply hota hai."
+    "q": "Where should one apply for an income certificate?",
+    "a": "Application is made online through Haryana's Saral portal or a CSC."
    },
    {
-    "q": "Validity kitni hoti hai?",
-    "a": "Aksar ek vitt varsh ke liye valid hota hai; use se pehle confirm karein."
+    "q": "What is its validity?",
+    "a": "It is often valid for one financial year; please confirm before use."
    }
   ],
   "source": "https://saralharyana.gov.in"
  },
  {
   "slug": "caste-certificate-sonipat",
-  "title": "Caste Certificate in Sonipat, Haryana: Documents aur Process",
-  "description": "Caste certificate Sonipat: SC/BC certificate ke documents, online apply aur verification.",
-  "intro": "Caste certificate sarkari naukri, admission aur yojnaon mein chahiye. Sonipat mein iske liye online apply aur verification hota hai.",
+  "title": "Caste Certificate in Sonipat, Haryana: Documents and Process",
+  "description": "Caste certificate in Sonipat: documents, online application and verification for an SC/BC certificate.",
+  "intro": "A caste certificate is required for government jobs, admissions and schemes. In Sonipat, application and verification for it are done online.",
   "sections": [
    {
     "h": "Documents",
-    "b": "Aadhaar, parivar pehchan patra, purana caste proof ya parivar ke kisi sadasya ka certificate aur address proof kaam aata hai."
+    "b": "Aadhaar, Family Identity Card (Parivar Pehchan Patra), old caste proof or a certificate of a family member, and address proof are useful."
    },
    {
     "h": "Verification",
-    "b": "Application ke baad jaanch hoti hai; galat jaankari par certificate radd ho sakta hai, isliye sahi vivaran dein."
+    "b": "An enquiry is conducted after the application; the certificate may be cancelled if wrong information is given, so please provide correct details."
    }
   ],
   "faqs": [
    {
-    "q": "Caste certificate ke liye kya chahiye?",
-    "a": "Pehchan, address aur caste se juda purana proof."
+    "q": "What is required for a caste certificate?",
+    "a": "Identity proof, address proof and old proof relating to caste."
    },
    {
-    "q": "Online apply hota hai?",
-    "a": "Haan, Saral Haryana portal ya CSC se apply hota hai."
+    "q": "Can one apply online?",
+    "a": "Yes, application is made through the Saral Haryana portal or a CSC."
    }
   ],
   "source": "https://saralharyana.gov.in"
  },
  {
   "slug": "domicile-certificate-sonipat",
-  "title": "Domicile Certificate in Sonipat, Haryana: Documents aur Process",
-  "description": "Domicile certificate Sonipat: Haryana domicile/residence certificate ke documents aur online process.",
-  "intro": "Domicile certificate yeh proof hai ki aap Haryana ke nivasi hain. Yeh admission, naukri aur yojnaon mein chahiye.",
+  "title": "Domicile Certificate in Sonipat, Haryana: Documents and Process",
+  "description": "Domicile certificate in Sonipat: documents and online process for the Haryana domicile/residence certificate.",
+  "intro": "A domicile certificate is proof that you are a resident of Haryana. It is required for admissions, jobs and schemes.",
   "sections": [
    {
     "h": "Documents",
-    "b": "Aadhaar, parivar pehchan patra, address proof, janm ya shiksha se juda Haryana ka proof chahiye hota hai."
+    "b": "Aadhaar, Family Identity Card (Parivar Pehchan Patra), address proof, and proof relating to birth or education in Haryana are required."
    },
    {
     "h": "Process",
-    "b": "Online apply ke baad verification hota hai. Address aur vivaran documents se match hona chahiye."
+    "b": "Verification is conducted after the online application. The address and details must match the documents."
    }
   ],
   "faqs": [
    {
-    "q": "Domicile certificate kyun chahiye?",
-    "a": "Haryana nivasi hone ke proof ke liye, admission aur naukri mein."
+    "q": "Why is a domicile certificate required?",
+    "a": "As proof of being a resident of Haryana, for admissions and jobs."
    },
    {
-    "q": "Kahan apply karein?",
-    "a": "Saral Haryana portal ya CSC ke through."
+    "q": "Where should one apply?",
+    "a": "Through the Saral Haryana portal or a CSC."
    }
   ],
   "source": "https://saralharyana.gov.in"
  },
  {
   "slug": "mpassport-seva-app",
-  "title": "mPassport Seva App: Appointment, Status aur Documents",
-  "description": "mPassport Seva app se passport appointment, application status aur document advisor kaise use karein.",
-  "intro": "mPassport Seva official mobile app hai jisse appointment availability, application status aur documents ki jaankari milti hai.",
+  "title": "mPassport Seva App: Appointment, Status and Documents",
+  "description": "How to use the mPassport Seva app for passport appointments, application status and the document advisor.",
+  "intro": "mPassport Seva is the official mobile app through which information on appointment availability, application status and documents is available.",
   "sections": [
    {
-    "h": "App mein kya milta hai",
-    "b": "PSK/POPSK appointment slots, application status tracking, fee calculator aur document advisor app mein uplabdh hain."
+    "h": "What is available in the app",
+    "b": "PSK/POPSK appointment slots, application status tracking, a fee calculator and a document advisor are available in the app."
    },
    {
-    "h": "Dhyaan dein",
-    "b": "Sirf official app hi download karein aur payment official portal par hi karein. Koi bhi private consultancy government app nahi hai."
+    "h": "Please note",
+    "b": "Download only the official app and make payments only on the official portal. No private consultancy is a government app."
    }
   ],
   "faqs": [
    {
-    "q": "mPassport Seva app official hai?",
-    "a": "Haan, yeh Passport Seva ka official mobile app hai."
+    "q": "Is the mPassport Seva app official?",
+    "a": "Yes, it is the official mobile app of Passport Seva."
    },
    {
-    "q": "Status app se check hoga?",
-    "a": "Haan, file number aur janm tithi se status check hota hai."
+    "q": "Can the status be checked through the app?",
+    "a": "Yes, the status can be checked with the file number and date of birth."
    }
   ],
   "source": "https://www.passportindia.gov.in/psp"

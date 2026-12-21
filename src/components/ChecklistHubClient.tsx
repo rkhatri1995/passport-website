@@ -118,7 +118,7 @@ export default function ChecklistHubClient() {
                 className="p-4 rounded-2xl bg-white border border-neutral-200 hover:border-black transition-colors flex items-center justify-between gap-3"
               >
                 <div>
-                  <div className="text-xs font-black text-black">Check Govt Fee Table</div>
+                  <div className="text-xs font-black text-black">Check Government Fee Table</div>
                   <div className="text-xs text-neutral-600">Normal vs. Tatkaal, 36p vs. 60p, Minor &amp; PCC</div>
                 </div>
                 <ArrowRight className="w-4 h-4 shrink-0" />

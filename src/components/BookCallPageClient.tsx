@@ -369,7 +369,7 @@ export default function BookCallPageClient() {
                       ⚡ PAY AFTER WORK
                     </div>
                     <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#FECACA]">
-                      Pay our consultancy only after we fill your government form and your government payment is done. Pehle kaam, phir payment — full trust, zero risk.
+                      Pay our consultancy only after we fill your government form and your government payment is done. Work first, payment afterwards.
                     </p>
                   </div>
 

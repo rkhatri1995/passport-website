@@ -41,7 +41,7 @@ const QUICK_SERVICE_CARDS: QuickCardItem[] = [
   {
     id: "apply-passport",
     title: "Apply for Passport",
-    shortDesc: "End-to-end form filing & slot support",
+    shortDesc: "End-to-end form filling & slot support",
     imageSrc: "/images/quick-cards/apply-passport.jpg?v=2",
     imageAlt: "Republic of India Passport booklet with Indian flag",
     status: "ACTIVE",

@@ -36,7 +36,7 @@ export default function ChennaiPassportPage() {
       ]}
       metaDescription="100% Online passport assistance for Chennai and Tamil Nadu residents."
       heroHeadline="Online Passport Agent & Consultant for Chennai (100% Digital)"
-      heroDescription="Fast-track passport assistance in Chennai without stepping out. 100% online document audit, form filing, and Tatkaal appointment booking for PSK Saligramam, Aminjikarai, and Tambaram."
+      heroDescription="Fast-track passport assistance in Chennai without stepping out. 100% online document audit, form filling, and Tatkaal appointment booking for PSK Saligramam, Aminjikarai, and Tambaram."
       faqSlug="passport-agent-chennai"
     />
     </>

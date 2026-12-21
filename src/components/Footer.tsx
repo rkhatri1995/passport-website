@@ -91,7 +91,7 @@ export default function Footer({
               Get Your Passport Documents Pre-Checked Online Anywhere in India
             </h3>
             <p className="text-xs text-neutral-300 leading-relaxed font-sans">
-              Error-free online document audits, form filing, and PSK/POPSK slot guidance across all 36 Indian states &amp; UTs—or walk in at our Sonipat POPSK-adjacent HQ.
+              Error-free online document audits, form filling, and PSK/POPSK slot guidance across all 36 Indian states &amp; UTs—or walk in at our Sonipat POPSK-adjacent HQ.
             </p>
           </div>
 
@@ -388,7 +388,7 @@ export default function Footer({
                     <Award className="w-3.5 h-3.5 text-neutral-600 group-hover:text-black shrink-0" />
                     <span className="group-hover:translate-x-0.5 transition-transform">Gazette Name Change</span>
                   </div>
-                  <span className="text-[10px] font-mono text-neutral-500">Govt of India</span>
+                  <span className="text-[10px] font-mono text-neutral-500">Government of India</span>
                 </button>
               </li>
 
@@ -1020,7 +1020,7 @@ export default function Footer({
             <span>STATUTORY COMPLIANCE &amp; MANDATORY LEGAL DISCLAIMER</span>
           </div>
           <p>
-            The Passports Experts is an independent premier private documentation, advisory, and facilitation consultancy. We provide professional document vetting, error-free form filing assistance, affidavit drafting, and expedited appointment orientation services for citizens across India. <strong>We are not a government agency and are not affiliated with the Ministry of External Affairs (MEA), Regional Passport Offices (RPO), or the Government of India.</strong> Official government passport applications can be filed directly by citizens at the official government portal{" "}
+            The Passports Experts is an independent premier private documentation, advisory, and facilitation consultancy. We provide professional document vetting, error-free form filling assistance, affidavit drafting, and expedited appointment orientation services for citizens across India. <strong>We are not a government agency and are not affiliated with the Ministry of External Affairs (MEA), Regional Passport Offices (RPO), or the Government of India.</strong> Official government passport applications can be filed directly by citizens at the official government portal{" "}
             <a 
               href="https://www.passportindia.gov.in" 
               target="_blank" 
@@ -1036,7 +1036,7 @@ export default function Footer({
         {/* 6. ELEVATED BOTTOM FOOTER STRIP WITH FLOATING WIDGET CLEARANCE */}
         <div className="pt-6 border-t border-neutral-300 flex flex-col lg:flex-row items-center justify-between gap-4 text-neutral-600 text-[11px] px-2 sm:px-12 md:px-20 text-center lg:text-left">
           <div>
-            &copy; 2026 The Passports Experts. All rights reserved. MSME Registered Private Documentation Hub, Sonipat, Haryana.
+            &copy; 2011–2026 The Passports Experts. All rights reserved. MSME Registered Private Documentation Hub, Sonipat, Haryana. Original content, photographs and design on this website may not be copied or republished without written permission.
           </div>
 
           <FooterSocialLinks />

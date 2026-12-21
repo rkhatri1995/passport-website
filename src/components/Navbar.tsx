@@ -45,7 +45,7 @@ const SERVICE_NAV_LINKS: {
 
 const RESOURCE_NAV_LINKS = [
   { name: "Annexure J (Spouse)", href: "/passport-annexure-j", desc: "Joint declaration in lieu of marriage cert", badge: "GUIDE" },
-  { name: "All Annexures (C–J)", href: "/passport-annexures", desc: "Minor, Lost, Govt NOC & declarations" },
+  { name: "All Annexures (C–J)", href: "/passport-annexures", desc: "Minor, Lost, Government NOC & declarations" },
   { name: "Document Checklist", href: "/passport-document-checklist", desc: "Fresh, Renewal, Minor, Tatkaal, ECNR" },
   { name: "Passport Fees India", href: "/passport-fees-india", desc: "Normal vs. Tatkaal 36p & 60p tables" },
   { name: "Police Verification Guide", href: "/passport-police-verification-guide", desc: "Pre-PV vs. Post-PV & ARN tracking" },

@@ -142,17 +142,16 @@ function ChargeTable({ title, rows }: { title: string; rows: Charge[] }) {
 
 export default function ChargesPage() {
   return (
-    <main className="bg-white pb-16">
+    <main className="bg-white pb-16"><div aria-hidden className="page-accent page-accent--charges" />
       <section className="bg-slate-900 px-4 py-14 text-center text-white">
         <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-amber-400">
           The Passports Experts · Since 2011 · MSME Registered
         </p>
         <h1 className="text-3xl font-extrabold sm:text-5xl">
-          Our Charges — Saaf Aur Transparent
+          Our Charges — Clear and Transparent
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-slate-300">
-          New Passport ₹499 · Tatkaal ₹999 · Government fee alag hai aur
-          non-refundable hai. Pehle kaam, phir payment.
+          New Passport ₹499 · Tatkaal ₹999 · The government fee is separate and non-refundable. Work first, payment afterwards.
         </p>
         <p className="mx-auto mt-6 inline-block animate-pulse rounded-full border-2 border-red-500 bg-red-600 px-6 py-2 text-lg font-extrabold uppercase tracking-wide">
           ⚡ Pay After Work
@@ -168,9 +167,8 @@ export default function ChargesPage() {
 
       <section className="mx-auto w-full max-w-4xl px-4 py-6 text-center">
         <p className="text-slate-600">
-          Koi service yahan nahi dikhi?{" "}
-          <span className="font-bold text-red-600">First call is FREE</span> — kuch bhi
-          poochho, hum complete information denge.
+          Cannot find a service here?{" "}
+          <span className="font-bold text-red-600">First call is FREE</span> — ask us anything and we will provide complete information.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a

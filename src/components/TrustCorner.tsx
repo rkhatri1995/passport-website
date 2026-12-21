@@ -40,7 +40,7 @@ export default function TrustCorner() {
                 rel="noopener noreferrer"
                 className="underline decoration-amber-300/60 underline-offset-2 hover:text-amber-100"
               >
-                ★ 4.8 Google rating · 496 reviews — Google par padho
+                ★ 4.8 Google rating · 496 reviews — Read on Google
               </a>
             </p>
           </div>
@@ -69,11 +69,10 @@ export default function TrustCorner() {
         <div className="space-y-5">
           <div>
             <h2 className="text-lg font-black text-blue-950">
-              Hamare Standard Charges — Pehle Din Se Saaf
+              Our Standard Charges — Transparent from Day One
             </h2>
             <p className="text-sm text-gray-600">
-              Koi hidden charge nahi. Government fee iske alag hoti hai aur
-              seedha sarkar ko jati hai.
+              There are no hidden charges. The government fee is separate and is paid directly to the government.
             </p>
           </div>
 
@@ -88,8 +87,7 @@ export default function TrustCorner() {
               </p>
               <p className="mt-2 text-sm text-gray-700">
                 Fresh, renewal, correction, lost, damaged, minor, Annexure
-                C/D, government employee — normal category ka koi bhi
-                passport kaam.
+                C/D, government employee — any passport work in the normal category.
               </p>
             </div>
             <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4">
@@ -101,8 +99,7 @@ export default function TrustCorner() {
                 <span className="text-sm font-semibold text-gray-500"> / case</span>
               </p>
               <p className="mt-2 text-sm text-gray-700">
-                Tatkaal category ka koi bhi passport kaam — form filling,
-                document pre-check aur appointment guidance ke saath.
+                Any passport work in the Tatkaal category — with form filling, document pre-check and appointment guidance.
               </p>
             </div>
           </div>
@@ -111,7 +108,7 @@ export default function TrustCorner() {
             <li>✅ Form filling + document pre-check</li>
             <li>✅ PSK / POPSK appointment guidance</li>
             <li>✅ Police verification guidance</li>
-            <li>✅ Pan-India — ghar baithe WhatsApp par</li>
+            <li>✅ Pan-India — guidance on WhatsApp from home</li>
           </ul>
 
           <div className="rounded-2xl bg-gray-50 p-4 text-sm text-gray-700">
@@ -127,7 +124,7 @@ export default function TrustCorner() {
                 rel="noopener noreferrer"
                 className="font-bold text-blue-800 underline"
               >
-                📍 Google Maps par office dekho / directions lo
+                📍 View Office on Google Maps / Get Directions
               </a>
             </p>
           </div>
@@ -147,36 +144,30 @@ export default function TrustCorner() {
           </div>
 
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-gray-700">
-            <p className="font-bold text-blue-950">Saaf Baat — Koi Jhooti Guarantee Nahi</p>
+            <p className="font-bold text-blue-950">Clear Terms — No False Guarantee</p>
             <p className="mt-1">
-              The Passports Experts ek <strong>private consultancy</strong> hai
-              (MSME Registered, since 2011) — Ministry of External Affairs,
-              kisi Regional Passport Office ya Government of India se
-              affiliated nahi hai. Hum form filling, document pre-check aur
-              guidance dete hain; passport approval ki guarantee koi nahi de
-              sakta — final decision hamesha passport authority ka hota hai.
-              Govt fee non-refundable hoti hai aur seedha sarkar ko jati hai.
+              The Passports Experts is a <strong>private consultancy</strong> (MSME Registered, since 2011) and is not affiliated with the Ministry of External Affairs, any Regional Passport Office or the Government of India. We provide form filling, document pre-check and guidance; no one can guarantee passport approval — the final decision always rests with the passport authority. The government fee is non-refundable and is paid directly to the government.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <a
-              href="https://wa.me/917082942901?text=Namaste%2C%20mujhe%20passport%20ke%20baare%20mein%20jaankari%20chahiye"
+              href="https://wa.me/917082942901?text=Hello%2C%20I%20need%20information%20about%20a%20passport"
               className="rounded-full bg-green-600 px-6 py-3 font-black text-white shadow hover:bg-green-700"
             >
-              WhatsApp Karo: 7082942901
+              WhatsApp: 7082942901
             </a>
             <a
               href="tel:+917082942901"
               className="rounded-full bg-blue-950 px-6 py-3 font-black text-white shadow hover:bg-blue-900"
             >
-              Abhi Call Karo
+              Call Now
             </a>
             <Link
               href="/guide/passport-government-fees-table"
               className="rounded-full border-2 border-blue-950 px-6 py-3 font-black text-blue-950 hover:bg-blue-50"
             >
-              Govt Fees Dekho
+              View Government Fees
             </Link>
           </div>
         </div>
