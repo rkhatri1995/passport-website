@@ -113,8 +113,8 @@ export default function TestimonialsAndTrust() {
                   <Lock className="w-6 h-6 text-[#38bdf8]" />
                 </div>
                 <div>
-                  <div className="text-2xl font-black text-white font-mono leading-none tracking-tight">100%</div>
-                  <div className="text-xs font-semibold text-[#CBD5E1] mt-1">Error-Free Submission</div>
+                  <div className="text-2xl font-black text-white font-mono leading-none tracking-tight">Pre-Check</div>
+                  <div className="text-xs font-semibold text-[#CBD5E1] mt-1">Before Submission</div>
                 </div>
               </div>
 
@@ -123,8 +123,8 @@ export default function TestimonialsAndTrust() {
                   <Zap className="w-6 h-6 text-[#38bdf8]" />
                 </div>
                 <div>
-                  <div className="text-2xl font-black text-white font-mono leading-none tracking-tight">99.8%</div>
-                  <div className="text-xs font-semibold text-[#CBD5E1] mt-1">Success Rate</div>
+                  <div className="text-2xl font-black text-white font-mono leading-none tracking-tight">Guidance</div>
+                  <div className="text-xs font-semibold text-[#CBD5E1] mt-1">At Every Step</div>
                 </div>
               </div>
 
@@ -143,8 +143,8 @@ export default function TestimonialsAndTrust() {
                   <Users className="w-6 h-6 text-[#38bdf8]" />
                 </div>
                 <div>
-                  <div className="text-2xl font-black text-white font-mono leading-none tracking-tight">150K+</div>
-                  <div className="text-xs font-semibold text-[#CBD5E1] mt-1">Happy Clients Served</div>
+                  <div className="text-2xl font-black text-white font-mono leading-none tracking-tight">Pan-India</div>
+                  <div className="text-xs font-semibold text-[#CBD5E1] mt-1">Clients Served Online</div>
                 </div>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function TestimonialsAndTrust() {
             {[...Array(5)].map((_, i) => (
               <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
             ))}
-            <span className="text-xs font-bold text-black ml-2 font-mono">4.9 / 5.0 Google Rating</span>
+            <span className="text-xs font-bold text-black ml-2 font-mono">4.8 / 5.0 Google Rating</span>
           </div>
           <h3 className="text-xl sm:text-3xl font-black text-black">
             Real Stories, Real Success
@@ -210,9 +210,9 @@ export default function TestimonialsAndTrust() {
 
             <div className="flex items-center gap-2">
               <span className="text-xl sm:text-2xl font-black text-neutral-900 font-mono leading-none">
-                4.9
+                4.8
               </span>
-              <div className="flex text-amber-400 gap-0.5" aria-label="4.9 out of 5 stars">
+              <div className="flex text-amber-400 gap-0.5" aria-label="4.8 out of 5 stars">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
@@ -220,7 +220,7 @@ export default function TestimonialsAndTrust() {
             </div>
 
             <span className="text-xs font-semibold text-neutral-600">
-              Based on 250+ Verified Reviews
+              Based on 496 Google Reviews
             </span>
           </div>
 
@@ -392,7 +392,7 @@ export default function TestimonialsAndTrust() {
                       <Clock className="w-4 h-4 text-black shrink-0" />
                       <div>
                         <span className="text-[10px] font-mono text-neutral-500 uppercase block font-bold">Walk-in Hours</span>
-                        <span className="font-bold text-black">Mon - Sat (9am - 7pm)</span>
+                        <span className="font-bold text-black">Mon - Sun (6am - 10pm)</span>
                       </div>
                     </div>
                   </div>

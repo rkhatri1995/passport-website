@@ -14,7 +14,7 @@ interface PassportStackCard {
 const PASSPORT_CARDS: PassportStackCard[] = [
   {
     id: "work-done",
-    title: "100% Work Done",
+    title: "End-to-End Support",
     tag: "EXECUTION",
     desc: "End-to-end handling from error-free form filing to final dispatch.",
     proof: "Full Ownership",
@@ -38,7 +38,7 @@ const PASSPORT_CARDS: PassportStackCard[] = [
     title: "Annexure & Affidavit Support",
     tag: "LEGAL",
     desc: "Exact drafting for Annexures C, D, E, F, G, H, Gazette & legal affidavits.",
-    proof: "Zero Rejections",
+    proof: "Careful Pre-Check",
   },
   {
     id: "mea-apostille",
@@ -49,7 +49,7 @@ const PASSPORT_CARDS: PassportStackCard[] = [
   },
   {
     id: "counter-readiness",
-    title: "99.8% Counter Readiness",
+    title: "Counter-Ready Files",
     tag: "PRE-CHECKED",
     desc: "Every document pre-audited before your PSK/POPSK visit for first-pass clearance.",
     proof: "Error-Free Files",

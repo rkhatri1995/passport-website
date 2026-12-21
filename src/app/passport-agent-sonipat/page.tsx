@@ -84,13 +84,6 @@ const sonipatStructuredData = {
         "@type": "Place",
         name: area,
       })),
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "250",
-        bestRating: "5",
-        worstRating: "1",
-      },
     },
     {
       "@type": "FAQPage",

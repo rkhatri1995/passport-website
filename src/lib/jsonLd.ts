@@ -56,19 +56,13 @@ export function getHomepageJsonLd() {
           "Wednesday",
           "Thursday",
           "Friday",
-          "Saturday"
+          "Saturday",
+          "Sunday"
         ],
-        opens: "09:00",
-        closes: "19:00"
+        opens: "06:00",
+        closes: "22:00"
       }
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "250",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    ]
   };
 }
 
@@ -129,19 +123,13 @@ export function getHubCityJsonLd(params: HubCitySchemaParams) {
           "Wednesday",
           "Thursday",
           "Friday",
-          "Saturday"
+          "Saturday",
+          "Sunday"
         ],
-        opens: "09:00",
-        closes: "19:00"
+        opens: "06:00",
+        closes: "22:00"
       }
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "250",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    ]
   };
 }
 
