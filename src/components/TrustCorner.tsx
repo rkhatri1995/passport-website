@@ -34,7 +34,14 @@ export default function TrustCorner() {
               MSME Registered · Pan-India Passport Services · Since 2011
             </p>
             <p className="text-sm font-semibold text-amber-200">
-              ★ 4.8 Google rating · 496 reviews
+              <a
+                href="https://maps.app.goo.gl/2HPLLq5uEwEEz75s9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-amber-300/60 underline-offset-2 hover:text-amber-100"
+              >
+                ★ 4.8 Google rating · 496 reviews — Google par padho
+              </a>
             </p>
           </div>
         </div>
@@ -115,6 +122,16 @@ export default function TrustCorner() {
               Town, Sonipat, Haryana 131001
             </p>
             <p className="mt-1">🕕 Open daily: 6 AM – 10 PM</p>
+            <p className="mt-2">
+              <a
+                href="https://maps.app.goo.gl/2HPLLq5uEwEEz75s9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-blue-800 underline"
+              >
+                📍 Google Maps par office dekho / directions lo
+              </a>
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -129,6 +146,19 @@ export default function TrustCorner() {
                 {s.label}
               </a>
             ))}
+          </div>
+
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-gray-700">
+            <p className="font-bold text-blue-950">Saaf Baat — Koi Jhooti Guarantee Nahi</p>
+            <p className="mt-1">
+              The Passports Experts ek <strong>private consultancy</strong> hai
+              (MSME Registered, since 2011) — Ministry of External Affairs,
+              kisi Regional Passport Office ya Government of India se
+              affiliated nahi hai. Hum form filling, document pre-check aur
+              guidance dete hain; passport approval ki guarantee koi nahi de
+              sakta — final decision hamesha passport authority ka hota hai.
+              Govt fee non-refundable hoti hai aur seedha sarkar ko jati hai.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-3">

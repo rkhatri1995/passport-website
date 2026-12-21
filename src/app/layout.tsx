@@ -95,6 +95,27 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-[#060B14] text-[#F8FAFC] min-h-screen font-sans">
         {children}
+        {/* Sticky trust/contact bar: WhatsApp + Call hamesha dikhe */}
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#060B14]/95 px-3 py-2 backdrop-blur sm:left-auto sm:right-4 sm:bottom-4 sm:rounded-full sm:border sm:px-2">
+          <div className="mx-auto flex max-w-md items-center justify-center gap-2">
+            <a
+              href="https://wa.me/917082942901?text=Namaste%2C%20mujhe%20passport%20ke%20baare%20mein%20jaankari%20chahiye"
+              className="flex-1 rounded-full bg-green-600 px-4 py-2.5 text-center text-sm font-black text-white shadow hover:bg-green-700 sm:flex-none sm:px-5"
+            >
+              💬 WhatsApp: 7082942901
+            </a>
+            <a
+              href="tel:+917082942901"
+              className="flex-1 rounded-full bg-blue-700 px-4 py-2.5 text-center text-sm font-black text-white shadow hover:bg-blue-800 sm:flex-none sm:px-5"
+            >
+              📞 Abhi Call Karo
+            </a>
+          </div>
+          <p className="mt-1 text-center text-[11px] font-semibold text-blue-200 sm:hidden">
+            ★ 4.8 · 496 Google reviews · Since 2011 · Normal ₹499 · Tatkaal ₹999
+          </p>
+        </div>
+        <div aria-hidden className="h-20 sm:h-4" />
       </body>
     </html>
   );
