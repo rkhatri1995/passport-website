@@ -182,7 +182,7 @@ export default function TestimonialsAndTrust() {
 
         {/* Seamless Google My Business Summary Strip */}
         <div className="w-full border-y border-[rgba(255,255,255,0.08)] py-5 sm:py-6 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          {/* Left Side: Google G Icon + Label + 4.9 + Stars + Verified Reviews */}
+          {/* Left Side: Google G Icon + Label + 4.8 + Stars + Verified Reviews */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5">
               <svg className="w-7 h-7 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
