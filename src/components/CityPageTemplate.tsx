@@ -137,11 +137,11 @@ export default function CityPageTemplate({
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <div className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs">
                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    <span>4.9 ★ (250+ Verified Reviews)</span>
+                    <span>4.8 ★ (496 Google Reviews)</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-black text-white text-xs font-bold shadow-xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>More than 93 applications assisted last week</span>
+                    <span>Pan-India online document support</span>
                   </div>
                   <button
                     type="button"
@@ -180,7 +180,7 @@ export default function CityPageTemplate({
                     <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
                       {isPhysicalHub 
                         ? `Our senior consultants handle pre-verification, Tatkaal scheduling, and file vetting for all applicants across ${cityName} and adjoining corridors.` 
-                        : `Citizens residing in ${cityName} can complete their entire passport documentation process online. Submit your papers securely via WhatsApp or our online intake form, and our document specialists audit every line to guarantee zero rejection at your appointment.`
+                        : `Citizens residing in ${cityName} can complete their entire passport documentation process online. Submit your papers securely via WhatsApp or our online intake form, and our document specialists audit every line to help reduce avoidable errors at your appointment.`
                       }
                     </p>
 
@@ -297,7 +297,7 @@ export default function CityPageTemplate({
                       </div>
 
                       <div className="pt-4 border-t border-white/10 mt-6 flex items-center justify-between text-xs text-slate-400 font-mono">
-                        <span>Zero Rejection Guarantee</span>
+                        <span>Careful Document Pre-Check</span>
                         <span className="text-emerald-400 font-bold">1–3 Days Tatkaal</span>
                       </div>
                     </div>
