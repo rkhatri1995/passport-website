@@ -18,7 +18,7 @@
     "b": "Senior citizens may receive a fee concession in some cases, and the fee for a minor is lower than that for an adult, as shown in the table. Please confirm the fee according to your exact category on the official portal before making the payment."
    },
    {
-    "h": "Gazette GSR 516(E) — exact fees applicable from 1 July 2026",
+    "h": "Gazette GSR 516(E), exact fees applicable from 1 July 2026",
     "b": "As per Government Gazette Notification GSR 516(E) dated 20 June 2026, the fees from 1 July 2026 are as follows: Adult fresh/re-issue, 36 pages: Normal ₹2,500, Tatkaal ₹5,000; 60 pages: Normal ₹3,500, Tatkaal ₹6,000. Lost/damaged, 36 pages: Normal ₹5,000, Tatkaal ₹7,500; lost/damaged, 60 pages: Normal ₹6,000, Tatkaal ₹8,500. Minor fresh: Normal ₹1,750, Tatkaal ₹4,250; minor lost/damaged: Normal ₹4,250, Tatkaal ₹6,750. PCC, surrender certificate and miscellaneous services: ₹750. Certificate of Identity: ₹1,000. This is only the government fee; our consultancy charge is separate from it, and the government fee is non-refundable."
    }
   ],
@@ -119,8 +119,8 @@
     "b": "Give as your present address the address where you actually live, because police verification is conducted at that address. Giving a wrong or old address may result in an adverse report. Furnishing false information is an offence under the Passports Act, 1967."
    },
    {
-    "h": "Cases in which Tatkaal is NOT considered — understand this first",
-    "b": "The ground rule is that Tatkaal is not available in every case. Tatkaal should not be applied for in the lost passport, stolen passport, or damaged-beyond-recognition (passport number not readable) categories — the RPO, PSK and POPSK do not consider such cases under Tatkaal, the file goes through the normal process, and the extra Tatkaal fee brings no benefit. Only a damaged passport whose number is readable, name is clear and photograph is intact may be considered for Tatkaal. Therefore, in a lost/damaged case, first get your case checked by us, and then choose the category."
+    "h": "Cases in which Tatkaal is NOT considered, understand this first",
+    "b": "The ground rule is that Tatkaal is not available in every case. Tatkaal should not be applied for in the lost passport, stolen passport, or damaged-beyond-recognition (passport number not readable) categories, the RPO, PSK and POPSK do not consider such cases under Tatkaal, the file goes through the normal process, and the extra Tatkaal fee brings no benefit. Only a damaged passport whose number is readable, name is clear and photograph is intact may be considered for Tatkaal. Therefore, in a lost/damaged case, first get your case checked by us, and then choose the category."
    },
    {
     "h": "An Annexure C case does not proceed under Tatkaal",
@@ -128,7 +128,7 @@
    },
    {
     "h": "Tatkaal is not considered in the correction category either",
-    "b": "If there is a correction in the passport — correction of your own name, father name correction, mother name correction, or spouse name correction/change — Tatkaal is not considered in the correction category, particularly in major name change, father/mother name change, sex change and signature change cases, where the official booklet clearly states: Cannot apply under Tatkaal Scheme. A small spelling correction (minor change) is a different matter, but if the change is major, only the normal process will apply. Filling Tatkaal in the wrong category wastes both time and money."
+    "b": "If there is a correction in the passport, correction of your own name, father name correction, mother name correction, or spouse name correction/change, Tatkaal is not considered in the correction category, particularly in major name change, father/mother name change, sex change and signature change cases, where the official booklet clearly states: Cannot apply under Tatkaal Scheme. A small spelling correction (minor change) is a different matter, but if the change is major, only the normal process will apply. Filling Tatkaal in the wrong category wastes both time and money."
    },
    {
     "h": "Other cases in which Tatkaal is not available (as per the booklet)",
@@ -136,11 +136,11 @@
    },
    {
     "h": "Photograph and signature rules",
-    "b": "There is no need to carry a photograph to the PSK/POPSK; a live photograph is taken there. For a minor, a photograph with a white background will be required. Sign only within the signature box and do not touch the boundary, because the same signature is scanned and printed in the passport. A person who cannot sign should affix the left thumb impression; parents should not sign in a minor's box — only the minor's signature/thumb impression should be given."
+    "b": "There is no need to carry a photograph to the PSK/POPSK; a live photograph is taken there. For a minor, a photograph with a white background will be required. Sign only within the signature box and do not touch the boundary, because the same signature is scanned and printed in the passport. A person who cannot sign should affix the left thumb impression; parents should not sign in a minor's box, only the minor's signature/thumb impression should be given."
    },
    {
     "h": "Correct way to write the name",
-    "b": "Write the given name and surname separately; do not write initials (P.K. Jain is wrong, Piyush Kumar Jain is correct). Do not write titles such as Doctor/Major. If there is no surname, leave that column blank and write the full name in the given name. If you have another name (alias) or have ever changed your name — even if the surname changed after marriage — mark Yes and write the old name in the supplementary form; do not conceal it."
+    "b": "Write the given name and surname separately; do not write initials (P.K. Jain is wrong, Piyush Kumar Jain is correct). Do not write titles such as Doctor/Major. If there is no surname, leave that column blank and write the full name in the given name. If you have another name (alias) or have ever changed your name, even if the surname changed after marriage, mark Yes and write the old name in the supplementary form; do not conceal it."
    },
    {
     "h": "Family, address and old passport",
@@ -148,7 +148,7 @@
    },
    {
     "h": "Consequences of false information",
-    "b": "Giving wrong or concealed information is an offence under Section 12 of the Passports Act, 1967 — a fine or imprisonment may follow. If the passport is lost, immediately inform the police station and the passport office. Do not send the passport to another country by post/courier."
+    "b": "Giving wrong or concealed information is an offence under Section 12 of the Passports Act, 1967, a fine or imprisonment may follow. If the passport is lost, immediately inform the police station and the passport office. Do not send the passport to another country by post/courier."
    }
   ],
   "faqs": [

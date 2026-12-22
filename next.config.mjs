@@ -2,6 +2,9 @@
 const nextConfig = {
   async redirects() {
     return [
+      { source: "/charges", destination: "/price", permanent: true },
+      { source: "/about", destination: "/about-us", permanent: true },
+      { source: "/terms", destination: "/terms-and-conditions", permanent: true },
       // Annexures & PDFs
       {
         source: "/articles/annexure-d-passport.html",

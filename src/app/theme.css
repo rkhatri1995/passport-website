@@ -8,3 +8,19 @@
 .page-accent--services{background:linear-gradient(90deg,var(--tpe-sky),var(--tpe-teal))}
 .page-accent--terms{background:linear-gradient(90deg,var(--tpe-slate),var(--tpe-navy))}
 .page-accent--city{background:linear-gradient(90deg,var(--tpe-teal),var(--tpe-navy))}
+
+/* Readable inner pages: light surface, dark text, strong contrast.
+   Fixes dark theme overrides making guide/price/about text unreadable. */
+.tpe-readable{background:#f8fafc!important;color:#0f172a!important}
+html[data-theme="passport"] .tpe-readable .bg-white{background-color:#ffffff!important;border-color:#dbeafe!important}
+html[data-theme="passport"] .tpe-readable .bg-slate-50,html[data-theme="passport"] .tpe-readable .bg-gray-50,html[data-theme="passport"] .tpe-readable .bg-blue-50{background-color:#eff6ff!important}
+html[data-theme="passport"] .tpe-readable .bg-amber-50{background-color:#fffbeb!important}
+html[data-theme="passport"] .tpe-readable h1,html[data-theme="passport"] .tpe-readable h2,html[data-theme="passport"] .tpe-readable h3{color:#0b2a4a!important}
+html[data-theme="passport"] .tpe-readable .text-white h1,html[data-theme="passport"] .tpe-readable .text-white h2,html[data-theme="passport"] .tpe-readable header h1{color:#ffffff!important}
+html[data-theme="passport"] .tpe-readable p,html[data-theme="passport"] .tpe-readable li,html[data-theme="passport"] .tpe-readable td{color:#1e293b!important}
+html[data-theme="passport"] .tpe-readable .text-white p,html[data-theme="passport"] .tpe-readable header p{color:#e0f2fe!important}
+html[data-theme="passport"] .tpe-readable .text-blue-950,html[data-theme="passport"] .tpe-readable .text-slate-900{color:#0b2a4a!important}
+html[data-theme="passport"] .tpe-readable .text-gray-600,html[data-theme="passport"] .tpe-readable .text-gray-700,html[data-theme="passport"] .tpe-readable .text-slate-600{color:#334155!important}
+html[data-theme="passport"] .tpe-readable thead th{color:#ffffff!important;background:#0b2a4a!important}
+html[data-theme="passport"] .tpe-readable main>section:nth-of-type(odd),html[data-theme="passport"] .tpe-readable>section:nth-of-type(odd){background-color:transparent}
+.tpe-badge{display:inline-block;border-radius:999px;padding:.35rem .8rem;font-size:.75rem;font-weight:800}

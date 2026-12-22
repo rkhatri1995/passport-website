@@ -31,7 +31,7 @@ export default function AnnexuresHubClient() {
     "Marriage & Spouse",
     "Minor Passports",
     "Lost & Damage",
-    "Government / PSU Employees",
+    "Govt / PSU Employees",
     "General Declaration",
   ];
 
