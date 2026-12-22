@@ -1041,9 +1041,9 @@ export default function Footer({
 
           <FooterSocialLinks />
           <div className="flex flex-wrap items-center justify-center gap-3 font-medium">
-            <Link href="/about" className="hover:text-black font-semibold">About</Link>
+            <Link href="/about-us" className="hover:text-black font-semibold">About Us</Link>
             <Link href="/privacy-policy" className="hover:text-black font-semibold">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-black font-semibold">Terms</Link>
+            <Link href="/terms-and-conditions" className="hover:text-black font-semibold">Terms and Conditions</Link>
           </div>
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 font-medium">
             <span className="font-mono text-black font-bold">Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001</span>

@@ -37,7 +37,7 @@ export default function ServicesPage() {
       />
       <div className="bg-red-600 px-4 py-3 text-center font-bold text-white">
         Transparent Charges: New Passport ₹499 · Tatkaal ₹999 ·{" "}
-        <Link href="/charges" className="underline">
+        <Link href="/price" className="underline">
           View All Charges — Pay After Work
         </Link>
       </div>

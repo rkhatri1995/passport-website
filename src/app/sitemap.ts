@@ -7,11 +7,13 @@ import { SONIPAT_PLACES } from "@/data/sonipatPlaces";
 import { GUIDES } from "@/data/guides";
 
 const DEDICATED_RESOURCE_ROUTES = [
-  { path: "/about", priority: 0.9 },
+  { path: "/about-us", priority: 0.9 },
   { path: "/privacy-policy", priority: 0.5 },
-  { path: "/terms", priority: 0.5 },
+  { path: "/terms-and-conditions", priority: 0.5 },
   { path: "/services", priority: 0.95 },
-  { path: "/charges", priority: 0.95 },
+  { path: "/price", priority: 0.95 },
+  { path: "/sonipat/marriage-certificate", priority: 0.85 },
+  { path: "/sonipat/newborn-baby-aadhaar-card", priority: 0.85 },
   { path: "/book-call", priority: 0.9 },
   { path: "/apostilles", priority: 0.9 },
   { path: "/apostilles/english", priority: 0.85 },

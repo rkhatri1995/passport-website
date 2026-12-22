@@ -7,13 +7,14 @@ const SOCIALS = [
   { label: "Facebook @THEPASSPORTSEXPERTS", href: "https://www.facebook.com/THEPASSPORTSEXPERTS" },
   { label: "YouTube @thepassportsexpert", href: "https://www.youtube.com/@thepassportsexpert" },
   { label: "Threads @thepassportsexperts", href: "https://www.threads.net/@thepassportsexperts" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/the-passports-experts-private-consultancy-720069240" },
 ];
 
 /** Dedicated trust corner: logo, owner photo, standard charges, address, socials, CTA. */
 export default function TrustCorner() {
   return (
     <section
-      aria-label="The Passports Experts — owner, charges and contact"
+      aria-label="The Passports Experts owner, charges and contact"
       className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-xl shadow-blue-100"
     >
       <div className="bg-gradient-to-r from-blue-950 via-blue-900 to-blue-700 px-5 py-5 sm:px-8">
@@ -28,10 +29,10 @@ export default function TrustCorner() {
           />
           <div className="min-w-0 text-white">
             <p className="text-xl font-black leading-tight sm:text-2xl">
-              THE <span className="text-amber-300">PASSPORTS</span> EXPERTS
+              THE PASSPORTS EXPERTS
             </p>
             <p className="text-sm text-blue-100">
-              MSME Registered · Pan-India Passport Services · Since 2011
+              MSME Certified · Pan-India Passport Services · Since 2011
             </p>
             <p className="text-sm font-semibold text-amber-200">
               <a
@@ -40,7 +41,7 @@ export default function TrustCorner() {
                 rel="noopener noreferrer"
                 className="underline decoration-amber-300/60 underline-offset-2 hover:text-amber-100"
               >
-                ★ 4.8 Google rating · 496 reviews — Read on Google
+                ★ 4.8 Google rating · 496 reviews. Read on Google
               </a>
             </p>
           </div>
@@ -69,7 +70,7 @@ export default function TrustCorner() {
         <div className="space-y-5">
           <div>
             <h2 className="text-lg font-black text-blue-950">
-              Our Standard Charges — Transparent from Day One
+              Our Standard Charges. Transparent from Day One
             </h2>
             <p className="text-sm text-gray-600">
               There are no hidden charges. The government fee is separate and is paid directly to the government.
@@ -86,8 +87,7 @@ export default function TrustCorner() {
                 <span className="text-sm font-semibold text-gray-500"> / case</span>
               </p>
               <p className="mt-2 text-sm text-gray-700">
-                Fresh, renewal, correction, lost, damaged, minor, Annexure
-                C/D, government employee — any passport work in the normal category.
+                Fresh, renewal, lost, damaged, minor and address change passport work in the normal category. Annexure C/D form filling is ₹99 separate. Spouse, father or mother name correction is ₹1,999 separate.
               </p>
             </div>
             <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4">
@@ -99,7 +99,7 @@ export default function TrustCorner() {
                 <span className="text-sm font-semibold text-gray-500"> / case</span>
               </p>
               <p className="mt-2 text-sm text-gray-700">
-                Any passport work in the Tatkaal category — with form filling, document pre-check and appointment guidance.
+                Any passport work in the Tatkaal category, with form filling, document pre-check and appointment guidance.
               </p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function TrustCorner() {
             <li>✅ Form filling + document pre-check</li>
             <li>✅ PSK / POPSK appointment guidance</li>
             <li>✅ Police verification guidance</li>
-            <li>✅ Pan-India — guidance on WhatsApp from home</li>
+            <li>✅ Pan-India guidance on WhatsApp from home</li>
           </ul>
 
           <div className="rounded-2xl bg-gray-50 p-4 text-sm text-gray-700">
@@ -144,9 +144,9 @@ export default function TrustCorner() {
           </div>
 
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-gray-700">
-            <p className="font-bold text-blue-950">Clear Terms — No False Guarantee</p>
+            <p className="font-bold text-blue-950">Clear Terms. No False Guarantee</p>
             <p className="mt-1">
-              The Passports Experts is a <strong>private consultancy</strong> (MSME Registered, since 2011) and is not affiliated with the Ministry of External Affairs, any Regional Passport Office or the Government of India. We provide form filling, document pre-check and guidance; no one can guarantee passport approval — the final decision always rests with the passport authority. The government fee is non-refundable and is paid directly to the government.
+              The Passports Experts is a <strong>private consultancy</strong> (MSME Certified, since 2011) and is not affiliated with the Ministry of External Affairs, any Regional Passport Office or the Government of India. We provide form filling, document pre-check and guidance; no one can guarantee passport approval. The final decision always rests with the passport authority. The government fee is non-refundable and is paid directly to the government.
             </p>
           </div>
 

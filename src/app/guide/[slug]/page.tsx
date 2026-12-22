@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BASE_URL } from "@/lib/jsonLd";
 import { GUIDES, getGuide } from "@/data/guides";
-import TrustCorner from "@/components/TrustCorner";
+import { SiteHeader, SiteFooter, GoogleReviewsBox } from "@/components/SiteChrome";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.description,
-    authors: [{ name: "Rohit Khatri", url: `${BASE_URL}/about` }],
+    authors: [{ name: "Rohit Khatri", url: `${BASE_URL}/about-us` }],
     alternates: { canonical: `${BASE_URL}/guide/${guide.slug}` },
     openGraph: {
       title: guide.title,
@@ -65,7 +65,7 @@ export default async function GuidePage({
   const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 6);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
+    <div className="tpe-readable"><SiteHeader /><main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([faqSchema, articleSchema]) }}
@@ -76,7 +76,7 @@ export default async function GuidePage({
           <Link href="/guide" className="underline decoration-amber-300 decoration-2">
             Passport Guide
           </Link>{" "}
-          · The Passports Experts · MSME Registered
+          · The Passports Experts · MSME Certified
         </p>
         <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">
           {guide.title}
@@ -119,7 +119,7 @@ export default async function GuidePage({
         ))}
       </div>
 
-      <TrustCorner />
+      <GoogleReviewsBox />
 
       <section className="rounded-3xl border border-blue-100 bg-blue-50 p-5 sm:p-7">
         <h2 className="text-2xl font-black text-blue-950">
@@ -128,7 +128,7 @@ export default async function GuidePage({
         <div className="mt-4 grid gap-3">
           {guide.faqs.map((f) => (
             <div key={f.q} className="rounded-2xl bg-white p-4 shadow-sm">
-              <h3 className="font-bold text-blue-950">❓ {f.q}</h3>
+              <h3 className="font-bold text-blue-950">{f.q}</h3>
               <p className="mt-1 text-gray-700">{f.a}</p>
             </div>
           ))}
@@ -146,12 +146,12 @@ export default async function GuidePage({
             rel="noopener noreferrer"
             className="font-semibold text-blue-800 underline"
           >
-            {guide.source}
+            Official source: Passport Seva Portal
           </a>
           . Rules and fees may change; please confirm on the official portal before applying or making payment.
         </p>
         <p className="mt-2">
-          The Passports Experts is a private passport consultancy — MSME Registered, but not affiliated with the Ministry of External Affairs, any Regional Passport Office or the Government of India. We provide guidance; we do not guarantee approval. The final decision always rests with the passport authority.
+          The Passports Experts is a private passport consultancy, MSME Certified, but not affiliated with the Ministry of External Affairs, any Regional Passport Office or the Government of India. We provide guidance; we do not guarantee approval. The final decision always rests with the passport authority.
         </p>
       </section>
 
@@ -172,6 +172,6 @@ export default async function GuidePage({
           ))}
         </div>
       </section>
-    </main>
+    </main><SiteFooter /></div>
   );
 }
