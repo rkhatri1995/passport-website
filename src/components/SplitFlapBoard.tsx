@@ -14,7 +14,7 @@ const FLIGHT_STATUSES = [
   {
     code: "MEA 202",
     label: "GOVT COMPLIANCE",
-    status: "99.8% FIRST PASS",
+    status: "DOCUMENT PRE-CHECK",
     icon: ShieldCheck,
     badge: "VERIFIED",
   },
@@ -28,9 +28,9 @@ const FLIGHT_STATUSES = [
   {
     code: "TPE 404",
     label: "RENEWAL & REISSUE",
-    status: "ZERO DELAY RISK",
+    status: "CAREFUL PRE-CHECK",
     icon: Plane,
-    badge: "GUARANTEED",
+    badge: "SUPPORTED",
   },
 ];
 

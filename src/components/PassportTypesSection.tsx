@@ -106,7 +106,7 @@ export default function PassportTypesSection() {
         {/* Highlight Banner (Green Highlighted Spot) */}
         <div className="mt-6 flex justify-center">
           <div className="highlight-banner">
-            More than 93 applications done in the last week!
+            Pan-India passport and document support
           </div>
         </div>
       </div>

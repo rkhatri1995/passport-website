@@ -22,7 +22,21 @@ export function getHomepageJsonLd() {
     description:
       "Pan-India private passport consultancy providing online form filing, document pre-verification, and PSK/POPSK appointment guidance for Fresh, Renewal, Tatkaal, Minor, and Lost passports.",
     telephone: SUPPORT_PHONE,
-    priceRange: "$$",
+    email: "rahulcs690@gmail.com",
+    founder: { "@type": "Person", name: "Rohit Khatri" },
+    foundingDate: "2011",
+    sameAs: [
+      "https://www.instagram.com/passportsexperts/",
+      "https://www.facebook.com/THEPASSPORTSEXPERTS",
+      "https://www.youtube.com/@thepassportsexpert",
+      "https://www.threads.com/@thepassportsexperts",
+      "https://in.pinterest.com/passportsexperts/",
+      "https://www.quora.com/profile/Rohit-Khatri-389",
+      "https://www.indiamart.com/company/249755104",
+      "https://www.justdial.com/Sonepat/The-Passports-Experts-Tharu/9999PX130-X130-260811024131-E1M2_BZDET",
+      "https://maps.app.goo.gl/2HPLLq5uEwEEz75s9",
+    ],
+    priceRange: "₹499-₹999 consultancy, government fees separate",
     areaServed: {
       "@type": "Country",
       name: "India",
@@ -36,7 +50,7 @@ export function getHomepageJsonLd() {
     address: {
       "@type": "PostalAddress",
       streetAddress:
-        "SCO 2, Model Town, Old DC Road, Beside Post Office & POPSK",
+        "Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town",
       addressLocality: "Sonipat",
       addressRegion: "Haryana",
       postalCode: "131001",
@@ -56,19 +70,13 @@ export function getHomepageJsonLd() {
           "Wednesday",
           "Thursday",
           "Friday",
-          "Saturday"
+          "Saturday",
+          "Sunday"
         ],
-        opens: "09:00",
-        closes: "19:00"
+        opens: "06:00",
+        closes: "22:00"
       }
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "250",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    ]
   };
 }
 
@@ -129,19 +137,13 @@ export function getHubCityJsonLd(params: HubCitySchemaParams) {
           "Wednesday",
           "Thursday",
           "Friday",
-          "Saturday"
+          "Saturday",
+          "Sunday"
         ],
-        opens: "09:00",
-        closes: "19:00"
+        opens: "06:00",
+        closes: "22:00"
       }
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "250",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    ]
   };
 }
 

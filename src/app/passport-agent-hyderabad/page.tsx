@@ -36,7 +36,7 @@ export default function HyderabadPassportPage() {
       ]}
       metaDescription="100% Online passport assistance for Hyderabad and Secunderabad residents."
       heroHeadline="Online Passport Agent & Consultant for Hyderabad (100% Digital)"
-      heroDescription="Fast-track passport assistance in Hyderabad and Secunderabad. 100% online document audit, form filing, and Tatkaal appointment booking for PSK Ameerpet, Begumpet, and Tolichowki."
+      heroDescription="Fast-track passport assistance in Hyderabad and Secunderabad. 100% online document audit, form filling, and Tatkaal appointment booking for PSK Ameerpet, Begumpet, and Tolichowki."
       faqSlug="passport-agent-hyderabad"
     />
     </>

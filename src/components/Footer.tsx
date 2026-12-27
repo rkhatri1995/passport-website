@@ -91,7 +91,7 @@ export default function Footer({
               Get Your Passport Documents Pre-Checked Online Anywhere in India
             </h3>
             <p className="text-xs text-neutral-300 leading-relaxed font-sans">
-              Error-free online document audits, form filing, and PSK/POPSK slot guidance across all 36 Indian states &amp; UTs—or walk in at our Sonipat POPSK-adjacent HQ.
+              Error-free online document audits, form filling, and PSK/POPSK slot guidance across all 36 Indian states &amp; UTs—or walk in at our Sonipat POPSK-adjacent HQ.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export default function Footer({
         {/* Highlight Banner (Live Weekly Counter) */}
         <div className="flex justify-center my-4">
           <div className="highlight-banner">
-            More than 93 applications done in the last week!
+            Pan-India passport and document support
           </div>
         </div>
 
@@ -159,7 +159,7 @@ export default function Footer({
             </div>
 
             <p className="text-xs text-neutral-700 leading-relaxed font-medium">
-              India&apos;s premier private documentation and statutory compliance consultancy. We ensure your critical passport, biometric, and government applications pass through official channels on the very first attempt with zero rejection risk.
+              India&apos;s premier private documentation and statutory compliance consultancy. We carefully pre-check your passport, biometric, and government applications to help reduce avoidable errors before your official appointment.
             </p>
 
             {/* Google Rating Badge with Official Multi-Color Google G */}
@@ -176,10 +176,10 @@ export default function Footer({
                     <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <span className="font-mono font-black text-xs text-black ml-1">4.9 / 5.0</span>
+                <span className="font-mono font-black text-xs text-black ml-1">4.8 / 5.0</span>
               </div>
               <span className="text-[11px] text-neutral-500 font-medium group-hover:text-black transition-colors">
-                (250+ Google Reviews ↗)
+                (496 Google Reviews ↗)
               </span>
             </a>
 
@@ -197,7 +197,7 @@ export default function Footer({
                       </span>
                     </div>
                     <p className="font-mono text-neutral-700 text-[11px] leading-snug mt-0.5">
-                      SCO 2, Model Town, Old DC Road, Beside Post Office &amp; POPSK, Sonipat, Haryana – 131001
+                      Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001
                     </p>
                   </div>
                 </div>
@@ -215,7 +215,7 @@ export default function Footer({
               </a>
 
               {/* Hotlines Grid with Copy Trigger */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-neutral-100">
+              <div className="grid grid-cols-1 gap-2 pt-1 border-t border-neutral-100">
                 <div className="flex items-center justify-between p-2 rounded-lg bg-[#FAF7F2] border border-neutral-200">
                   <a href="tel:+917082942901" className="flex items-center gap-1.5 text-black hover:underline">
                     <Phone className="w-3 h-3 text-black shrink-0" />
@@ -231,20 +231,6 @@ export default function Footer({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between p-2 rounded-lg bg-[#FAF7F2] border border-neutral-200">
-                  <a href="tel:+917082140257" className="flex items-center gap-1.5 text-black hover:underline">
-                    <Phone className="w-3 h-3 text-black shrink-0" />
-                    <span className="font-mono font-bold text-[11px]">+91-70821-40257</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyPhone("+917082140257")}
-                    title="Copy phone number"
-                    className="p-1 hover:bg-white rounded text-neutral-500 hover:text-black transition-colors"
-                  >
-                    <Copy className="w-3 h-3" />
-                  </button>
-                </div>
               </div>
 
               {/* Book a Call (/book-call) Link */}
@@ -253,7 +239,7 @@ export default function Footer({
                 className="w-full min-h-[40px] py-2 px-3 rounded-lg bg-black hover:bg-neutral-800 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Book a Call (10-Min Meet)</span>
+                <span>Book FREE First Call</span>
               </Link>
 
               {/* Email & Hours */}
@@ -266,7 +252,7 @@ export default function Footer({
                 </div>
                 <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-neutral-500">
                   <Clock className="w-3 h-3 text-neutral-500" />
-                  <span>Mon–Sat (9am–7pm)</span>
+                  <span>Mon–Sun (6am–10pm)</span>
                 </div>
               </div>
             </div>
@@ -402,7 +388,7 @@ export default function Footer({
                     <Award className="w-3.5 h-3.5 text-neutral-600 group-hover:text-black shrink-0" />
                     <span className="group-hover:translate-x-0.5 transition-transform">Gazette Name Change</span>
                   </div>
-                  <span className="text-[10px] font-mono text-neutral-500">Govt of India</span>
+                  <span className="text-[10px] font-mono text-neutral-500">Government of India</span>
                 </button>
               </li>
 
@@ -568,11 +554,11 @@ export default function Footer({
                     Google Reviews
                   </span>
                   <span className="shrink-0 font-mono text-amber-600 font-bold text-[10px] whitespace-nowrap">
-                    4.9 ★
+                    4.8 ★
                   </span>
                 </div>
                 <span className="text-[10px] text-neutral-600 block mt-0.5 leading-snug">
-                  250+ Verified Testimonials ↗
+                  496 Google Reviews ↗
                 </span>
               </div>
             </a>
@@ -1001,7 +987,7 @@ export default function Footer({
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
             <div>
-              <div className="font-bold text-xs text-black leading-tight">100% Error-Free Pass</div>
+              <div className="font-bold text-xs text-black leading-tight">Document Pre-Check</div>
               <div className="text-[10px] text-neutral-500 font-mono">Pre-Vetted Counter Clearance</div>
             </div>
           </div>
@@ -1012,7 +998,7 @@ export default function Footer({
             </div>
             <div>
               <div className="font-bold text-xs text-black leading-tight">POPSK Adjacent Hub</div>
-              <div className="text-[10px] text-neutral-500 font-mono">SCO 2, Model Town Sonipat</div>
+              <div className="text-[10px] text-neutral-500 font-mono">Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001</div>
             </div>
           </div>
 
@@ -1021,7 +1007,7 @@ export default function Footer({
               <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
             </div>
             <div>
-              <div className="font-bold text-xs text-black leading-tight">150K+ Happy Clients</div>
+              <div className="font-bold text-xs text-black leading-tight">Trusted by Clients</div>
               <div className="text-[10px] text-neutral-500 font-mono">All-India Jurisdiction</div>
             </div>
           </div>
@@ -1034,7 +1020,7 @@ export default function Footer({
             <span>STATUTORY COMPLIANCE &amp; MANDATORY LEGAL DISCLAIMER</span>
           </div>
           <p>
-            The Passports Experts is an independent premier private documentation, advisory, and facilitation consultancy. We provide professional document vetting, error-free form filing assistance, affidavit drafting, and expedited appointment orientation services for citizens across India. <strong>We are not a government agency and are not affiliated with the Ministry of External Affairs (MEA), Regional Passport Offices (RPO), or the Government of India.</strong> Official government passport applications can be filed directly by citizens at the official government portal{" "}
+            The Passports Experts is an independent premier private documentation, advisory, and facilitation consultancy. We provide professional document vetting, error-free form filling assistance, affidavit drafting, and expedited appointment orientation services for citizens across India. <strong>We are not a government agency and are not affiliated with the Ministry of External Affairs (MEA), Regional Passport Offices (RPO), or the Government of India.</strong> Official government passport applications can be filed directly by citizens at the official government portal{" "}
             <a 
               href="https://www.passportindia.gov.in" 
               target="_blank" 
@@ -1050,17 +1036,21 @@ export default function Footer({
         {/* 6. ELEVATED BOTTOM FOOTER STRIP WITH FLOATING WIDGET CLEARANCE */}
         <div className="pt-6 border-t border-neutral-300 flex flex-col lg:flex-row items-center justify-between gap-4 text-neutral-600 text-[11px] px-2 sm:px-12 md:px-20 text-center lg:text-left">
           <div>
-            &copy; 2026 The Passports Experts. All rights reserved. Registered Private Documentation Hub, Sonipat, Haryana.
+            &copy; 2011–2026 The Passports Experts. All rights reserved. MSME Registered Private Documentation Hub, Sonipat, Haryana. Original content, photographs and design on this website may not be copied or republished without written permission.
           </div>
 
           <FooterSocialLinks />
-          
+          <div className="flex flex-wrap items-center justify-center gap-3 font-medium">
+            <Link href="/about" className="hover:text-black font-semibold">About</Link>
+            <Link href="/privacy-policy" className="hover:text-black font-semibold">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-black font-semibold">Terms</Link>
+          </div>
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 font-medium">
-            <span className="font-mono text-black font-bold">SCO 2, MODEL TOWN, SONIPAT – 131001</span>
+            <span className="font-mono text-black font-bold">Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001</span>
             <span className="text-neutral-400">·</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold font-mono">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>POPSK Sonipat Active Desk (Mon–Sat 9AM–7PM)</span>
+              <span>POPSK Sonipat Active Desk (Mon–Sun 6AM–10PM)</span>
             </span>
             <BackToTopButton />
           </div>

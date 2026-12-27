@@ -748,7 +748,7 @@ export const ALL_CITIES: CityEntry[] = [
     hasStaticRoute: true,
     rpoName: "RPO Delhi",
     badgeLabel: "HQ",
-    addressOrCoverage: "SCO 2, Model Town, Old DC Road, Beside Post Office & POPSK, Sonipat, Haryana – 131001",
+    addressOrCoverage: "Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001",
     pskList: ["POPSK Sonipat, Head Post Office", "PSK Gurugram / RPO Delhi", "PSK Jhandewalan (Tatkaal)"],
     metaTitle: "Trusted Passport Agent in Sonipat | Beside POPSK Model Town",
     metaDescription: "Walk-in passport consultancy directly adjacent to POPSK Sonipat.",

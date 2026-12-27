@@ -1,0 +1,312 @@
+[
+  {
+    "slug": "passport-correction-documents",
+    "title": "Passport Correction: Documents and Process",
+    "description": "Which documents support a correction in an Indian passport, how re-issue works, and what to check before applying for a change in personal details.",
+    "intro": "A mistake in a passport — in spelling, date of birth, address or another printed detail — is normally fixed through re-issue of the passport, not by editing the existing booklet. The documents you need depend on what is being corrected, so matching the supporting proof to the exact change is the most important step.",
+    "sections": [
+      {
+        "h": "Start by identifying the exact change",
+        "b": "Compare your passport with your supporting records and note precisely which field is wrong and what it should say. A small spelling difference and a change in date of birth are treated differently, and the Passport Seva system asks you to select the reason for re-issue accordingly."
+      },
+      {
+        "h": "Documents that usually support a correction",
+        "b": "Carry your current passport in original with self-attested copies of its first and last pages, proof of present address, and the document that proves the corrected detail — for example a birth certificate or school record for date of birth, or a gazette notification and identity proof for a name change. Keep names and dates consistent across every document you submit."
+      },
+      {
+        "h": "What happens after you apply",
+        "b": "You submit the application online, pay the applicable fee, book an appointment at a Passport Seva Kendra and attend with originals for verification. Police verification may be required depending on the nature of the change, and the old passport is cancelled and returned when the new one is issued."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can a correction be made in the same passport booklet?",
+        "a": "No. Corrections are generally made by issuing a fresh passport booklet through the re-issue process, and the old booklet is cancelled."
+      },
+      {
+        "q": "What if my supporting documents disagree with each other?",
+        "a": "Resolve the mismatch first where possible. If documents show different spellings or dates, the passport office may ask for additional proof or clarification before processing the change."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "name-change-passport",
+    "title": "Name Change in Passport: How It Works",
+    "description": "How to change your name in an Indian passport after marriage, divorce or a legal name change, and the documents that support the new name.",
+    "intro": "People change the name on their passport after marriage, divorce, or a formal legal change of name. Because the passport is an identity document, the new name must be supported by documents that show the change was properly recorded, not just by a preference for a different spelling.",
+    "sections": [
+      {
+        "h": "Common reasons and their proof",
+        "b": "After marriage, a marriage certificate along with identity proof in the new name is commonly used. For a complete legal change of name, applicants typically need a gazette notification or newspaper advertisement as prescribed, together with identity and address proof in the new name."
+      },
+      {
+        "h": "Applying through re-issue",
+        "b": "A name change is applied for as re-issue of passport with change in personal particulars. Fill the form in the new name exactly as it appears in your supporting documents, select the correct reason, and attend the Passport Seva Kendra with your current passport and originals."
+      },
+      {
+        "h": "Keep other records in step",
+        "b": "After the passport is re-issued, update your name in other records such as Aadhaar, PAN and bank accounts so that future applications do not face mismatches. A passport in one name and supporting documents in another is a frequent cause of queries."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is a gazette notification always needed for a name change?",
+        "a": "Not always. A surname change after marriage is usually supported by the marriage certificate, while a substantial change of name generally needs the prescribed gazette or advertisement process. Check the current document list for your case."
+      },
+      {
+        "q": "Will my old passport number change?",
+        "a": "Yes, a re-issued passport carries a new passport number. The old booklet is cancelled and returned to you, and it should be kept safely as it may be needed for visa history."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "address-change-passport",
+    "title": "Address Change in Passport",
+    "description": "When you need to update the address printed in your Indian passport, which address proofs are accepted, and how police verification works at a new address.",
+    "intro": "Moving house does not make your passport invalid, but many people update the printed address so the passport matches their current residence. An address change is done through re-issue, and the new address must be supported by accepted proof in your name.",
+    "sections": [
+      {
+        "h": "Do you have to change the address?",
+        "b": "There is no rule that a passport becomes invalid merely because you moved. Updating it is useful when you want the passport itself to serve as address proof, or when you are applying for re-issue for another reason and want the current address printed."
+      },
+      {
+        "h": "Address proof that is commonly accepted",
+        "b": "Documents such as Aadhaar, voter ID, electricity or water bill, bank statement or passbook, and a registered rent agreement are among the proofs listed by Passport Seva. The proof should show your present address clearly, and recent bills are preferred where the document list specifies a time limit."
+      },
+      {
+        "h": "Police verification at the new address",
+        "b": "When the address changes, police verification is usually carried out at the new address to confirm you reside there. Be available at the address given, keep your documents ready for the visiting officer, and make sure the address in the form is complete with PIN code and a working mobile number."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I update my address without visiting a Passport Seva Kendra?",
+        "a": "No, re-issue requires an appointment and document verification in person, although the form and fee payment are completed online."
+      },
+      {
+        "q": "What if I have just moved and have no bill in my name?",
+        "a": "A registered rent agreement, bank documents or other listed proofs may help. Check the accepted list on Passport Seva and choose a document that shows your name and the new address together."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "spouse-name-addition-passport",
+    "title": "Adding Spouse Name in Passport",
+    "description": "How to add or remove a spouse's name in an Indian passport, the marriage documents required, and why couples often do this before a child's passport.",
+    "intro": "Adding a spouse's name to a passport is a common request after marriage, and it is often done before applying for a child's passport or a family visa. It is processed as re-issue with a change in personal particulars, supported by proof of marriage.",
+    "sections": [
+      {
+        "h": "Documents for adding a spouse's name",
+        "b": "A marriage certificate is the primary proof. Where a marriage certificate is not available, Passport Seva lists alternatives such as a joint photograph declaration in the prescribed annexure format. Carry your current passport and identity and address proof as well."
+      },
+      {
+        "h": "How the application proceeds",
+        "b": "Apply online for re-issue, select the change in personal particulars, enter your spouse's name exactly as it appears in their documents, pay the fee and attend your appointment with originals. Police verification requirements depend on your case and the details being changed."
+      },
+      {
+        "h": "Removing a spouse's name",
+        "b": "After divorce or the death of a spouse, the name can be removed through re-issue supported by the divorce decree or death certificate respectively. Using the correct supporting document avoids queries at the counter."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is adding a spouse's name compulsory after marriage?",
+        "a": "No, it is not compulsory, but it is often helpful for a child's passport application, family visas and other documentation where the relationship needs to be shown."
+      },
+      {
+        "q": "Can both spouses apply together?",
+        "a": "Yes, each spouse applies separately for their own passport, but appointments can be booked for the same day so documents are verified together."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "ecnr-non-ecr-passport",
+    "title": "ECNR and Non-ECR in Indian Passport",
+    "description": "What ECR and Non-ECR mean, who gets Emigration Check Not Required status, and why the stamp matters for travel to certain countries for employment.",
+    "intro": "Indian passports fall into two emigration categories: ECR (Emigration Check Required) and Non-ECR, earlier stamped as ECNR (Emigration Check Not Required). The category matters mainly for people travelling to certain notified countries for employment, where an ECR passport holder may need emigration clearance.",
+    "sections": [
+      {
+        "h": "What the categories mean",
+        "b": "If your passport is Non-ECR, you do not need emigration clearance from the Protector of Emigrants when travelling abroad for work. ECR passport holders travelling for employment to notified countries generally need that clearance before departure, so the category is checked at emigration."
+      },
+      {
+        "h": "Who is eligible for Non-ECR",
+        "b": "Categories listed by Passport Seva include people who have passed matriculation or higher education, income-tax payers, government employees, and several others, as well as children and senior citizens in defined age groups. Supporting proof, such as an education certificate, is checked when the passport is issued."
+      },
+      {
+        "h": "Getting the category changed",
+        "b": "If your passport is ECR and you now qualify for Non-ECR — for example after completing your education — you can apply for re-issue with the supporting document. Newer passports may not carry a visible ECR stamp, which itself indicates Non-ECR status; confirm the current practice on Passport Seva."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does ECR affect tourist travel?",
+        "a": "ECR mainly concerns travel for employment to notified countries. For tourism and other purposes it is generally not a barrier, but travellers should still meet the destination's visa rules."
+      },
+      {
+        "q": "My passport has no ECR stamp. What does that mean?",
+        "a": "Passports issued without an ECR endorsement are treated as Non-ECR. If you are unsure about your category, check with the Passport Seva Kendra or the Protector of Emigrants office."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "senior-citizen-passport",
+    "title": "Passport for Senior Citizens",
+    "description": "Passport services for senior citizens in India: documents, concessions in process, police verification, and tips for a comfortable Passport Seva Kendra visit.",
+    "intro": "Senior citizens apply for a passport through the same Passport Seva system as other adults, but a few provisions make the process easier, including walk-in facilities at some centres and relaxed police verification in certain cases when documents are in order.",
+    "sections": [
+      {
+        "h": "Documents senior citizens need",
+        "b": "Proof of date of birth, proof of present address and identity proof are the core requirements, along with the old passport if applying for re-issue. Documents such as Aadhaar, voter ID, pension documents or bank records often serve as supporting proof; check the current list for your case."
+      },
+      {
+        "h": "Facilities and verification",
+        "b": "Passport Seva Kendras generally offer priority handling for senior citizens, and applicants above a certain age may be able to visit on a walk-in basis at some centres — confirm the facility at your chosen centre before going. Where the required documents are submitted, police verification may be done after issuance or waived as per the applicable rules."
+      },
+      {
+        "h": "Tips for the appointment",
+        "b": "Book a morning slot if possible, carry originals plus one set of self-attested copies, and keep a family member's mobile number handy for SMS updates. If mobility is a concern, a companion can usually assist up to the entry point, and staff can guide you inside."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is there a fee concession for senior citizens?",
+        "a": "Passport fees are as notified by the government and may include concessions for certain categories. Check the current fee table on Passport Seva before paying."
+      },
+      {
+        "q": "Can a senior citizen apply under Tatkaal?",
+        "a": "Yes, Tatkaal is available if the eligibility conditions and document requirements for that scheme are met, though it may not be necessary when normal processing is quick."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "government-employee-passport-noc",
+    "title": "Passport for Government Employees: NOC and Identity Certificate",
+    "description": "Why government employees need a No Objection Certificate or Identity Certificate for a passport, and how it affects police verification.",
+    "intro": "Government employees in India follow an additional step when applying for a passport: they generally need a No Objection Certificate (NOC) from their department, or an Identity Certificate in the prescribed annexure format. This confirms the department has no objection to the employee holding a passport.",
+    "sections": [
+      {
+        "h": "NOC versus Identity Certificate",
+        "b": "An NOC states the department does not object to the passport being issued. An Identity Certificate, submitted in the prescribed annexure, also certifies the employee's identity and service details and, when submitted as required, can lead to the passport being issued without prior police verification as per the rules."
+      },
+      {
+        "h": "What to submit with the application",
+        "b": "Along with the usual address and identity proof, submit the NOC or Identity Certificate issued by your controlling authority, plus your government identity card. The details in the certificate — name, designation and date of birth — should match your application exactly."
+      },
+      {
+        "h": "Family members of government employees",
+        "b": "Spouses and dependent children may also benefit from similar provisions when the required certificate is submitted for them. Check the current Passport Seva guidance for dependent family members before applying so the correct annexure is used."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I apply before my NOC is issued?",
+        "a": "It is better to obtain the NOC or Identity Certificate first, because the application may be held up without it. Apply to your department well in advance of travel plans."
+      },
+      {
+        "q": "Does the NOC replace police verification?",
+        "a": "An Identity Certificate in the prescribed format can result in issuance without prior police verification under the applicable rules, while an NOC alone may still involve verification. Confirm the current position on Passport Seva."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "student-passport-documents",
+    "title": "Passport Documents for Students",
+    "description": "Which documents students need for an Indian passport, how hostel addresses are handled, and tips for students applying away from their home town.",
+    "intro": "Students often apply for a passport for higher studies, exams or travel, sometimes from a city different from their permanent home. The document list is the standard one, but address proof and date-of-birth proof need a little extra attention for students living in hostels or rented rooms.",
+    "sections": [
+      {
+        "h": "Core documents for a student",
+        "b": "Proof of date of birth such as a birth certificate or matriculation certificate, proof of present address, and identity proof form the base set. A student identity card and a bonafide certificate from the institution can support the application, especially when the present address is a hostel."
+      },
+      {
+        "h": "Applying from a hostel or rented address",
+        "b": "If you live in a hostel, a letter from the institution confirming residence, along with your student ID, is commonly used. Police verification is carried out at the address you give as present address, so choose the address where you actually stay and can be reached."
+      },
+      {
+        "h": "Students who are minors",
+        "b": "Applicants below 18 apply as minors, with parents' documents and the prescribed parental consent annexure. A minor's passport is typically valid for five years or until the age of 18, whichever is earlier, as per the rules."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can a student apply from a different city than their home town?",
+        "a": "Yes. You apply at a Passport Seva Kendra covering your present address, and police verification is done at that address. A permanent address elsewhere can also be mentioned in the form."
+      },
+      {
+        "q": "Is a bonafide certificate compulsory?",
+        "a": "It is not always compulsory, but it helps establish student status and hostel residence. Carry it if your address proof is linked to your institution."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "newborn-baby-passport",
+    "title": "Passport for a Newborn Baby",
+    "description": "How to apply for a newborn's Indian passport: birth certificate, parents' documents, the baby's photograph, and validity of a minor's passport.",
+    "intro": "A newborn who needs to travel must have their own passport; babies cannot travel on a parent's passport. The process is designed to be parent-friendly, and in many cases the baby's passport is issued quickly when both parents hold valid passports with each other's names endorsed.",
+    "sections": [
+      {
+        "h": "Documents needed for a newborn",
+        "b": "The child's birth certificate, both parents' passports and identity/address proof, and the prescribed parental consent annexure are the main documents. If one parent's passport does not carry the spouse's name, additional documents such as a marriage certificate may be asked for."
+      },
+      {
+        "h": "Photograph and appointment",
+        "b": "A recent photograph of the baby against a plain light background, with eyes open where possible, is needed; carry a printed copy as specified. The baby generally needs to be present at the Passport Seva Kendra with a parent for the application to be processed."
+      },
+      {
+        "h": "Validity and later renewal",
+        "b": "A minor's passport is normally issued for five years or until the child turns 18, whichever is earlier. Because a baby's appearance changes quickly, a fresh passport will be needed as the child grows, and each re-issue follows the minor application process."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can we apply before the birth certificate is ready?",
+        "a": "The birth certificate is a key document for a newborn's passport, so it is best to obtain it first from the municipal or local authority where the birth was registered."
+      },
+      {
+        "q": "Does a newborn need police verification?",
+        "a": "Police verification for minors is generally relaxed when parents hold valid passports and documents are in order, as per the applicable rules. The passport office will confirm at the time of application."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  },
+  {
+    "slug": "passport-for-adopted-child",
+    "title": "Passport for an Adopted Child",
+    "description": "Documents and process for an Indian passport for an adopted child, including adoption deed or court order and birth certificate requirements.",
+    "intro": "An adopted child is entitled to a passport in their adoptive name and family details, supported by the legal adoption documents. The key is that the adoption must be legally recorded, and the child's documents should reflect the adoptive parents' names consistently.",
+    "sections": [
+      {
+        "h": "Legal documents that support the application",
+        "b": "A registered adoption deed or a court order of adoption, the child's birth certificate, and the adoptive parents' identity, address proof and passports are the central documents. Where the birth certificate still shows the earlier details, the adoption documents bridge the difference for the passport office."
+      },
+      {
+        "h": "Applying as a minor",
+        "b": "The application is made as a minor passport with the prescribed parental consent annexure signed by the adoptive parents. Details such as the child's name and parents' names should be entered exactly as they appear in the adoption documents and updated birth records."
+      },
+      {
+        "h": "If documents are incomplete",
+        "b": "Adoption cases can involve additional scrutiny, and the Regional Passport Office may ask for further clarification. Keeping certified copies of the adoption order and updated records ready, and checking the current document list before the appointment, reduces delays."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is a court order always required for an adopted child's passport?",
+        "a": "The requirement depends on how the adoption was done. A registered adoption deed may suffice in some cases, while others need a court order. Follow the current Passport Seva document list for adopted children."
+      },
+      {
+        "q": "Can the child's name be changed at the time of the passport application?",
+        "a": "The name should match the legal adoption documents. If a name change is part of the adoption, it should be reflected in those documents before applying."
+      }
+    ],
+    "source": "https://www.passportindia.gov.in/psp"
+  }
+]

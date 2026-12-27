@@ -36,7 +36,7 @@ export default function KolkataPassportPage() {
       ]}
       metaDescription="100% Online passport assistance for Kolkata and West Bengal residents."
       heroHeadline="Online Passport Agent & Consultant for Kolkata (100% Digital)"
-      heroDescription="Fast-track passport assistance in Kolkata with zero branch visits. 100% online document audit, form filing, and Tatkaal appointment booking for PSK Anandapur (Ruby) and Howrah POPSK."
+      heroDescription="Fast-track passport assistance in Kolkata with zero branch visits. 100% online document audit, form filling, and Tatkaal appointment booking for PSK Anandapur (Ruby) and Howrah POPSK."
       faqSlug="passport-agent-kolkata"
     />
     </>

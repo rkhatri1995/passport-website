@@ -36,7 +36,7 @@ export default function BangalorePassportPage() {
       ]}
       metaDescription="100% Online passport assistance for Bangalore IT professionals and residents."
       heroHeadline="Online Passport Agent & Consultant for Bangalore (100% Digital)"
-      heroDescription="Fast-track passport assistance in Bengaluru without leaving your desk. 100% online document vetting, error-free form filing, and Tatkaal slots for PSK Lalbagh, PSK Whitefield (GM Tech Park), and POPSK Jalahalli."
+      heroDescription="Fast-track passport assistance in Bengaluru without leaving your desk. 100% online document vetting, error-free form filling, and Tatkaal slots for PSK Lalbagh, PSK Whitefield (GM Tech Park), and POPSK Jalahalli."
       faqSlug="passport-agent-bangalore"
     />
     </>

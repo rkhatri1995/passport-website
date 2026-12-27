@@ -211,7 +211,7 @@ export const STATIC_CITY_FAQS: StaticCityFaqConfig[] = [
     faqs: [
       {
         q: "Where is the Sonipat Post Office Passport Seva Kendra (POPSK) located?",
-        a: "The Sonipat POPSK is located in the Head Post Office complex in Model Town, Old DC Road, Sonipat. Our consultancy office (SCO 2) is situated directly adjacent, enabling immediate walk-in document photocopying, notarization, and checklist audits before counter entry.",
+        a: "The Sonipat POPSK is located in the Head Post Office complex in Model Town, Old DC Road, Sonipat. Our consultancy office is at Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001, enabling immediate walk-in document photocopying, notarization, and checklist audits before counter entry.",
       },
       {
         q: "Can I get an appointment at Sonipat POPSK on the same week?",

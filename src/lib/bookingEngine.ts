@@ -103,7 +103,7 @@ function getCurrentIstDateAndMinutes(): { dateStr: string; minutesFromMidnight: 
 }
 
 /**
- * Generate all 10-minute IST slots from 10:00 AM to 7:00 PM (excluding 1:30 PM - 2:30 PM lunch).
+ * Generate all 30-minute IST slots from 10:00 AM to 7:00 PM (excluding 1:30 PM - 2:30 PM lunch).
  */
 export function generateCandidateSlots(dateStr: string): SlotItem[] {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
@@ -118,8 +118,8 @@ export function generateCandidateSlots(dateStr: string): SlotItem[] {
   }
 
   const slots: SlotItem[] = [];
-  // 10:00 (600 min) to 18:50 (1130 min) -> ends at 19:00 (7:00 PM)
-  for (let startMin = 600; startMin < 1140; startMin += 10) {
+  // 10:00 (600 min) to 18:30 (1110 min) -> ends at 19:00 (7:00 PM)
+  for (let startMin = 600; startMin < 1140; startMin += 30) {
     // Exclude lunch break 1:30 PM (810 min) to 2:30 PM (870 min)
     if (startMin >= 810 && startMin < 870) {
       continue;
@@ -130,7 +130,7 @@ export function generateCandidateSlots(dateStr: string): SlotItem[] {
       continue;
     }
 
-    const endMin = startMin + 10;
+    const endMin = startMin + 30;
     const sh = Math.floor(startMin / 60);
     const sm = startMin % 60;
     const eh = Math.floor(endMin / 60);
@@ -414,7 +414,7 @@ export async function sendWhatsAppNotification(
 
     const toDigits = booking.phone.replace(/\D/g, "");
     const messageBody = [
-      `Hello ${booking.name}, your 10-minute Passport Consultation is confirmed.`,
+      `Hello ${booking.name}, your 30-minute Passport Consultation is confirmed.`,
       `Topic: ${booking.topic}`,
       `Time (IST): ${booking.slot_start}`,
       `Google Meet: ${booking.meet_link || "Provided in calendar invite"}`,
@@ -483,7 +483,7 @@ export async function confirmBooking(
   const phone = normalizeIndianPhone(input.phone);
 
   if (!input.slotStart || !input.slotEnd) {
-    throw new BookingError("Please select a valid 10-minute slot.", 400);
+    throw new BookingError("Please select a valid 30-minute slot.", 400);
   }
 
   const slotDate = input.slotStart.slice(0, 10);
@@ -506,7 +506,7 @@ export async function confirmBooking(
 
   if (overlapsAny(input.slotStart, input.slotEnd, [...googleBusy, ...d1Busy])) {
     throw new BookingError(
-      "This 10-minute slot was just booked. Please select another open slot.",
+      "This 30-minute slot was just booked. Please select another open slot.",
       409
     );
   }

@@ -299,8 +299,8 @@ export default function SonipatTemplate({
                         d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                       />
                     </svg>
-                    <span className="text-[#F5D061]">4.9 ★</span>
-                    <span>(250+ Verified Reviews)</span>
+                    <span className="text-[#F5D061]">4.8 ★</span>
+                    <span>(496 Google Reviews)</span>
                   </a>
 
                   <Link
@@ -352,7 +352,7 @@ export default function SonipatTemplate({
                           OFFICE ADDRESS:
                         </span>
                         <span className="font-medium text-[#F8FAFC]">
-                          SCO 2, Model Town, Old DC Road, Beside Post Office &amp; POPSK, Sonipat, Haryana – 131001
+                          Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001
                         </span>
                       </div>
 
@@ -377,7 +377,7 @@ export default function SonipatTemplate({
                     <div className="pt-4 border-t border-[rgba(212,175,55,0.22)] flex items-center gap-3">
                       <a
                         href={`https://wa.me/917082942901?text=${encodeURIComponent(
-                          `Hello Passport Experts, I am located in ${areaLabel} and need assistance.`
+                          `Hello The Passports Experts, I am located in ${areaLabel} and need assistance.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

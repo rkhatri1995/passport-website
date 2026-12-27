@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./theme.css";
+import { getHomepageJsonLd } from "@/lib/jsonLd";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import GoldenAirplaneScroll from "@/components/GoldenAirplaneScroll";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -24,11 +28,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://thepassportsexperts.com"),
   title: {
-    default: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
+    default: "Passport Agent India | Passport Renewal, Tatkal & Passport Seva Help",
     template: "%s | The Passports Experts",
   },
   description:
-    "Online passport form filing, document pre-checks & PSK/POPSK slot guidance across India for Fresh, Renewal, Tatkaal & Lost applications. Govt fees separate.",
+    "Online passport form filling, document pre-checks & PSK/POPSK slot guidance across India for Fresh, Renewal, Tatkaal & Lost applications. Government fees separate.",
   keywords: [
     "Online Passport Consultancy India",
     "Passport Agent India",
@@ -44,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
     description:
-      "Error-free passport form filing, document verification & PSK/POPSK appointment guidance across all Indian states and UTs.",
+      "Error-free passport form filling, document verification & PSK/POPSK appointment guidance across all Indian states and UTs.",
     url: "https://thepassportsexperts.com",
     siteName: "The Passports Experts",
     locale: "en_IN",
@@ -60,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Online Passport Consultancy India | Fresh, Renewal & Tatkaal",
     description:
-      "Guided passport form filing, document pre-check & PSK slot support across India.",
+      "Guided passport form filling, document pre-check & PSK slot support across India.",
   },
 };
 
@@ -82,6 +86,15 @@ export default function RootLayout({
             __html: `html.intro-pending,html.intro-pending body{background:#070D19!important;background-color:#070D19!important;overflow:hidden!important}html.intro-pending body>*:not(#welcome-loading-screen){opacity:0!important;pointer-events:none!important}`,
           }}
         />
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getHomepageJsonLd()) }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(window.location.pathname==='/'&&!sessionStorage.getItem('intro_seen')){document.documentElement.classList.add('intro-pending');}}catch(e){}`,
@@ -89,7 +102,30 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-[#060B14] text-[#F8FAFC] min-h-screen font-sans">
+        <GoldenAirplaneScroll />
+        <LanguageSwitcher />
         {children}
+        {/* Sticky trust/contact bar: WhatsApp + Call hamesha dikhe */}
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#060B14]/95 px-3 py-2 backdrop-blur sm:left-auto sm:right-4 sm:bottom-4 sm:rounded-full sm:border sm:px-2">
+          <div className="mx-auto flex max-w-md items-center justify-center gap-2">
+            <a
+              href="https://wa.me/917082942901?text=Hello%2C%20I%20need%20information%20about%20a%20passport"
+              className="flex-1 rounded-full bg-green-600 px-4 py-2.5 text-center text-sm font-black text-white shadow hover:bg-green-700 sm:flex-none sm:px-5"
+            >
+              💬 WhatsApp: 7082942901
+            </a>
+            <a
+              href="tel:+917082942901"
+              className="flex-1 rounded-full bg-blue-700 px-4 py-2.5 text-center text-sm font-black text-white shadow hover:bg-blue-800 sm:flex-none sm:px-5"
+            >
+              📞 Call Now
+            </a>
+          </div>
+          <p className="mt-1 text-center text-[11px] font-semibold text-blue-200 sm:hidden">
+            ★ 4.8 · 496 Google reviews · Since 2011 · Normal ₹499 · Tatkaal ₹999
+          </p>
+        </div>
+        <div aria-hidden className="h-20 sm:h-4" />
       </body>
     </html>
   );

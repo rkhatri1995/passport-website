@@ -211,7 +211,7 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <div className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs">
                       <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
-                      <span>4.9 ★ (250+ Verified Reviews)</span>
+                      <span>4.8 ★ (496 Google Reviews)</span>
                     </div>
                     <div className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs">
                       <Building2 className="w-3.5 h-3.5 text-black shrink-0" />

@@ -869,13 +869,13 @@ export default function ApplicationWizard({
           <div className="space-y-4">
             <div>
               <div className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase font-bold text-[#8a7b5f] mb-1">
-                <span>Zero-Rejection Guarantee</span>
+                <span>Document Pre-Check</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-[#0e203d] font-serif tracking-tight">
                 Document Vetting Preference
               </h3>
               <p className="text-xs text-neutral-600 mt-0.5">
-                To guarantee zero rejection at the Passport Seva Kendra, our officers conduct a 1-on-1 check. How would you prefer to submit proofs?
+                To help reduce avoidable errors at the Passport Seva Kendra, our team conducts a 1-on-1 document check. How would you prefer to submit proofs?
               </p>
             </div>
 
@@ -891,7 +891,7 @@ export default function ApplicationWizard({
                 {
                   id: "office_walkin",
                   title: "Walk-in to Sonipat Hub (Next to POPSK)",
-                  desc: "Visit our office at SCO 2, Model Town, Old DC Road, Sonipat. We physically review and notarize all documents.",
+                  desc: "Visit our office at Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001. We physically review and notarize all documents.",
                   icon: MapPin,
                   badge: "LOCAL HUB",
                 },

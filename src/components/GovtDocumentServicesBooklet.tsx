@@ -156,7 +156,7 @@ export default function GovtDocumentServicesBooklet({
   };
 
   return (
-    <section className="w-full max-w-[960px] mx-auto my-8 sm:my-12 overflow-x-hidden" aria-label="Govt. Official Document Services Open Booklet">
+    <section className="w-full max-w-[960px] mx-auto my-8 sm:my-12 overflow-x-hidden" aria-label="Government Document Services Open Booklet">
       {/* Outer Deep Navy Leather Shell with Gold Accent Borders */}
       <div className="relative w-full rounded-[18px] p-2 sm:p-2.5 bg-[#0e203d] shadow-[0_32px_64px_-26px_rgba(14,32,61,0.38),0_12px_24px_-12px_rgba(14,32,61,0.22),inset_0_1px_0_rgba(235,206,134,0.24)] border border-[#1b355e]">
         {/* Decorative Inner Gold Perimeter Frame */}
@@ -219,7 +219,7 @@ export default function GovtDocumentServicesBooklet({
 
               {/* Left Heading */}
               <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight text-[#102342] mt-5">
-                Govt. Official<br />Document Services
+                Government<br />Document Services
               </h2>
               <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#7a6b4f] mt-3.5 font-semibold">
                 Main Services

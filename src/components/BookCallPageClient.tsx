@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import TurnstileWidget from "./TurnstileWidget";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -121,7 +122,7 @@ function buildGoogleCalendarUrl(params: {
     action: "TEMPLATE",
     text: `Passport Consultation: ${params.topic} (${params.name})`,
     dates: `${toGcalUtc(params.slotStart)}/${toGcalUtc(params.slotEnd)}`,
-    details: `10-Minute Passport Consultation with The Passports Experts.\nGoogle Meet: ${params.meetLink}`,
+    details: `30-Minute Passport Consultation with The Passports Experts.\nGoogle Meet: ${params.meetLink}`,
     location: params.meetLink,
   });
 
@@ -156,6 +157,9 @@ export default function BookCallPageClient() {
 
   // Warm gold/amber notice (never red error text)
   const [notice, setNotice] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const onTurnstileToken = useCallback((t: string) => setTurnstileToken(t), []);
 
   const runEligibilityCheck = async (rawPhone: string): Promise<EligibilityResult | null> => {
     const digits = rawPhone.replace(/\D/g, "");
@@ -235,6 +239,8 @@ export default function BookCallPageClient() {
 
   const handleStep1Continue = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot) return; // bot trap
+    if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) { setNotice("Please complete the security verification."); return; }
     setNotice(null);
 
     if (name.trim().length < 2) {
@@ -256,7 +262,7 @@ export default function BookCallPageClient() {
 
   const handleConfirmBooking = async () => {
     if (!selectedSlot) {
-      setNotice("Please select a 10-minute slot first.");
+      setNotice("Please select a 30-minute slot first.");
       return;
     }
 
@@ -280,6 +286,7 @@ export default function BookCallPageClient() {
           slotStart: selectedSlot.start,
           slotEnd: selectedSlot.end,
           paymentRef: isFollowUp ? paymentRef.trim() : undefined,
+          turnstileToken: turnstileToken || undefined,
         }),
       });
       const data = (await res.json()) as ConfirmedBooking & { error?: string };
@@ -308,7 +315,7 @@ export default function BookCallPageClient() {
 
   return (
     <SitePageShell
-      whatsappContext="Hello The Passports Experts, I would like to schedule a 10-minute consultation call."
+      whatsappContext="Hello The Passports Experts, I would like to schedule a 30-minute consultation call."
       hasStickyMobileBar={false}
     >
       {({ openWizard, openTatkaalChecker, openAI }) => (
@@ -337,23 +344,54 @@ export default function BookCallPageClient() {
                 <div className="p-6 sm:p-8 border-b border-[rgba(212,175,55,0.22)] bg-[#081428] space-y-4">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(212,175,55,0.10)] border border-[rgba(212,175,55,0.40)] text-[#F3D078] text-[11px] font-mono font-bold uppercase tracking-[0.08em]">
                     <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>10-Minute Google Meet Consultation</span>
+                    <span>30-Minute Google Meet Consultation</span>
                   </div>
 
                   <h1 className="text-2xl sm:text-4xl font-black text-[#F8FAFC] tracking-tight leading-tight">
-                    Book a 10-Minute Specialist Consultation
+                    Book a 30-Minute Specialist Consultation
                   </h1>
 
                   <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl leading-relaxed">
-                    Your first 10-minute video/phone consultation is <strong className="text-[#F5D061]">FREE</strong>. Pick an open IST slot and receive an instant Google Meet link.
+                    Confused about passport, PCC, correction, Tatkaal or any documentation? Talk directly to The Passports Experts — simple, honest guidance, no pressure.
                   </p>
+
+                  {/* Pricing highlights */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="rounded-2xl bg-[#DC2626] p-4 text-white shadow-lg">
+                      <div className="text-xl sm:text-2xl font-black tracking-tight">🔴 FIRST CALL IS FREE</div>
+                      <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed">
+                        Ask us anything about passport or documentation. We will give you complete information on your first call.
+                      </p>
+                    </div>
+                    <div className="rounded-2xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.45)] p-4">
+                      <div className="text-xl sm:text-2xl font-black tracking-tight text-[#F5D061]">Next Calls: ₹100 Only</div>
+                      <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#CBD5E1]">
+                        Second, third or any further call is just ₹100 for full 30 minutes. Pay online, then we talk.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border-2 border-[#DC2626] bg-[rgba(220,38,38,0.12)] p-4">
+                    <div className="animate-pulse text-xl sm:text-2xl font-black tracking-tight text-[#F87171]">
+                      ⚡ PAY AFTER WORK
+                    </div>
+                    <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#FECACA]">
+                      Pay our consultancy only after we fill your government form and your government payment is done. Work first, payment afterwards.
+                    </p>
+                  </div>
+
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold text-[#CBD5E1]">
+                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">✅ Since 2011 • MSME Registered</li>
+                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">⭐ 4.8 rating • 496 Google reviews</li>
+                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">🇮🇳 Pan-India service • Easy 3-step booking</li>
+                  </ul>
 
                   {/* 3-Step Indicator */}
                   {!confirmed && (
                     <div className="pt-2 grid grid-cols-3 gap-2 sm:gap-3 max-w-xl">
                       {[
                         { num: 1, label: "1. Details" },
-                        { num: 2, label: "2. 10-Min Slot" },
+                        { num: 2, label: "2. 30-Min Slot" },
                         { num: 3, label: "3. Confirm" },
                       ].map((item) => {
                         const isActive = step === item.num;
@@ -455,8 +493,8 @@ export default function BookCallPageClient() {
                                   className="text-xs sm:text-sm font-extrabold text-[#F5D061]"
                                 >
                                   {eligibility.eligibleForFree
-                                    ? "1st 10-Min Consultation: FREE"
-                                    : "Follow-Up 10-Min Consultation: ₹100"}
+                                    ? "🔴 FIRST CALL IS FREE"
+                                    : "Next Call: ₹100 Only • 30 Minutes"}
                                 </span>
                               </div>
                               <span className="text-[11px] font-mono text-[#94A3B8]">
@@ -519,11 +557,11 @@ export default function BookCallPageClient() {
                             color: "#071122",
                           }}
                         >
-                          <span>Choose Date &amp; 10-Min Slot</span>
+                          <span>Choose Date &amp; 30-Min Slot</span>
                           <ArrowRight className="w-4 h-4 shrink-0" style={{ color: "#071122" }} aria-hidden="true" />
                         </button>
                       </div>
-                    </form>
+                    <input type="text" name="company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" /><TurnstileWidget onToken={onTurnstileToken} /></form>
                   )}
 
                   {/* STEP 2: DATE & 10-MINUTE SLOT PICKER */}
@@ -537,8 +575,8 @@ export default function BookCallPageClient() {
                           {eligibility && (
                             <span className="px-2.5 py-1 rounded-full bg-[rgba(212,175,55,0.12)] border border-[rgba(212,175,55,0.35)] text-[11px] font-bold text-[#F5D061]">
                               {eligibility.eligibleForFree
-                                ? "1st 10-Min Consultation: FREE"
-                                : "Follow-Up 10-Min Consultation: ₹100"}
+                                ? "🔴 FIRST CALL IS FREE"
+                                : "Next Call: ₹100 Only • 30 Minutes"}
                             </span>
                           )}
                         </div>
@@ -572,7 +610,7 @@ export default function BookCallPageClient() {
 
                       <div className="space-y-2.5">
                         <div className="text-xs font-bold uppercase tracking-wider text-[#CBD5E1]">
-                          Available 10-Minute Slots (Lunch 1:30–2:30 PM Excluded)
+                          Available 30-Minute Slots (Lunch 1:30–2:30 PM Excluded)
                         </div>
 
                         {loadingSlots ? (
@@ -582,7 +620,7 @@ export default function BookCallPageClient() {
                           </div>
                         ) : slots.length === 0 ? (
                           <div className="p-6 rounded-2xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.22)] text-center text-xs sm:text-sm text-[#CBD5E1]">
-                            No open 10-minute slots left for this date. Please pick another day above.
+                            No open 30-minute slots left for this date. Please pick another day above.
                           </div>
                         ) : (
                           <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1">
@@ -660,7 +698,7 @@ export default function BookCallPageClient() {
                             <span className="font-bold text-[#F8FAFC]">{topic}</span>
                           </div>
                           <div>
-                            <span className="text-[#94A3B8] block text-[11px]">10-Min IST Slot</span>
+                            <span className="text-[#94A3B8] block text-[11px]">30-Min IST Slot</span>
                             <span className="font-bold text-[#F5D061]">
                               {formatIstSlotSummary(selectedSlot.start, selectedSlot.end)}
                             </span>
@@ -670,7 +708,7 @@ export default function BookCallPageClient() {
                         <div className="pt-3 border-t border-[rgba(212,175,55,0.18)] flex items-center justify-between">
                           <span className="text-xs font-semibold text-[#CBD5E1]">Consultation Fee</span>
                           <span className="text-sm font-black text-[#F5D061]">
-                            {eligibility?.eligibleForFree ? "FREE (1st Call)" : "₹100 (Follow-Up Call)"}
+                            {eligibility?.eligibleForFree ? "🔴 FREE (First Call)" : "₹100 Only (30 Minutes)"}
                           </span>
                         </div>
                       </div>
@@ -683,7 +721,7 @@ export default function BookCallPageClient() {
                             <span>Follow-Up Consultation Fee: ₹100</span>
                           </div>
                           <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                            Your first free 10-minute call has already been used. Pay ₹100 via UPI to{" "}
+                            Your first free call has already been used. This call is ₹100 only for 30 minutes — pay online first, then we talk. Pay via UPI to{" "}
                             <strong className="text-[#F8FAFC] font-mono">7082942901@upi</strong> (or Razorpay) and enter the 12-digit UTR / Payment Reference below.
                           </p>
                           <input
@@ -726,8 +764,8 @@ export default function BookCallPageClient() {
                               <CheckCircle2 className="w-4 h-4" style={{ color: "#071122" }} aria-hidden="true" />
                               <span>
                                 {eligibility?.eligibleForFree
-                                  ? "Confirm Free 10-Min Call"
-                                  : "Verify ₹100 & Confirm Call"}
+                                  ? "Confirm My FREE First Call"
+                                  : "Pay ₹100 Online & Confirm 30-Min Call"}
                               </span>
                             </>
                           )}
@@ -748,7 +786,7 @@ export default function BookCallPageClient() {
                             Booking Confirmed • ID {confirmed.bookingId.slice(0, 8)}
                           </div>
                           <h2 className="text-xl sm:text-2xl font-black text-[#F8FAFC] mt-0.5">
-                            Your 10-Minute Consultation Is Scheduled
+                            Your 30-Minute Consultation Is Scheduled
                           </h2>
                           <p className="text-xs sm:text-sm text-[#F5D061] font-bold mt-1">
                             {formatIstSlotSummary(confirmed.slotStart, confirmed.slotEnd)}
@@ -817,7 +855,7 @@ export default function BookCallPageClient() {
 
                         <a
                           href={`https://wa.me/917082942901?text=${encodeURIComponent(
-                            `Hi The Passports Experts, I booked a 10-min consultation (${topic}) for ${formatIstSlotSummary(
+                            `Hi The Passports Experts, I booked a 30-min consultation (${topic}) for ${formatIstSlotSummary(
                               confirmed.slotStart,
                               confirmed.slotEnd
                             )}.\nBooking ID: ${confirmed.bookingId}\nGoogle Meet: ${confirmed.meetLink}`

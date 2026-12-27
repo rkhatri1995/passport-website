@@ -14,16 +14,16 @@ interface PassportStackCard {
 const PASSPORT_CARDS: PassportStackCard[] = [
   {
     id: "work-done",
-    title: "100% Work Done",
+    title: "End-to-End Support",
     tag: "EXECUTION",
-    desc: "End-to-end handling from error-free form filing to final dispatch.",
+    desc: "End-to-end handling from error-free form filling to final dispatch.",
     proof: "Full Ownership",
   },
   {
     id: "pay-after-work",
     title: "Pay After Work",
-    tag: "ZERO RISK",
-    desc: "No upfront risk—pay only after your application milestone is verified.",
+    tag: "TRANSPARENT",
+    desc: "Pay only after your application milestone is verified.",
     proof: "Transparent Pricing",
   },
   {
@@ -38,7 +38,7 @@ const PASSPORT_CARDS: PassportStackCard[] = [
     title: "Annexure & Affidavit Support",
     tag: "LEGAL",
     desc: "Exact drafting for Annexures C, D, E, F, G, H, Gazette & legal affidavits.",
-    proof: "Zero Rejections",
+    proof: "Careful Pre-Check",
   },
   {
     id: "mea-apostille",
@@ -49,7 +49,7 @@ const PASSPORT_CARDS: PassportStackCard[] = [
   },
   {
     id: "counter-readiness",
-    title: "99.8% Counter Readiness",
+    title: "Counter-Ready Files",
     tag: "PRE-CHECKED",
     desc: "Every document pre-audited before your PSK/POPSK visit for first-pass clearance.",
     proof: "Error-Free Files",
@@ -173,7 +173,7 @@ export default function PassportCardStack() {
   return (
     <div
       className="mt-2 w-full select-none"
-      aria-label="Passport Experts Guarantee Infinite Card Stack"
+      aria-label="The Passports Experts Support Card Stack"
     >
       <div className="relative w-full h-[230px] sm:h-[246px]">
         {order.map((cardIdx, stackPos) => {
@@ -288,7 +288,7 @@ export default function PassportCardStack() {
               {/* Header Row: Uppercase Label | Gold-Bordered Category Pill */}
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#E5C158] truncate">
-                  PASSPORT EXPERTS • GUARANTEE
+                  THE PASSPORTS EXPERTS • SUPPORT
                 </span>
 
                 <span className="shrink-0 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/10 text-[#F5E199] text-[10px] font-mono font-bold tracking-wider uppercase">

@@ -498,7 +498,7 @@ export interface SonipatFaqItem {
 export const DEFAULT_SONIPAT_FAQS: SonipatFaqItem[] = [
   {
     q: "Where is your office located relative to the Sonipat POPSK?",
-    a: "Our Sonipat headquarters is located at SCO 2, Model Town, Old DC Road, right beside the Post Office and Post Office Passport Seva Kendra (POPSK) in Sonipat (131001). You can walk in directly for file checking, affidavits, or appointment guidance.",
+    a: "Our Sonipat headquarters is located at Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001. You can walk in directly for file checking, affidavits, or appointment guidance.",
   },
   {
     q: "How fast can I get a Tatkaal passport in Sonipat?",

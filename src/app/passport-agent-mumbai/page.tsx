@@ -37,7 +37,7 @@ export default function MumbaiPassportPage() {
       ]}
       metaDescription="100% Online passport consultancy for Mumbai applicants."
       heroHeadline="Online Passport Agent & Consultant for Mumbai (100% Digital)"
-      heroDescription="Get expert passport assistance in Mumbai without visiting an office. 100% online document audit, form filing, and Tatkaal appointment booking for PSK Lower Parel, Andheri, Malad, and Thane."
+      heroDescription="Get expert passport assistance in Mumbai without visiting an office. 100% online document audit, form filling, and Tatkaal appointment booking for PSK Lower Parel, Andheri, Malad, and Thane."
       faqSlug="passport-agent-mumbai"
     />
     </>

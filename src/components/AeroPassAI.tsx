@@ -35,7 +35,7 @@ const KNOWLEDGE_RESPONSES: Record<string, { answer: string; actionText?: string;
     actionType: "wizard_minor",
   },
   location: {
-    answer: "Our headquarters is located at SCO 2, Model Town, Old DC Road, Sonipat, Haryana – 131001. We are strategically situated right next to the Post Office Passport Seva Kendra (POPSK) Sonipat for on-the-spot physical document vetting and appointment escorting.",
+    answer: "Our headquarters is located at Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001. We are strategically situated right next to the Post Office Passport Seva Kendra (POPSK) Sonipat for on-the-spot physical document vetting and appointment escorting.",
     actionText: "View Office Hub on Map",
     actionType: "scroll_location",
   },

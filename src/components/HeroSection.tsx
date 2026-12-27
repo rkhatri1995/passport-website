@@ -128,7 +128,7 @@ export default function HeroSection({
           <div className="flex items-start gap-2 px-3 py-1.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] max-w-2xl">
             <Info className="w-3.5 h-3.5 text-[#92400E] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-[11px] sm:text-xs font-medium leading-snug text-[#92400E]">
-              Private consultancy (not govt-affiliated). Apply directly at{" "}
+              Private consultancy (not government-affiliated). Apply directly at{" "}
               <a
                 href="https://www.passportindia.gov.in/"
                 target="_blank"
@@ -137,17 +137,17 @@ export default function HeroSection({
               >
                 passportindia.gov.in
               </a>{" "}
-              • Govt fees separate.
+              • Government fees separate.
             </p>
           </div>
 
           {/* 2. Pan-India Title-Case H1 & Subheadline */}
           <div className="space-y-1.5 sm:space-y-2">
             <h1 className="text-[26px] sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
-              Online Passport Services &amp; Assistance in India
+              Passport Agent in India — Passport Renewal, Tatkal &amp; Passport Seva Help
             </h1>
             <p className="text-sm sm:text-base text-[#475569] max-w-xl leading-relaxed font-normal">
-              Fast, error-free online form filing, document pre-checks, and PSK/POPSK appointment support for Fresh Passports, Renewals, Tatkaal, Lost Passports, Police Clearance (PCC), and MEA Apostille—across all 28 States &amp; 8 UTs.
+              Looking for a passport agent near you, anywhere in India? The Passports Experts helps with passport renewal, tatkal passport, fresh, lost, damaged and correction applications — error-free Passport Seva form filling, document pre-checks and PSK/POPSK appointment guidance across all 28 States &amp; 8 UTs.
             </p>
           </div>
 
@@ -171,8 +171,8 @@ export default function HeroSection({
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
               </svg>
-              <span className="font-bold text-[#B45309]">4.9 ★</span>
-              <span className="text-[#475569]">(250+ Reviews)</span>
+              <span className="font-bold text-[#B45309]">4.8 ★</span>
+              <span className="text-[#475569]">(496 Google Reviews)</span>
               <span className="text-[#CBD5E1]" aria-hidden="true">•</span>
               <span className="text-[#0F172A] font-semibold">All-India PSK/POPSK Desk</span>
             </a>
