@@ -169,7 +169,12 @@ const nextConfig = {
       },
       {
         source: "/privacy_policy.html",
-        destination: "/",
+        destination: "/privacy-policy",
+        permanent: true,
+      },
+      {
+        source: "/refund-policy",
+        destination: "/payment-policy",
         permanent: true,
       },
 

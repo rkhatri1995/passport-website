@@ -4,7 +4,6 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import UrgentCallbackModal from "./UrgentCallbackModal";
-import PassportCardStack from "./PassportCardStack";
 import { Zap, ArrowRight, ChevronDown, Check, Info, ShieldCheck } from "lucide-react";
 
 const Passport3DViewer = dynamic(() => import("./Passport3DViewer"), {
@@ -120,39 +119,48 @@ export default function HeroSection({
   };
 
   return (
-    <section className="relative w-full pt-3 sm:pt-6 pb-8 sm:pb-12 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <section className="relative w-full pt-3 sm:pt-6 pb-6 sm:pb-8 px-4 sm:px-8 max-w-7xl mx-auto overflow-visible space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-6 lg:items-stretch">
         {/* Left Column: Pan-India Value Proposition & Quick Intake */}
-        <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+        <div className="lg:col-span-7 relative z-30 space-y-3 sm:space-y-4">
           {/* 1. Slim Non-Government Disclaimer Banner (2 lines max on mobile) */}
-          <div className="flex items-start gap-2 px-3 py-1.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] max-w-2xl">
-            <Info className="w-3.5 h-3.5 text-[#92400E] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-[11px] sm:text-xs font-medium leading-snug text-[#92400E]">
-              Private consultancy (not government-affiliated). Apply directly at{" "}
+          <div
+            style={{ "--portal-delay": "0ms" } as React.CSSProperties}
+            className="portal-rise flex items-start gap-2 px-3 py-1.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] border-l-4 border-l-[#FDB913] max-w-2xl"
+          >
+            <Info className="w-3.5 h-3.5 text-[#0B3A75] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-[11px] sm:text-xs font-medium leading-snug text-[#333333]">
+              Private consultancy (not govt-affiliated). Apply directly at{" "}
               <a
                 href="https://www.passportindia.gov.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold underline decoration-[#92400E]/60 underline-offset-2 hover:text-[#0F172A]"
+                className="font-bold underline decoration-[#0B3A75]/60 underline-offset-2 text-[#0B3A75] hover:text-[#082B57]"
               >
                 passportindia.gov.in
               </a>{" "}
-              • Government fees separate.
+              • Govt fees separate.
             </p>
           </div>
 
           {/* 2. Pan-India Title-Case H1 & Subheadline */}
-          <div className="space-y-1.5 sm:space-y-2">
-            <h1 className="text-[26px] sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
-              Passport Agent in India — Passport Renewal, Tatkal &amp; Passport Seva Help
+          <div
+            style={{ "--portal-delay": "45ms" } as React.CSSProperties}
+            className="portal-rise space-y-1.5 sm:space-y-2"
+          >
+            <h1 className="text-[26px] sm:text-4xl lg:text-[40px] font-extrabold text-[#0B3A75] tracking-tight leading-[1.15]">
+              Online Passport Services &amp; Assistance in India
             </h1>
-            <p className="text-sm sm:text-base text-[#475569] max-w-xl leading-relaxed font-normal">
-              Looking for a passport agent near you, anywhere in India? The Passports Experts helps with passport renewal, tatkal passport, fresh, lost, damaged and correction applications — error-free Passport Seva form filling, document pre-checks and PSK/POPSK appointment guidance across all 28 States &amp; 8 UTs.
+            <p className="text-sm sm:text-base text-[#333333] max-w-xl leading-relaxed font-normal">
+              Fast, error-free online form filing, document pre-checks, and PSK/POPSK appointment support for Fresh Passports, Renewals, Tatkaal, Lost Passports, Police Clearance (PCC), and MEA Apostille—across all 28 States &amp; 8 UTs.
             </p>
           </div>
 
-          {/* 3. Single Compact Trust Strip (No competing black pills) */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* 3. Side-by-Side Trust & Tatkaal Rule Row */}
+          <div
+            style={{ "--portal-delay": "90ms" } as React.CSSProperties}
+            className="portal-rise relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3"
+          >
             <a
               href="#why-us"
               onClick={(e) => {
@@ -162,7 +170,7 @@ export default function HeroSection({
                   el.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-xl bg-white border border-[#CBD5E1] hover:border-black text-xs font-semibold text-[#0F172A] shadow-xs transition-colors cursor-pointer"
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] text-[11px] sm:text-xs font-semibold text-[#0B3A75] shadow-xs transition-colors flex items-center justify-center gap-1.5 min-w-0 cursor-pointer"
               title="View Google Reviews & Rating"
             >
               <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -171,22 +179,35 @@ export default function HeroSection({
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
               </svg>
-              <span className="font-bold text-[#B45309]">4.8 ★</span>
-              <span className="text-[#475569]">(496 Google Reviews)</span>
-              <span className="text-[#CBD5E1]" aria-hidden="true">•</span>
-              <span className="text-[#0F172A] font-semibold">All-India PSK/POPSK Desk</span>
+              <span className="font-bold text-[#0B3A75] whitespace-nowrap shrink-0">
+                4.9 <span className="text-[#FDB913]">★</span>
+              </span>
+              <span className="text-[#555555] whitespace-nowrap shrink-0">(250+ Reviews)</span>
+              <span className="text-[#E2E8F0] shrink-0" aria-hidden="true">·</span>
+              <span className="text-[#0B3A75] font-semibold whitespace-nowrap truncate">
+                All-India PSK/POPSK Desk
+              </span>
             </a>
+
+            <Link
+              href="/tatkaal-3-out-of-13-documents-rule"
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] text-xs font-bold text-[#0B3A75] shadow-xs transition-colors flex items-center justify-center gap-2 min-w-0"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#0B3A75] shrink-0" aria-hidden="true" />
+              <span className="whitespace-nowrap truncate">Check Tatkaal 3 of 13 Rule</span>
+            </Link>
           </div>
 
           {/* 4. Quick Action Intake Bar (Visible above the fold on mobile) */}
           <form
             onSubmit={handleQuickSubmit}
-            className="p-3 sm:p-4 rounded-2xl bg-white border border-[#CBD5E1] shadow-lg flex flex-col sm:flex-row items-stretch sm:items-end gap-3 w-full max-w-full"
+            style={{ "--portal-delay": "135ms" } as React.CSSProperties}
+            className="portal-rise relative z-20 p-3 sm:p-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-md flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5 w-full max-w-full"
           >
-            <div ref={dropdownRef} className="relative flex-1">
+            <div ref={dropdownRef} className="relative z-20 flex-1 sm:min-w-[240px]">
               <label
                 htmlFor="hero-service-trigger"
-                className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block mb-1"
+                className="text-[11px] font-semibold text-[#555555] uppercase tracking-wider block mb-1"
               >
                 Select Service
               </label>
@@ -197,19 +218,19 @@ export default function HeroSection({
                 aria-expanded={isDropdownOpen}
                 aria-haspopup="listbox"
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="w-full min-h-[46px] bg-[#F8FAFC] hover:bg-white border border-[#CBD5E1] hover:border-black text-[#0F172A] text-base sm:text-sm font-semibold rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-black cursor-pointer"
+                className="w-full min-h-[46px] bg-[#F5F6F8] hover:bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] text-[#0B3A75] text-base sm:text-sm font-semibold rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0B3A75] cursor-pointer"
               >
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center flex-wrap gap-x-1.5 gap-y-1 min-w-0 text-left">
                   {selectedOption.urgent && (
-                    <Zap className="w-4 h-4 text-black shrink-0" aria-hidden="true" />
+                    <Zap className="w-4 h-4 text-[#E0282E] shrink-0" aria-hidden="true" />
                   )}
-                  <span className="truncate text-[#0F172A] font-bold">{selectedOption.name}</span>
-                  <span className="px-2 py-0.5 rounded-md text-[11px] bg-[#E2E8F0] text-[#0F172A] font-semibold shrink-0">
+                  <span className="text-[#0B3A75] font-bold leading-snug">{selectedOption.name}</span>
+                  <span className="px-1.5 py-0.5 rounded-md text-[11px] bg-[#FFFFFF] border border-[#E2E8F0] text-[#0B3A75] font-semibold shrink-0">
                     {selectedOption.timeline}
                   </span>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#475569] shrink-0 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-[#555555] shrink-0 transition-transform duration-200 ${
                     isDropdownOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
@@ -220,7 +241,7 @@ export default function HeroSection({
                 <div
                   role="listbox"
                   aria-label="Passport Services"
-                  className="absolute top-full left-0 right-0 mt-1.5 z-40 bg-white border border-[#CBD5E1] rounded-xl shadow-2xl p-1.5 max-h-72 overflow-y-auto space-y-1"
+                  className="absolute top-full left-0 right-0 mt-1.5 z-50 bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl shadow-2xl p-1.5 max-h-72 overflow-y-auto space-y-1"
                 >
                   {SERVICE_OPTIONS.map((srv) => {
                     const isSelected = srv.id === quickService;
@@ -233,8 +254,8 @@ export default function HeroSection({
                         onClick={() => handleSelectService(srv.id)}
                         className={`w-full text-left p-3 min-h-[44px] rounded-lg flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-[#0F172A] text-white"
-                            : "text-[#0F172A] hover:bg-[#F8FAFC]"
+                            ? "bg-[#0B3A75] text-white"
+                            : "text-[#333333] hover:bg-[#F5F6F8]"
                         }`}
                       >
                         <div className="min-w-0">
@@ -242,23 +263,23 @@ export default function HeroSection({
                             {srv.urgent && (
                               <Zap
                                 className={`w-3.5 h-3.5 shrink-0 ${
-                                  isSelected ? "text-white" : "text-black"
+                                  isSelected ? "text-[#FDB913]" : "text-[#E0282E]"
                                 }`}
                                 aria-hidden="true"
                               />
                             )}
-                            <span className={`text-sm font-bold ${isSelected ? "text-white" : "text-[#0F172A]"}`}>
+                            <span className={`text-sm font-bold ${isSelected ? "text-white" : "text-[#0B3A75]"}`}>
                               {srv.name}
                             </span>
                             <span
                               className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${
-                                isSelected ? "bg-white/15 text-white" : "bg-[#E2E8F0] text-[#0F172A]"
+                                isSelected ? "bg-white/15 text-white" : "bg-[#F5F6F8] border border-[#E2E8F0] text-[#333333]"
                               }`}
                             >
                               {srv.timeline}
                             </span>
                           </div>
-                          <p className={`text-xs truncate mt-0.5 ${isSelected ? "text-[#CBD5E1]" : "text-[#475569]"}`}>
+                          <p className={`text-xs truncate mt-0.5 ${isSelected ? "text-white/85" : "text-[#555555]"}`}>
                             {srv.desc}
                           </p>
                         </div>
@@ -270,19 +291,19 @@ export default function HeroSection({
               )}
             </div>
 
-            <div className="sm:w-44">
-              <span className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block mb-1">
+            <div className="sm:w-40 shrink-0">
+              <span className="text-[11px] font-semibold text-[#555555] uppercase tracking-wider block mb-1">
                 Urgency
               </span>
-              <div className="grid grid-cols-2 gap-2 bg-[#F8FAFC] p-1 rounded-xl border border-[#CBD5E1]">
+              <div className="grid grid-cols-2 gap-1.5 bg-[#F5F6F8] p-1 rounded-xl border border-[#E2E8F0]">
                 <button
                   type="button"
                   onClick={() => handleSelectUrgency("normal")}
                   aria-pressed={quickUrgency === "normal"}
                   className={`min-h-[44px] py-2 rounded-lg text-sm font-bold text-center flex items-center justify-center transition-colors cursor-pointer ${
                     quickUrgency === "normal"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-[#0F172A] hover:bg-[#E2E8F0]"
+                      ? "bg-[#0B3A75] text-white shadow-xs"
+                      : "text-[#333333] hover:bg-[#E2E8F0]"
                   }`}
                 >
                   Normal
@@ -293,8 +314,8 @@ export default function HeroSection({
                   aria-pressed={quickUrgency === "tatkaal"}
                   className={`min-h-[44px] py-2 rounded-lg text-sm font-bold text-center flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                     quickUrgency === "tatkaal"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-[#0F172A] hover:bg-[#E2E8F0]"
+                      ? "bg-[#0B3A75] text-white shadow-xs"
+                      : "text-[#333333] hover:bg-[#E2E8F0]"
                   }`}
                 >
                   <Zap className="w-3.5 h-3.5" aria-hidden="true" />
@@ -306,30 +327,19 @@ export default function HeroSection({
             {/* Dynamic Primary CTA (Normal -> Explore Services, Urgent -> Get Urgent Callback) */}
             <button
               type="submit"
-              className="w-full sm:w-auto px-6 py-3 min-h-[46px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-sm tracking-wide shadow-md flex items-center justify-center gap-2 group transition-colors shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+              className="w-full sm:w-auto px-4 sm:px-5 py-3 min-h-[46px] rounded-xl bg-[#0B3A75] hover:bg-[#082B57] text-white font-bold text-xs sm:text-[13px] tracking-wide shadow-md flex items-center justify-center gap-2 group transition-colors shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3A75] focus:ring-offset-2"
             >
               <span>{quickUrgency === "normal" ? "Explore Services" : "Get Urgent Callback"}</span>
               <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </button>
           </form>
-
-          {/* 5. Secondary Tool Shortcut (Full-width centered on mobile, navigates to Reading Guide) */}
-          <div className="flex items-center">
-            <Link
-              href="/tatkaal-3-out-of-13-documents-rule"
-              className="w-full min-h-[46px] text-xs sm:text-sm font-bold text-[#0F172A] hover:border-black flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#CBD5E1] transition-colors shadow-xs"
-            >
-              <ShieldCheck className="w-4 h-4 text-black shrink-0" aria-hidden="true" />
-              <span>Check Tatkaal 3 of 13 Rule</span>
-            </Link>
-          </div>
-
-          {/* 6. Indian Passport Infinite Card Stack */}
-          <PassportCardStack />
         </div>
 
         {/* Right Column: 3D Passport Concept Stage */}
-        <div className="lg:col-span-5 relative flex items-center justify-center">
+        <div
+          style={{ "--portal-delay": "90ms" } as React.CSSProperties}
+          className="portal-rail-in lg:col-span-5 relative z-10 w-full lg:h-full max-h-[420px] flex items-center justify-center overflow-hidden"
+        >
           <Passport3DViewer onApplyClick={() => onOpenWizard("Tatkaal Passport")} />
         </div>
       </div>
