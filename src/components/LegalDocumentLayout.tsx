@@ -139,7 +139,7 @@ export default function LegalDocumentLayout({
                       </a>
                       <span className="inline-flex items-center gap-1.5 text-[#555555]">
                         <Clock className="w-4 h-4 text-[#0B3A75] shrink-0" aria-hidden="true" />
-                        <span>6 AM – 10 PM, daily</span>
+                        <span>Open 24/7</span>
                       </span>
                     </div>
                   </div>

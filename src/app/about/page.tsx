@@ -80,7 +80,7 @@ export default function AboutPage() {
       <p>
         Call or WhatsApp: <a href="tel:+917082942901">7082942901</a>
         <br />
-        Opening hours: Monday to Sunday, 6 AM – 10 PM
+        Opening hours: Open 24/7
       </p>
     </main>
   );

@@ -367,7 +367,7 @@ export default function SonipatDocumentPageClient({
                   Frequently Asked Questions
                 </h2>
                 <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1">
-                  Quick answers from our Model Town, Sonipat desk (SCO 2, Beside Post Office &amp; POPSK).
+                  Quick answers from our Model Town, Sonipat desk (Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001).
                 </p>
               </div>
 

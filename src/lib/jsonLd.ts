@@ -3,9 +3,11 @@
  * Compliant with schema.org specifications for SEO and Google Rich Results
  */
 
+import { BUSINESS_CONFIG } from "./businessConfig";
+
 export const BASE_URL = "https://thepassportsexperts.com";
 export const LOGO_URL = `${BASE_URL}/logo.png`;
-export const SUPPORT_PHONE = "+91-70829-42901";
+export const SUPPORT_PHONE = BUSINESS_CONFIG.phone;
 
 /**
  * 1. Global / Homepage Schema (ProfessionalService / Organization)
@@ -49,34 +51,19 @@ export function getHomepageJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress:
-        "Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town",
-      addressLocality: "Sonipat",
-      addressRegion: "Haryana",
-      postalCode: "131001",
-      addressCountry: "IN",
+      streetAddress: BUSINESS_CONFIG.streetAddress,
+      addressLocality: BUSINESS_CONFIG.addressLocality,
+      addressRegion: BUSINESS_CONFIG.addressRegion,
+      postalCode: BUSINESS_CONFIG.postalCode,
+      addressCountry: BUSINESS_CONFIG.addressCountry,
     },
     geo: {
       "@type": "GeoCoordinates",
       latitude: "28.9868965",
       longitude: "77.0260556"
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        opens: "06:00",
-        closes: "22:00"
-      }
-    ]
+    aggregateRating: BUSINESS_CONFIG.aggregateRatingSchema,
+    openingHoursSpecification: BUSINESS_CONFIG.openingHoursSpecification,
   };
 }
 
@@ -128,22 +115,8 @@ export function getHubCityJsonLd(params: HubCitySchemaParams) {
       "@type": "AdministrativeArea",
       name: loc
     })),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        opens: "06:00",
-        closes: "22:00"
-      }
-    ]
+    aggregateRating: BUSINESS_CONFIG.aggregateRatingSchema,
+    openingHoursSpecification: BUSINESS_CONFIG.openingHoursSpecification,
   };
 }
 

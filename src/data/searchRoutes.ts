@@ -101,7 +101,7 @@ export const SEARCHABLE_SERVICES: SearchRouteItem[] = [
   },
   {
     label: "Sonipat POPSK Walk-In Desk",
-    desc: "SCO 2, Model Town, Old DC Road, Sonipat",
+    desc: "Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001",
     href: "/passport-agent-sonipat",
     keywords: "sonipat popsk model town walk in desk",
   },

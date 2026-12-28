@@ -188,7 +188,7 @@ const serviceSchema = {
     address: {
       "@type": "PostalAddress",
       streetAddress:
-        "SCO 2, Model Town, Old DC Road, Near Passport and Post Office",
+        "Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town",
       addressLocality: "Sonipat",
       addressRegion: "Haryana",
       postalCode: "131001",

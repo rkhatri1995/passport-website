@@ -335,7 +335,7 @@ export default function TestimonialsAndTrust() {
                       <div>
                         <strong className="text-[#0B3A75]">Physical Address:</strong>
                         <div className="font-mono text-[#333333] mt-0.5">
-                          SCO 2, Model Town, Old DC Road, Near Passport and Post Office, Sonipat, Haryana – 131001, India
+                          Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001
                         </div>
                       </div>
                     </div>
@@ -355,7 +355,7 @@ export default function TestimonialsAndTrust() {
                         <Clock className="w-4 h-4 text-[#0B3A75] shrink-0" />
                         <div>
                           <span className="text-[10px] font-mono text-[#555555] uppercase block font-bold">Walk-in Hours</span>
-                          <span className="font-bold text-[#0B3A75]">Mon - Sat (9am - 7pm)</span>
+                          <span className="font-bold text-[#0B3A75]">Open 24/7</span>
                         </div>
                       </div>
                     </div>
