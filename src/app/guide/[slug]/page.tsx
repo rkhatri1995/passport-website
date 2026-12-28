@@ -97,7 +97,7 @@ export default async function GuidePage({
             Government fee separate
           </span>
           <span className="rounded-full bg-white/15 px-3 py-1.5">
-            ★ 4.8 · 496 Google reviews
+            4.9★ (250+ Verified Reviews)
           </span>
         </div>
       </header>

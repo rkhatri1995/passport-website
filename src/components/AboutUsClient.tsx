@@ -124,7 +124,7 @@ export default function AboutUsClient({
                       <div className="flex items-start gap-2">
                         <MapPin className="w-4 h-4 text-[#0B3A75] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>
-                          <strong>Headquarters:</strong> SCO 2, Model Town, Old DC Road, Beside Passport &amp; Post Office (POPSK), Sonipat, Haryana – 131001
+                          <strong>Headquarters:</strong> Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001
                         </span>
                       </div>
                     </div>
@@ -139,8 +139,8 @@ export default function AboutUsClient({
                     >
                       <span className="inline-flex items-center gap-2">
                         <Star className="w-4 h-4 fill-[#FDB913] text-[#FDB913]" aria-hidden="true" />
-                        <span className="text-[#0B3A75] font-bold">4.9 / 5.0</span>
-                        <span className="text-[#555555]">Google Business Profile (250+ Reviews)</span>
+                        <span className="text-[#0B3A75] font-bold">4.9★</span>
+                        <span className="text-[#555555]">(250+ Verified Reviews)</span>
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 text-[#0B3A75] shrink-0" aria-hidden="true" />
                     </a>
@@ -161,7 +161,7 @@ export default function AboutUsClient({
                     </div>
                     <div className="flex items-center gap-2 text-[#555555]">
                       <Clock className="w-4 h-4 text-[#0B3A75] shrink-0" aria-hidden="true" />
-                      <span>Mon – Sat, 9:00 AM – 7:00 PM IST</span>
+                      <span>Open 24/7</span>
                     </div>
                   </div>
                 </aside>

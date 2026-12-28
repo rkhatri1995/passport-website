@@ -467,7 +467,7 @@ export default function Navbar({
                     <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <div>
                       <div className="text-xs font-bold">Call +91-70829-42901</div>
-                      <div className="text-[11px] text-neutral-600">Mon–Sat, 9 AM – 7 PM IST</div>
+                      <div className="text-[11px] text-neutral-600">Open 24/7</div>
                     </div>
                   </a>
 

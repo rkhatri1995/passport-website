@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us & Business Credentials | The Passports Experts",
     description:
-      "Serving citizens online across India and in person at SCO 2, Model Town, Sonipat beside POPSK since 2011.",
+      "Serving citizens online across India and in person at Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001 since 2011.",
     url: PAGE_URL,
     type: "website",
     siteName: "The Passports Experts",
