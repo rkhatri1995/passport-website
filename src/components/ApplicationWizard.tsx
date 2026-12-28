@@ -59,7 +59,7 @@ const SERVICES_LIST: ServiceItem[] = [
     id: "fresh", 
     name: "Fresh / Normal Passport", 
     timeline: "10-20 Days", 
-    fee: "₹1,500+", 
+    fee: "₹2,500+", 
     desc: "First-time applicants & adult standard issue", 
     category: "passport",
     icon: BookOpen 
@@ -68,7 +68,7 @@ const SERVICES_LIST: ServiceItem[] = [
     id: "tatkaal", 
     name: "Tatkaal Fast-Track Passport", 
     timeline: "1-3 Days", 
-    fee: "₹3,500+", 
+    fee: "₹5,000+", 
     desc: "Emergency 24-72h priority dispatch & verification", 
     badge: "URGENT",
     category: "passport",
@@ -78,7 +78,7 @@ const SERVICES_LIST: ServiceItem[] = [
     id: "renewal", 
     name: "Passport Renewal / Re-issue", 
     timeline: "Standard or Tatkaal", 
-    fee: "₹1,500+", 
+    fee: "₹2,500+", 
     desc: "Expired validity, exhausted pages, or address change", 
     category: "passport",
     icon: RotateCw 
@@ -87,7 +87,7 @@ const SERVICES_LIST: ServiceItem[] = [
     id: "minor", 
     name: "Minor Passport (<18 Yrs)", 
     timeline: "5-15 Days", 
-    fee: "₹1,000+", 
+    fee: "₹1,750+", 
     desc: "5-year validity with Annexure D parental consent", 
     category: "passport",
     icon: Users 
@@ -96,7 +96,7 @@ const SERVICES_LIST: ServiceItem[] = [
     id: "lost_damaged", 
     name: "Lost / Damaged Passport", 
     timeline: "15-25 Days", 
-    fee: "₹3,000+", 
+    fee: "₹5,000+", 
     desc: "Lost report, Annexure F & duplicate re-issue dossier", 
     category: "passport",
     icon: AlertTriangle 
@@ -105,7 +105,7 @@ const SERVICES_LIST: ServiceItem[] = [
     id: "pcc", 
     name: "Police Clearance Certificate (PCC)", 
     timeline: "7-14 Days", 
-    fee: "₹500", 
+    fee: "₹750", 
     desc: "Immigration, employment & overseas study visas", 
     category: "ancillary",
     icon: ShieldCheck 
@@ -569,7 +569,7 @@ export default function ApplicationWizard({
                           : "bg-white text-neutral-700 border-neutral-300 hover:border-neutral-400"
                       }`}
                     >
-                      60 Pages (+₹500)
+                      60 Pages (+₹1,000)
                     </button>
                   </div>
                 </div>

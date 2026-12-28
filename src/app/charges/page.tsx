@@ -6,14 +6,14 @@ import { BASE_URL, LOGO_URL, getBreadcrumbJsonLd } from "@/lib/jsonLd";
 const PAGE_URL = `${BASE_URL}/charges`;
 
 export const metadata: Metadata = {
-  title: "Consultancy Charges & Passport Fees | The Passports Experts",
+  title: "Consultancy Charges & Passport Fees (2026) | The Passports Experts",
   description:
-    "Transparent consultancy fee breakdown (Normal ₹499, Tatkaal ₹999, Pay After Work) separated clearly from official Ministry of External Affairs government passport fees.",
+    "Transparent consultancy service charges separated cleanly from official government fees (Gazette G.S.R. 516(E) w.e.f. 1 July 2026) across Passport, PCC, Apostille, Gazette, Aadhaar, PAN, Voter ID & Haryana certificates.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Consultancy Charges & Passport Fees | The Passports Experts",
     description:
-      "Clear separation of private consultancy fees from official Passport Seva statutory fees.",
+      "Clear side-by-side separation of official government portal fees (G.S.R. 516(E)) from private consultancy assistance charges.",
     url: PAGE_URL,
     type: "website",
     siteName: "The Passports Experts",

@@ -128,7 +128,7 @@ export default function ResourcePageShell({
                   <Link href="/passport-document-checklist" className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-neutral-300 hover:border-black font-semibold flex items-center">
                     Checklist
                   </Link>
-                  <Link href="/passport-fees-india" className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-neutral-300 hover:border-black font-semibold flex items-center">
+                  <Link href="/charges" className="min-h-[44px] px-3 py-2 rounded-xl bg-white border border-neutral-300 hover:border-black font-semibold flex items-center">
                     Fees
                   </Link>
                   <Link href="/passport-services-in-haryana" className="min-h-[44px] px-3 py-2 rounded-xl bg-black text-white font-bold flex items-center">

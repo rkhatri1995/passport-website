@@ -33,7 +33,6 @@ const DEDICATED_RESOURCE_ROUTES = [
   { path: "/passport-annexure-j", priority: 0.9 },
   { path: "/passport-annexures", priority: 0.85 },
   { path: "/passport-document-checklist", priority: 0.85 },
-  { path: "/passport-fees-india", priority: 0.85 },
   { path: "/passport-police-verification-guide", priority: 0.85 },
   { path: "/sonipat/newborn-baby-aadhaar-card", priority: 0.9 },
   { path: "/sonipat/marriage-certificate", priority: 0.9 },

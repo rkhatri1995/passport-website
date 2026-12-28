@@ -329,11 +329,6 @@ export default function Footer({ onOpenWizard }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/passport-fees-india" className={linkClass}>
-                  Passport Fees
-                </Link>
-              </li>
-              <li>
                 <Link href="/passport-document-checklist" className={linkClass}>
                   Document Checklist
                 </Link>

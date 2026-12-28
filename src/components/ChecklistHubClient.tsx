@@ -114,7 +114,7 @@ export default function ChecklistHubClient() {
               </Link>
 
               <Link
-                href="/passport-fees-india"
+                href="/charges"
                 className="p-4 rounded-2xl bg-white border border-neutral-200 hover:border-black transition-colors flex items-center justify-between gap-3"
               >
                 <div>
