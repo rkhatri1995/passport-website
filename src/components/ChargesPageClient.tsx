@@ -448,12 +448,12 @@ function ServiceChargeCard({
         {/* Two visually separate fee blocks side-by-side (stacked on mobile) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Block A: Official Govt Fee */}
-          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col justify-between">
+          <div className="rounded-xl bg-[#F1F5F9] border border-[#CBD5E1] p-3.5 flex flex-col justify-between">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                 Official Govt Fee (Paid on Portal)
               </div>
-              <div className="text-sm font-extrabold text-slate-900 mt-1.5 leading-snug">
+              <div className="text-sm font-extrabold text-[#0F172A] mt-1.5 leading-snug">
                 {item.govtFee}
               </div>
             </div>
@@ -461,7 +461,7 @@ function ServiceChargeCard({
               href={item.officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#0B3A75] underline hover:text-[#082B57] w-fit"
+              className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B3A75] underline hover:text-[#082B57] w-fit"
             >
               <span>Verify on {item.officialDomain}</span>
               <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -534,7 +534,10 @@ export default function ChargesPageClient() {
   );
 
   return (
-    <SitePageShell whatsappContext="Hello The Passports Experts, I would like to clarify the consultancy charges and official statutory fees.">
+    <SitePageShell
+      shellClassName="home-uidai"
+      whatsappContext="Hello The Passports Experts, I would like to clarify the consultancy charges and official statutory fees."
+    >
       {(actions) => (
         <>
           <main className="home-uidai flex-1 bg-[#FFFFFF] text-[#333333]">

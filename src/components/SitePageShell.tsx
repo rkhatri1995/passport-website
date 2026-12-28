@@ -15,12 +15,14 @@ interface SitePageShellProps {
   }) => React.ReactNode;
   whatsappContext?: string;
   hasStickyMobileBar?: boolean;
+  shellClassName?: string;
 }
 
 export default function SitePageShell({
   children,
   whatsappContext = "Hello, I need guidance with my passport application.",
   hasStickyMobileBar = false,
+  shellClassName = "",
 }: SitePageShellProps) {
   const [isWizardOpen, setIsWizardOpen] = useState(false);
   const [wizardInitialService, setWizardInitialService] = useState("Fresh Passport");
@@ -33,7 +35,7 @@ export default function SitePageShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col relative guilloche-pattern selection:bg-black selection:text-white overflow-x-clip w-full max-w-full">
+    <div className={`min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col relative guilloche-pattern selection:bg-black selection:text-white overflow-x-clip w-full max-w-full ${shellClassName}`.trim()}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-black focus:text-white focus:text-xs focus:font-bold"
