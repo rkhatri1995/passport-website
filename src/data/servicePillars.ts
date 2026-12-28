@@ -41,7 +41,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     whatsappText:
       "Hi, I need Pan-India online assistance for a Tatkaal passport application.",
     timelineLabel: "MEA Post-PSK Dispatch: Typically 1–3 working days*",
-    govtFeeSummary: "₹3,500 (36 pages) or ₹4,000 (60 pages) for adults on passportindia.gov.in; consultancy fee separate.",
+    govtFeeSummary: "₹5,000 (36 pages) or ₹6,000 (60 pages) for adults on passportindia.gov.in (G.S.R. 516(E) w.e.f. 1 July 2026); consultancy fee separate.",
     highlights: [
       "100% online document audit over WhatsApp before you book a slot",
       "Strict 3-of-13 identity & address proof matching check",
@@ -124,7 +124,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     whatsappText:
       "Hi, I need Pan-India online assistance for Passport Renewal / Re-issue.",
     timelineLabel: "Standard / Tatkaal options available across all Indian RPOs",
-    govtFeeSummary: "₹1,500 Normal (36p) / ₹2,000 Normal (60p); Tatkaal +₹2,000 extra on passportindia.gov.in.",
+    govtFeeSummary: "₹2,500 Normal (36p) / ₹3,500 Normal (60p); Tatkaal +₹2,500 extra on passportindia.gov.in (G.S.R. 516(E) w.e.f. 1 July 2026).",
     highlights: [
       "Covers expired passports, <1 year remaining validity, and full pages",
       "Smooth address change, ECNR upgrade, and spouse name addition (Annexure J)",
@@ -206,7 +206,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     whatsappText:
       "Hi, I need Pan-India online assistance for a Fresh Indian passport.",
     timelineLabel: "Normal or Tatkaal pathways across all 37 RPOs",
-    govtFeeSummary: "₹1,500 Adult (36p) / ₹1,000 Minor (<18 yrs) on passportindia.gov.in; consultancy fee separate.",
+    govtFeeSummary: "₹2,500 Adult (36p) / ₹1,750 Minor (<18 yrs) on passportindia.gov.in (G.S.R. 516(E) w.e.f. 1 July 2026); consultancy fee separate.",
     highlights: [
       "Verifies exact match between Aadhaar, Birth Certificate & 10th Marksheet",
       "Prevents accidental ECR stamping by verifying Non-ECR eligibility",
@@ -288,7 +288,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     whatsappText:
       "Hi, I need Pan-India assistance for a Lost or Damaged Indian passport.",
     timelineLabel: "Re-issue under Lost / Damaged category (Normal recommended)",
-    govtFeeSummary: "₹3,000 (36p) / ₹3,500 (60p) statutory fee for lost/damaged re-issue on passportindia.gov.in.",
+    govtFeeSummary: "₹5,000 (36p) / ₹6,000 (60p) statutory fee for lost/damaged re-issue (Tatkaal: Not considered) on passportindia.gov.in (G.S.R. 516(E) w.e.f. 1 July 2026).",
     highlights: [
       "Exact Police FIR / Lost Article Report format review before PSK visit",
       "Custom Annexure F declaration drafting explaining loss or damage",
@@ -370,7 +370,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     whatsappText:
       "Hi, I need Pan-India assistance for a Passport Seva Police Clearance Certificate (PCC).",
     timelineLabel: "Depends on clear Police Verification status & local PSK slot",
-    govtFeeSummary: "₹500 statutory Passport Seva PCC fee on passportindia.gov.in; consultancy fee separate.",
+    govtFeeSummary: "₹750 statutory Passport Seva PCC fee on passportindia.gov.in (G.S.R. 516(E) w.e.f. 1 July 2026); consultancy fee separate.",
     highlights: [
       "Supports Canada Express Entry, Australia PR, UK Skilled Worker & UAE employment PCC",
       "Pre-checks passport address vs. current residential address to avoid PCC delays",

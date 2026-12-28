@@ -40,7 +40,7 @@ const KNOWLEDGE_RESPONSES: Record<string, { answer: string; actionText?: string;
     actionType: "scroll_location",
   },
   renewal: {
-    answer: "You can renew your passport up to 1 year before its expiry date, or immediately if pages are exhausted or the booklet is soiled. Your old passport number will be cancelled and linked to your fresh booklet. Renewal fee is ₹1,500 (36 pages Normal) or ₹3,500 (Tatkaal).",
+    answer: "You can renew your passport up to 1 year before its expiry date, or immediately if pages are exhausted or the booklet is soiled. Your old passport number will be cancelled and linked to your fresh booklet. Renewal government fee (G.S.R. 516(E) w.e.f. 1 July 2026) is ₹2,500 (36 pages Normal) or ₹5,000 (Tatkaal).",
     actionText: "Start Passport Renewal",
     actionType: "wizard_renewal",
   },

@@ -7,22 +7,28 @@ import CheckOutFaqsLink from "./CheckOutFaqsLink";
 import { PASSPORT_FEES_INDIA } from "@/data/knowledgeHub";
 
 export default function FeesGuideClient() {
-  const [applicantType, setApplicantType] = useState<"adult" | "minor" | "lost" | "pcc">("adult");
+  const [applicantType, setApplicantType] = useState<
+    "adult" | "minor" | "minor8" | "senior" | "lost" | "pcc"
+  >("adult");
   const [pages, setPages] = useState<"36" | "60">("36");
   const [scheme, setScheme] = useState<"normal" | "tatkaal">("normal");
 
   const computeEstimate = () => {
-    if (applicantType === "pcc") return { fee: "₹750", note: "PCC is issued under Normal scheme only." };
+    if (applicantType === "pcc")
+      return { fee: "₹750", note: "PCC is issued under Normal scheme only (Tatkaal: Not Applicable)." };
+    if (applicantType === "minor8")
+      return { fee: "₹1,575", note: "Fresh Minor (≤8 yrs, 10% statutory rebate on 36-page Normal fee)." };
+    if (applicantType === "senior")
+      return { fee: "₹2,250", note: "Senior Citizen (60+, fresh 36p, 10% statutory rebate on Normal fee)." };
     if (applicantType === "minor") {
       if (scheme === "tatkaal") return { fee: "₹4,250", note: "36-page Minor booklet (₹1,750 + ₹2,500 Tatkaal)." };
       return { fee: "₹1,750", note: "36-page Minor booklet (5-year or up to age 18)." };
     }
     if (applicantType === "lost") {
       const base = pages === "36" ? 5000 : 6000;
-      const total = scheme === "tatkaal" ? base + 2500 : base;
       return {
-        fee: `₹${total.toLocaleString("en-IN")}`,
-        note: `Lost/Damaged ${pages}-page replacement (${scheme === "tatkaal" ? "Tatkaal" : "Normal"}).`,
+        fee: `₹${base.toLocaleString("en-IN")}`,
+        note: `Lost / Damaged ${pages}-page replacement (Tatkaal: Not considered under G.S.R. 516(E)).`,
       };
     }
     const base = pages === "36" ? 2500 : 3500;
@@ -75,7 +81,9 @@ export default function FeesGuideClient() {
                     className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7F2] border border-neutral-300 text-xs sm:text-sm font-bold text-black"
                   >
                     <option value="adult">Adult (18+) Fresh / Re-issue</option>
-                    <option value="minor">Minor (&lt;15 or till 18)</option>
+                    <option value="minor">Minor (&lt;18 Yrs, 5 Yrs / till 18)</option>
+                    <option value="minor8">Fresh Minor (≤8 Yrs, 10% Rebate)</option>
+                    <option value="senior">Senior Citizen (60+, Fresh 36p, 10% Rebate)</option>
                     <option value="lost">Lost / Damaged Replacement</option>
                     <option value="pcc">Police Clearance (PCC)</option>
                   </select>
@@ -88,7 +96,12 @@ export default function FeesGuideClient() {
                   <select
                     id="fee-pages"
                     value={pages}
-                    disabled={applicantType === "minor" || applicantType === "pcc"}
+                    disabled={
+                      applicantType === "minor" ||
+                      applicantType === "minor8" ||
+                      applicantType === "senior" ||
+                      applicantType === "pcc"
+                    }
                     onChange={(e) => setPages(e.target.value as "36" | "60")}
                     className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7F2] border border-neutral-300 text-xs sm:text-sm font-bold text-black disabled:opacity-50"
                   >
@@ -104,7 +117,12 @@ export default function FeesGuideClient() {
                   <select
                     id="fee-scheme"
                     value={scheme}
-                    disabled={applicantType === "pcc"}
+                    disabled={
+                      applicantType === "pcc" ||
+                      applicantType === "lost" ||
+                      applicantType === "minor8" ||
+                      applicantType === "senior"
+                    }
                     onChange={(e) => setScheme(e.target.value as "normal" | "tatkaal")}
                     className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF7F2] border border-neutral-300 text-xs sm:text-sm font-bold text-black disabled:opacity-50"
                   >
@@ -194,7 +212,7 @@ export default function FeesGuideClient() {
             <div className="p-4 rounded-2xl bg-white border border-neutral-200 flex items-start gap-3 text-xs sm:text-sm text-neutral-700">
               <Info className="w-4 h-4 text-black shrink-0 mt-0.5" />
               <p className="max-w-[78ch] text-pretty">
-                Applicants can also cross-verify custom age or re-issue fee combinations on the official Fee Calculator at{" "}
+                Official government fees effective under Gazette G.S.R. 516(E) (w.e.f. 1 July 2026) on{" "}
                 <a
                   href="https://www.passportindia.gov.in"
                   target="_blank"
@@ -202,8 +220,17 @@ export default function FeesGuideClient() {
                   className="underline font-bold text-black"
                 >
                   passportindia.gov.in
+                </a>{" "}
+                (and{" "}
+                <a
+                  href="https://egazette.nic.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-bold text-black"
+                >
+                  egazette.nic.in
                 </a>
-                .
+                ). Paid directly on the official portal and non-refundable. Private consultancy only; no guarantee of approval or slot.
               </p>
             </div>
           </section>

@@ -89,10 +89,10 @@ export const DETAILED_FAQS: DetailedFaqItem[] = [
     category: "tatkaal",
     q: "What is the difference between Normal and Tatkaal government fees?",
     summary:
-      "Tatkaal applications carry an additional ₹2,000 expedited government fee over the standard Normal passport fee.",
+      "Under Gazette G.S.R. 516(E) (w.e.f. 1 July 2026), Tatkaal applications carry an additional ₹2,500 expedited government fee over the standard Normal passport fee.",
     bullets: [
-      "Normal 36-page adult passport: ₹1,500 government fee (60-page jumbo booklet: ₹2,000).",
-      "Tatkaal 36-page adult passport: ₹3,500 government fee (60-page jumbo booklet: ₹4,000).",
+      "Normal 36-page adult passport: ₹2,500 government fee (60-page jumbo booklet: ₹3,500).",
+      "Tatkaal 36-page adult passport: ₹5,000 government fee (60-page jumbo booklet: ₹6,000).",
       "Government fees are paid directly on the Passport Seva portal; private consultancy charges are separate.",
     ],
   },
