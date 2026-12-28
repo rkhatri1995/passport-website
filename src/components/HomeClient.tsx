@@ -3,11 +3,12 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import PortalWelcomeBand from "@/components/PortalWelcomeBand";
 import SocialMediaBar from "@/components/SocialMediaBar";
 import HomepageQuickCardsGrid from "@/components/HomepageQuickCardsGrid";
 import PassportTypesSection from "@/components/PassportTypesSection";
 import TestimonialsAndTrust from "@/components/TestimonialsAndTrust";
-import CheckOutFaqsLink from "@/components/CheckOutFaqsLink";
+import PortalReveal from "@/components/PortalReveal";
 import LoadingScreen from "@/components/LoadingScreen";
 import WelcomeServicesPopup from "@/components/WelcomeServicesPopup";
 import Footer from "@/components/Footer";
@@ -41,10 +42,10 @@ export default function HomeClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col relative guilloche-pattern selection:bg-black selection:text-white overflow-x-clip w-full max-w-full pb-20 sm:pb-0">
+    <div className="home-uidai min-h-screen bg-[#FFFFFF] text-[#333333] flex flex-col relative guilloche-pattern selection:bg-[#0B3A75] selection:text-white w-full max-w-full pb-24">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#0F172A] focus:text-white focus:text-xs focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#0B3A75] focus:text-white focus:text-xs focus:font-bold"
       >
         Skip to main content
       </a>
@@ -64,8 +65,13 @@ export default function HomeClient() {
           onOpenAI={() => setIsAIOpen(true)}
         />
 
+        {/* 2.2 Centered Portal Welcome, Search & 5 Quick Action Tiles */}
+        <PortalWelcomeBand onOpenWizard={openWizardWithService} />
+
         {/* 2.5 Official Social Media Handles */}
-        <SocialMediaBar />
+        <PortalReveal>
+          <SocialMediaBar />
+        </PortalReveal>
 
         {/* 3. Expandable 4x3 Quick Service Cards Grid */}
         <HomepageQuickCardsGrid onSelectService={openWizardWithService} />
@@ -75,9 +81,6 @@ export default function HomeClient() {
 
         {/* 4. Pan-India Online Coverage, Reviews & Walk-In HQ */}
         <TestimonialsAndTrust />
-
-        {/* 5. Dedicated Homepage FAQs Link */}
-        <CheckOutFaqsLink href="/faqs" contextLabel="Indian Passport Services" />
       </main>
 
       {/* 7. Footer & Legal Disclaimers */}
@@ -99,7 +102,7 @@ export default function HomeClient() {
           type="button"
           onClick={() => setIsAIOpen(true)}
           aria-label="Ask Passport Exp. AI"
-          className="group relative flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-[#0F172A] hover:bg-[#1E293B] active:scale-95 text-white font-bold shadow-xl border border-[#334155] transition-all text-xs cursor-pointer"
+          className="group relative flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-[#0B3A75] hover:bg-[#082B57] active:scale-95 text-white font-bold shadow-xl border border-[#082B57] transition-all text-xs cursor-pointer"
         >
           <Sparkles className="w-4 h-4 text-white" />
           <span className="hidden sm:inline">Ask Passport Exp. AI</span>

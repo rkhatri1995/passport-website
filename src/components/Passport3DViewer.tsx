@@ -66,7 +66,7 @@ export default function Passport3DViewer({ onApplyClick }: Passport3DViewerProps
   return (
     <div
       ref={stageRef}
-      className="stage-3d select-none"
+      className="stage-3d w-full h-full max-h-[420px] overflow-hidden select-none"
       aria-label="Interactive 3D passport concept cards"
       onMouseLeave={() => setActiveCard("blue")}
     >
@@ -88,7 +88,7 @@ export default function Passport3DViewer({ onApplyClick }: Passport3DViewerProps
           <img
             src="/assets/diplomatic-demo.png"
             alt="Diplomatic Passport (Maroon)"
-            className="w-full h-full object-cover transition-transform duration-300"
+            className="w-full h-full object-contain transition-transform duration-300"
           />
         </div>
 
@@ -104,7 +104,7 @@ export default function Passport3DViewer({ onApplyClick }: Passport3DViewerProps
           <img
             src="/assets/ordinary-demo.png"
             alt="Ordinary Passport (Navy Blue)"
-            className="w-full h-full object-cover transition-transform duration-300"
+            className="w-full h-full object-contain transition-transform duration-300"
           />
         </div>
 
@@ -120,7 +120,7 @@ export default function Passport3DViewer({ onApplyClick }: Passport3DViewerProps
           <img
             src="/assets/official-demo.png"
             alt="Official Passport (White)"
-            className="w-full h-full object-cover transition-transform duration-300"
+            className="w-full h-full object-contain transition-transform duration-300"
           />
         </div>
       </div>

@@ -81,10 +81,10 @@ export default function SocialMediaBar() {
   return (
     <section
       aria-label="Official Social Media Channels"
-      className="w-full border-b border-[rgba(212,175,55,0.22)]"
+      className="w-full bg-[#F5F6F8] border-y border-[#E2E8F0]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-        <p className="text-xs sm:text-sm font-extrabold text-[#F8FAFC] leading-snug">
+        <p className="text-xs sm:text-sm font-extrabold text-[#0B3A75] leading-snug">
           Follow Us to stay updated with every Service and new updates
         </p>
 
@@ -99,7 +99,7 @@ export default function SocialMediaBar() {
               title={item.name}
               data-social-brand="true"
               style={item.bgStyle}
-              className={`w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:brightness-110 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5D061] focus-visible:ring-offset-2 ${
+              className={`w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:brightness-110 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3A75] focus-visible:ring-offset-2 ${
                 item.bgClass || ""
               }`}
             >

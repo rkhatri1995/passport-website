@@ -2,24 +2,23 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  Sparkles,
   Menu,
   X,
-  CheckCircle2,
   ChevronDown,
-  MapPin,
   Globe,
-  Building2,
   Search,
-  Navigation,
-  BookOpen,
-  Briefcase,
   Calendar,
+  Headphones,
+  MessageCircle,
+  Phone,
+  Sparkles,
+  FileCheck2,
+  ArrowRight,
+  MapPin,
 } from "lucide-react";
-import { ALL_INDIA_STATES } from "@/data/states";
-import { METRO_CITIES, getStateContextFromPath } from "@/data/cities";
+import { getAllSearchRoutes, filterSearchRoutes } from "@/data/searchRoutes";
 
 interface NavbarProps {
   onOpenWizard: (service?: string) => void;
@@ -27,30 +26,10 @@ interface NavbarProps {
   onOpenAI: () => void;
 }
 
-const SERVICE_NAV_LINKS: {
-  name: string;
-  href: string;
-  desc: string;
-  badge?: string;
-  action?: "tatkaal";
-}[] = [
-  { name: "Tatkaal Passport Assistance", href: "/tatkaal-passport-assistance", desc: "Priority 3-of-13 document pre-check & slot support", badge: "PAN-INDIA" },
-  { name: "Passport Renewal & Re-issue", href: "/passport-renewal-india", desc: "Expired, exhausted pages or address update" },
-  { name: "Fresh & New Passport", href: "/fresh-passport-india", desc: "First-time adult & student passport guidance" },
-  { name: "Lost / Damaged Passport", href: "/lost-damaged-passport-india", desc: "Police FIR checklist & Annexure F re-issue" },
-  { name: "Police Clearance (PCC)", href: "/police-clearance-certificate-pcc", desc: "Work permits, PR & global immigration PCC" },
-  { name: "Tatkaal 3-of-13 Rule Guide", href: "/tatkaal-3-out-of-13-documents-rule", desc: "Official 13-document MEA list & exceptions" },
-  { name: "Apostille Services (MEA)", href: "/apostille-services-india", desc: "Personal, Educational & Commercial", badge: "NEW" },
-];
-
-const RESOURCE_NAV_LINKS = [
-  { name: "Annexure J (Spouse)", href: "/passport-annexure-j", desc: "Joint declaration in lieu of marriage cert", badge: "GUIDE" },
-  { name: "All Annexures (C–J)", href: "/passport-annexures", desc: "Minor, Lost, Government NOC & declarations" },
-  { name: "Document Checklist", href: "/passport-document-checklist", desc: "Fresh, Renewal, Minor, Tatkaal, ECNR" },
-  { name: "Passport Fees India", href: "/passport-fees-india", desc: "Normal vs. Tatkaal 36p & 60p tables" },
-  { name: "Police Verification Guide", href: "/passport-police-verification-guide", desc: "Pre-PV vs. Post-PV & ARN tracking" },
-  { name: "Passport Acts & Rules", href: "/passport-acts-and-rules", desc: "Act 1967, Rules 1980 & circulars (EN/HI)" },
-];
+const LANGUAGES = [
+  { code: "en", label: "English", hint: "Default" },
+  { code: "hi", label: "हिन्दी (Hindi)", hint: "Guides" },
+] as const;
 
 export default function Navbar({
   onOpenWizard,
@@ -58,50 +37,40 @@ export default function Navbar({
   onOpenAI,
 }: NavbarProps) {
   const pathname = usePathname();
-  const stateContext = useMemo(() => getStateContextFromPath(pathname), [pathname]);
+  const router = useRouter();
 
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [selectedLang, setSelectedLang] = useState<"en" | "hi">("en");
+  const [langOpen, setLangOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [metroDropdownOpen, setMetroDropdownOpen] = useState(false);
-  const [stateDropdownOpen, setStateDropdownOpen] = useState(false);
-  const [contextCityDropdownOpen, setContextCityDropdownOpen] = useState(false);
-
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
-  const [mobileMetroOpen, setMobileMetroOpen] = useState(false);
-  const [mobileStateOpen, setMobileStateOpen] = useState(false);
-  const [mobileContextCityOpen, setMobileContextCityOpen] = useState(true);
-  const [stateQuery, setStateQuery] = useState("");
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const resourcesRef = useRef<HTMLDivElement>(null);
-  const metroRef = useRef<HTMLDivElement>(null);
-  const stateRef = useRef<HTMLDivElement>(null);
-  const contextCityRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const langRef = useRef<HTMLDivElement>(null);
+  const supportRef = useRef<HTMLDivElement>(null);
 
-  const filteredStates = useMemo(() => {
-    const q = stateQuery.trim().toLowerCase();
-    if (!q) return ALL_INDIA_STATES;
-    return ALL_INDIA_STATES.filter(
-      (s) => s.name.toLowerCase().includes(q) || s.rpoHint.toLowerCase().includes(q)
-    );
-  }, [stateQuery]);
+  const allSearchItems = useMemo(() => getAllSearchRoutes(), []);
 
-  const closeAllDesktopMenus = () => {
-    setResourcesOpen(false);
-    setMetroDropdownOpen(false);
-    setStateDropdownOpen(false);
-    setContextCityDropdownOpen(false);
+  const filteredResults = useMemo(
+    () => filterSearchRoutes(searchQuery, allSearchItems, 8),
+    [searchQuery, allSearchItems]
+  );
+
+  const closeAllDropdowns = () => {
+    setSearchOpen(false);
+    setLangOpen(false);
+    setSupportOpen(false);
   };
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    closeAllDesktopMenus();
+    closeAllDropdowns();
   }, [pathname]);
 
   useEffect(() => {
     let rafId: number | null = null;
-
     const updateProgress = () => {
       rafId = null;
       const doc = document.documentElement;
@@ -110,16 +79,11 @@ export default function Navbar({
         setScrollProgress(0);
         return;
       }
-      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-      setScrollProgress(pct);
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)));
     };
-
     const handleScroll = () => {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateProgress);
-      }
+      if (rafId === null) rafId = window.requestAnimationFrame(updateProgress);
     };
-
     updateProgress();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
@@ -133,19 +97,16 @@ export default function Navbar({
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
-      if (resourcesRef.current && !resourcesRef.current.contains(target)) setResourcesOpen(false);
-      if (metroRef.current && !metroRef.current.contains(target)) setMetroDropdownOpen(false);
-      if (stateRef.current && !stateRef.current.contains(target)) setStateDropdownOpen(false);
-      if (contextCityRef.current && !contextCityRef.current.contains(target)) setContextCityDropdownOpen(false);
+      if (searchRef.current && !searchRef.current.contains(target)) setSearchOpen(false);
+      if (langRef.current && !langRef.current.contains(target)) setLangOpen(false);
+      if (supportRef.current && !supportRef.current.contains(target)) setSupportOpen(false);
     };
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        closeAllDesktopMenus();
+        closeAllDropdowns();
         setMobileMenuOpen(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -154,770 +115,524 @@ export default function Navbar({
     };
   }, []);
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (filteredResults.length > 0) {
+      setSearchOpen(false);
+      setMobileMenuOpen(false);
+      router.push(filteredResults[0].href);
+    }
+  };
+
+  const navItems = [
+    { label: "Home", href: "/", isActive: pathname === "/" },
+    { label: "Services", href: "/services", isActive: pathname === "/services" },
+    {
+      label: "Annexures",
+      href: "/passport-annexures",
+      isActive:
+        pathname === "/passport-annexures" || pathname === "/passport-annexure-j",
+    },
+    { label: "Blogs", href: "/blog", isActive: pathname === "/blog" },
+    { label: "Article", href: "/articles", isActive: pathname === "/articles" },
+  ];
+
+  const currentLangLabel =
+    LANGUAGES.find((l) => l.code === selectedLang)?.label ?? "English";
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#F8FAFC]/95 backdrop-blur-md border-b border-[#E2E8F0] transition-all">
-      {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-2.5 lg:gap-3">
-        {/* Brand Emblem & Logo */}
-        <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group flex-1 lg:flex-initial min-w-0">
-          <img
-            src="/logo.png"
-            alt="The Passports Experts India"
-            className="h-8 sm:h-10 xl:h-11 w-auto object-contain mix-blend-multiply shrink-0 group-hover:scale-105 transition-transform duration-300"
-          />
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5 flex-nowrap">
-              <span className="text-[11px] sm:text-sm xl:text-base font-black tracking-tight sm:tracking-wide text-black uppercase leading-[1.15] sm:leading-tight sm:whitespace-nowrap">
-                The Passports Experts India
-              </span>
-              <span className="hidden xl:inline-block px-1.5 py-0.5 rounded text-[11px] bg-black text-white font-mono font-bold shrink-0">
-                Experts
-              </span>
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] transition-all">
+      {/* Tier 1: Brand Wordmark + Search Services Input + Language Pill */}
+      <div className="w-full border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Left: Logo & Wordmark */}
+          <Link
+            href="/"
+            className="flex items-center gap-2 group min-w-0 shrink focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3A75] rounded-lg"
+          >
+            <img
+              src="/logo.png"
+              alt="The Passports Experts India"
+              className="h-8 sm:h-10 w-auto object-contain mix-blend-multiply shrink-0 transition-transform duration-200 group-hover:scale-105"
+            />
+            <div className="min-w-0">
+              <div className="text-[11px] sm:text-sm xl:text-base font-black tracking-tight text-black uppercase leading-tight truncate">
+                THE PASSPORTS EXPERTS INDIA
+              </div>
+              <p className="text-[10px] xl:text-[11px] text-neutral-600 tracking-wider uppercase font-mono font-semibold hidden sm:block truncate">
+                PAN-INDIA DOCUMENT CONSULTANCY
+              </p>
             </div>
-            <p className="text-[10px] xl:text-[11px] text-neutral-600 tracking-wider uppercase font-mono font-semibold hidden sm:block truncate">
-              Pan-India Document Consultancy
-            </p>
-          </div>
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden lg:flex flex-1 items-center justify-start pl-1 xl:pl-2 gap-1.5 xl:gap-2.5 text-xs xl:text-[13px] font-semibold text-black min-w-0"
-        >
-          {/* 1. Services Direct Tab (/services) */}
-          <Link
-            href="/services"
-            onClick={closeAllDesktopMenus}
-            className={`py-2 px-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-              pathname === "/services"
-                ? "bg-black text-white font-bold px-2.5"
-                : "text-black hover:opacity-75 font-semibold"
-            }`}
-          >
-            Services
           </Link>
 
-          {/* Articles & Blog Direct Tabs */}
-          <Link
-            href="/articles"
-            onClick={closeAllDesktopMenus}
-            className={`py-2 px-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-              pathname === "/articles"
-                ? "bg-black text-white font-bold px-2.5"
-                : "text-black hover:opacity-75 font-semibold"
-            }`}
-          >
-            Articles
-          </Link>
+          {/* Right: Desktop Search Services + English Language Pill + Mobile Quick Controls */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Desktop Search Services */}
+            <div ref={searchRef} className="relative hidden md:block w-60 lg:w-72">
+              <form onSubmit={handleSearchSubmit} role="search" className="relative">
+                <Search
+                  className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onFocus={() => {
+                    setLangOpen(false);
+                    setSupportOpen(false);
+                    setSearchOpen(true);
+                  }}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSearchOpen(true);
+                  }}
+                  placeholder="Search services"
+                  aria-label="Search services"
+                  className="w-full h-10 pl-9 pr-8 rounded-full bg-neutral-50 border border-[#E2E8F0] focus:bg-white focus:border-black text-xs sm:text-sm text-[#333333] placeholder:text-neutral-500 focus:outline-none transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search query"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-neutral-500 hover:text-black cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </form>
 
-          <Link
-            href="/blog"
-            onClick={closeAllDesktopMenus}
-            className={`py-2 px-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-              pathname === "/blog"
-                ? "bg-black text-white font-bold px-2.5"
-                : "text-black hover:opacity-75 font-semibold"
-            }`}
-          >
-            Blog
-          </Link>
-
-          {/* 2. Resources Dropdown */}
-          <div className="relative shrink-0" ref={resourcesRef}>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !resourcesOpen;
-                closeAllDesktopMenus();
-                setResourcesOpen(next);
-              }}
-              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
-              aria-expanded={resourcesOpen}
-              aria-haspopup="true"
-            >
-              <span>Resources</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${resourcesOpen ? "rotate-180" : ""}`} />
-            </button>
-
-            <div
-              className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
-                resourcesOpen
-                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
-              }`}
-            >
-              <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
-                Passport Seva Guides &amp; Annexures
-              </div>
-              <div className="mt-1 space-y-1">
-                {RESOURCE_NAV_LINKS.map((res) => {
-                  const isCurrent = pathname === res.href;
-                  return (
-                    <Link
-                      key={res.href}
-                      href={res.href}
-                      onClick={() => setResourcesOpen(false)}
-                      className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
-                        isCurrent ? "bg-black text-white" : "hover:bg-neutral-100 text-neutral-900"
-                      }`}
-                    >
-                      <div className="min-w-0 pr-2">
-                        <div className="text-xs font-bold truncate">{res.name}</div>
-                        <div className={`text-[11px] truncate ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
-                          {res.desc}
-                        </div>
-                      </div>
-                      {res.badge && (
-                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black text-white shrink-0">
-                          {res.badge}
-                        </span>
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-              <div className="mt-2 pt-2 border-t border-neutral-100">
-                <Link
-                  href="/tatkaal-3-out-of-13-documents-rule"
-                  onClick={() => setResourcesOpen(false)}
-                  className="w-full px-2.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center gap-2"
+              {searchOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Matching services and guides"
+                  className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl p-2 z-50 max-h-80 overflow-y-auto space-y-1"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>Tatkaal 3-of-13 Documents Guide</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* 3. Metro Cities Dropdown */}
-          <div className="relative shrink-0" ref={metroRef}>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !metroDropdownOpen;
-                closeAllDesktopMenus();
-                setMetroDropdownOpen(next);
-              }}
-              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
-              aria-expanded={metroDropdownOpen}
-              aria-haspopup="true"
-            >
-              <span>Metro Cities</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${metroDropdownOpen ? "rotate-180" : ""}`} />
-            </button>
-
-            <div
-              className={`absolute top-full left-0 mt-2 w-72 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
-                metroDropdownOpen
-                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
-              }`}
-            >
-              <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
-                <span>7 Major Metro Hubs</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">PAN INDIA</span>
-              </div>
-              <div className="mt-1 space-y-0.5">
-                {METRO_CITIES.map((city) => {
-                  const isCurrent = pathname === city.href;
-                  return (
-                    <Link
-                      key={city.slug}
-                      href={city.href}
-                      onClick={() => setMetroDropdownOpen(false)}
-                      className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
-                        isCurrent ? "bg-black text-white" : "hover:bg-neutral-100 text-neutral-900"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2 text-xs font-bold">
-                        <Building2 className={`w-3.5 h-3.5 shrink-0 ${isCurrent ? "text-white" : "text-neutral-600"}`} />
-                        <span>{city.name}</span>
-                      </span>
-                      <span className={`text-[11px] ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
-                        {city.desc}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-              <div className="mt-2 pt-2 border-t border-neutral-100">
-                <Link
-                  href="/passport-agent-sonipat"
-                  onClick={() => setMetroDropdownOpen(false)}
-                  className="flex items-center justify-between px-2.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Sonipat HQ (Beside POPSK)</span>
-                  </span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black text-white">HQ</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* 4. All India States Dropdown */}
-          <div className="relative shrink-0" ref={stateRef}>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !stateDropdownOpen;
-                closeAllDesktopMenus();
-                setStateDropdownOpen(next);
-              }}
-              className="flex items-center gap-1 hover:opacity-75 transition-opacity text-black font-semibold cursor-pointer py-2 px-1 whitespace-nowrap"
-              aria-expanded={stateDropdownOpen}
-              aria-haspopup="true"
-            >
-              <span>States</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${stateDropdownOpen ? "rotate-180" : ""}`} />
-            </button>
-
-            <div
-              className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
-                stateDropdownOpen
-                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
-              }`}
-            >
-              <div className="px-2 pb-2">
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
-                  All India (28 States &amp; 8 UTs)
-                </div>
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={stateQuery}
-                    onChange={(e) => setStateQuery(e.target.value)}
-                    placeholder="Filter state or RPO..."
-                    aria-label="Filter Indian states and union territories"
-                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#FAF7F2] border border-neutral-300 rounded-lg text-black placeholder:text-neutral-500 focus:outline-none focus:border-black"
-                  />
-                </div>
-              </div>
-
-              <div className="max-h-72 overflow-y-auto space-y-1 pr-0.5">
-                {filteredStates.map((st) => {
-                  const targetHref = st.active
-                    ? `/passport-services-in-${st.slug}`
-                    : st.fallbackHref;
-                  const isCurrent =
-                    pathname === `/passport-services-in-${st.slug}` ||
-                    (st.fallbackHref && pathname === st.fallbackHref);
-
-                  if (targetHref) {
-                    return (
+                  <div className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-500">
+                    {searchQuery.trim() ? "Matching Routes" : "Popular Services & Guides"}
+                  </div>
+                  {filteredResults.length > 0 ? (
+                    filteredResults.map((item) => (
                       <Link
-                        key={st.slug}
-                        href={targetHref}
-                        onClick={() => setStateDropdownOpen(false)}
-                        className={`flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
-                          isCurrent
-                            ? "bg-black text-white"
-                            : st.active
-                            ? "bg-[#FAF7F2] hover:bg-neutral-100 border border-neutral-200 text-black"
-                            : "hover:bg-neutral-100 text-neutral-900"
-                        }`}
+                        key={item.href + item.label}
+                        href={item.href}
+                        onClick={() => setSearchOpen(false)}
+                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-neutral-100 transition-colors group"
                       >
-                        <div className="min-w-0 pr-2">
-                          <div className="text-xs font-bold truncate">{st.name}</div>
-                          <div className={`text-[11px] truncate ${isCurrent ? "text-neutral-300" : "text-neutral-500"}`}>
-                            {st.rpoHint}
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-black truncate group-hover:underline">
+                            {item.label}
+                          </div>
+                          <div className="text-[11px] text-neutral-600 truncate">
+                            {item.desc}
                           </div>
                         </div>
-                        <span
-                          className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                            st.active
-                              ? isCurrent
-                                ? "bg-white text-black"
-                                : "bg-emerald-100 text-emerald-900"
-                              : "bg-neutral-200 text-neutral-700"
-                          }`}
-                        >
-                          {st.active ? "ACTIVE" : "METRO"}
-                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-neutral-500 shrink-0" aria-hidden="true" />
                       </Link>
-                    );
-                  }
-
-                  return (
-                    <div
-                      key={st.slug}
-                      className="flex items-center justify-between px-2.5 py-1.5 rounded-xl text-neutral-500"
-                    >
-                      <div className="min-w-0 pr-2">
-                        <div className="text-xs font-medium text-neutral-700 truncate">{st.name}</div>
-                        <div className="text-[11px] text-neutral-400 truncate">{st.rpoHint}</div>
-                      </div>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-500 shrink-0">
-                        SOON
-                      </span>
+                    ))
+                  ) : (
+                    <div className="px-3 py-4 text-center space-y-2">
+                      <p className="text-xs text-neutral-600">
+                        No matching service found for &ldquo;{searchQuery.trim()}&rdquo;.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchOpen(false);
+                          onOpenWizard(searchQuery.trim());
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-black text-white text-xs font-bold cursor-pointer"
+                      >
+                        Ask Consultancy Desk
+                      </button>
                     </div>
-                  );
-                })}
-                {filteredStates.length === 0 && (
-                  <p className="text-xs text-neutral-500 text-center py-4">No matching state found.</p>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
             </div>
-          </div>
 
-          {/* 5. Contextual Cities in [State] Dropdown */}
-          {stateContext && (
-            <div className="relative shrink-0" ref={contextCityRef}>
+            {/* Language Switcher Pill */}
+            <div ref={langRef} className="relative hidden sm:block">
               <button
                 type="button"
                 onClick={() => {
-                  const next = !contextCityDropdownOpen;
-                  closeAllDesktopMenus();
-                  setContextCityDropdownOpen(next);
+                  const next = !langOpen;
+                  closeAllDropdowns();
+                  setLangOpen(next);
                 }}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black text-white hover:bg-neutral-800 transition-colors text-xs font-bold cursor-pointer whitespace-nowrap"
-                aria-expanded={contextCityDropdownOpen}
-                aria-haspopup="true"
+                aria-expanded={langOpen}
+                aria-haspopup="menu"
+                aria-label="Select portal display language"
+                className="h-10 px-3.5 rounded-full bg-white hover:bg-neutral-100 border border-[#E2E8F0] text-black text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Navigation className="w-3 h-3 text-emerald-400 shrink-0" />
-                <span>Cities in {stateContext.stateName}</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${contextCityDropdownOpen ? "rotate-180" : ""}`} />
+                <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{selectedLang === "hi" ? "हिन्दी" : "English"}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    langOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
               </button>
 
-              <div
-                className={`absolute top-full left-0 mt-2 w-80 rounded-2xl bg-white border border-neutral-200 shadow-2xl p-2.5 z-50 transition-all duration-200 origin-top-left ${
-                  contextCityDropdownOpen
-                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                    : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
-                }`}
-              >
-                <div className="px-2 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
-                  <span>{stateContext.stateName} Cities &amp; Districts</span>
-                  <span>{stateContext.cities.length}</span>
-                </div>
-                <div className="mt-1 grid grid-cols-2 gap-1 max-h-72 overflow-y-auto pr-0.5">
-                  {stateContext.cities.map((c) => {
-                    const href = `/passport-agent-${c.slug}`;
-                    const isActive = pathname === href;
+              {langOpen && (
+                <div
+                  role="menu"
+                  aria-label="Language options"
+                  className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl p-1.5 z-50 space-y-1"
+                >
+                  {LANGUAGES.map((lang) => {
+                    const active = selectedLang === lang.code;
                     return (
-                      <Link
-                        key={c.slug}
-                        href={href}
-                        onClick={() => setContextCityDropdownOpen(false)}
-                        className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-1 transition-colors ${
-                          isActive
+                      <button
+                        key={lang.code}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        onClick={() => {
+                          setSelectedLang(lang.code);
+                          setLangOpen(false);
+                        }}
+                        className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between transition-colors cursor-pointer ${
+                          active
                             ? "bg-black text-white"
-                            : "bg-[#FAF7F2] hover:bg-neutral-100 text-neutral-900 border border-neutral-200/70"
+                            : "text-neutral-800 hover:bg-neutral-100"
                         }`}
                       >
-                        <span className="truncate">{c.name}</span>
-                        {c.badgeLabel && (
-                          <span
-                            className={`text-[10px] font-mono px-1 py-0.5 rounded shrink-0 ${
-                              isActive ? "bg-white text-black" : "bg-neutral-200 text-neutral-700"
-                            }`}
-                          >
-                            {c.badgeLabel}
-                          </span>
-                        )}
-                      </Link>
+                        <span>{lang.label}</span>
+                        <span
+                          className={`text-[10px] font-mono ${
+                            active ? "text-white/80" : "text-neutral-500"
+                          }`}
+                        >
+                          {lang.hint}
+                        </span>
+                      </button>
                     );
                   })}
+                  <div className="pt-1 mt-1 border-t border-[#E2E8F0]">
+                    <Link
+                      href="/pcc/hindi"
+                      onClick={() => setLangOpen(false)}
+                      className="block px-3 py-1.5 rounded-lg text-[11px] font-semibold text-black hover:bg-neutral-100"
+                    >
+                      Open Hindi Guides (PCC / Apostille)
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
-          )}
-        </nav>
 
-        {/* Action Buttons: Book a Call + Apply Now + Mobile Menu Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <Link
-            href="/book-call"
-            className="px-2.5 sm:px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 hover:border-black text-black font-bold text-[11px] sm:text-xs xl:text-sm tracking-wide shadow-xs transition-colors flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
-          >
-            <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Book a Call</span>
-          </Link>
+            {/* Mobile Book a Call CTA + Menu Toggle (accessible below lg) */}
+            <Link
+              href="/book-call"
+              className="lg:hidden min-h-[40px] px-3 py-1.5 rounded-xl bg-black text-white font-bold text-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            >
+              <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Book a Call</span>
+            </Link>
 
-          <button
-            type="button"
-            onClick={() => onOpenWizard()}
-            className="px-3 sm:px-4 py-2 min-h-[44px] rounded-xl bg-black hover:bg-neutral-800 text-white font-bold text-[11px] sm:text-xs xl:text-sm tracking-wide shadow-md transition-colors flex items-center justify-center cursor-pointer shrink-0 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
-          >
-            <span>Apply Now</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden min-w-[40px] min-h-[40px] p-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 border border-[#E2E8F0] text-black flex items-center justify-center cursor-pointer shrink-0"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
 
-          {/* Mobile Menu Toggle Button (44x44px minimum tap target) */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 min-w-[44px] min-h-[44px] rounded-xl bg-neutral-100 hover:bg-neutral-200 text-black flex items-center justify-center cursor-pointer shrink-0"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
+      {/* Tier 2: Desktop Clean Bottom Navigation Row */}
+      <div className="hidden lg:block w-full bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+          {/* Left Navigation Links (exact order: Home, Services, Annexures, Blogs, Article) */}
+          <nav
+            aria-label="Primary navigation"
+            className="flex items-center gap-1 xl:gap-2 text-sm"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-black" /> : <Menu className="w-5 h-5 text-black" />}
-          </button>
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={closeAllDropdowns}
+                className={`relative px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+                  item.isActive
+                    ? "text-black font-extrabold bg-neutral-100"
+                    : "text-neutral-700 hover:text-black hover:bg-neutral-50 font-semibold"
+                }`}
+              >
+                <span>{item.label}</span>
+              </Link>
+            ))}
+          </nav>
+
+          {/* Right Side: Book a Call + Support at far-right slot */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/book-call"
+              className="px-3.5 py-1.5 min-h-[36px] rounded-lg bg-white hover:bg-neutral-100 border border-[#E2E8F0] hover:border-black text-black font-bold text-xs xl:text-sm inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            >
+              <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Book a Call</span>
+            </Link>
+
+            <div ref={supportRef} className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !supportOpen;
+                  closeAllDropdowns();
+                  setSupportOpen(next);
+                }}
+                aria-expanded={supportOpen}
+                aria-haspopup="menu"
+                className="px-4 py-1.5 min-h-[36px] rounded-lg bg-black hover:bg-neutral-800 text-white font-bold text-xs xl:text-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+              >
+                <Headphones className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Support</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    supportOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {supportOpen && (
+                <div
+                  role="menu"
+                  aria-label="Consultancy support options"
+                  className="absolute right-0 mt-2 w-72 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl p-2 z-50 space-y-1"
+                >
+                  <a
+                    href="https://wa.me/917082942901?text=Hello%20The%20Passports%20Experts%2C%20I%20need%20support%20with%20my%20application."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    role="menuitem"
+                    onClick={() => setSupportOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-neutral-100 text-black transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-bold">WhatsApp Help Desk</div>
+                      <div className="text-[11px] text-neutral-600">Instant checklist &amp; document review</div>
+                    </div>
+                  </a>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setSupportOpen(false);
+                      onOpenAI();
+                    }}
+                    className="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-neutral-100 text-black transition-colors cursor-pointer"
+                  >
+                    <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-bold">Ask Passport Exp. AI</div>
+                      <div className="text-[11px] text-neutral-600">Instant rule &amp; annexure guidance</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setSupportOpen(false);
+                      onOpenTatkaalChecker();
+                    }}
+                    className="w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-neutral-100 text-black transition-colors cursor-pointer"
+                  >
+                    <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-bold">Tatkaal 3-of-13 Checker</div>
+                      <div className="text-[11px] text-neutral-600">Verify fast-track eligibility</div>
+                    </div>
+                  </button>
+
+                  <a
+                    href="tel:+917082942901"
+                    role="menuitem"
+                    onClick={() => setSupportOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-neutral-100 text-black transition-colors"
+                  >
+                    <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <div>
+                      <div className="text-xs font-bold">Call +91-70829-42901</div>
+                      <div className="text-[11px] text-neutral-600">Mon–Sat, 9 AM – 7 PM IST</div>
+                    </div>
+                  </a>
+
+                  <div className="pt-1 border-t border-[#E2E8F0]">
+                    <Link
+                      href="/faqs"
+                      role="menuitem"
+                      onClick={() => setSupportOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-neutral-100 text-xs font-bold text-black"
+                    >
+                      <span>Browse FAQs &amp; Local Desks</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-neutral-200 px-4 py-4 space-y-2.5 w-full max-w-full max-h-[82vh] overflow-y-auto shadow-xl">
-          {/* Primary Mobile Quick Navigation Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <Link
-              href="/services"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
-                pathname === "/services"
-                  ? "bg-black text-white border-black"
-                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
-              }`}
-            >
-              Our Services
-            </Link>
-            <Link
-              href="/articles"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
-                pathname === "/articles"
-                  ? "bg-black text-white border-black"
-                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
-              }`}
-            >
-              Articles
-            </Link>
-            <Link
-              href="/blog"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
-                pathname === "/blog"
-                  ? "bg-black text-white border-black"
-                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
-              }`}
-            >
-              Blog
-            </Link>
-            <Link
-              href="/faqs"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
-                pathname?.startsWith("/faqs")
-                  ? "bg-black text-white border-black"
-                  : "bg-[#FAF7F2] text-black border-neutral-300 hover:border-black"
-              }`}
-            >
-              FAQs
-            </Link>
-          </div>
+        <div className="lg:hidden bg-white border-t border-[#E2E8F0] px-4 py-4 space-y-3 w-full max-w-full max-h-[82vh] overflow-y-auto shadow-xl">
+          {/* Mobile Search Services */}
+          <form onSubmit={handleSearchSubmit} role="search" className="relative">
+            <Search
+              className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search services..."
+              aria-label="Search services in mobile menu"
+              className="w-full min-h-[44px] pl-10 pr-4 rounded-full bg-neutral-50 border border-[#E2E8F0] text-xs sm:text-sm text-[#333333] placeholder:text-neutral-500"
+            />
+          </form>
 
-          {/* Contextual Accordion: Select City in [State] */}
-          {stateContext && (
-            <div className="rounded-xl border border-neutral-300 bg-[#FAF7F2] overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setMobileContextCityOpen(!mobileContextCityOpen)}
-                aria-expanded={mobileContextCityOpen}
-                className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <Navigation className="w-4 h-4 text-black shrink-0" />
-                  <span>Select City ({stateContext.stateName})</span>
-                </span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileContextCityOpen ? "rotate-180" : ""}`} />
-              </button>
-              <div
-                className={`grid transition-all duration-200 ease-out ${
-                  mobileContextCityOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="px-3 pb-3 pt-1 grid grid-cols-2 gap-1.5 border-t border-neutral-200 bg-white">
-                    {stateContext.cities.map((c) => {
-                      const href = `/passport-agent-${c.slug}`;
-                      const isActive = pathname === href;
-                      return (
-                        <Link
-                          key={c.slug}
-                          href={href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={`min-h-[44px] px-2.5 py-2 rounded-lg text-xs font-bold flex items-center justify-between gap-1 ${
-                            isActive
-                              ? "bg-black text-white"
-                              : "bg-neutral-50 hover:bg-neutral-100 text-neutral-900 border border-neutral-200"
-                          }`}
-                        >
-                          <span className="truncate">{c.name}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+          {searchQuery.trim() && (
+            <div className="rounded-xl border border-[#E2E8F0] bg-neutral-50 p-2 space-y-1">
+              {filteredResults.length > 0 ? (
+                filteredResults.slice(0, 5).map((item) => (
+                  <Link
+                    key={item.href + item.label}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between px-3 py-2 rounded-lg bg-white border border-[#E2E8F0] text-xs font-bold text-black"
+                  >
+                    <span className="truncate pr-2">{item.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                ))
+              ) : (
+                <p className="text-xs text-neutral-600 px-2 py-1">No matching route found.</p>
+              )}
             </div>
           )}
 
-          {/* Accordion: Services */}
-          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-              aria-expanded={mobileServicesOpen}
-              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <Briefcase className="w-4 h-4 text-black shrink-0" />
-                <span>Services (Passport &amp; Apostille)</span>
-              </span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`} />
-            </button>
-            <div
-              className={`grid transition-all duration-200 ease-out ${
-                mobileServicesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="px-3 pb-3 pt-2 space-y-1.5 border-t border-neutral-200 bg-white">
-                  {SERVICE_NAV_LINKS.map((srv) =>
-                    srv.action === "tatkaal" ? (
-                      <button
-                        key={srv.name}
-                        type="button"
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          onOpenTatkaalChecker();
-                        }}
-                        className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between text-left cursor-pointer"
-                      >
-                        <span>{srv.name}</span>
-                      </button>
-                    ) : (
-                      <Link
-                        key={srv.name}
-                        href={srv.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between"
-                      >
-                        <span>{srv.name}</span>
-                        {srv.badge && (
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">
-                            {srv.badge}
-                          </span>
-                        )}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Accordion: Resources & Annexures */}
-          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
-              aria-expanded={mobileResourcesOpen}
-              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-black shrink-0" />
-                <span>Resources (Annexure J, Fees, Rules)</span>
-              </span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileResourcesOpen ? "rotate-180" : ""}`} />
-            </button>
-            <div
-              className={`grid transition-all duration-200 ease-out ${
-                mobileResourcesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="px-3 pb-3 pt-2 space-y-1.5 border-t border-neutral-200 bg-white">
-                  {RESOURCE_NAV_LINKS.map((res) => (
-                    <Link
-                      key={res.href}
-                      href={res.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[44px] px-3 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-xs font-bold text-black flex items-center justify-between"
-                    >
-                      <span>{res.name}</span>
-                      {res.badge && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black text-white">
-                          {res.badge}
-                        </span>
-                      )}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Accordion: Select State (All India) */}
-          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileStateOpen(!mobileStateOpen)}
-              aria-expanded={mobileStateOpen}
-              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-black shrink-0" />
-                <span>Select State (All India)</span>
-              </span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileStateOpen ? "rotate-180" : ""}`} />
-            </button>
-            <div
-              className={`grid transition-all duration-200 ease-out ${
-                mobileStateOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="px-3 pb-3 pt-2 space-y-2 border-t border-neutral-200 bg-white">
-                  <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={stateQuery}
-                      onChange={(e) => setStateQuery(e.target.value)}
-                      placeholder="Search 28 States & 8 UTs..."
-                      aria-label="Search states in mobile menu"
-                      className="w-full min-h-[44px] pl-9 pr-3 py-2 text-xs bg-[#FAF7F2] border border-neutral-300 rounded-lg text-black placeholder:text-neutral-500"
-                    />
-                  </div>
-                  <div className="max-h-56 overflow-y-auto space-y-1">
-                    {filteredStates.map((st) => {
-                      const targetHref = st.active
-                        ? `/passport-services-in-${st.slug}`
-                        : st.fallbackHref;
-                      if (targetHref) {
-                        return (
-                          <Link
-                            key={st.slug}
-                            href={targetHref}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className={`min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between text-xs font-bold ${
-                              st.active
-                                ? "bg-[#FAF7F2] border border-neutral-300 text-black"
-                                : "bg-neutral-50 text-neutral-900"
-                            }`}
-                          >
-                            <span className="truncate pr-2">{st.name}</span>
-                            <span
-                              className={`text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 ${
-                                st.active ? "bg-emerald-100 text-emerald-900" : "bg-neutral-200 text-neutral-700"
-                              }`}
-                            >
-                              {st.active ? "ACTIVE" : "METRO"}
-                            </span>
-                          </Link>
-                        );
-                      }
-                      return (
-                        <div
-                          key={st.slug}
-                          className="min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between text-xs text-neutral-500 bg-neutral-50/50"
-                        >
-                          <span className="truncate pr-2">{st.name}</span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-500 shrink-0">
-                            SOON
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Accordion: Metro Cities */}
-          <div className="rounded-xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setMobileMetroOpen(!mobileMetroOpen)}
-              aria-expanded={mobileMetroOpen}
-              className="w-full min-h-[48px] px-3.5 py-3 flex items-center justify-between font-bold text-black text-sm text-left cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-black shrink-0" />
-                <span>Metro Cities</span>
-              </span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileMetroOpen ? "rotate-180" : ""}`} />
-            </button>
-            <div
-              className={`grid transition-all duration-200 ease-out ${
-                mobileMetroOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <div className="px-3 pb-3 pt-2 space-y-1.5 border-t border-neutral-200 bg-white">
-                  <Link
-                    href="/passport-agent-sonipat"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="min-h-[44px] px-3 py-2 rounded-lg bg-[#FAF7F2] border border-neutral-300 text-xs font-bold text-black flex items-center justify-between"
-                  >
-                    <span>Sonipat (Headquarters Beside POPSK)</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black text-white">HQ</span>
-                  </Link>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {METRO_CITIES.map((c) => (
-                      <Link
-                        key={c.slug}
-                        href={c.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="min-h-[44px] px-2.5 py-2 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-neutral-900 border border-neutral-200 flex items-center"
-                      >
-                        {c.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-1 border-t border-neutral-200 flex flex-col gap-2">
+          {/* Exact 5 Navigation Links */}
+          <nav aria-label="Mobile primary navigation" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border transition-colors ${
+                  item.isActive
+                    ? "bg-black text-white border-black"
+                    : "bg-neutral-50 text-black border-[#E2E8F0]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link
-              href="/tatkaal-3-out-of-13-documents-rule"
+              href="/faqs"
               onClick={() => setMobileMenuOpen(false)}
-              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-neutral-100 text-black border border-neutral-300 text-xs font-bold text-left"
+              className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center border bg-neutral-50 text-black border-[#E2E8F0]"
             >
-              <CheckCircle2 className="w-4 h-4 text-black shrink-0" />
-              <span>Tatkaal 3-of-13 Documents Rule Guide</span>
+              FAQs
             </Link>
+          </nav>
 
+          {/* Sonipat & Quick Service Links */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <Link
-              href="/book-call"
+              href="/sonipat/marriage-certificate"
               onClick={() => setMobileMenuOpen(false)}
-              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF7F2] text-black border border-neutral-300 hover:border-black text-xs font-bold text-left"
+              className="min-h-[42px] px-3 py-2 rounded-xl bg-neutral-50 border border-[#E2E8F0] text-xs font-bold text-black flex items-center justify-between"
             >
-              <Calendar className="w-4 h-4 text-black shrink-0" />
-              <span>Book FREE First Call</span>
+              <span>Marriage Certificate (Sonipat)</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </Link>
-
-            <button
-              type="button"
-              onClick={() => {
-                onOpenAI();
-                setMobileMenuOpen(false);
-              }}
-              className="min-h-[48px] flex items-center gap-2.5 p-3 rounded-xl bg-black text-white text-xs font-bold text-left cursor-pointer"
+            <Link
+              href="/sonipat/newborn-baby-aadhaar-card"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[42px] px-3 py-2 rounded-xl bg-neutral-50 border border-[#E2E8F0] text-xs font-bold text-black flex items-center justify-between"
             >
-              <Sparkles className="w-4 h-4 text-white shrink-0" />
-              <span>Ask Passport Exp. AI Concierge</span>
-            </button>
+              <span>Newborn Baby Baal Aadhaar</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/passport-agent-sonipat"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[42px] px-3 py-2 rounded-xl bg-neutral-50 border border-[#E2E8F0] text-xs font-bold text-black flex items-center justify-between sm:col-span-2"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Sonipat POPSK Walk-In Desk</span>
+              </span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* Mobile Language Selector & Support Actions */}
+          <div className="pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-700">
+              <Globe className="w-4 h-4 text-black" aria-hidden="true" />
+              <span>Language:</span>
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedLang((prev) => (prev === "en" ? "hi" : "en"))
+                }
+                className="px-2.5 py-1 rounded-full bg-neutral-100 border border-[#E2E8F0] text-black text-xs font-bold cursor-pointer"
+              >
+                {currentLangLabel}
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Link
+                href="/book-call"
+                onClick={() => setMobileMenuOpen(false)}
+                className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] text-black text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Book a Call</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAI();
+                }}
+                className="min-h-[40px] px-3.5 py-2 rounded-xl bg-black text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Headphones className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Support</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Gold Scroll Progress Bar */}
+      {/* Subtle Scroll Progress Hairline */}
       <div
         aria-hidden="true"
         data-scroll-progress="true"
         className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] z-10"
         style={{
           width: `${scrollProgress}%`,
-          background: "linear-gradient(90deg, #D4AF37, #F3D078)",
+          background: "linear-gradient(90deg, #0B3A75, #FDB913)",
         }}
       />
     </header>

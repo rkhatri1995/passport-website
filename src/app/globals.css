@@ -4,18 +4,21 @@
 
 @layer base {
   :root {
-    --background: #F8FAFC;
-    --foreground: #0F172A;
-    --color-primary: #0F172A;
-    --color-accent: #000000;
-    --color-accent-hover: #1F2937;
-    --color-surface: #FFFFFF;
-    --color-border: #CBD5E1;
+    --background: #FFFFFF;
+    --foreground: #333333;
+    --color-primary: #0B3A75;
+    --color-accent: #0B3A75;
+    --color-accent-hover: #082B57;
+    --color-surface: #F5F6F8;
+    --color-border: #E2E8F0;
+    --color-muted: #555555;
+    --color-badge-red: #E0282E;
+    --color-badge-yellow: #FDB913;
+    --ease-portal: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
     max-width: 100%;
   }
 
@@ -23,7 +26,6 @@
     color: var(--foreground);
     background: var(--background);
     font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    overflow-x: hidden;
     max-width: 100%;
     position: relative;
   }
@@ -368,7 +370,9 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
 /* 3D Passport Concept Stage from CitizenDesk Demo (Exact Original Colors & 3D Optics) */
 .stage-3d {
   width: 100%;
-  height: 550px;
+  height: 390px;
+  max-height: 420px;
+  overflow: hidden;
   position: relative;
   display: grid;
   place-items: center;
@@ -376,10 +380,17 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
   isolation: isolate;
 }
 
+@media (min-width: 1024px) {
+  .stage-3d {
+    height: 100%;
+    min-height: 340px;
+  }
+}
+
 .stage-glow {
   position: absolute;
-  width: 440px;
-  height: 440px;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
   background: radial-gradient(circle, #d7b15c3d 0%, #d7b15c12 48%, transparent 72%);
   filter: blur(8px);
@@ -389,8 +400,8 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
 
 .stage-orbit {
   position: absolute;
-  width: 480px;
-  height: 480px;
+  width: 390px;
+  height: 390px;
   border: 1px solid #b99a5a38;
   border-radius: 50%;
   transform: rotateX(68deg) rotateZ(-18deg);
@@ -420,12 +431,12 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
 
 .passport-card {
   position: absolute;
-  width: 230px;
-  height: 345px;
-  border-radius: 17px;
+  width: 186px;
+  height: 279px;
+  border-radius: 15px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 30px 65px rgba(16, 19, 45, 0.22), 0 4px 12px rgba(16, 19, 45, 0.12);
+  background: transparent;
+  box-shadow: 0 24px 50px rgba(16, 19, 45, 0.2), 0 4px 12px rgba(16, 19, 45, 0.12);
   transform-style: preserve-3d;
   backface-visibility: hidden;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, filter 0.4s ease;
@@ -437,7 +448,7 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .passport-card:after {
@@ -445,32 +456,32 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
   position: absolute;
   inset: 0;
   border: 1px solid rgba(255, 255, 255, 0.46);
-  border-radius: 17px;
+  border-radius: 15px;
   pointer-events: none;
 }
 
 .passport-card.left,
 .passport-card.slot-left {
-  transform: translate3d(-178px, 12px, -85px) rotateY(25deg) rotateZ(-10deg) scale(0.84);
+  transform: translate3d(-112px, 10px, -85px) rotateY(24deg) rotateZ(-9deg) scale(0.8);
   z-index: 2;
   filter: brightness(0.92);
-  box-shadow: 0 20px 45px rgba(16, 19, 45, 0.18);
+  box-shadow: 0 18px 40px rgba(16, 19, 45, 0.18);
 }
 
 .passport-card.right,
 .passport-card.slot-right {
-  transform: translate3d(178px, 10px, -75px) rotateY(-25deg) rotateZ(10deg) scale(0.84);
+  transform: translate3d(112px, 8px, -75px) rotateY(-24deg) rotateZ(9deg) scale(0.8);
   z-index: 2;
   filter: brightness(0.92);
-  box-shadow: 0 20px 45px rgba(16, 19, 45, 0.18);
+  box-shadow: 0 18px 40px rgba(16, 19, 45, 0.18);
 }
 
 .passport-card.center,
 .passport-card.slot-center {
-  transform: translate3d(0, -3px, 45px) rotateY(-2deg) rotateZ(0deg) scale(1.02);
+  transform: translate3d(0, -2px, 45px) rotateY(-2deg) rotateZ(0deg) scale(1.02);
   z-index: 10;
   filter: brightness(1);
-  box-shadow: 0 35px 80px rgba(16, 19, 45, 0.28), 0 8px 22px rgba(16, 19, 45, 0.14);
+  box-shadow: 0 28px 60px rgba(16, 19, 45, 0.26), 0 8px 20px rgba(16, 19, 45, 0.14);
 }
 
 .stage-demo-stamp {
@@ -483,30 +494,32 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
 
 @media (max-width: 850px) {
   .stage-3d {
-    height: 480px;
+    height: 390px;
+    max-height: 390px;
     margin-top: 4px;
   }
   .passport-card {
-    width: 190px;
-    height: 285px;
+    width: 175px;
+    height: 262px;
   }
   .passport-card.left,
   .passport-card.slot-left {
-    transform: translate3d(-130px, 8px, -70px) rotateY(25deg) rotateZ(-10deg) scale(0.82);
+    transform: translate3d(-115px, 8px, -70px) rotateY(24deg) rotateZ(-9deg) scale(0.8);
   }
   .passport-card.right,
   .passport-card.slot-right {
-    transform: translate3d(130px, 8px, -65px) rotateY(-25deg) rotateZ(10deg) scale(0.82);
+    transform: translate3d(115px, 8px, -65px) rotateY(-24deg) rotateZ(9deg) scale(0.8);
   }
   .passport-card.center,
   .passport-card.slot-center {
-    transform: translate3d(0, -3px, 35px) rotateY(-2deg) rotateZ(0deg) scale(1.02);
+    transform: translate3d(0, -2px, 35px) rotateY(-2deg) rotateZ(0deg) scale(1.02);
   }
 }
 
 @media (max-width: 430px) {
   .stage-3d {
-    height: 410px;
+    height: 340px;
+    max-height: 340px;
   }
   .passport-card {
     width: 155px;
@@ -1254,10 +1267,11 @@ html.intro-pending body > *:not(#welcome-loading-screen) {
 
 /* ============================================================================
    INDIAN PASSPORT THEME (Navy, Gold & Matte Obsidian Black)
-   Activated via <html data-theme="passport">. Classic theme remains untouched.
+   Activated via <html data-theme="passport"> on subpages.
+   Scoped away from Home Page (.home-uidai) so Home Page keeps the clean light palette.
    ============================================================================ */
 
-html[data-theme="passport"] {
+html[data-theme="passport"]:not(:has(.home-uidai)) {
   --background: #060B14;
   --foreground: #F8FAFC;
   --color-primary: #0B1D3A;
@@ -1268,14 +1282,14 @@ html[data-theme="passport"] {
   color-scheme: dark;
 }
 
-html[data-theme="passport"],
-html[data-theme="passport"] body {
+html[data-theme="passport"]:not(:has(.home-uidai)),
+html[data-theme="passport"]:not(:has(.home-uidai)) body {
   background-color: #060B14 !important;
   color: #F8FAFC !important;
 }
 
 /* Main container & subtle passport security-line + fine dot-grid texture */
-html[data-theme="passport"] .guilloche-pattern {
+html[data-theme="passport"]:not(:has(.home-uidai)) .guilloche-pattern {
   background-color: #060B14 !important;
   background-image:
     radial-gradient(circle at 18% 8%, rgba(16, 38, 75, 0.72) 0%, transparent 48%),
@@ -1293,24 +1307,24 @@ html[data-theme="passport"] .guilloche-pattern {
 }
 
 /* Alternating section backgrounds */
-html[data-theme="passport"] main > section:nth-of-type(odd) {
+html[data-theme="passport"]:not(:has(.home-uidai)) main > section:nth-of-type(odd) {
   background-color: rgba(6, 11, 20, 0.92);
 }
 
-html[data-theme="passport"] main > section:nth-of-type(even) {
+html[data-theme="passport"]:not(:has(.home-uidai)) main > section:nth-of-type(even) {
   background-color: rgba(11, 29, 58, 0.78);
   border-top: 1px solid rgba(212, 175, 55, 0.14);
   border-bottom: 1px solid rgba(212, 175, 55, 0.14);
 }
 
 /* Navbar & Header */
-html[data-theme="passport"] header {
+html[data-theme="passport"]:not(:has(.home-uidai)) header {
   background-color: rgba(6, 11, 20, 0.92) !important;
   border-bottom-color: rgba(212, 175, 55, 0.28) !important;
 }
 
-html[data-theme="passport"] header img[src="/logo.png"],
-html[data-theme="passport"] footer img[src="/logo.png"] {
+html[data-theme="passport"]:not(:has(.home-uidai)) header img[src="/logo.png"],
+html[data-theme="passport"]:not(:has(.home-uidai)) footer img[src="/logo.png"] {
   mix-blend-mode: normal !important;
   background-color: rgba(248, 250, 252, 0.96);
   border-radius: 0.5rem;
@@ -1319,146 +1333,146 @@ html[data-theme="passport"] footer img[src="/logo.png"] {
 }
 
 /* Footer */
-html[data-theme="passport"] footer {
+html[data-theme="passport"]:not(:has(.home-uidai)) footer {
   background-color: #060B14 !important;
   border-top-color: rgba(212, 175, 55, 0.28) !important;
 }
 
 /* Surface & Card Containers (preserve Welcome Intro & 3D Passport Book internals) */
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-white,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#FAF7F2\],
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#F8FAFC\],
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#FFFBEB\],
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-neutral-50,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-neutral-100,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-slate-50,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-slate-100 {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-white,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#FAF7F2\],
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#F8FAFC\],
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-\[\#FFFBEB\],
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-neutral-50,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-neutral-100,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-slate-50,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).bg-slate-100 {
   background-color: #0F213E !important;
   border-color: rgba(212, 175, 55, 0.28) !important;
 }
 
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).bg-neutral-200,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).bg-\[\#E2E8F0\] {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).bg-neutral-200,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).bg-\[\#E2E8F0\] {
   background-color: #13294B !important;
   border-color: rgba(212, 175, 55, 0.28) !important;
 }
 
 /* Elevated surfaces: Modals, Dropdowns, Forms */
-html[data-theme="passport"] [role="dialog"] > div,
-html[data-theme="passport"] [data-theme-dropdown="true"] {
+html[data-theme="passport"]:not(:has(.home-uidai)) [role="dialog"] > div,
+html[data-theme="passport"]:not(:has(.home-uidai)) [data-theme-dropdown="true"] {
   background-color: #0F213E !important;
   border-color: rgba(212, 175, 55, 0.42) !important;
   box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(212, 175, 55, 0.2) !important;
 }
 
 /* Subtle gold border highlight & depth shadow on card hover */
-html[data-theme="passport"] main .rounded-2xl:hover,
-html[data-theme="passport"] main .rounded-3xl:hover {
+html[data-theme="passport"]:not(:has(.home-uidai)) main .rounded-2xl:hover,
+html[data-theme="passport"]:not(:has(.home-uidai)) main .rounded-3xl:hover {
   border-color: rgba(245, 208, 97, 0.5) !important;
   box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65), 0 0 18px -6px rgba(212, 175, 55, 0.18);
 }
 
 /* Borders */
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-neutral-200,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-neutral-300,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-\[\#E2E8F0\],
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-\[\#CBD5E1\],
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-slate-200,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-slate-300 {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-neutral-200,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-neutral-300,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-\[\#E2E8F0\],
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-\[\#CBD5E1\],
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-slate-200,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *).border-slate-300 {
   border-color: rgba(212, 175, 55, 0.26) !important;
 }
 
 /* Typography Hierarchy */
-html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h1,
-html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h2,
-html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h3,
-html[data-theme="passport"] :not(.passport-scene):not(.passport-scene *) > h4,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-black,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-\[\#0F172A\],
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-900,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-900 {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(.passport-scene):not(.passport-scene *) > h1,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(.passport-scene):not(.passport-scene *) > h2,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(.passport-scene):not(.passport-scene *) > h3,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(.passport-scene):not(.passport-scene *) > h4,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-black,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-\[\#0F172A\],
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-900,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-900 {
   color: #F8FAFC !important;
 }
 
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-800,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-700,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-600,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-800,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-700,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-600 {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-800,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-700,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-600,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-800,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-700,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-600 {
   color: #CBD5E1 !important;
 }
 
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-500,
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-500 {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-neutral-500,
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-slate-500 {
   color: #B4C2D4 !important;
 }
 
 /* Primary Accent: Brushed Metallic Gold for CTAs, Active Nav & Badges */
-html[data-theme="passport"] button.bg-black,
-html[data-theme="passport"] a.bg-black,
-html[data-theme="passport"] span.bg-black {
+html[data-theme="passport"]:not(:has(.home-uidai)) button.bg-black,
+html[data-theme="passport"]:not(:has(.home-uidai)) a.bg-black,
+html[data-theme="passport"]:not(:has(.home-uidai)) span.bg-black {
   background: linear-gradient(135deg, #D4AF37 0%, #F5D061 100%) !important;
   color: #071122 !important;
   border-color: #F5D061 !important;
 }
 
-html[data-theme="passport"] button.bg-black:hover,
-html[data-theme="passport"] a.bg-black:hover {
+html[data-theme="passport"]:not(:has(.home-uidai)) button.bg-black:hover,
+html[data-theme="passport"]:not(:has(.home-uidai)) a.bg-black:hover {
   background: linear-gradient(135deg, #F5D061 0%, #E3BC4D 100%) !important;
   color: #071122 !important;
 }
 
-html[data-theme="passport"] button.bg-black *,
-html[data-theme="passport"] a.bg-black *,
-html[data-theme="passport"] span.bg-black * {
+html[data-theme="passport"]:not(:has(.home-uidai)) button.bg-black *,
+html[data-theme="passport"]:not(:has(.home-uidai)) a.bg-black *,
+html[data-theme="passport"]:not(:has(.home-uidai)) span.bg-black * {
   color: #071122 !important;
 }
 
 /* Secondary Buttons & Theme Toggle */
-html[data-theme="passport"] button.bg-white,
-html[data-theme="passport"] a.bg-white,
-html[data-theme="passport"] [data-theme-toggle="true"] {
+html[data-theme="passport"]:not(:has(.home-uidai)) button.bg-white,
+html[data-theme="passport"]:not(:has(.home-uidai)) a.bg-white,
+html[data-theme="passport"]:not(:has(.home-uidai)) [data-theme-toggle="true"] {
   background-color: #13294B !important;
   color: #F8FAFC !important;
   border-color: rgba(212, 175, 55, 0.38) !important;
 }
 
-html[data-theme="passport"] button.bg-white:hover,
-html[data-theme="passport"] a.bg-white:hover,
-html[data-theme="passport"] [data-theme-toggle="true"]:hover {
+html[data-theme="passport"]:not(:has(.home-uidai)) button.bg-white:hover,
+html[data-theme="passport"]:not(:has(.home-uidai)) a.bg-white:hover,
+html[data-theme="passport"]:not(:has(.home-uidai)) [data-theme-toggle="true"]:hover {
   background-color: #1A3661 !important;
   border-color: #F5D061 !important;
 }
 
-html[data-theme="passport"] [data-theme-toggle="true"] svg {
+html[data-theme="passport"]:not(:has(.home-uidai)) [data-theme-toggle="true"] svg {
   color: #F5D061 !important;
 }
 
 /* Form Inputs, Selects & Textareas */
-html[data-theme="passport"] input,
-html[data-theme="passport"] select,
-html[data-theme="passport"] textarea {
+html[data-theme="passport"]:not(:has(.home-uidai)) input,
+html[data-theme="passport"]:not(:has(.home-uidai)) select,
+html[data-theme="passport"]:not(:has(.home-uidai)) textarea {
   background-color: #0B1D3A !important;
   color: #F8FAFC !important;
   border-color: rgba(212, 175, 55, 0.34) !important;
 }
 
-html[data-theme="passport"] input::placeholder,
-html[data-theme="passport"] textarea::placeholder {
+html[data-theme="passport"]:not(:has(.home-uidai)) input::placeholder,
+html[data-theme="passport"]:not(:has(.home-uidai)) textarea::placeholder {
   color: #94A3B8 !important;
 }
 
-html[data-theme="passport"] input:focus,
-html[data-theme="passport"] select:focus,
-html[data-theme="passport"] textarea:focus {
+html[data-theme="passport"]:not(:has(.home-uidai)) input:focus,
+html[data-theme="passport"]:not(:has(.home-uidai)) select:focus,
+html[data-theme="passport"]:not(:has(.home-uidai)) textarea:focus {
   border-color: #F5D061 !important;
   box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
 }
 
 /* Key Icons & Highlights */
-html[data-theme="passport"] :not(button.bg-black):not(a.bg-black):not(span.bg-black) > svg.text-black,
-html[data-theme="passport"] svg.text-\[\#b8963e\] {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(button.bg-black):not(a.bg-black):not(span.bg-black) > svg.text-black,
+html[data-theme="passport"]:not(:has(.home-uidai)) svg.text-\[\#b8963e\] {
   color: #F5D061 !important;
 }
 
@@ -1467,78 +1481,359 @@ html[data-theme="passport"] svg.text-\[\#b8963e\] {
    ============================================================================ */
 
 /* 1. Expanded / Hover Card Drawers (Deep Obsidian Navy #081428 + Gold Hairline) */
-html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 {
+html[data-theme="passport"]:not(:has(.home-uidai)) .bg-\[\#FAF7F2\]\/80 {
   background-color: #081428 !important;
   border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
 }
 
 /* Multi-link list buttons inside drawers */
-html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white {
+html[data-theme="passport"]:not(:has(.home-uidai)) .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white {
   background-color: #0F213E !important;
   border-color: rgba(212, 175, 55, 0.2) !important;
   color: #F8FAFC !important;
 }
 
-html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white:hover {
+html[data-theme="passport"]:not(:has(.home-uidai)) .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white:hover {
   background-color: #13294B !important;
   border-color: rgba(245, 208, 97, 0.65) !important;
   color: #F8FAFC !important;
 }
 
-html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white:hover svg {
+html[data-theme="passport"]:not(:has(.home-uidai)) .bg-\[\#FAF7F2\]\/80 ul li > button.bg-white:hover svg {
   color: #F5D061 !important;
   opacity: 1 !important;
 }
 
 /* "Coming soon." notices inside drawers */
-html[data-theme="passport"] .bg-\[\#FAF7F2\]\/80 .border-amber-200 {
+html[data-theme="passport"]:not(:has(.home-uidai)) .bg-\[\#FAF7F2\]\/80 .border-amber-200 {
   background-color: rgba(212, 175, 55, 0.1) !important;
   border-color: rgba(212, 175, 55, 0.35) !important;
   color: #F5D061 !important;
 }
 
-html[data-theme="passport"] .text-amber-950,
-html[data-theme="passport"] .text-amber-700,
-html[data-theme="passport"] .text-amber-600 {
+html[data-theme="passport"]:not(:has(.home-uidai)) .text-amber-950,
+html[data-theme="passport"]:not(:has(.home-uidai)) .text-amber-700,
+html[data-theme="passport"]:not(:has(.home-uidai)) .text-amber-600 {
   color: #F5D061 !important;
 }
 
 /* 2. Replace Clashing Light-Green & Pastel-Yellow Badges */
-html[data-theme="passport"] .bg-emerald-100 {
+html[data-theme="passport"]:not(:has(.home-uidai)) .bg-emerald-100 {
   background: rgba(16, 185, 129, 0.14) !important;
   color: #6EE7B7 !important;
   border-color: rgba(110, 231, 183, 0.3) !important;
 }
 
-html[data-theme="passport"] .bg-amber-100 {
+html[data-theme="passport"]:not(:has(.home-uidai)) .bg-amber-100 {
   background: rgba(212, 175, 55, 0.14) !important;
   color: #F5D061 !important;
   border-color: rgba(212, 175, 55, 0.35) !important;
 }
 
 /* 3. Hero Text, Micro-labels & Disclaimer Contrast */
-html[data-theme="passport"] :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-\[\#475569\] {
+html[data-theme="passport"]:not(:has(.home-uidai)) :not(#welcome-loading-screen):not(#welcome-loading-screen *):not(.passport-scene):not(.passport-scene *).text-\[\#475569\] {
   color: #CBD5E1 !important;
 }
 
-html[data-theme="passport"] .text-\[\#B45309\] {
+html[data-theme="passport"]:not(:has(.home-uidai)) .text-\[\#B45309\] {
   color: #F5D061 !important;
 }
 
-html[data-theme="passport"] .text-\[\#92400E\] {
+html[data-theme="passport"]:not(:has(.home-uidai)) .text-\[\#92400E\] {
   color: #CBD5E1 !important;
 }
 
-html[data-theme="passport"] svg.text-\[\#92400E\] {
+html[data-theme="passport"]:not(:has(.home-uidai)) svg.text-\[\#92400E\] {
   color: #F5D061 !important;
 }
 
-html[data-theme="passport"] .text-\[\#92400E\] a {
+html[data-theme="passport"]:not(:has(.home-uidai)) .text-\[\#92400E\] a {
   color: #F5D061 !important;
   text-decoration: none;
 }
 
-html[data-theme="passport"] .text-\[\#92400E\] a:hover {
+html[data-theme="passport"]:not(:has(.home-uidai)) .text-\[\#92400E\] a:hover {
   color: #F5D061 !important;
   text-decoration: underline !important;
+}
+
+/* ============================================================================
+   HOME PAGE LIGHT THEME (.home-uidai) + GPU-ONLY ARRIVAL MOTION
+   Palette: #FFFFFF canvas, #F5F6F8 surface, #E2E8F0 border, #0B3A75 / #082B57 brand,
+   #333333 body ink, #555555 muted, #E0282E & #FDB913 subtle badges.
+   ============================================================================ */
+
+html[data-theme="passport"]:has(.home-uidai),
+html[data-theme="passport"]:has(.home-uidai) body {
+  --background: #FFFFFF;
+  --foreground: #333333;
+  --color-primary: #0B3A75;
+  --color-accent: #0B3A75;
+  --color-accent-hover: #082B57;
+  --color-surface: #F5F6F8;
+  --color-border: #E2E8F0;
+  color-scheme: light;
+  background-color: #FFFFFF !important;
+  color: #333333 !important;
+}
+
+.home-uidai.guilloche-pattern {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #333333 !important;
+}
+
+/* Alternating calm sections */
+.home-uidai main > section:nth-of-type(odd) {
+  background-color: #FFFFFF;
+}
+
+.home-uidai main > section:nth-of-type(even) {
+  background-color: #F5F6F8;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+/* Shared Navbar inside Home Page */
+.home-uidai header {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  color: #333333 !important;
+}
+
+.home-uidai header [data-scroll-progress="true"] {
+  background: linear-gradient(90deg, #0B3A75, #FDB913) !important;
+}
+
+.home-uidai header .text-black,
+.home-uidai header .text-\[\#0F172A\] {
+  color: #0B3A75 !important;
+}
+
+.home-uidai header .bg-black {
+  background-color: #0B3A75 !important;
+  color: #FFFFFF !important;
+  border-color: #0B3A75 !important;
+}
+
+.home-uidai header .bg-black:hover {
+  background-color: #082B57 !important;
+}
+
+.home-uidai header .bg-\[\#FAF7F2\],
+.home-uidai header .bg-neutral-50,
+.home-uidai header .bg-neutral-100 {
+  background-color: #F5F6F8 !important;
+  border-color: #E2E8F0 !important;
+}
+
+.home-uidai header .bg-emerald-100 {
+  background-color: #F5F6F8 !important;
+  color: #0B3A75 !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* Highlights, Badges & Primary CTAs inside Home Page */
+.home-uidai .highlight-banner {
+  background-color: #0B3A75 !important;
+  color: #FFFFFF !important;
+  border-color: #082B57 !important;
+}
+
+.home-uidai .shining-gold-btn {
+  background: #0B3A75 !important;
+  border-color: #0B3A75 !important;
+  color: #FFFFFF !important;
+}
+
+.home-uidai .shining-gold-btn:hover {
+  background: #082B57 !important;
+}
+
+.home-uidai :not(.passport-scene):not(.passport-scene *):not([data-social-brand="true"]).bg-black {
+  background-color: #0B3A75 !important;
+  color: #FFFFFF !important;
+  border-color: #0B3A75 !important;
+}
+
+.home-uidai :not(.passport-scene):not(.passport-scene *):not([data-social-brand="true"]).bg-black:hover {
+  background-color: #082B57 !important;
+}
+
+/* Preserve white headings inside dark cards/surfaces (PassportCardStack, modals) while lifting light-bg headings */
+.home-uidai :is(h1, h2, h3, h4):not(.passport-scene *):not(.highlight-banner *):not(.text-white):not(.text-\[\#F8FAFC\]) {
+  color: #0B3A75;
+}
+
+/* Modals opened from Home Page */
+.home-uidai [role="dialog"] > div {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #333333 !important;
+}
+
+/* Shared Footer inside Home Page */
+.home-uidai footer {
+  background-color: #F5F6F8 !important;
+  border-top: 1px solid #E2E8F0 !important;
+  color: #333333 !important;
+}
+
+.home-uidai footer h2,
+.home-uidai footer h3,
+.home-uidai footer h4,
+.home-uidai footer strong {
+  color: #0B3A75 !important;
+}
+
+.home-uidai footer .bg-gradient-to-r.from-\[\#0a1829\] {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #333333 !important;
+  box-shadow: 0 4px 16px rgba(11, 58, 117, 0.06) !important;
+}
+
+.home-uidai footer .bg-gradient-to-r.from-\[\#0a1829\] h2,
+.home-uidai footer .bg-gradient-to-r.from-\[\#0a1829\] h3,
+.home-uidai footer .bg-gradient-to-r.from-\[\#0a1829\] h4,
+.home-uidai footer .bg-gradient-to-r.from-\[\#0a1829\] .text-white {
+  color: #0B3A75 !important;
+}
+
+.home-uidai footer .bg-gradient-to-r.from-\[\#0a1829\] p {
+  color: #555555 !important;
+}
+
+.home-uidai footer a.bg-\[\#e2c275\],
+.home-uidai footer button.bg-\[\#e2c275\] {
+  background-color: #0B3A75 !important;
+  color: #FFFFFF !important;
+  border-color: #0B3A75 !important;
+}
+
+.home-uidai footer a.bg-\[\#e2c275\]:hover,
+.home-uidai footer button.bg-\[\#e2c275\]:hover {
+  background-color: #082B57 !important;
+}
+
+.home-uidai footer button.from-neutral-900 {
+  background: #0B3A75 !important;
+  color: #FFFFFF !important;
+  border-color: #082B57 !important;
+}
+
+.home-uidai footer button.from-neutral-900:hover {
+  background: #082B57 !important;
+}
+
+.home-uidai footer a.bg-emerald-950 {
+  background-color: #FFFFFF !important;
+  color: #0B3A75 !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+.home-uidai footer a.bg-emerald-950:hover {
+  background-color: #0B3A75 !important;
+  color: #FFFFFF !important;
+  border-color: #0B3A75 !important;
+}
+
+.home-uidai footer .bg-\[\#0F213E\] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0B3A75 !important;
+}
+
+.home-uidai footer .bg-\[\#0F213E\]:hover {
+  background-color: #0B3A75 !important;
+  border-color: #0B3A75 !important;
+  color: #FFFFFF !important;
+}
+
+.home-uidai footer .text-\[\#94A3B8\] {
+  color: #555555 !important;
+}
+
+/* Preserve MsmeBadge light contrast across both light Home and dark subpage footers */
+html[data-theme="passport"]:not(:has(.home-uidai)) [data-msme-badge="true"] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #333333 !important;
+}
+
+html[data-theme="passport"]:not(:has(.home-uidai)) [data-msme-badge="true"]:hover {
+  border-color: #0B3A75 !important;
+}
+
+/* Subtle GPU-composited arrival keyframes (transform & opacity only) */
+@keyframes portal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portal-rail-in {
+  from {
+    opacity: 0;
+    transform: translate3d(8px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portal-hairline {
+  from {
+    opacity: 0;
+    transform: scaleX(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.portal-hairline {
+  transform-origin: center;
+  animation: portal-hairline 240ms var(--ease-portal) both;
+}
+
+.portal-rise {
+  animation: portal-rise 300ms var(--ease-portal) var(--portal-delay, 0ms) both;
+}
+
+.portal-rail-in {
+  animation: portal-rail-in 320ms var(--ease-portal) var(--portal-delay, 0ms) both;
+}
+
+.portal-reveal {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 320ms var(--ease-portal) var(--portal-delay, 0ms),
+    transform 320ms var(--ease-portal) var(--portal-delay, 0ms);
+}
+
+.portal-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-hairline,
+  .portal-rise,
+  .portal-rail-in,
+  .portal-reveal,
+  .portal-reveal[data-visible="true"] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
