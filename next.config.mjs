@@ -48,13 +48,18 @@ const nextConfig = {
 
       // Fees & Booklet
       {
+        source: "/passport-fees-india",
+        destination: "/charges",
+        permanent: true,
+      },
+      {
         source: "/articles/passport-fees-structure.html",
-        destination: "/passport-fees-india",
+        destination: "/charges",
         permanent: true,
       },
       {
         source: "/articles/jumbo-passport-60-pages.html",
-        destination: "/passport-fees-india",
+        destination: "/charges",
         permanent: true,
       },
 

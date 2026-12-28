@@ -89,15 +89,9 @@ export const SEARCHABLE_SERVICES: SearchRouteItem[] = [
   },
   {
     label: "Consultancy Charges & Fee Breakdown",
-    desc: "Normal ₹499 / Tatkaal ₹999 vs official govt fees",
+    desc: "Normal ₹499 / Tatkaal ₹999 vs official G.S.R. 516(E) govt fees",
     href: "/charges",
-    keywords: "charges fee price consultancy normal tatkaal 499 999 pay after work",
-  },
-  {
-    label: "Passport Fees India",
-    desc: "Normal vs Tatkaal 36p & 60p govt fee calculator",
-    href: "/passport-fees-india",
-    keywords: "fees govt statutory price calculator 36 60",
+    keywords: "charges fee price consultancy normal tatkaal 499 999 pay after work fees govt statutory calculator 36 60",
   },
   {
     label: "Police Verification Guide",

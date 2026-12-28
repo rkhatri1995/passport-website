@@ -583,14 +583,14 @@ export default function ChargesPageClient() {
                       <Calendar className="w-4 h-4" aria-hidden="true" />
                       <span>Book 10 Min Call</span>
                     </Link>
-                    <Link
-                      href="/passport-fees-india"
+                    <a
+                      href="#official-govt-fees"
                       className="min-h-[42px] px-4 py-2 rounded-xl bg-[#FFFFFF] hover:border-[#0B3A75] border border-[#E2E8F0] text-[#0B3A75] text-xs font-bold inline-flex items-center gap-2 transition-colors"
                     >
                       <Calculator className="w-4 h-4" aria-hidden="true" />
-                      <span>Open Statutory Fee Estimator</span>
+                      <span>Open Govt Fee Table</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -705,7 +705,10 @@ export default function ChargesPageClient() {
             </section>
 
             {/* 2. Official Government Fee Reference Table */}
-            <section className="w-full bg-[#F5F6F8] border-y border-[#E2E8F0] py-10 sm:py-12">
+            <section
+              id="official-govt-fees"
+              className="w-full bg-[#F5F6F8] border-y border-[#E2E8F0] py-10 sm:py-12 scroll-mt-24"
+            >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div className="space-y-1">
@@ -716,14 +719,16 @@ export default function ChargesPageClient() {
                       Official Passport Seva Government Fees (w.e.f. 1 July 2026)
                     </h2>
                   </div>
-                  <Link
-                    href="/passport-fees-india"
+                  <a
+                    href="https://egazette.nic.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="min-h-[42px] px-4 py-2 rounded-xl bg-[#FFFFFF] hover:border-[#0B3A75] border border-[#E2E8F0] text-[#0B3A75] text-xs font-bold inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
                   >
                     <Calculator className="w-4 h-4" aria-hidden="true" />
-                    <span>Open Statutory Fee Estimator</span>
+                    <span>Verify Gazette G.S.R. 516(E)</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
+                  </a>
                 </div>
 
                 <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-x-auto shadow-xs">

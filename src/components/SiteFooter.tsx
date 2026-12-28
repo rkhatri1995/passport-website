@@ -49,7 +49,7 @@ export default function SiteFooter() {
             <ul className="grid grid-cols-2 gap-2 text-[#333333]">
               <li><Link href="/services" className="hover:text-[#0B3A75] hover:underline">Services</Link></li>
               <li><Link href="/book-call" className="hover:text-[#0B3A75] hover:underline">Book a Call</Link></li>
-              <li><Link href="/passport-fees-india" className="hover:text-[#0B3A75] hover:underline">Passport Fees</Link></li>
+              <li><Link href="/charges" className="hover:text-[#0B3A75] hover:underline">Charges / Fees</Link></li>
               <li><Link href="/passport-annexures" className="hover:text-[#0B3A75] hover:underline">Annexures</Link></li>
               <li><Link href="/about-us" className="hover:text-[#0B3A75] hover:underline">About Us</Link></li>
               <li><Link href="/faqs" className="hover:text-[#0B3A75] hover:underline">FAQs</Link></li>

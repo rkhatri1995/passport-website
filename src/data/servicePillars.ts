@@ -88,7 +88,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
       },
     ],
     relatedLinks: [
-      { label: "Passport Fees India (Tatkaal Table)", href: "/passport-fees-india" },
+      { label: "Charges & Official Fees (Tatkaal Table)", href: "/charges" },
       { label: "Passport Document Checklist", href: "/passport-document-checklist" },
       { label: "Passport Annexures (C–J)", href: "/passport-annexures" },
       { label: "Police Verification Guide", href: "/passport-police-verification-guide" },
@@ -171,7 +171,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     ],
     relatedLinks: [
       { label: "Annexure J Spouse Declaration", href: "/passport-annexure-j" },
-      { label: "Passport Fees (36p vs 60p)", href: "/passport-fees-india" },
+      { label: "Charges & Fees (36p vs 60p)", href: "/charges" },
       { label: "Tatkaal Passport Assistance", href: "/tatkaal-passport-assistance" },
       { label: "Mumbai Passport Agent", href: "/passport-agent-mumbai" },
     ],
@@ -254,7 +254,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     relatedLinks: [
       { label: "Passport Document Checklist", href: "/passport-document-checklist" },
       { label: "Police Verification Guide", href: "/passport-police-verification-guide" },
-      { label: "Passport Fees India", href: "/passport-fees-india" },
+      { label: "Charges & Official Fees", href: "/charges" },
       { label: "Bangalore Passport Agent", href: "/passport-agent-bangalore" },
     ],
     faqs: [
@@ -335,7 +335,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     ],
     relatedLinks: [
       { label: "All Passport Annexures (C–J)", href: "/passport-annexures" },
-      { label: "Passport Fees (Lost/Damaged)", href: "/passport-fees-india" },
+      { label: "Charges & Fees (Lost/Damaged)", href: "/charges" },
       { label: "Passport Renewal India", href: "/passport-renewal-india" },
       { label: "Delhi Passport Agent", href: "/passport-agent-delhi" },
     ],
@@ -410,7 +410,7 @@ export const SERVICE_PILLARS: Record<string, ServicePillarData> = {
     relatedLinks: [
       { label: "MEA Apostille Services India", href: "/apostille-services-india" },
       { label: "Police Verification Guide", href: "/passport-police-verification-guide" },
-      { label: "Passport Fees India", href: "/passport-fees-india" },
+      { label: "Charges & Official Fees", href: "/charges" },
       { label: "Hyderabad Passport Agent", href: "/passport-agent-hyderabad" },
     ],
     faqs: [

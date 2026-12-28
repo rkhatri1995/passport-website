@@ -65,7 +65,7 @@ const ARTICLES_LIST: EditorialPostItem[] = [
     category: "FEES & SLOTS",
     readTime: "4 min read",
     dateLabel: "2026 Guide",
-    href: "/passport-fees-india",
+    href: "/charges",
   },
   {
     title: "Pan-India Passport Document Checklist & Non-ECR (ECNR) Rules",

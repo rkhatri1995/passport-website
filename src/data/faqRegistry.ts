@@ -121,8 +121,8 @@ const STATIC_TOPIC_FAQS: Record<string, FaqEntryConfig> = {
     subtitle:
       "Questions on statutory Normal vs. Tatkaal fees, 36-page vs. 60-page booklets, minor validity fees, and refund policies.",
     badgeText: "PASSPORT FEES FAQS",
-    backHref: "/passport-fees-india",
-    backLabel: "Back to Passport Fees Guide",
+    backHref: "/charges",
+    backLabel: "Back to Charges & Fees",
     faqs: FEES_GUIDE_FAQS,
   },
   "passport-police-verification-guide": {
