@@ -36,6 +36,7 @@ const DEDICATED_RESOURCE_ROUTES = [
   { path: "/passport-police-verification-guide", priority: 0.85 },
   { path: "/sonipat/newborn-baby-aadhaar-card", priority: 0.9 },
   { path: "/sonipat/marriage-certificate", priority: 0.9 },
+  { path: "/aadhaar-services-sonipat", priority: 0.9 },
   { path: "/disclaimer", priority: 0.6 },
   { path: "/payment-policy", priority: 0.6 },
   { path: "/privacy-policy", priority: 0.6 },
