@@ -15,11 +15,11 @@ export const BUSINESS_CONFIG = {
   addressCountry: "IN",
   fullAddress:
     "Shop No 2, near Post office Passport seva Kendra POPSK, opposite Mid Town Indian Oil Petrol Pump, Jeewan Nagar, Model Town, Sonipat, Haryana 131001",
-  ratingValue: "4.9",
-  reviewCount: "250",
-  reviewCountDisplay: "250+",
-  ratingBadgeShort: "4.9★ (250+ Verified Reviews)",
-  ratingBannerText: "Based on 250+ Verified Reviews",
+  ratingValue: "4.8",
+  reviewCount: "506",
+  reviewCountDisplay: "506+",
+  ratingBadgeShort: "4.8★ (506+ Reviews)",
+  ratingBannerText: "Based on 506+ Google Reviews",
   hoursText: "Open 24/7",
   openingHoursShort: "Mo-Su 00:00-23:59",
   openingHoursSpecification: [
@@ -40,7 +40,7 @@ export const BUSINESS_CONFIG = {
   ],
   aggregateRatingSchema: {
     "@type": "AggregateRating" as const,
-    ratingValue: "4.9",
-    reviewCount: "250",
+    ratingValue: "4.8",
+    reviewCount: "506",
   },
 } as const;

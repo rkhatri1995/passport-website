@@ -137,7 +137,7 @@ export default function CityPageTemplate({
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <div className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs">
                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    <span>4.9★ (250+ Verified Reviews)</span>
+                    <span>4.8★ (506+ Reviews)</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-black text-white text-xs font-bold shadow-xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />

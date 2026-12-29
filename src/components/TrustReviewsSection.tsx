@@ -3,7 +3,7 @@ import ReviewVoiceHelper, { GOOGLE_WRITE_REVIEW_URL } from "./ReviewVoiceHelper"
 
 /**
  * Trust section built only on verifiable facts: the real Google rating
- * (4.9 stars, 250+ verified reviews), MSME registration, work since 2011 and the
+ * (4.8 stars, 506+ reviews), MSME registration, work since 2011 and the
  * published charges. No invented customer quotes or names.
  */
 const TRUST_POINTS = [
@@ -44,7 +44,7 @@ export default function TrustReviewsSection() {
           Trust · Reviews · Transparency
         </p>
         <h2 className="mt-2 text-3xl font-black sm:text-4xl">
-          4.9★ (250+ Verified Reviews)
+          4.8★ (506+ Reviews)
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-blue-100">
           This rating is not written by us — these are genuine customer reviews on Google. Please read them and decide for yourself.

@@ -180,9 +180,9 @@ export default function HeroSection({
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
               </svg>
               <span className="font-bold text-[#0B3A75] whitespace-nowrap shrink-0">
-                4.9 <span className="text-[#FDB913]">★</span>
+                4.8 <span className="text-[#FDB913]">★</span>
               </span>
-              <span className="text-[#555555] whitespace-nowrap shrink-0">(250+ Reviews)</span>
+              <span className="text-[#555555] whitespace-nowrap shrink-0">(506+ Reviews)</span>
               <span className="text-[#E2E8F0] shrink-0" aria-hidden="true">·</span>
               <span className="text-[#0B3A75] font-semibold whitespace-nowrap truncate">
                 All-India PSK/POPSK Desk

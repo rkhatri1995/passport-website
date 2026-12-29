@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import SitePageShell from "@/components/SitePageShell";
 import Footer from "@/components/Footer";
@@ -10,11 +10,12 @@ import {
   MapPin,
   Smartphone,
   UserPen,
-  Fingerprint,
+  SearchCheck,
   CheckCircle2,
   ExternalLink,
   MessageCircle,
   Phone,
+  Calendar,
   ShieldCheck,
   Clock,
   Star,
@@ -29,12 +30,16 @@ interface AadhaarServiceCard {
   title: string;
   badge?: string;
   description: string;
+  hindiLine: string;
   icon: React.ElementType;
   documents: { heading?: string; items: string[] }[];
   officialUrl: string;
   officialLabel: string;
   whatsappText: string;
 }
+
+const WHATSAPP_ICON_PATH =
+  "M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2Zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.609-.391.813-.391.203 0 .406 0 .594.016.188.016.453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.797 2 .953.297.156.484.219.563.344.078.125.078.734-.172 1.438Z";
 
 const AADHAAR_SERVICES: AadhaarServiceCard[] = [
   {
@@ -44,6 +49,8 @@ const AADHAAR_SERVICES: AadhaarServiceCard[] = [
     badge: "Below 5 Years",
     description:
       "Enrolment document guidance for infants and toddlers under 5 years linked to a parent or guardian's Aadhaar.",
+    hindiLine:
+      "5 साल से कम उम्र के बच्चे का बाल आधार बनवाने के लिए आवश्यक दस्तावेज़ों की पूरी सहायता।",
     icon: Baby,
     documents: [
       {
@@ -66,6 +73,8 @@ const AADHAAR_SERVICES: AadhaarServiceCard[] = [
     badge: "PoA & HoF",
     description:
       "Checklist review and form assistance for updating your residential address using a valid Proof of Address or Head of Family (HoF) route.",
+    hindiLine:
+      "नए पते या परिवार के मुखिया (HoF) के आधार से पता अपडेट करने के लिए दस्तावेज़ जांच व सहायता।",
     icon: MapPin,
     documents: [
       {
@@ -97,6 +106,8 @@ const AADHAAR_SERVICES: AadhaarServiceCard[] = [
     badge: "No Document Needed",
     description:
       "Guidance on linking or updating your active mobile number and email address for OTP, e-Aadhaar, and Passport Seva verification.",
+    hindiLine:
+      "OTP और e-Aadhaar के लिए आधार में मोबाइल नंबर या ईमेल अपडेट करवाने की सही जानकारी।",
     icon: Smartphone,
     documents: [
       {
@@ -118,6 +129,8 @@ const AADHAAR_SERVICES: AadhaarServiceCard[] = [
     badge: "PoI / PoB",
     description:
       "Careful document alignment before submission so your Aadhaar particulars match your Passport, PAN, and school certificates.",
+    hindiLine:
+      "नाम, जन्मतिथि या लिंग सुधार के लिए पासपोर्ट, PAN व 10वीं मार्कशीट के अनुसार दस्तावेज़ मिलान।",
     icon: UserPen,
     documents: [
       {
@@ -145,26 +158,28 @@ const AADHAAR_SERVICES: AadhaarServiceCard[] = [
       "Hello The Passports Experts, I need help with Aadhaar Name / DOB / Gender Update in Sonipat. Please share details.",
   },
   {
-    id: "mbu-update",
+    id: "lost-aadhaar",
     number: "05",
-    title: "Free Mandatory Biometric Updates (MBU)",
-    badge: "Free Ages 5–17",
+    title: "Lost Aadhaar Card Assistance",
+    badge: "Retrieve / PVC",
     description:
-      "Mandatory at ages 5 and 15; free for ages 5–17 till 30 September 2027 per UIDAI.",
-    icon: Fingerprint,
+      "Retrieve your forgotten Aadhaar number/EID, download official e-Aadhaar, or order a replacement UIDAI PVC card.",
+    hindiLine:
+      "खोया हुआ आधार नंबर निकालें, e-Aadhaar डाउनलोड करें या PVC कार्ड ऑर्डर करें।",
+    icon: SearchCheck,
     documents: [
       {
         items: [
-          "Existing Aadhaar card / letter of the child",
-          "Mandatory physical presence of the child at an authorised centre (fresh photo, fingerprints, and iris scans)",
-          "Mandatory at ages 5 and 15 — free for ages 5–17 till 30 September 2027 per UIDAI",
+          "Registered mobile number or email for OTP-based UID/EID retrieval, e-Aadhaar download, or PVC card order on myAadhaar",
+          "If registered mobile is lost/unlinked: physical visit to an authorised Aadhaar centre with original valid Proof of Identity (PoI) and biometric verification",
+          "Note: A new Aadhaar number is not generated; existing Aadhaar is retrieved, and PVC card delivers only to the address on UIDAI records",
         ],
       },
     ],
-    officialUrl: "https://uidai.gov.in",
-    officialLabel: "uidai.gov.in",
+    officialUrl: "https://myaadhaar.uidai.gov.in",
+    officialLabel: "myaadhaar.uidai.gov.in",
     whatsappText:
-      "Hello The Passports Experts, I need guidance for Free Mandatory Biometric Updates (MBU) for a child in Sonipat. Please share details.",
+      "Hello The Passports Experts, I need help with Lost Aadhaar retrieval / e-Aadhaar / PVC card in Sonipat. Please share details.",
   },
 ];
 
@@ -179,15 +194,36 @@ export default function AadhaarSonipatClient({
   faqs: AadhaarFaqItem[];
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [utmRef, setUtmRef] = useState("");
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get("utm_source")?.trim();
+      const camp = params.get("utm_campaign")?.trim();
+      const parts = [src, camp].filter(Boolean);
+      if (parts.length > 0) {
+        setUtmRef(` [ref: ${parts.join(" | ")}]`);
+      }
+    } catch {
+      // ignore URL parsing errors
+    }
+  }, []);
+
+  const buildWaUrl = (baseText: string) =>
+    `https://wa.me/${BUSINESS_CONFIG.phoneDigits}?text=${encodeURIComponent(
+      `${baseText}${utmRef}`
+    )}`;
 
   return (
     <SitePageShell
       shellClassName="home-uidai"
-      whatsappContext="Hello The Passports Experts, I need guidance for Aadhaar card services in Sonipat. Please share details."
+      hideFloatingOnMobile
+      whatsappContext={`Hello The Passports Experts, I need guidance for Aadhaar card services in Sonipat. Please share details.${utmRef}`}
     >
       {(actions) => (
         <>
-          <main className="home-uidai flex-1 bg-[#FFFFFF] text-[#333333]">
+          <main className="home-uidai flex-1 bg-[#FFFFFF] text-[#333333] pb-16 md:pb-0">
             {/* Hero Section */}
             <section className="w-full bg-[#F5F6F8] border-b border-[#E2E8F0] py-10 sm:py-14">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
@@ -210,8 +246,8 @@ export default function AadhaarSonipatClient({
                   <div className="space-y-3 max-w-3xl">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FAF7F2] border border-[#D4AF37]/50 text-[11px] font-bold uppercase tracking-wider text-[#0B3A75]">
-                        <MapPin className="w-3.5 h-3.5 text-[#0B3A75]" aria-hidden="true" />
-                        <span>Model Town · Near POPSK Sonipat</span>
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#0B3A75]" aria-hidden="true" />
+                        <span>PAY AFTER WORK</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] text-[11px] font-bold text-[#0B3A75]">
                         <Star className="w-3.5 h-3.5 fill-[#FDB913] text-[#FDB913]" aria-hidden="true" />
@@ -227,16 +263,16 @@ export default function AadhaarSonipatClient({
                       Aadhaar Card Services in Sonipat — Model Town, Near POPSK
                     </h1>
                     <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
-                      Document checklist pre-audit and step-by-step guidance for Baal Aadhaar, address updates, mobile/email linking, demographic corrections, and mandatory biometric updates for children.
+                      Document checklist pre-audit and step-by-step guidance for Baal Aadhaar, address updates, mobile/email linking, demographic corrections, and lost Aadhaar retrieval &amp; PVC card guidance.
                     </p>
                   </div>
 
                   {/* Hero CTAs */}
                   <div className="flex flex-wrap gap-2.5 shrink-0">
                     <a
-                      href={`https://wa.me/${BUSINESS_CONFIG.phoneDigits}?text=${encodeURIComponent(
+                      href={buildWaUrl(
                         "Hello The Passports Experts, I need guidance for Aadhaar Card Services in Sonipat. Please share details."
-                      )}`}
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B3A75] hover:bg-[#082B57] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
@@ -244,13 +280,13 @@ export default function AadhaarSonipatClient({
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       <span>Contact on WhatsApp</span>
                     </a>
-                    <a
-                      href={`tel:+${BUSINESS_CONFIG.phoneDigits}`}
+                    <Link
+                      href="/book-call"
                       className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#D4AF37]/60 text-[#0B3A75] text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
                     >
-                      <Phone className="w-4 h-4" aria-hidden="true" />
-                      <span>Call 7082942901</span>
-                    </a>
+                      <Calendar className="w-4 h-4" aria-hidden="true" />
+                      <span>Book a Call</span>
+                    </Link>
                   </div>
                 </div>
 
@@ -277,23 +313,141 @@ export default function AadhaarSonipatClient({
                     </h2>
                   </div>
                   <p className="text-xs text-[#555555] max-w-sm">
-                    Contact on WhatsApp / Call for details about documentation, appointments, and current timelines.
+                    Contact on WhatsApp or Book a Call for details about documentation, appointments, and current timelines.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                   {AADHAAR_SERVICES.map((service) => {
                     const Icon = service.icon;
-                    const waUrl = `https://wa.me/${BUSINESS_CONFIG.phoneDigits}?text=${encodeURIComponent(
-                      service.whatsappText
-                    )}`;
+                    const waUrl = buildWaUrl(service.whatsappText);
+
+                    if (service.id === "baal-aadhaar") {
+                      return (
+                        <article
+                          key={service.id}
+                          className="lg:col-span-2 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75]/45 shadow-xs overflow-hidden grid grid-cols-1 md:grid-cols-[220px_1fr] lg:grid-cols-[260px_1fr] items-stretch transition-colors"
+                        >
+                          {/* Compact Media Column (explicit #F5F6F8 because tailwind slate is inverted) */}
+                          <div className="bg-[#F5F6F8] border-b md:border-b-0 md:border-r border-[#E2E8F0] px-4 pt-3 md:pt-4 flex items-end justify-center h-[180px] sm:h-[200px] md:h-auto overflow-hidden">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src="/images/newborn-baby-aadhaar.jpg"
+                              alt="Newborn baby Baal Aadhaar enrolment assistance in Sonipat — The Passports Experts"
+                              width={736}
+                              height={1288}
+                              decoding="async"
+                              className="h-full w-auto mx-auto object-contain object-bottom md:w-full md:max-h-[300px] lg:max-h-[320px]"
+                            />
+                          </div>
+
+                          {/* Featured Content Column */}
+                          <div className="p-5 sm:p-6 flex flex-col">
+                            <div className="space-y-3.5">
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="flex items-start gap-3">
+                                  <div className="w-11 h-11 rounded-xl bg-[#F1F5F9] border border-[#CBD5E1] flex items-center justify-center shrink-0">
+                                    <Icon className="w-5 h-5 text-[#0B3A75]" aria-hidden="true" />
+                                  </div>
+                                  <div>
+                                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#555555]">
+                                      Service {service.number}
+                                    </div>
+                                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0B3A75] leading-snug">
+                                      {service.title}
+                                    </h3>
+                                  </div>
+                                </div>
+                                {service.badge && (
+                                  <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#D4AF37]/50 text-[#0B3A75] text-[11px] font-bold">
+                                    {service.badge}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="space-y-1">
+                                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
+                                  {service.description}
+                                </p>
+                                <p className="text-xs text-[#475569] leading-relaxed">
+                                  {service.hindiLine}
+                                </p>
+                              </div>
+
+                              <div className="rounded-xl bg-[#F1F5F9] border border-[#CBD5E1] p-4 space-y-3">
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+                                  Official Documents Required
+                                </div>
+                                <div className="space-y-3">
+                                  {service.documents.map((group, gi) => (
+                                    <div key={gi} className="space-y-1.5">
+                                      {group.heading && (
+                                        <div className="text-xs font-bold text-[#0F172A]">
+                                          {group.heading}
+                                        </div>
+                                      )}
+                                      <ul className="space-y-1.5">
+                                        {group.items.map((doc) => (
+                                          <li
+                                            key={doc}
+                                            className="flex items-start gap-2 text-xs sm:text-[13px] text-[#0F172A] leading-relaxed"
+                                          >
+                                            <CheckCircle2
+                                              className="w-4 h-4 text-[#0B3A75] shrink-0 mt-0.5"
+                                              aria-hidden="true"
+                                            />
+                                            <span>{doc}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  ))}
+                                </div>
+
+                                <a
+                                  href={service.officialUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="pt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B3A75] underline hover:text-[#082B57] w-fit"
+                                >
+                                  <span>Verify on {service.officialLabel}</span>
+                                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                </a>
+                              </div>
+                            </div>
+
+                            <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2.5">
+                              <span className="text-xs font-medium text-[#555555]">
+                                Contact on WhatsApp or Book a Call for details
+                              </span>
+                              <div className="flex flex-wrap gap-2">
+                                <a
+                                  href={waUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0B3A75] hover:bg-[#082B57] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                                >
+                                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                                  <span>WhatsApp</span>
+                                </a>
+                                <Link
+                                  href="/book-call"
+                                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#D4AF37]/60 text-[#0B3A75] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                                >
+                                  <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                                  <span>Book a Call</span>
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    }
 
                     return (
                       <article
                         key={service.id}
-                        className={`rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75]/45 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5 transition-colors ${
-                          service.id === "mbu-update" ? "lg:col-span-2" : ""
-                        }`}
+                        className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75]/45 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5 transition-colors"
                       >
                         <div className="space-y-4">
                           {/* Card Header */}
@@ -318,9 +472,14 @@ export default function AadhaarSonipatClient({
                             )}
                           </div>
 
-                          <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
-                            {service.description}
-                          </p>
+                          <div className="space-y-1">
+                            <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
+                              {service.description}
+                            </p>
+                            <p className="text-xs text-[#475569] leading-relaxed">
+                              {service.hindiLine}
+                            </p>
+                          </div>
 
                           {/* Official Documents Required Box */}
                           <div className="rounded-xl bg-[#F1F5F9] border border-[#CBD5E1] p-4 space-y-3">
@@ -368,7 +527,7 @@ export default function AadhaarSonipatClient({
                         {/* CTA Footer */}
                         <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2.5">
                           <span className="text-xs font-medium text-[#555555]">
-                            Contact on WhatsApp / Call for details
+                            Contact on WhatsApp or Book a Call for details
                           </span>
                           <div className="flex flex-wrap gap-2">
                             <a
@@ -380,13 +539,13 @@ export default function AadhaarSonipatClient({
                               <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                               <span>WhatsApp</span>
                             </a>
-                            <a
-                              href={`tel:+${BUSINESS_CONFIG.phoneDigits}`}
+                            <Link
+                              href="/book-call"
                               className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#D4AF37]/60 text-[#0B3A75] text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
                             >
-                              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>Call Now</span>
-                            </a>
+                              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>Book a Call</span>
+                            </Link>
                           </div>
                         </div>
                       </article>
@@ -497,7 +656,7 @@ export default function AadhaarSonipatClient({
               </div>
             </section>
 
-            {/* FAQs Section */}
+            {/* FAQs Section (Single Instance, synced with FAQPage JSON-LD) */}
             <section className="w-full py-10 sm:py-14 bg-[#FFFFFF]">
               <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                 <div className="text-center space-y-1.5">
@@ -559,6 +718,33 @@ export default function AadhaarSonipatClient({
             onOpenTatkaalChecker={actions.openTatkaalChecker}
             onOpenAI={actions.openAI}
           />
+
+          {/* Slim Mobile Sticky Bottom Bar (hidden on md+) */}
+          <div className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-[#FFFFFF]/95 backdrop-blur border-t border-[#E2E8F0] px-3 py-2 shadow-[0_-4px_16px_rgba(11,58,117,0.08)]">
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={buildWaUrl(
+                  "Hello The Passports Experts, I need guidance for Aadhaar Card Services in Sonipat. Please share details."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="min-h-[42px] px-3 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white shrink-0" aria-hidden="true">
+                  <path d={WHATSAPP_ICON_PATH} />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <Link
+                href="/book-call"
+                className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3A75] hover:bg-[#082B57] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Book a Call</span>
+              </Link>
+            </div>
+          </div>
         </>
       )}
     </SitePageShell>

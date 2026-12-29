@@ -382,7 +382,7 @@ export default function BookCallPageClient() {
 
                   <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold text-[#CBD5E1]">
                     <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">✅ Since 2011 • MSME Registered</li>
-                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">⭐ 4.9★ (250+ Verified Reviews)</li>
+                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">⭐ 4.8★ (506+ Reviews)</li>
                     <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">🇮🇳 Pan-India service • Easy 3-step booking</li>
                   </ul>
 

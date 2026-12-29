@@ -131,7 +131,7 @@ export default function TestimonialsAndTrust() {
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-[#FDB913] text-[#FDB913]" />
               ))}
-              <span className="text-xs font-bold text-[#0B3A75] ml-2 font-mono">4.9 / 5.0 Google Rating</span>
+              <span className="text-xs font-bold text-[#0B3A75] ml-2 font-mono">4.8 / 5.0 Google Rating</span>
             </div>
             <h3 className="text-xl sm:text-3xl font-black text-[#0B3A75]">
               Real Stories, Real Success
@@ -143,7 +143,7 @@ export default function TestimonialsAndTrust() {
 
           {/* Seamless Google My Business Summary Strip */}
           <div className="w-full border-y border-[#E2E8F0] py-5 sm:py-6 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            {/* Left Side: Google G Icon + Label + 4.9 + Stars + Verified Reviews */}
+            {/* Left Side: Google G Icon + Label + 4.8 + Stars + Google Reviews */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <div className="flex items-center gap-2.5">
                 <svg className="w-7 h-7 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -171,9 +171,9 @@ export default function TestimonialsAndTrust() {
 
               <div className="flex items-center gap-2">
                 <span className="text-xl sm:text-2xl font-black text-[#0B3A75] font-mono leading-none">
-                  4.9
+                  4.8
                 </span>
-                <div className="flex text-[#FDB913] gap-0.5" aria-label="4.9 out of 5 stars">
+                <div className="flex text-[#FDB913] gap-0.5" aria-label="4.8 out of 5 stars">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-[#FDB913] text-[#FDB913]" />
                   ))}
@@ -181,7 +181,7 @@ export default function TestimonialsAndTrust() {
               </div>
 
               <span className="text-xs font-semibold text-[#555555]">
-                Based on 250+ Verified Reviews
+                Based on 506+ Google Reviews
               </span>
             </div>
 
