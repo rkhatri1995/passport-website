@@ -116,7 +116,7 @@ export default function Footer({ onOpenWizard }: FooterProps) {
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B3A75] hover:underline"
               >
                 <Star className="w-4 h-4 fill-[#FDB913] text-[#FDB913] shrink-0" aria-hidden="true" />
-                <span>4.9★ (250+ Verified Reviews)</span>
+                <span>4.8★ (506+ Reviews)</span>
               </a>
             </div>
 

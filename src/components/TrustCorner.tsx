@@ -40,7 +40,7 @@ export default function TrustCorner() {
                 rel="noopener noreferrer"
                 className="underline decoration-amber-300/60 underline-offset-2 hover:text-amber-100"
               >
-                4.9★ (250+ Verified Reviews) — Read on Google
+                4.8★ (506+ Reviews) — Read on Google
               </a>
             </p>
           </div>

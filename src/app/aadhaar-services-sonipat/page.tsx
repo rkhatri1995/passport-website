@@ -16,8 +16,8 @@ const AADHAAR_SONIPAT_FAQS: AadhaarFaqItem[] = [
     a: "No. For Baal Aadhaar (children below 5 years), only the child's facial photograph is captured along with the Birth Certificate and Aadhaar authentication of at least one parent or legal guardian.",
   },
   {
-    q: "Who qualifies for Free Mandatory Biometric Updates (MBU)?",
-    a: "Biometric updates (fresh photograph, fingerprints, and iris scans) are mandatory at ages 5 and 15. Per UIDAI's official drive, Mandatory Biometric Updates are free for ages 5–17 till 30 September 2027.",
+    q: "How can I retrieve a lost Aadhaar number or order a replacement PVC card?",
+    a: "If your mobile number or email is linked, retrieve your existing UID/EID via OTP on myAadhaar, download e-Aadhaar, or order a replacement UIDAI PVC card (delivered only to the address on UIDAI records). If your registered mobile is lost or unlinked, visit an authorised Aadhaar centre with original valid Proof of Identity (PoI) and biometric verification. A new Aadhaar number is not generated.",
   },
   {
     q: "What if I do not have my own Proof of Address for an Aadhaar Address Update?",
@@ -34,7 +34,7 @@ const PAGE_URL = `${BASE_URL}/aadhaar-services-sonipat`;
 export const metadata: Metadata = {
   title: "Aadhaar Card Services in Sonipat — Model Town, Near POPSK",
   description:
-    "Private documentation guidance in Sonipat for Newborn Baby Aadhaar (Baal Aadhaar), Address Update, Mobile & Email Update, Name/DOB/Gender Update, and Free Mandatory Biometric Updates (Ages 5–17).",
+    "Private documentation guidance in Sonipat for Newborn Baby Aadhaar (Baal Aadhaar), Address Update, Mobile & Email Update, Name/DOB/Gender Update, and Lost Aadhaar Card retrieval & PVC card assistance.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Aadhaar Card Services in Sonipat — Model Town, Near POPSK",
@@ -54,7 +54,7 @@ const serviceSchema = {
   name: "Aadhaar Card Services in Sonipat — Model Town, Near POPSK",
   serviceType: "Aadhaar Documentation Guidance & Checklist Support",
   description:
-    "Private consultancy assisting with Aadhaar documentation checklists and guidance in Sonipat: Newborn Baby Aadhaar (Baal Aadhaar), Address Update, Mobile & Email Update, Name/DOB/Gender Update, and Free Mandatory Biometric Updates (Ages 5–17). Not affiliated with UIDAI.",
+    "Private consultancy assisting with Aadhaar documentation checklists and guidance in Sonipat: Newborn Baby Aadhaar (Baal Aadhaar), Address Update, Mobile & Email Update, Name/DOB/Gender Update, and Lost Aadhaar Card Assistance (UID/EID retrieval & PVC card). Not affiliated with UIDAI.",
   url: PAGE_URL,
   areaServed: {
     "@type": "City",

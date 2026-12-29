@@ -139,8 +139,8 @@ export default function AboutUsClient({
                     >
                       <span className="inline-flex items-center gap-2">
                         <Star className="w-4 h-4 fill-[#FDB913] text-[#FDB913]" aria-hidden="true" />
-                        <span className="text-[#0B3A75] font-bold">4.9★</span>
-                        <span className="text-[#555555]">(250+ Verified Reviews)</span>
+                        <span className="text-[#0B3A75] font-bold">4.8★</span>
+                        <span className="text-[#555555]">(506+ Reviews)</span>
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 text-[#0B3A75] shrink-0" aria-hidden="true" />
                     </a>
