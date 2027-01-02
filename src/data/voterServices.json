@@ -1,0 +1,1532 @@
+[
+  {
+    "sno": 106,
+    "name": "Voter ID - New Application",
+    "slug": "/voter-id-new-application",
+    "excelSlug": "/voter-id-new-application",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "New & NRI Registration",
+    "priority": "P1",
+    "shortDescription": "First-time Voter ID (EPIC) enrolment via Form 6 for 18+ Indian citizens (advance filing allowed from age 17).",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "₹200",
+    "timeRequired": "Online form submission completes the same day; BLO/ERO verification and electoral roll inclusion follow the ECI revision cycle (typically 15–30 days; stricter checks apply right before elections).",
+    "eligibility": "Applicants who need Voter ID - New Application and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Recent passport-size colour photograph (plain white background), Age Proof (any one: Birth Certificate, 10th/12th Certificate, Indian Passport, PAN Card, Driving Licence, or Aadhaar), Address Proof (any one: Aadhaar, Passport, Bank/Post Office Passbook, Electricity/Water/Gas Bill, Registered Rent Agreement, or Registered Sale Deed), and an active mobile number for OTP.",
+    "notAccepted": "Applicants under 18 years on the applicable qualifying date (1 Jan, 1 Apr, 1 Jul, or 1 Oct), filing a fresh Form 6 when already registered at another address (use Form 8 shifting instead), or submitting blurred/incomplete address proofs.",
+    "whatToCarry": "Online submission via voters.eci.gov.in or Voter Helpline App (or offline via BLO/ERO). Keep original proofs ready at home for Booth Level Officer (BLO) verification.",
+    "annexureInfo": "Applicable ECI Form: Form 6 — New Voter Registration (General Elector). No passport annexure applies.",
+    "importantNote": "Four qualifying dates apply every year (1 Jan, 1 Apr, 1 Jul, 1 Oct). Youth aged 17+ can file Form 6 in advance and get enrolled automatically upon turning 18.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - New Application in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - New Application: Official ECI Govt Fee (₹0 Free), Service Charge (₹200), required documents, Form 6 & pan-India online assistance. Pay After Work.",
+      "keywords": "naya voter id banwana, voter card apply, 18 saal voter registration, form 6",
+      "hindiKeywords": "naya voter id banwana",
+      "internalLinkSlugs": [
+        "/voter-id-correction",
+        "/voter-id-address-shifting-same-constituency",
+        "/voter-id-shifting-to-another-constituency-state",
+        "/duplicate-replacement-voter-card-lost-epic"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - New Application and who should apply for it?",
+        "answer": "First-time Voter ID (EPIC) enrolment via Form 6 for 18+ Indian citizens (advance filing allowed from age 17). Applicable ECI route: Form 6 — New Voter Registration (General Elector). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - New Application step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 6 — New Voter Registration (General Elector), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - New Application?",
+        "answer": "Required documents for Voter ID - New Application: Recent passport-size colour photograph (plain white background), Age Proof (any one: Birth Certificate, 10th/12th Certificate, Indian Passport, PAN Card, Driving Licence, or Aadhaar), Address Proof (any one: Aadhaar, Passport, Bank/Post Office Passbook, Electricity/Water/Gas Bill, Registered Rent Agreement, or Registered Sale Deed), and an active mobile number for OTP. Avoid: Applicants under 18 years on the applicable qualifying date (1 Jan, 1 Apr, 1 Jul, or 1 Oct), filing a fresh Form 6 when already registered at another address (use Form 8 shifting instead), or submitting blurred/incomplete address proofs."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - New Application?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge is ₹200 (billed separately; Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - New Application take?",
+        "answer": "Online form submission completes the same day; BLO/ERO verification and electoral roll inclusion follow the ECI revision cycle (typically 15–30 days; stricter checks apply right before elections). Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - New Application?",
+        "answer": "Online submission via voters.eci.gov.in or Voter Helpline App (or offline via BLO/ERO). Keep original proofs ready at home for Booth Level Officer (BLO) verification. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - New Application status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - New Application?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - New Application?",
+        "answer": "Key mistakes to avoid: Applicants under 18 years on the applicable qualifying date (1 Jan, 1 Apr, 1 Jul, or 1 Oct), filing a fresh Form 6 when already registered at another address (use Form 8 shifting instead), or submitting blurred/incomplete address proofs. Four qualifying dates apply every year (1 Jan, 1 Apr, 1 Jul, 1 Oct). Youth aged 17+ can file Form 6 in advance and get enrolled automatically upon turning 18."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - New Application?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 6 — New Voter Registration (General Elector)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 107,
+    "name": "Voter ID - Correction",
+    "slug": "/voter-id-correction",
+    "excelSlug": "/voter-id-correction",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P1",
+    "shortDescription": "Fix name spelling, date of birth, photo, address, or father/husband name mismatches on your existing Voter ID via Form 8.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Online filing completes the same day; ERO approval and updated EPIC/e-EPIC generation typically take 15–30 days.",
+    "eligibility": "Applicants who need Voter ID - Correction and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC (Voter ID) number, recent white-background colour photograph (if updating photo), and valid supporting documentary proof matching the exact field being corrected (Name: Aadhaar/Passport/10th Certificate/Marriage Certificate; DOB: Birth Certificate/10th Certificate/Passport; Address: Aadhaar/Utility Bill/Rent Agreement).",
+    "notAccepted": "Ticking fields without matching supporting proof, submitting duplicate registrations, or requesting corrections after the 10th day of an announced election schedule.",
+    "whatToCarry": "100% online upload on voters.eci.gov.in (or offline via BLO). Keep originals ready in case the BLO/ERO requests verification.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Correction of Entries in Existing Electoral Roll. No passport annexure applies.",
+    "importantNote": "Select only the specific field(s) that need correction in Form 8 so verification completes smoothly without objection.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - Correction in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - Correction: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter id correction, voter card sudhar, form 8, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter card sudhar, voter id banwana, naya voter card",
+      "internalLinkSlugs": [
+        "/voter-id-address-shifting-same-constituency",
+        "/voter-id-shifting-to-another-constituency-state",
+        "/voter-id-name-correction",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - Correction and who should apply for it?",
+        "answer": "Fix name spelling, date of birth, photo, address, or father/husband name mismatches on your existing Voter ID via Form 8. Applicable ECI route: Form 8 — Correction of Entries in Existing Electoral Roll. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - Correction step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Correction of Entries in Existing Electoral Roll, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - Correction?",
+        "answer": "Required documents for Voter ID - Correction: Existing EPIC (Voter ID) number, recent white-background colour photograph (if updating photo), and valid supporting documentary proof matching the exact field being corrected (Name: Aadhaar/Passport/10th Certificate/Marriage Certificate; DOB: Birth Certificate/10th Certificate/Passport; Address: Aadhaar/Utility Bill/Rent Agreement). Avoid: Ticking fields without matching supporting proof, submitting duplicate registrations, or requesting corrections after the 10th day of an announced election schedule."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - Correction?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - Correction take?",
+        "answer": "Online filing completes the same day; ERO approval and updated EPIC/e-EPIC generation typically take 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - Correction?",
+        "answer": "100% online upload on voters.eci.gov.in (or offline via BLO). Keep originals ready in case the BLO/ERO requests verification. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - Correction status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - Correction?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - Correction?",
+        "answer": "Key mistakes to avoid: Ticking fields without matching supporting proof, submitting duplicate registrations, or requesting corrections after the 10th day of an announced election schedule. Select only the specific field(s) that need correction in Form 8 so verification completes smoothly without objection."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - Correction?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Correction of Entries in Existing Electoral Roll), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 108,
+    "name": "Voter ID - Address Shifting (Same Constituency)",
+    "slug": "/voter-id-address-shifting-same-constituency",
+    "excelSlug": "/voter-id-address-shifting-same-constituency",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P2",
+    "shortDescription": "Transfer your Voter ID address within the same Assembly Constituency using Form 8 without creating a duplicate entry.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online submission; BLO verification and electoral roll transfer generally take 15–30 days.",
+    "eligibility": "Applicants who need Voter ID - Address Shifting (Same Constituency) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number, new residential address proof (Aadhaar, Passport, Bank/Post Office Passbook, Electricity/Water/Gas Bill, Registered Rent Agreement, or Sale Deed), recent colour photograph, and active mobile number for OTP.",
+    "notAccepted": "Filing a brand-new Form 6 for an address change (which creates an illegal duplicate voter entry), or voting from the old polling station after shifting.",
+    "whatToCarry": "Online via voters.eci.gov.in or through your local BLO. Keep original new-address proof ready for home verification by the BLO.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Shifting of Residence (Within Same Assembly Constituency). No passport annexure applies.",
+    "importantNote": "Your existing EPIC number stays linked cleanly while your polling station updates to the new neighbourhood.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - Address Shifting (Same Constituency) in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - Address Shifting (Same Constituency): Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter id address change, voter shifting, ghar badla voter id, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/voter-id-shifting-to-another-constituency-state",
+        "/voter-id-name-correction",
+        "/voter-id-date-of-birth-age-correction",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - Address Shifting (Same Constituency) and who should apply for it?",
+        "answer": "Transfer your Voter ID address within the same Assembly Constituency using Form 8 without creating a duplicate entry. Applicable ECI route: Form 8 — Shifting of Residence (Within Same Assembly Constituency). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - Address Shifting (Same Constituency) step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Shifting of Residence (Within Same Assembly Constituency), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - Address Shifting (Same Constituency)?",
+        "answer": "Required documents for Voter ID - Address Shifting (Same Constituency): Existing EPIC number, new residential address proof (Aadhaar, Passport, Bank/Post Office Passbook, Electricity/Water/Gas Bill, Registered Rent Agreement, or Sale Deed), recent colour photograph, and active mobile number for OTP. Avoid: Filing a brand-new Form 6 for an address change (which creates an illegal duplicate voter entry), or voting from the old polling station after shifting."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - Address Shifting (Same Constituency)?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - Address Shifting (Same Constituency) take?",
+        "answer": "Same-day online submission; BLO verification and electoral roll transfer generally take 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - Address Shifting (Same Constituency)?",
+        "answer": "Online via voters.eci.gov.in or through your local BLO. Keep original new-address proof ready for home verification by the BLO. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - Address Shifting (Same Constituency) status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - Address Shifting (Same Constituency)?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - Address Shifting (Same Constituency)?",
+        "answer": "Key mistakes to avoid: Filing a brand-new Form 6 for an address change (which creates an illegal duplicate voter entry), or voting from the old polling station after shifting. Your existing EPIC number stays linked cleanly while your polling station updates to the new neighbourhood."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - Address Shifting (Same Constituency)?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Shifting of Residence (Within Same Assembly Constituency)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 109,
+    "name": "Voter ID - Shifting to Another Constituency / State",
+    "slug": "/voter-id-shifting-to-another-constituency-state",
+    "excelSlug": "/voter-id-shifting-to-another-constituency-state",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P2",
+    "shortDescription": "Shift your Voter ID registration to a new city, Assembly Constituency, or State via Form 8 while auto-deleting the old roll entry.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online filing; inter-constituency/inter-state BLO & ERO verification typically takes 20–45 days.",
+    "eligibility": "Applicants who need Voter ID - Shifting to Another Constituency / State and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number, valid address proof for the new city/state (Aadhaar, Passport, Utility Bill, Bank Passbook, Registered Rent Agreement, or Sale Deed), recent passport-size photo, and active mobile number.",
+    "notAccepted": "Submitting a fresh Form 6 in the new state instead of Form 8 shifting (holding duplicate voter entries in two constituencies is prohibited under the Representation of the People Act).",
+    "whatToCarry": "Online filing on voters.eci.gov.in; BLO verification may be conducted at your new residence address.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Shifting of Residence (Outside Assembly Constituency / Another State). No passport annexure applies.",
+    "importantNote": "Form 8 automatically shifts your enrolment and removes your old constituency entry, preventing duplicate-voter objections.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - Shifting to Another Constituency / State in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - Shifting to Another Constituency / State: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter id transfer dusre state, voter id shift constituency, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/voter-id-name-correction",
+        "/voter-id-date-of-birth-age-correction",
+        "/voter-id-photo-change",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - Shifting to Another Constituency / State and who should apply for it?",
+        "answer": "Shift your Voter ID registration to a new city, Assembly Constituency, or State via Form 8 while auto-deleting the old roll entry. Applicable ECI route: Form 8 — Shifting of Residence (Outside Assembly Constituency / Another State). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - Shifting to Another Constituency / State step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Shifting of Residence (Outside Assembly Constituency / Another State), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - Shifting to Another Constituency / State?",
+        "answer": "Required documents for Voter ID - Shifting to Another Constituency / State: Existing EPIC number, valid address proof for the new city/state (Aadhaar, Passport, Utility Bill, Bank Passbook, Registered Rent Agreement, or Sale Deed), recent passport-size photo, and active mobile number. Avoid: Submitting a fresh Form 6 in the new state instead of Form 8 shifting (holding duplicate voter entries in two constituencies is prohibited under the Representation of the People Act)."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - Shifting to Another Constituency / State?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - Shifting to Another Constituency / State take?",
+        "answer": "Same-day online filing; inter-constituency/inter-state BLO & ERO verification typically takes 20–45 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - Shifting to Another Constituency / State?",
+        "answer": "Online filing on voters.eci.gov.in; BLO verification may be conducted at your new residence address. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - Shifting to Another Constituency / State status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - Shifting to Another Constituency / State?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - Shifting to Another Constituency / State?",
+        "answer": "Key mistakes to avoid: Submitting a fresh Form 6 in the new state instead of Form 8 shifting (holding duplicate voter entries in two constituencies is prohibited under the Representation of the People Act). Form 8 automatically shifts your enrolment and removes your old constituency entry, preventing duplicate-voter objections."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - Shifting to Another Constituency / State?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Shifting of Residence (Outside Assembly Constituency / Another State)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 110,
+    "name": "Voter ID - Name Correction",
+    "slug": "/voter-id-name-correction",
+    "excelSlug": "/voter-id-name-correction",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P2",
+    "shortDescription": "Correct spelling errors or update your surname after marriage/Gazette on your Voter ID card using Form 8.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online submission; ERO verification and updated e-EPIC typically complete within 15–30 days.",
+    "eligibility": "Applicants who need Voter ID - Name Correction and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number and valid proof showing the exact desired name (Aadhaar, Indian Passport, 10th Certificate, PAN/DL; Marriage Certificate for post-marriage surname change; Gazette Notification for major name change).",
+    "notAccepted": "Submitting proof in a completely different name without marriage/Gazette linkage, or ticking unrelated Form 8 fields.",
+    "whatToCarry": "Online document upload via voters.eci.gov.in with mobile OTP; keep original name proof handy if BLO calls.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Name Correction in Electoral Roll. No passport annexure applies.",
+    "importantNote": "Ensure your Voter ID name matches your Aadhaar and Passport spelling to avoid issues during passport or bank KYC.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - Name Correction in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - Name Correction: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter id naam sudhar, voter name correction, naam galat voter list me, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id naam sudhar, voter id banwana, naya voter card",
+      "internalLinkSlugs": [
+        "/voter-id-date-of-birth-age-correction",
+        "/voter-id-photo-change",
+        "/voter-id-relative-name-correction",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - Name Correction and who should apply for it?",
+        "answer": "Correct spelling errors or update your surname after marriage/Gazette on your Voter ID card using Form 8. Applicable ECI route: Form 8 — Name Correction in Electoral Roll. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - Name Correction step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Name Correction in Electoral Roll, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - Name Correction?",
+        "answer": "Required documents for Voter ID - Name Correction: Existing EPIC number and valid proof showing the exact desired name (Aadhaar, Indian Passport, 10th Certificate, PAN/DL; Marriage Certificate for post-marriage surname change; Gazette Notification for major name change). Avoid: Submitting proof in a completely different name without marriage/Gazette linkage, or ticking unrelated Form 8 fields."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - Name Correction?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - Name Correction take?",
+        "answer": "Same-day online submission; ERO verification and updated e-EPIC typically complete within 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - Name Correction?",
+        "answer": "Online document upload via voters.eci.gov.in with mobile OTP; keep original name proof handy if BLO calls. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - Name Correction status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - Name Correction?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - Name Correction?",
+        "answer": "Key mistakes to avoid: Submitting proof in a completely different name without marriage/Gazette linkage, or ticking unrelated Form 8 fields. Ensure your Voter ID name matches your Aadhaar and Passport spelling to avoid issues during passport or bank KYC."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - Name Correction?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Name Correction in Electoral Roll), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 111,
+    "name": "Voter ID - Date of Birth / Age Correction",
+    "slug": "/voter-id-date-of-birth-age-correction",
+    "excelSlug": "/voter-id-date-of-birth-age-correction",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P2",
+    "shortDescription": "Correct an inaccurate Date of Birth or Age entry on your Voter ID card via Form 8 with valid age proof.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online submission; BLO/ERO verification generally takes 15–30 days.",
+    "eligibility": "Applicants who need Voter ID - Date of Birth / Age Correction and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number and valid Date of Birth proof (Birth Certificate, 10th/12th Board Marksheet/Certificate, Indian Passport, PAN Card, Driving Licence, or Aadhaar showing full DD/MM/YYYY).",
+    "notAccepted": "Documents showing only birth year without full DOB, applicants under 18 years of age, or unverified handwritten proofs.",
+    "whatToCarry": "Online upload via voters.eci.gov.in; keep the original DOB document available if ERO/BLO seeks physical verification.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Date of Birth / Age Correction. No passport annexure applies.",
+    "importantNote": "Voter enrolment is strictly for citizens aged 18+ on the qualifying date; double-check exact DOB against your 10th/Birth Certificate.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - Date of Birth / Age Correction in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - Date of Birth / Age Correction: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter dob correction, umar sudhar voter id, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "umar sudhar voter id, voter id banwana, naya voter card",
+      "internalLinkSlugs": [
+        "/voter-id-photo-change",
+        "/voter-id-relative-name-correction",
+        "/e-epic-download-digital-voter-card",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - Date of Birth / Age Correction and who should apply for it?",
+        "answer": "Correct an inaccurate Date of Birth or Age entry on your Voter ID card via Form 8 with valid age proof. Applicable ECI route: Form 8 — Date of Birth / Age Correction. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - Date of Birth / Age Correction step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Date of Birth / Age Correction, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - Date of Birth / Age Correction?",
+        "answer": "Required documents for Voter ID - Date of Birth / Age Correction: Existing EPIC number and valid Date of Birth proof (Birth Certificate, 10th/12th Board Marksheet/Certificate, Indian Passport, PAN Card, Driving Licence, or Aadhaar showing full DD/MM/YYYY). Avoid: Documents showing only birth year without full DOB, applicants under 18 years of age, or unverified handwritten proofs."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - Date of Birth / Age Correction?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - Date of Birth / Age Correction take?",
+        "answer": "Same-day online submission; BLO/ERO verification generally takes 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - Date of Birth / Age Correction?",
+        "answer": "Online upload via voters.eci.gov.in; keep the original DOB document available if ERO/BLO seeks physical verification. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - Date of Birth / Age Correction status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - Date of Birth / Age Correction?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - Date of Birth / Age Correction?",
+        "answer": "Key mistakes to avoid: Documents showing only birth year without full DOB, applicants under 18 years of age, or unverified handwritten proofs. Voter enrolment is strictly for citizens aged 18+ on the qualifying date; double-check exact DOB against your 10th/Birth Certificate."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - Date of Birth / Age Correction?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Date of Birth / Age Correction), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 112,
+    "name": "Voter ID - Photo Change",
+    "slug": "/voter-id-photo-change",
+    "excelSlug": "/voter-id-photo-change",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P2",
+    "shortDescription": "Replace an old, blurred, or black-and-white Voter ID photograph with a clear colour photo via Form 8.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online upload; ERO approval and e-EPIC/PVC update typically take 15–30 days.",
+    "eligibility": "Applicants who need Voter ID - Photo Change and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number, a recent clear passport-size colour photograph (plain white background, front-facing, eyes open, no glare/filters), and registered mobile OTP.",
+    "notAccepted": "Selfies with busy backgrounds, dark/blurred scans, cropped group photos, or heavily edited mobile-app pictures.",
+    "whatToCarry": "Completely online photo upload via voters.eci.gov.in; updated PVC card is dispatched by Speed Post after approval.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Photograph Update in Electoral Roll. No passport annexure applies.",
+    "importantNote": "A crisp photograph ensures hassle-free identity verification at polling stations and when using EPIC as address/ID proof.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - Photo Change in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - Photo Change: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter photo change, voter id photo sudhar, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id photo sudhar, voter id banwana, naya voter card",
+      "internalLinkSlugs": [
+        "/voter-id-relative-name-correction",
+        "/e-epic-download-digital-voter-card",
+        "/duplicate-replacement-voter-card-lost-epic",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - Photo Change and who should apply for it?",
+        "answer": "Replace an old, blurred, or black-and-white Voter ID photograph with a clear colour photo via Form 8. Applicable ECI route: Form 8 — Photograph Update in Electoral Roll. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - Photo Change step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Photograph Update in Electoral Roll, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - Photo Change?",
+        "answer": "Required documents for Voter ID - Photo Change: Existing EPIC number, a recent clear passport-size colour photograph (plain white background, front-facing, eyes open, no glare/filters), and registered mobile OTP. Avoid: Selfies with busy backgrounds, dark/blurred scans, cropped group photos, or heavily edited mobile-app pictures."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - Photo Change?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - Photo Change take?",
+        "answer": "Same-day online upload; ERO approval and e-EPIC/PVC update typically take 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - Photo Change?",
+        "answer": "Completely online photo upload via voters.eci.gov.in; updated PVC card is dispatched by Speed Post after approval. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - Photo Change status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - Photo Change?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - Photo Change?",
+        "answer": "Key mistakes to avoid: Selfies with busy backgrounds, dark/blurred scans, cropped group photos, or heavily edited mobile-app pictures. A crisp photograph ensures hassle-free identity verification at polling stations and when using EPIC as address/ID proof."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - Photo Change?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Photograph Update in Electoral Roll), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 113,
+    "name": "Voter ID - Relative Name Correction",
+    "slug": "/voter-id-relative-name-correction",
+    "excelSlug": "/voter-id-relative-name-correction",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P2",
+    "shortDescription": "Correct spelling mistakes in your Father's, Mother's, or Husband's name on your Voter ID card via Form 8.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online filing; ERO verification typically takes 15–30 days.",
+    "eligibility": "Applicants who need Voter ID - Relative Name Correction and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number and valid proof showing the relative's exact name (Aadhaar, Indian Passport, 10th Certificate, Marriage Certificate, or Ration Card as applicable).",
+    "notAccepted": "Mismatched relation type (e.g., Father vs. Husband) without supporting proof, or blurred document scans.",
+    "whatToCarry": "Online upload via voters.eci.gov.in with mobile OTP; retain originals in case of BLO verification.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Relative's Name & Relation Type Correction. No passport annexure applies.",
+    "importantNote": "Tick only the Relative's Name / Relation Type option in Form 8 to keep verification quick and straightforward.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter ID - Relative Name Correction in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter ID - Relative Name Correction: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter relative name correction, pita ka naam voter id, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/e-epic-download-digital-voter-card",
+        "/duplicate-replacement-voter-card-lost-epic",
+        "/voter-name-search-in-electoral-roll",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter ID - Relative Name Correction and who should apply for it?",
+        "answer": "Correct spelling mistakes in your Father's, Mother's, or Husband's name on your Voter ID card via Form 8. Applicable ECI route: Form 8 — Relative's Name & Relation Type Correction. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter ID - Relative Name Correction step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Relative's Name & Relation Type Correction, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter ID - Relative Name Correction?",
+        "answer": "Required documents for Voter ID - Relative Name Correction: Existing EPIC number and valid proof showing the relative's exact name (Aadhaar, Indian Passport, 10th Certificate, Marriage Certificate, or Ration Card as applicable). Avoid: Mismatched relation type (e.g., Father vs. Husband) without supporting proof, or blurred document scans."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter ID - Relative Name Correction?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter ID - Relative Name Correction take?",
+        "answer": "Same-day online filing; ERO verification typically takes 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter ID - Relative Name Correction?",
+        "answer": "Online upload via voters.eci.gov.in with mobile OTP; retain originals in case of BLO verification. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter ID - Relative Name Correction status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter ID - Relative Name Correction?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter ID - Relative Name Correction?",
+        "answer": "Key mistakes to avoid: Mismatched relation type (e.g., Father vs. Husband) without supporting proof, or blurred document scans. Tick only the Relative's Name / Relation Type option in Form 8 to keep verification quick and straightforward."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter ID - Relative Name Correction?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Relative's Name & Relation Type Correction), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 114,
+    "name": "e-EPIC Download (Digital Voter Card)",
+    "slug": "/e-epic-download-digital-voter-card",
+    "excelSlug": "/e-epic-download-digital-voter-card",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "e-EPIC & Replacement",
+    "priority": "P2",
+    "shortDescription": "Instant official QR-verified digital Voter ID (e-EPIC PDF) download via voters.eci.gov.in using mobile OTP.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Instant PDF download once mobile OTP authentication succeeds.",
+    "eligibility": "Applicants who need e-EPIC Download (Digital Voter Card) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Valid EPIC number (or approved Form 6 Reference Number), active unique mobile number linked to your electoral roll entry for OTP verification, and active status in the electoral roll.",
+    "notAccepted": "Unlinked mobile number or a mobile number shared across multiple family EPIC records (link a unique mobile number via Form 8 first).",
+    "whatToCarry": "100% online via voters.eci.gov.in or Voter Helpline App — keep your linked mobile ready for OTP.",
+    "annexureInfo": "Applicable ECI Form: Online e-EPIC Facility (No Paper Form Required). No passport annexure applies.",
+    "importantNote": "e-EPIC is an officially valid, QR-code-verifiable PDF Voter ID accepted at polling booths and for ID verification.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "e-EPIC Download (Digital Voter Card) in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "e-EPIC Download (Digital Voter Card): Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Online e-EPIC Facility (No Paper Form Required) & pan-India online assistance. Pay After Work.",
+      "keywords": "e epic download, voter card download, digital voter id, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/duplicate-replacement-voter-card-lost-epic",
+        "/voter-name-search-in-electoral-roll",
+        "/voter-mobile-number-link-update",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is e-EPIC Download (Digital Voter Card) and who should apply for it?",
+        "answer": "Instant official QR-verified digital Voter ID (e-EPIC PDF) download via voters.eci.gov.in using mobile OTP. Applicable ECI route: Online e-EPIC Facility (No Paper Form Required). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for e-EPIC Download (Digital Voter Card) step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Online e-EPIC Facility (No Paper Form Required), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for e-EPIC Download (Digital Voter Card)?",
+        "answer": "Required documents for e-EPIC Download (Digital Voter Card): Valid EPIC number (or approved Form 6 Reference Number), active unique mobile number linked to your electoral roll entry for OTP verification, and active status in the electoral roll. Avoid: Unlinked mobile number or a mobile number shared across multiple family EPIC records (link a unique mobile number via Form 8 first)."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for e-EPIC Download (Digital Voter Card)?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does e-EPIC Download (Digital Voter Card) take?",
+        "answer": "Instant PDF download once mobile OTP authentication succeeds. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for e-EPIC Download (Digital Voter Card)?",
+        "answer": "100% online via voters.eci.gov.in or Voter Helpline App — keep your linked mobile ready for OTP. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my e-EPIC Download (Digital Voter Card) status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for e-EPIC Download (Digital Voter Card)?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in e-EPIC Download (Digital Voter Card)?",
+        "answer": "Key mistakes to avoid: Unlinked mobile number or a mobile number shared across multiple family EPIC records (link a unique mobile number via Form 8 first). e-EPIC is an officially valid, QR-code-verifiable PDF Voter ID accepted at polling booths and for ID verification."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with e-EPIC Download (Digital Voter Card)?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Online e-EPIC Facility (No Paper Form Required)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 115,
+    "name": "Duplicate / Replacement Voter Card (Lost EPIC)",
+    "slug": "/duplicate-replacement-voter-card-lost-epic",
+    "excelSlug": "/duplicate-replacement-voter-card-lost-epic",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "e-EPIC & Replacement",
+    "priority": "P2",
+    "shortDescription": "Order a free replacement PVC Voter ID card via Form 8 if your original EPIC card is lost, damaged, or mutilated.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online submission; ERO approval, printing, and Speed Post delivery typically take 15–30 days.",
+    "eligibility": "Applicants who need Duplicate / Replacement Voter Card (Lost EPIC) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number, registered mobile OTP, and confirmation of current enrolled address (police FIR/GD copy if lost and requested by ERO, or selecting damaged/mutilated reason in Form 8).",
+    "notAccepted": "Attempting to change name/DOB/address inside a plain replacement request (use Form 8 Correction instead), or filing Form 6 for a lost card.",
+    "whatToCarry": "Online submission via voters.eci.gov.in or offline via BLO; the replacement PVC card is delivered free via India Post Speed Post.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Issue of Replacement EPIC Without Correction. No passport annexure applies.",
+    "importantNote": "Your 10-character EPIC number remains identical — no duplicate voter entry is created.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Duplicate / Replacement Voter Card (Lost EPIC) in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Duplicate / Replacement Voter Card (Lost EPIC): Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter card kho gaya, duplicate voter card, replacement epic, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter card kho gaya, voter id banwana, naya voter card",
+      "internalLinkSlugs": [
+        "/voter-name-search-in-electoral-roll",
+        "/voter-mobile-number-link-update",
+        "/voter-aadhaar-link-form-6b-guidance",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Duplicate / Replacement Voter Card (Lost EPIC) and who should apply for it?",
+        "answer": "Order a free replacement PVC Voter ID card via Form 8 if your original EPIC card is lost, damaged, or mutilated. Applicable ECI route: Form 8 — Issue of Replacement EPIC Without Correction. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Duplicate / Replacement Voter Card (Lost EPIC) step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Issue of Replacement EPIC Without Correction, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Duplicate / Replacement Voter Card (Lost EPIC)?",
+        "answer": "Required documents for Duplicate / Replacement Voter Card (Lost EPIC): Existing EPIC number, registered mobile OTP, and confirmation of current enrolled address (police FIR/GD copy if lost and requested by ERO, or selecting damaged/mutilated reason in Form 8). Avoid: Attempting to change name/DOB/address inside a plain replacement request (use Form 8 Correction instead), or filing Form 6 for a lost card."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Duplicate / Replacement Voter Card (Lost EPIC)?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Duplicate / Replacement Voter Card (Lost EPIC) take?",
+        "answer": "Same-day online submission; ERO approval, printing, and Speed Post delivery typically take 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Duplicate / Replacement Voter Card (Lost EPIC)?",
+        "answer": "Online submission via voters.eci.gov.in or offline via BLO; the replacement PVC card is delivered free via India Post Speed Post. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Duplicate / Replacement Voter Card (Lost EPIC) status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Duplicate / Replacement Voter Card (Lost EPIC)?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Duplicate / Replacement Voter Card (Lost EPIC)?",
+        "answer": "Key mistakes to avoid: Attempting to change name/DOB/address inside a plain replacement request (use Form 8 Correction instead), or filing Form 6 for a lost card. Your 10-character EPIC number remains identical — no duplicate voter entry is created."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Duplicate / Replacement Voter Card (Lost EPIC)?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Issue of Replacement EPIC Without Correction), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 116,
+    "name": "Voter Name Search in Electoral Roll",
+    "slug": "/voter-name-search-in-electoral-roll",
+    "excelSlug": "/voter-name-search-in-electoral-roll",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Search, Link & Status",
+    "priority": "P2",
+    "shortDescription": "Verify your active voter enrolment, EPIC number, Assembly Constituency, part/serial number & exact polling station online.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://electoralsearch.eci.gov.in",
+    "govtFeeLinkLabel": "Official Electoral Search",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Instant online result.",
+    "eligibility": "Applicants who need Voter Name Search in Electoral Roll and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Either your 10-character EPIC number, registered mobile number, OR full name, relative's name, date of birth/age, gender, state, and district.",
+    "notAccepted": "Searching with nicknames or misspelled names that differ from your electoral roll entry.",
+    "whatToCarry": "100% online — no documents or centre visit required.",
+    "annexureInfo": "Applicable ECI Form: Online Electoral Roll Search (electoralsearch.eci.gov.in). No passport annexure applies.",
+    "importantNote": "Always verify your name in the electoral roll before elections (and after Special Intensive/Summary Revisions) even if you hold a physical EPIC card.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter Name Search in Electoral Roll in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter Name Search in Electoral Roll: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Online Electoral Roll Search (electoralsearch.eci.gov.in) & pan-India online assistance. Pay After Work.",
+      "keywords": "voter list me naam check, mera naam voter list me hai, polling booth kahan hai, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/voter-mobile-number-link-update",
+        "/voter-aadhaar-link-form-6b-guidance",
+        "/voter-name-deletion-duplicate-deceased-form-7",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter Name Search in Electoral Roll and who should apply for it?",
+        "answer": "Verify your active voter enrolment, EPIC number, Assembly Constituency, part/serial number & exact polling station online. Applicable ECI route: Online Electoral Roll Search (electoralsearch.eci.gov.in). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter Name Search in Electoral Roll step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://electoralsearch.eci.gov.in) or Voter Helpline App using your mobile OTP, select Online Electoral Roll Search (electoralsearch.eci.gov.in), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter Name Search in Electoral Roll?",
+        "answer": "Required documents for Voter Name Search in Electoral Roll: Either your 10-character EPIC number, registered mobile number, OR full name, relative's name, date of birth/age, gender, state, and district. Avoid: Searching with nicknames or misspelled names that differ from your electoral roll entry."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter Name Search in Electoral Roll?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://electoralsearch.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter Name Search in Electoral Roll take?",
+        "answer": "Instant online result. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter Name Search in Electoral Roll?",
+        "answer": "100% online — no documents or centre visit required. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter Name Search in Electoral Roll status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter Name Search in Electoral Roll?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter Name Search in Electoral Roll?",
+        "answer": "Key mistakes to avoid: Searching with nicknames or misspelled names that differ from your electoral roll entry. Always verify your name in the electoral roll before elections (and after Special Intensive/Summary Revisions) even if you hold a physical EPIC card."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter Name Search in Electoral Roll?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Online Electoral Roll Search (electoralsearch.eci.gov.in)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 117,
+    "name": "Voter Mobile Number Link / Update",
+    "slug": "/voter-mobile-number-link-update",
+    "excelSlug": "/voter-mobile-number-link-update",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Search, Link & Status",
+    "priority": "P2",
+    "shortDescription": "Link or update a unique active mobile number on your Voter ID via Form 8 to unlock instant e-EPIC downloads & ECI SMS alerts.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Online submission completes immediately; portal reflection usually takes a few days to 2 weeks.",
+    "eligibility": "Applicants who need Voter Mobile Number Link / Update and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number and your active personal mobile number capable of receiving OTP (not linked as a duplicate across multiple EPIC records).",
+    "notAccepted": "Inactive/closed SIM cards or entering someone else's mobile number without OTP access.",
+    "whatToCarry": "100% online via voters.eci.gov.in — keep your active mobile handy for instant OTP verification.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Mobile Number Update in Electoral Roll. No passport annexure applies.",
+    "importantNote": "Linking a unique mobile number is mandatory to download your digital e-EPIC PDF online.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter Mobile Number Link / Update in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter Mobile Number Link / Update: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter mobile link, voter id mobile update, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/voter-aadhaar-link-form-6b-guidance",
+        "/voter-name-deletion-duplicate-deceased-form-7",
+        "/overseas-nri-voter-registration-form-6a",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter Mobile Number Link / Update and who should apply for it?",
+        "answer": "Link or update a unique active mobile number on your Voter ID via Form 8 to unlock instant e-EPIC downloads & ECI SMS alerts. Applicable ECI route: Form 8 — Mobile Number Update in Electoral Roll. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter Mobile Number Link / Update step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Mobile Number Update in Electoral Roll, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter Mobile Number Link / Update?",
+        "answer": "Required documents for Voter Mobile Number Link / Update: Existing EPIC number and your active personal mobile number capable of receiving OTP (not linked as a duplicate across multiple EPIC records). Avoid: Inactive/closed SIM cards or entering someone else's mobile number without OTP access."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter Mobile Number Link / Update?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter Mobile Number Link / Update take?",
+        "answer": "Online submission completes immediately; portal reflection usually takes a few days to 2 weeks. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter Mobile Number Link / Update?",
+        "answer": "100% online via voters.eci.gov.in — keep your active mobile handy for instant OTP verification. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter Mobile Number Link / Update status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter Mobile Number Link / Update?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter Mobile Number Link / Update?",
+        "answer": "Key mistakes to avoid: Inactive/closed SIM cards or entering someone else's mobile number without OTP access. Linking a unique mobile number is mandatory to download your digital e-EPIC PDF online."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter Mobile Number Link / Update?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Mobile Number Update in Electoral Roll), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 118,
+    "name": "Voter Aadhaar Link (Form 6B) Guidance",
+    "slug": "/voter-aadhaar-link-form-6b-guidance",
+    "excelSlug": "/voter-aadhaar-link-form-6b-guidance",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Search, Link & Status",
+    "priority": "P3",
+    "shortDescription": "Voluntary Aadhaar–Voter ID seeding guidance via Form 6B on voters.eci.gov.in or through your local BLO.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online submission; verification status updates on voters.eci.gov.in.",
+    "eligibility": "Applicants who need Voter Aadhaar Link (Form 6B) Guidance and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number, Aadhaar number (or one of the alternative listed IDs if opting not to furnish Aadhaar), and mobile OTP.",
+    "notAccepted": "Submitting another person's Aadhaar details or mismatched EPIC credentials.",
+    "whatToCarry": "100% online via voters.eci.gov.in or offline via BLO.",
+    "annexureInfo": "Applicable ECI Form: Form 6B — Letter of Information of Aadhaar Number (Voluntary). No passport annexure applies.",
+    "importantNote": "Important: Providing Aadhaar via Form 6B is strictly voluntary — your name will NOT be deleted from the electoral roll if you choose not to link it.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter Aadhaar Link (Form 6B) Guidance in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter Aadhaar Link (Form 6B) Guidance: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 6B & pan-India online assistance. Pay After Work.",
+      "keywords": "voter aadhaar link, form 6b, voter id aadhaar jodna, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/voter-name-deletion-duplicate-deceased-form-7",
+        "/overseas-nri-voter-registration-form-6a",
+        "/pwd-voter-marking-disability-update",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter Aadhaar Link (Form 6B) Guidance and who should apply for it?",
+        "answer": "Voluntary Aadhaar–Voter ID seeding guidance via Form 6B on voters.eci.gov.in or through your local BLO. Applicable ECI route: Form 6B — Letter of Information of Aadhaar Number (Voluntary). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter Aadhaar Link (Form 6B) Guidance step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 6B — Letter of Information of Aadhaar Number (Voluntary), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter Aadhaar Link (Form 6B) Guidance?",
+        "answer": "Required documents for Voter Aadhaar Link (Form 6B) Guidance: Existing EPIC number, Aadhaar number (or one of the alternative listed IDs if opting not to furnish Aadhaar), and mobile OTP. Avoid: Submitting another person's Aadhaar details or mismatched EPIC credentials."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter Aadhaar Link (Form 6B) Guidance?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter Aadhaar Link (Form 6B) Guidance take?",
+        "answer": "Same-day online submission; verification status updates on voters.eci.gov.in. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter Aadhaar Link (Form 6B) Guidance?",
+        "answer": "100% online via voters.eci.gov.in or offline via BLO. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter Aadhaar Link (Form 6B) Guidance status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter Aadhaar Link (Form 6B) Guidance?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter Aadhaar Link (Form 6B) Guidance?",
+        "answer": "Key mistakes to avoid: Submitting another person's Aadhaar details or mismatched EPIC credentials. Important: Providing Aadhaar via Form 6B is strictly voluntary — your name will NOT be deleted from the electoral roll if you choose not to link it."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter Aadhaar Link (Form 6B) Guidance?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 6B — Letter of Information of Aadhaar Number (Voluntary)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 119,
+    "name": "Voter Name Deletion - Duplicate / Deceased (Form 7)",
+    "slug": "/voter-name-deletion-duplicate-deceased-form-7",
+    "excelSlug": "/voter-name-deletion-duplicate-deceased-form-7",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Search, Link & Status",
+    "priority": "P2",
+    "shortDescription": "Delete a duplicate, permanently shifted, or deceased family member's name from the electoral roll using Form 7.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day filing; BLO/ERO verification and notice period generally take 15–30 days.",
+    "eligibility": "Applicants who need Voter Name Deletion - Duplicate / Deceased (Form 7) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Applicant's EPIC details (must be an elector of the same constituency), EPIC/roll details of the entry to be deleted, and supporting proof such as a Death Certificate (in deceased cases) or duplicate-entry details.",
+    "notAccepted": "Submitting false deletion requests without valid grounds (triggers ERO notice/hearing), or filing deletions after the 10th day of an election announcement.",
+    "whatToCarry": "Online via voters.eci.gov.in or offline via BLO/ERO; BLO field verification and statutory notice apply before final deletion.",
+    "annexureInfo": "Applicable ECI Form: Form 7 — Objection / Deletion of Name from Existing Electoral Roll. No passport annexure applies.",
+    "importantNote": "Deleting duplicate or deceased entries keeps the electoral roll clean and prevents wrongful objections.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter Name Deletion - Duplicate / Deceased (Form 7) in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter Name Deletion - Duplicate / Deceased (Form 7): Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 7 & pan-India online assistance. Pay After Work.",
+      "keywords": "voter naam delete, duplicate voter entry hatana, form 7, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/overseas-nri-voter-registration-form-6a",
+        "/pwd-voter-marking-disability-update",
+        "/voter-application-status-track",
+        "/voter-id-new-application"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter Name Deletion - Duplicate / Deceased (Form 7) and who should apply for it?",
+        "answer": "Delete a duplicate, permanently shifted, or deceased family member's name from the electoral roll using Form 7. Applicable ECI route: Form 7 — Objection / Deletion of Name from Existing Electoral Roll. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter Name Deletion - Duplicate / Deceased (Form 7) step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 7 — Objection / Deletion of Name from Existing Electoral Roll, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter Name Deletion - Duplicate / Deceased (Form 7)?",
+        "answer": "Required documents for Voter Name Deletion - Duplicate / Deceased (Form 7): Applicant's EPIC details (must be an elector of the same constituency), EPIC/roll details of the entry to be deleted, and supporting proof such as a Death Certificate (in deceased cases) or duplicate-entry details. Avoid: Submitting false deletion requests without valid grounds (triggers ERO notice/hearing), or filing deletions after the 10th day of an election announcement."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter Name Deletion - Duplicate / Deceased (Form 7)?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter Name Deletion - Duplicate / Deceased (Form 7) take?",
+        "answer": "Same-day filing; BLO/ERO verification and notice period generally take 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter Name Deletion - Duplicate / Deceased (Form 7)?",
+        "answer": "Online via voters.eci.gov.in or offline via BLO/ERO; BLO field verification and statutory notice apply before final deletion. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter Name Deletion - Duplicate / Deceased (Form 7) status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter Name Deletion - Duplicate / Deceased (Form 7)?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter Name Deletion - Duplicate / Deceased (Form 7)?",
+        "answer": "Key mistakes to avoid: Submitting false deletion requests without valid grounds (triggers ERO notice/hearing), or filing deletions after the 10th day of an election announcement. Deleting duplicate or deceased entries keeps the electoral roll clean and prevents wrongful objections."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter Name Deletion - Duplicate / Deceased (Form 7)?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 7 — Objection / Deletion of Name from Existing Electoral Roll), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 120,
+    "name": "Overseas / NRI Voter Registration (Form 6A)",
+    "slug": "/overseas-nri-voter-registration-form-6a",
+    "excelSlug": "/overseas-nri-voter-registration-form-6a",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "New & NRI Registration",
+    "priority": "P2",
+    "shortDescription": "Register as an Overseas / NRI Indian Voter via Form 6A using your valid Indian passport and visa pages.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online filing; BLO/ERO/Mission verification typically takes 20–45 days.",
+    "eligibility": "NRI/foreign applicants (as applicable to the category) who need Overseas / NRI Voter Registration (Form 6A) and hold the required passport/status documents. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Recent passport-size colour photo, self-attested copies of valid Indian passport pages (photo, Indian address, personal particulars) and the valid foreign visa endorsement page.",
+    "notAccepted": "Indian-origin individuals who have acquired foreign citizenship (only Indian passport holders are eligible), or keeping an active domestic EPIC without surrendering it.",
+    "whatToCarry": "Online submission via voters.eci.gov.in (or by post/in person to the ERO). BLO verifies at your Indian passport address (or via Indian Mission if no relative is present).",
+    "annexureInfo": "Applicable ECI Form: Form 6A — Inclusion of Name in Electoral Roll by an Overseas Elector. No passport annexure applies.",
+    "importantNote": "Overseas electors are enrolled in a separate section without an EPIC card and vote in person at their polling station by presenting their original Indian passport.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Overseas / NRI Voter Registration (Form 6A) in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Overseas / NRI Voter Registration (Form 6A): Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 6A & pan-India online assistance. Pay After Work.",
+      "keywords": "nri voter id, overseas voter registration, form 6a, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/pwd-voter-marking-disability-update",
+        "/voter-application-status-track",
+        "/voter-id-new-application",
+        "/voter-id-correction"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Overseas / NRI Voter Registration (Form 6A) and who should apply for it?",
+        "answer": "Register as an Overseas / NRI Indian Voter via Form 6A using your valid Indian passport and visa pages. Applicable ECI route: Form 6A — Inclusion of Name in Electoral Roll by an Overseas Elector. Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Overseas / NRI Voter Registration (Form 6A) step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 6A — Inclusion of Name in Electoral Roll by an Overseas Elector, fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Overseas / NRI Voter Registration (Form 6A)?",
+        "answer": "Required documents for Overseas / NRI Voter Registration (Form 6A): Recent passport-size colour photo, self-attested copies of valid Indian passport pages (photo, Indian address, personal particulars) and the valid foreign visa endorsement page. Avoid: Indian-origin individuals who have acquired foreign citizenship (only Indian passport holders are eligible), or keeping an active domestic EPIC without surrendering it."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Overseas / NRI Voter Registration (Form 6A)?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Overseas / NRI Voter Registration (Form 6A) take?",
+        "answer": "Same-day online filing; BLO/ERO/Mission verification typically takes 20–45 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Overseas / NRI Voter Registration (Form 6A)?",
+        "answer": "Online submission via voters.eci.gov.in (or by post/in person to the ERO). BLO verifies at your Indian passport address (or via Indian Mission if no relative is present). Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Overseas / NRI Voter Registration (Form 6A) status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Overseas / NRI Voter Registration (Form 6A)?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Overseas / NRI Voter Registration (Form 6A)?",
+        "answer": "Key mistakes to avoid: Indian-origin individuals who have acquired foreign citizenship (only Indian passport holders are eligible), or keeping an active domestic EPIC without surrendering it. Overseas electors are enrolled in a separate section without an EPIC card and vote in person at their polling station by presenting their original Indian passport."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Overseas / NRI Voter Registration (Form 6A)?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 6A — Inclusion of Name in Electoral Roll by an Overseas Elector), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 121,
+    "name": "PwD Voter Marking / Disability Update",
+    "slug": "/pwd-voter-marking-disability-update",
+    "excelSlug": "/pwd-voter-marking-disability-update",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Corrections & Shifting",
+    "priority": "P2",
+    "shortDescription": "Flag Persons with Disabilities (PwD) status on your Voter ID via Form 8 to access wheelchair, priority & home-voting facilities.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Same-day online filing; ERO update generally completes within 15–30 days.",
+    "eligibility": "Applicants who need PwD Voter Marking / Disability Update and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Existing EPIC number, disability category selection (Locomotor, Visual, Deaf & Dumb, or Other), percentage of disability, and UDID / Disability Certificate (if available).",
+    "notAccepted": "Submitting incomplete EPIC details or wrong disability category entries.",
+    "whatToCarry": "Online via voters.eci.gov.in, Saksham-ECI App, or through your BLO.",
+    "annexureInfo": "Applicable ECI Form: Form 8 — Marking of Person with Disability (PwD). No passport annexure applies.",
+    "importantNote": "PwD marking unlocks ECI polling-day accessibility support including wheelchairs, pick-up/drop assistance, and postal ballot eligibility for 40%+ benchmark disabilities.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "PwD Voter Marking / Disability Update in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "PwD Voter Marking / Disability Update: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Form 8 & pan-India online assistance. Pay After Work.",
+      "keywords": "pwd voter, divyang voter marking, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/voter-application-status-track",
+        "/voter-id-new-application",
+        "/voter-id-correction",
+        "/voter-id-address-shifting-same-constituency"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is PwD Voter Marking / Disability Update and who should apply for it?",
+        "answer": "Flag Persons with Disabilities (PwD) status on your Voter ID via Form 8 to access wheelchair, priority & home-voting facilities. Applicable ECI route: Form 8 — Marking of Person with Disability (PwD). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for PwD Voter Marking / Disability Update step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Form 8 — Marking of Person with Disability (PwD), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for PwD Voter Marking / Disability Update?",
+        "answer": "Required documents for PwD Voter Marking / Disability Update: Existing EPIC number, disability category selection (Locomotor, Visual, Deaf & Dumb, or Other), percentage of disability, and UDID / Disability Certificate (if available). Avoid: Submitting incomplete EPIC details or wrong disability category entries."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for PwD Voter Marking / Disability Update?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does PwD Voter Marking / Disability Update take?",
+        "answer": "Same-day online filing; ERO update generally completes within 15–30 days. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for PwD Voter Marking / Disability Update?",
+        "answer": "Online via voters.eci.gov.in, Saksham-ECI App, or through your BLO. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my PwD Voter Marking / Disability Update status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for PwD Voter Marking / Disability Update?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in PwD Voter Marking / Disability Update?",
+        "answer": "Key mistakes to avoid: Submitting incomplete EPIC details or wrong disability category entries. PwD marking unlocks ECI polling-day accessibility support including wheelchairs, pick-up/drop assistance, and postal ballot eligibility for 40%+ benchmark disabilities."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with PwD Voter Marking / Disability Update?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Form 8 — Marking of Person with Disability (PwD)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  },
+  {
+    "sno": 122,
+    "name": "Voter Application Status Track",
+    "slug": "/voter-application-status-track",
+    "excelSlug": "/voter-application-status-track",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Search, Link & Status",
+    "priority": "P3",
+    "shortDescription": "Track the live approval, BLO verification, ERO decision & Speed Post dispatch status of your Voter ID application online.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on voters.eci.gov.in — ECI charges no government fee for Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, or PVC EPIC card Speed Post delivery).",
+    "govtFeeLink": "https://voters.eci.gov.in",
+    "govtFeeLinkLabel": "Official ECI Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Instant live status lookup.",
+    "eligibility": "Applicants who need Voter Application Status Track and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Form Reference ID (generated upon submitting Form 6, 6A, 6B, 7, or 8) and the State selected during application.",
+    "notAccepted": "Submitting multiple duplicate Form 6/8 applications while your first Reference ID is still under BLO/ERO verification.",
+    "whatToCarry": "100% online — keep your Reference ID SMS/acknowledgement slip handy.",
+    "annexureInfo": "Applicable ECI Form: Online Application Status Tracker (voters.eci.gov.in). No passport annexure applies.",
+    "importantNote": "Always check your tracking stage (Submitted → BLO Appointed → Field Verified → Accepted/Rejected) before filing any follow-up.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Voter Application Status Track in India — ECI Form, Documents & Free Process | The Passports Experts",
+      "metaDescription": "Voter Application Status Track: Official ECI Govt Fee (₹0 Free), Service Charge (Depends on Case), required documents, Online Application Status Tracker (voters.eci.gov.in) & pan-India online assistance. Pay After Work.",
+      "keywords": "voter application status, form 6 status, voter id kab aayega, voter id banwana, naya voter card, voter list me naam, voter id correction, voter card kho gaya, duplicate voter card, e-epic download, voter address change, form 6, form 8, voter helpline 1950, chunav card, matdata pehchan patra",
+      "hindiKeywords": "voter id banwana, naya voter card, voter card kho gaya",
+      "internalLinkSlugs": [
+        "/voter-id-new-application",
+        "/voter-id-correction",
+        "/voter-id-address-shifting-same-constituency",
+        "/duplicate-replacement-voter-card-lost-epic"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Voter Application Status Track and who should apply for it?",
+        "answer": "Track the live approval, BLO verification, ERO decision & Speed Post dispatch status of your Voter ID application online. Applicable ECI route: Online Application Status Tracker (voters.eci.gov.in). Choose this exact service so your electoral roll entry is processed without duplicate-record or form-mismatch objections."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Voter Application Status Track step by step?",
+        "answer": "Log in to the official Election Commission of India portal (https://voters.eci.gov.in) or Voter Helpline App using your mobile OTP, select Online Application Status Tracker (voters.eci.gov.in), fill in details matching your supporting proofs, upload clear documents, and save the Reference ID to track BLO/ERO verification."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Voter Application Status Track?",
+        "answer": "Required documents for Voter Application Status Track: Form Reference ID (generated upon submitting Form 6, 6A, 6B, 7, or 8) and the State selected during application. Avoid: Submitting multiple duplicate Form 6/8 applications while your first Reference ID is still under BLO/ERO verification."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee and service charge for Voter Application Status Track?",
+        "answer": "Official Election Commission of India (ECI) government fee is ₹0 (100% FREE across Form 6, Form 6A, Form 6B, Form 7, Form 8, e-EPIC download, and Speed Post delivery). Our consultancy service charge depends on the case and is confirmed clearly on WhatsApp or call before filing (Pay After Work applies). Verify directly on https://voters.eci.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Voter Application Status Track take?",
+        "answer": "Instant live status lookup. Final approval depends on BLO field verification, ERO review, and ECI revision schedules."
+      },
+      {
+        "intent": "What to carry",
+        "question": "Is an office visit required, and what should I keep ready for Voter Application Status Track?",
+        "answer": "100% online — keep your Reference ID SMS/acknowledgement slip handy. Keep clear originals and your active OTP mobile number ready so BLO verification completes smoothly."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I track my Voter Application Status Track status?",
+        "answer": "Track live status anytime on https://voters.eci.gov.in using your Reference ID and State, or call the ECI national helpline 1950. Do not submit a duplicate form while your application is under BLO/ERO review."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there a Tatkaal or urgent option for Voter Application Status Track?",
+        "answer": "The Election Commission of India does not offer a paid Tatkaal lane for Voter ID applications. Filing accurate documents early (well ahead of election cut-off dates) and keeping your mobile active for BLO calls is the fastest way to get approved."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes can cause rejection in Voter Application Status Track?",
+        "answer": "Key mistakes to avoid: Submitting multiple duplicate Form 6/8 applications while your first Reference ID is still under BLO/ERO verification. Always check your tracking stage (Submitted → BLO Appointed → Field Verified → Accepted/Rejected) before filing any follow-up."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Voter Application Status Track?",
+        "answer": "We pre-check your age/address/identity proofs, select the right ECI form (Online Application Status Tracker (voters.eci.gov.in)), submit an error-free online application, and guide you through BLO verification and e-EPIC download across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Election Commission of India."
+      }
+    ]
+  }
+]

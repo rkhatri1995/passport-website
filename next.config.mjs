@@ -4,6 +4,16 @@ const nextConfig = {
     return [
       // Annexures & PDFs
       {
+        source: "/annexures",
+        destination: "/passport-annexures",
+        permanent: true,
+      },
+      {
+        source: "/blogs",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
         source: "/articles/annexure-d-passport.html",
         destination: "/passport-annexures",
         permanent: true,
@@ -50,6 +60,16 @@ const nextConfig = {
       {
         source: "/passport-fees-india",
         destination: "/charges",
+        permanent: true,
+      },
+      {
+        source: "/pcc",
+        destination: "/police-clearance-certificate-pcc",
+        permanent: true,
+      },
+      {
+        source: "/pcc/:lang",
+        destination: "/police-clearance-certificate-pcc",
         permanent: true,
       },
       {

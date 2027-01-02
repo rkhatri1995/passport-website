@@ -44,7 +44,16 @@ export default function TrustReviewsSection() {
           Trust · Reviews · Transparency
         </p>
         <h2 className="mt-2 text-3xl font-black sm:text-4xl">
-          4.8★ (506+ Reviews)
+          <a
+            href={GOOGLE_WRITE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Leave a Google Review"
+            aria-label="Write a Google Review for The Passports Experts"
+            className="cursor-pointer hover:opacity-85 transition-opacity"
+          >
+            4.8★ (506+ Reviews)
+          </a>
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-blue-100">
           This rating is not written by us — these are genuine customer reviews on Google. Please read them and decide for yourself.
@@ -94,6 +103,8 @@ export default function TrustReviewsSection() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
           href="https://wa.me/917082942901?text=Hello%2C%20I%20need%20information%20about%20a%20passport"
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-full bg-green-600 px-6 py-3 text-sm font-black text-white shadow hover:bg-green-700"
         >
           💬 WhatsApp: 7082942901

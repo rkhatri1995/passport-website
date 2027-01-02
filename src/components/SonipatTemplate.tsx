@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 import {
   MapPin,
   CheckCircle2,
@@ -278,8 +279,12 @@ export default function SonipatTemplate({
                 {/* Trust Badge & CTAs */}
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <a
-                    href="#sonipat-reviews"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl bg-[#0F213E] border border-[rgba(212,175,55,0.28)] hover:border-[rgba(245,208,97,0.5)] text-xs font-bold text-[#F8FAFC] shadow-xs transition-colors"
+                    href={GOOGLE_WRITE_REVIEW_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Leave a Google Review"
+                    aria-label="Write a Google Review for The Passports Experts"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl bg-[#0F213E] border border-[rgba(212,175,55,0.28)] hover:border-[rgba(245,208,97,0.5)] text-xs font-bold text-[#F8FAFC] shadow-xs cursor-pointer hover:opacity-85 transition-opacity"
                   >
                     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                       <path

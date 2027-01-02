@@ -5,6 +5,7 @@ import Link from "next/link";
 import SitePageShell from "@/components/SitePageShell";
 import Footer from "@/components/Footer";
 import MsmeBadge from "@/components/MsmeBadge";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 import {
   MapPin,
   Phone,
@@ -132,10 +133,12 @@ export default function AboutUsClient({
                     <MsmeBadge urn={msmeUrn} certificateUrl={msmeCertificateUrl} />
 
                     <a
-                      href="https://www.google.com/search?q=The+Passports+Experts+Sonipat+Reviews"
+                      href={GOOGLE_WRITE_REVIEW_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] hover:border-[#0B3A75] text-xs font-semibold transition-colors"
+                      title="Leave a Google Review"
+                      aria-label="Write a Google Review for The Passports Experts"
+                      className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] hover:border-[#0B3A75] hover:opacity-85 text-xs font-semibold transition-opacity cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Star className="w-4 h-4 fill-[#FDB913] text-[#FDB913]" aria-hidden="true" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FooterSocialLinks, BackToTopButton } from "./FooterExtras";
 import MsmeBadge from "./MsmeBadge";
 import { LEGAL_LINKS } from "./LegalDocumentLayout";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 import {
   Phone,
   Mail,
@@ -85,7 +86,7 @@ export default function Footer({ onOpenWizard }: FooterProps) {
     "text-sm text-[#333333] hover:text-[#0B3A75] hover:underline transition-colors text-left block";
 
   return (
-    <footer className="w-full bg-[#F5F6F8] border-t border-[#E2E8F0] text-[#333333] pt-10 pb-4">
+    <footer className="site-footer-navy w-full pt-10 pb-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
         {/* Balanced 4-Column Utility Footer */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
@@ -110,10 +111,12 @@ export default function Footer({ onOpenWizard }: FooterProps) {
 
             <div>
               <a
-                href={GOOGLE_REVIEWS_URL}
+                href={GOOGLE_WRITE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B3A75] hover:underline"
+                title="Leave a Google Review"
+                aria-label="Write a Google Review for The Passports Experts"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B3A75] hover:underline hover:opacity-85 transition-opacity cursor-pointer"
               >
                 <Star className="w-4 h-4 fill-[#FDB913] text-[#FDB913] shrink-0" aria-hidden="true" />
                 <span>4.8★ (506+ Reviews)</span>
@@ -143,7 +146,7 @@ export default function Footer({ onOpenWizard }: FooterProps) {
                 className="inline-flex items-center gap-2 font-semibold text-[#0B3A75] hover:underline whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 text-[#0B3A75] shrink-0" aria-hidden="true" />
-                <span>+91-70829-42901</span>
+                <span className="notranslate">+91-70829-42901</span>
               </a>
             </div>
 
@@ -184,13 +187,9 @@ export default function Footer({ onOpenWizard }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenWizard("Minor Passport")}
-                  className={`${linkClass} cursor-pointer`}
-                >
+                <Link href="/minor-passport-below-18" className={linkClass}>
                   Minor Passport
-                </button>
+                </Link>
               </li>
               <li>
                 <Link href="/lost-damaged-passport-india" className={linkClass}>
@@ -434,15 +433,25 @@ export default function Footer({ onOpenWizard }: FooterProps) {
 
         {/* Verified Enterprise Registration Badge + Statutory Disclaimer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <div className="lg:col-span-4 flex">
+          <div className="lg:col-span-4 flex flex-col gap-2">
             <MsmeBadge
-              urn={process.env.NEXT_PUBLIC_UDYAM_URN}
+              urn={process.env.NEXT_PUBLIC_UDYAM_URN || "UDYAM-HR-18-0043903"}
               certificateUrl={
-                process.env.NEXT_PUBLIC_MSME_CERTIFICATE_URL || "/about-us#credentials"
+                process.env.NEXT_PUBLIC_MSME_CERTIFICATE_URL ||
+                "/docs/msme-udyam-certificate.pdf"
               }
               compact={true}
               className="w-full"
             />
+            <a
+              href="/docs/msme-udyam-certificate.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-semibold text-[#0B3A75] hover:underline px-1"
+            >
+              MSME Registered (Udyam No:{" "}
+              <span className="notranslate font-mono">UDYAM-HR-18-0043903</span>)
+            </a>
           </div>
 
           <div className="lg:col-span-8 p-4 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] text-[11px] text-[#555555] leading-relaxed flex items-start gap-2.5">

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import GoogleTranslateProvider from "@/components/GoogleTranslateProvider";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -72,7 +73,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="passport"
       className={`light ${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
@@ -88,7 +88,8 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased bg-[#060B14] text-[#F8FAFC] min-h-screen font-sans">
+      <body className="antialiased bg-[#FFFFFF] text-[#334155] min-h-screen font-sans">
+        <GoogleTranslateProvider />
         {children}
       </body>
     </html>

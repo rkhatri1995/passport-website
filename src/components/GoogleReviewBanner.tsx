@@ -2,8 +2,7 @@
 
 import React from "react";
 import { Star, ExternalLink } from "lucide-react";
-
-const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CfO5OIF3h4c2EAE/review";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/search?q=THE+PASSPORT+EXPERTS+PASSPORT+AGENT+CSC+PASSPORT+SEVA+KENDRA&oq=THE+PASSPORT+EXPERTS+PASSPORT+AGENT+CSC+PASSPORT+SEVA+KENDRA&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRigATIHCAQQIRiSAzIHCAUQIRiSAzIHCAYQIRiSAzIHCAcQIRiSA9IBBzkyNmowajeoAgCwAgA&sourceid=chrome&ie=UTF-8#sv=CAwS8gMKBmxjbF9wdhJ2CgNwdnESb0NnMHZaeTh4TVd4ek5HSTJiR0o0SWtJS1BGUklSU0JRUVZOVFVFOVNWQ0JGV0ZCRlVsUlRJRkJCVTFOUVQxSlVJRUZIUlU1VUlFTlRReUJRUVZOVFVFOVNWQ0JUUlZaQklFdEZUa1JTUVJBQ0dBTRKEAgoDbHFpEvwBQ2p4VVNFVWdVRUZUVTFCUFVsUWdSVmhRUlZKVVV5QlFRVk5UVUU5U1ZDQkJSMFZPVkNCRFUwTWdVRUZUVTFCUFVsUWdVMFZXUVNCTFJVNUVVa0ZJM0pLTnhlQ3lnSUFJV21JUUFCQUJFQUlRQXhBRUVBVVFCaEFIRUFnWUFCZ0JHQUlZQXhnRUdBVVlCaGdIR0FnaVBIUm9aU0J3WVhOemNHOXlkQ0JsZUhCbGNuUnpJSEJoYzNOd2IzSjBJR0ZuWlc1MElHTnpZeUJ3WVhOemNHOXlkQ0J6WlhaaElHdGxibVJ5WVpJQkRuQmhjM053YjNKMFgyRm5aVzUwEhIKA3RicxILbHJmOiEzc0lBRT0SQQoBcRI8VEhFIFBBU1NQT1JUIEVYUEVSVFMgUEFTU1BPUlQgQUdFTlQgQ1NDIFBBU1NQT1JUIFNFVkEgS0VORFJBGhJsb2NhbC1wbGFjZS12aWV3ZXIYCiD89rT6Cg";
@@ -38,20 +37,27 @@ export default function GoogleReviewBanner() {
   return (
     <section
       aria-label="Google My Business Rating"
-      className="w-full border-y border-[rgba(255,255,255,0.08)] bg-[#0B1D3A]/55"
+      className="w-full border-y border-[#E2E8F0] bg-[#F7F9FC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Left Side: Google G Icon + Label + 4.8 + Stars + Google Reviews */}
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+        <a
+          href={GOOGLE_WRITE_REVIEW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Leave a Google Review"
+          aria-label="Write a Google Review for The Passports Experts"
+          className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 cursor-pointer hover:opacity-85 transition-opacity"
+        >
           <div className="flex items-center gap-2.5">
             <GoogleGIcon />
-            <span className="text-sm sm:text-base font-bold text-[#F8FAFC]">
+            <span className="text-sm sm:text-base font-bold text-[#0B2C5D]">
               Google My Business
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xl sm:text-2xl font-black text-[#F8FAFC] font-mono leading-none">
+            <span className="text-xl sm:text-2xl font-black text-[#0B2C5D] font-mono leading-none">
               4.8
             </span>
             <div className="flex text-amber-400 gap-0.5" aria-label="4.8 out of 5 stars">
@@ -61,10 +67,10 @@ export default function GoogleReviewBanner() {
             </div>
           </div>
 
-          <span className="text-xs font-semibold text-[#CBD5E1]">
+          <span className="text-xs font-semibold text-[#475569]">
             Based on 506+ Google Reviews
           </span>
-        </div>
+        </a>
 
         {/* Right Side: Action Buttons */}
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-center lg:justify-end gap-2.5 shrink-0">
@@ -72,7 +78,7 @@ export default function GoogleReviewBanner() {
             href={GOOGLE_WRITE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[42px] py-2 px-4 rounded-xl bg-white hover:bg-neutral-100 border border-[#3B82F6]/60 text-[#F8FAFC] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-xs whitespace-nowrap"
+            className="min-h-[42px] py-2 px-4 rounded-xl bg-white hover:bg-[#F3F6FB] border border-[#0B2C5D]/25 text-[#0B2C5D] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-xs whitespace-nowrap"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -99,7 +105,7 @@ export default function GoogleReviewBanner() {
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[42px] py-2 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-sm whitespace-nowrap"
+            className="min-h-[42px] py-2 px-4 rounded-xl bg-[#0B2C5D] hover:bg-[#082147] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-sm whitespace-nowrap"
           >
             <ExternalLink className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
             <span>Read All Reviews</span>

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import SitePageShell from "@/components/SitePageShell";
 import Footer from "@/components/Footer";
-import { BUSINESS_CONFIG } from "@/lib/businessConfig";
+import { BUSINESS_CONFIG, GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 import {
   Baby,
   MapPin,
@@ -249,10 +249,17 @@ export default function AadhaarSonipatClient({
                         <ShieldCheck className="w-3.5 h-3.5 text-[#0B3A75]" aria-hidden="true" />
                         <span>PAY AFTER WORK</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] text-[11px] font-bold text-[#0B3A75]">
+                      <a
+                        href={GOOGLE_WRITE_REVIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Leave a Google Review"
+                        aria-label="Write a Google Review for The Passports Experts"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] text-[11px] font-bold text-[#0B3A75] cursor-pointer hover:opacity-85 transition-opacity"
+                      >
                         <Star className="w-3.5 h-3.5 fill-[#FDB913] text-[#FDB913]" aria-hidden="true" />
                         <span>{BUSINESS_CONFIG.ratingBadgeShort}</span>
-                      </span>
+                      </a>
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] text-[11px] font-bold text-[#0B3A75]">
                         <Clock className="w-3.5 h-3.5 text-[#0B3A75]" aria-hidden="true" />
                         <span>{BUSINESS_CONFIG.hoursText}</span>
@@ -587,10 +594,17 @@ export default function AadhaarSonipatClient({
                         <Clock className="w-4 h-4 text-[#0B3A75]" aria-hidden="true" />
                         <span>{BUSINESS_CONFIG.hoursText}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[#475569] font-medium">
+                      <a
+                        href={GOOGLE_WRITE_REVIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Leave a Google Review"
+                        aria-label="Write a Google Review for The Passports Experts"
+                        className="inline-flex items-center gap-1.5 text-[#475569] font-medium cursor-pointer hover:opacity-85 transition-opacity"
+                      >
                         <Star className="w-4 h-4 fill-[#FDB913] text-[#FDB913]" aria-hidden="true" />
                         <span>{BUSINESS_CONFIG.ratingBadgeShort}</span>
-                      </span>
+                      </a>
                     </div>
                   </div>
                 </div>

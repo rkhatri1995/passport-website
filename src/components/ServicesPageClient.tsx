@@ -5,6 +5,13 @@ import Link from "next/link";
 import { ArrowRight, BookOpenCheck, FileBadge2, ShieldCheck } from "lucide-react";
 import SitePageShell from "./SitePageShell";
 import ServicesGrid from "./ServicesGrid";
+import PassportDirectorySection from "./PassportDirectorySection";
+import ApostilleDirectorySection from "./ApostilleDirectorySection";
+import VisaDirectorySection from "./VisaDirectorySection";
+import VoterDirectorySection from "./VoterDirectorySection";
+import GazetteDirectorySection from "./GazetteDirectorySection";
+import MsmeDirectorySection from "./MsmeDirectorySection";
+import LocDirectorySection from "./LocDirectorySection";
 import CheckOutFaqsLink from "./CheckOutFaqsLink";
 
 export default function ServicesPageClient() {
@@ -53,7 +60,7 @@ export default function ServicesPageClient() {
               </Link>
 
               <Link
-                href="/pcc"
+                href="/police-clearance-certificate-pcc"
                 className="rounded-2xl bg-white border border-neutral-300 hover:border-black p-5 flex items-center justify-between gap-3 shadow-xs transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -80,6 +87,27 @@ export default function ServicesPageClient() {
             onSelectService={actions.openWizard}
             onOpenTatkaalChecker={actions.openTatkaalChecker}
           />
+
+          {/* Complete 62 Passport Services Directory */}
+          <PassportDirectorySection />
+
+          {/* Complete 13 MEA Apostille & Attestation Services Directory */}
+          <ApostilleDirectorySection />
+
+          {/* Complete 30 Visa & Immigration Services Directory */}
+          <VisaDirectorySection />
+
+          {/* Complete 17 Voter ID Services Directory */}
+          <VoterDirectorySection />
+
+          {/* Complete 14 Gazette of India Services Directory */}
+          <GazetteDirectorySection />
+
+          {/* Complete 9 Business & MSME (Udyam) Services Directory */}
+          <MsmeDirectorySection />
+
+          {/* Complete 5 Legal Assistance — LOC Services Directory */}
+          <LocDirectorySection />
 
           <CheckOutFaqsLink href="/faqs/services" contextLabel="Our Services" />
         </main>

@@ -2,6 +2,8 @@
  * Single source of truth for The Passports Experts business identity,
  * office address, Google rating, and operating hours.
  */
+export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CfO5OIF3h4c2EAE/review";
+
 export const BUSINESS_CONFIG = {
   brandName: "The Passports Experts",
   phone: "+91-70829-42901",

@@ -15,21 +15,24 @@ import {
   Phone,
   Sparkles,
   FileCheck2,
+  ShieldCheck,
   ArrowRight,
+  ArrowUpRight,
   MapPin,
 } from "lucide-react";
 import { getAllSearchRoutes, filterSearchRoutes } from "@/data/searchRoutes";
+import {
+  SUPPORTED_LANGUAGES,
+  getActiveLanguage,
+  triggerGoogleTranslate,
+  type SupportedLangCode,
+} from "@/components/GoogleTranslateProvider";
 
 interface NavbarProps {
   onOpenWizard: (service?: string) => void;
   onOpenTatkaalChecker: () => void;
   onOpenAI: () => void;
 }
-
-const LANGUAGES = [
-  { code: "en", label: "English", hint: "Default" },
-  { code: "hi", label: "हिन्दी (Hindi)", hint: "Guides" },
-] as const;
 
 export default function Navbar({
   onOpenWizard,
@@ -41,7 +44,7 @@ export default function Navbar({
 
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState<"en" | "hi">("en");
+  const [selectedLang, setSelectedLang] = useState<SupportedLangCode>("en");
   const [langOpen, setLangOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -68,6 +71,10 @@ export default function Navbar({
     setMobileMenuOpen(false);
     closeAllDropdowns();
   }, [pathname]);
+
+  useEffect(() => {
+    setSelectedLang(getActiveLanguage());
+  }, []);
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -138,11 +145,40 @@ export default function Navbar({
   ];
 
   const currentLangLabel =
-    LANGUAGES.find((l) => l.code === selectedLang)?.label ?? "English";
+    SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.label ?? "English";
+
+  const handleSelectLanguage = (code: SupportedLangCode) => {
+    setSelectedLang(code);
+    setLangOpen(false);
+    setMobileMenuOpen(false);
+    triggerGoogleTranslate(code);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] transition-all">
-      {/* Tier 1: Brand Wordmark + Search Services Input + Language Pill */}
+      {/* Mobile / Tablet Slim MSME Verification Bar (always visible below lg) */}
+      <div className="lg:hidden w-full bg-[#FAF6EE] border-b border-[#D4A037]/35 px-3 py-1.5 flex items-center justify-center">
+        <a
+          href="/docs/msme-udyam-certificate.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Verify Official MSME Udyam Certificate — UDYAM-HR-18-0043903"
+          aria-label="View Official MSME Udyam Registration Certificate PDF (UDYAM-HR-18-0043903)"
+          className="notranslate inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0B2C5D] tracking-wide hover:underline cursor-pointer whitespace-nowrap"
+        >
+          <ShieldCheck
+            className="w-3.5 h-3.5 text-[#C5922B] shrink-0"
+            aria-hidden="true"
+          />
+          <span>MSME Certified</span>
+          <ArrowUpRight
+            className="w-3 h-3 text-[#C5922B] shrink-0"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+
+      {/* Tier 1: Brand Wordmark + MSME Certified + Search Services Input + Language Pill */}
       <div className="w-full border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Logo & Wordmark */}
@@ -155,7 +191,7 @@ export default function Navbar({
               alt="The Passports Experts India"
               className="h-8 sm:h-10 w-auto object-contain mix-blend-multiply shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
-            <div className="min-w-0">
+            <div className="min-w-0 notranslate">
               <div className="text-[11px] sm:text-sm xl:text-base font-black tracking-tight text-black uppercase leading-tight truncate">
                 THE PASSPORTS EXPERTS INDIA
               </div>
@@ -164,6 +200,30 @@ export default function Navbar({
               </p>
             </div>
           </Link>
+
+          {/* Center: Desktop MSME Certified Trust Pill (Clickable Certificate PDF) */}
+          <div className="hidden lg:flex items-center justify-center shrink-0">
+            <a
+              href="/docs/msme-udyam-certificate.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Verify Official MSME Udyam Certificate — UDYAM-HR-18-0043903"
+              aria-label="View Official MSME Udyam Registration Certificate PDF (UDYAM-HR-18-0043903)"
+              className="notranslate service-icon-mesh h-10 px-4 rounded-full border border-[#D4A037]/45 hover:border-[#D4A037] hover:bg-[#F5EBD6]/70 shadow-xs hover:shadow-sm inline-flex items-center gap-1.5 transition-all cursor-pointer"
+            >
+              <ShieldCheck
+                className="w-4 h-4 text-[#C5922B] shrink-0"
+                aria-hidden="true"
+              />
+              <span className="text-[#0B2C5D] font-semibold text-sm tracking-wide whitespace-nowrap">
+                MSME Certified
+              </span>
+              <ArrowUpRight
+                className="w-3.5 h-3.5 text-[#C5922B] shrink-0"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
 
           {/* Right: Desktop Search Services + English Language Pill + Mobile Quick Controls */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -252,7 +312,7 @@ export default function Navbar({
             </div>
 
             {/* Language Switcher Pill */}
-            <div ref={langRef} className="relative hidden sm:block">
+            <div ref={langRef} className="relative hidden sm:block notranslate">
               <button
                 type="button"
                 onClick={() => {
@@ -266,7 +326,7 @@ export default function Navbar({
                 className="h-10 px-3.5 rounded-full bg-white hover:bg-neutral-100 border border-[#E2E8F0] text-black text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{selectedLang === "hi" ? "हिन्दी" : "English"}</span>
+                <span>{currentLangLabel}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     langOpen ? "rotate-180" : ""
@@ -279,9 +339,9 @@ export default function Navbar({
                 <div
                   role="menu"
                   aria-label="Language options"
-                  className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl p-1.5 z-50 space-y-1"
+                  className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#E2E8F0] shadow-2xl p-1.5 z-50 space-y-1 notranslate"
                 >
-                  {LANGUAGES.map((lang) => {
+                  {SUPPORTED_LANGUAGES.map((lang) => {
                     const active = selectedLang === lang.code;
                     return (
                       <button
@@ -289,10 +349,7 @@ export default function Navbar({
                         type="button"
                         role="menuitemradio"
                         aria-checked={active}
-                        onClick={() => {
-                          setSelectedLang(lang.code);
-                          setLangOpen(false);
-                        }}
+                        onClick={() => handleSelectLanguage(lang.code)}
                         className={`w-full px-3 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between transition-colors cursor-pointer ${
                           active
                             ? "bg-black text-white"
@@ -301,11 +358,11 @@ export default function Navbar({
                       >
                         <span>{lang.label}</span>
                         <span
-                          className={`text-[10px] font-mono ${
+                          className={`text-[10px] font-mono uppercase ${
                             active ? "text-white/80" : "text-neutral-500"
                           }`}
                         >
-                          {lang.hint}
+                          {lang.code}
                         </span>
                       </button>
                     );
@@ -586,18 +643,23 @@ export default function Navbar({
 
           {/* Mobile Language Selector & Support Actions */}
           <div className="pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-700">
+            <div className="inline-flex flex-wrap items-center gap-1.5 text-xs font-bold text-neutral-700 notranslate">
               <Globe className="w-4 h-4 text-black" aria-hidden="true" />
               <span>Language:</span>
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedLang((prev) => (prev === "en" ? "hi" : "en"))
+              <select
+                aria-label="Select language"
+                value={selectedLang}
+                onChange={(e) =>
+                  handleSelectLanguage(e.target.value as SupportedLangCode)
                 }
-                className="px-2.5 py-1 rounded-full bg-neutral-100 border border-[#E2E8F0] text-black text-xs font-bold cursor-pointer"
+                className="px-2.5 py-1 rounded-full bg-neutral-100 border border-[#E2E8F0] text-black text-xs font-bold cursor-pointer focus:outline-none"
               >
-                {currentLangLabel}
-              </button>
+                {SUPPORTED_LANGUAGES.map((lang) => (
+                  <option key={lang.code} value={lang.code}>
+                    {lang.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="flex items-center gap-2">

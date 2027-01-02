@@ -1,0 +1,45 @@
+[
+  {
+    "code": "Annexure A",
+    "title": "Identity Certificate — Serving Government / PSU / Statutory Employees",
+    "slug": "/annexure-a-identity-certificate-assistance",
+    "purpose": "Allows serving Central/State Government, PSU, and statutory body employees (plus their spouses and minor children up to 18 years) to obtain a passport with No Police Verification (No PV).",
+    "whoNeedsIt": "Serving Central/State Government, PSU, and statutory body employees, along with their spouse and dependent children up to 18 years of age (with relationship proof). Not applicable to private-sector or retired employees (retired employees use PPO).",
+    "formatAndSigning": "Issued on original official employer stationery in DUPLICATE, signed and stamped by an authorised officer of the employer. The applicant's photograph must be attested by the officer (half signature/stamp across the photo, half on the certificate). Strike out inapplicable options.",
+    "supportingDocuments": [
+      "Official Government / PSU Service Identity Card",
+      "Valid Address Proof & Date of Birth Proof",
+      "Relationship proof (if applying for spouse or child up to 18 years)"
+    ],
+    "notAccepted": [
+      "Photocopies or scanned prints instead of original duplicate stationery",
+      "Self-signed certificates or private-company letters",
+      "Retired employees (must submit Pension Payment Order instead)",
+      "Dependent children aged 18 or above"
+    ],
+    "validity": "Treated as valid for 6 months per MEA May 2015 memorandum (no validity printed on the form itself). Obtain a fresh certificate if older than 6 months.",
+    "fallbackNote": "If Annexure A is not issued, serving employees may submit Annexure G (NOC — Post Police Verification) or Annexure H (Prior Intimation — Pre Police Verification).",
+    "officialSource": "https://www.passportindia.gov.in"
+  },
+  {
+    "code": "Annexure I",
+    "title": "Declaration of Applicant Parent(s) — Child Born Through Surrogacy",
+    "slug": "/annexure-i-surrogacy-declaration",
+    "purpose": "Mandatory declaration by genetic/intending Indian parent(s) applying for a minor passport for a child born through surrogacy.",
+    "whoNeedsIt": "Genetic/intending Indian parent(s) applying for a minor passport for a child born via surrogacy in India. Must be submitted together with Annexure D.",
+    "formatAndSigning": "Printed on plain paper (no stamp paper or notary required) and signed by the genetic/intending parent(s), confirming genetic parentage, exclusive physical custody since birth, and legal indemnification of the Passport Authority.",
+    "supportingDocuments": [
+      "Child's Birth Certificate",
+      "Parents' Passport / Photo ID and Address Proof",
+      "Annexure D (Parents' Minor Declaration)",
+      "Supporting surrogacy legal/medical documentation as required case-wise by the PSK"
+    ],
+    "notAccepted": [
+      "Adoption cases (use court-attested Adoption Deed / CARA NOC / court order instead)",
+      "Non-genetic guardians applying with Annexure I alone"
+    ],
+    "validity": "No fixed validity is printed on the official form. Sign fresh/recently before the PSK/POPSK appointment to avoid counter objections.",
+    "fallbackNote": "Not applicable to adopted children or standard minor cases.",
+    "officialSource": "https://www.passportindia.gov.in"
+  }
+]

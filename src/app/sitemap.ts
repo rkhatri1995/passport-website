@@ -5,6 +5,14 @@ import { getAllFaqSlugs } from "@/data/faqRegistry";
 import { PASSPORT_ACTS_AND_RULES } from "@/data/passportActsAndRules";
 import { SONIPAT_PLACES } from "@/data/sonipatPlaces";
 import { GUIDES } from "@/data/guides";
+import { NON_CORE_PASSPORT_SERVICES } from "@/lib/passportServices";
+import { PAN_SERVICES } from "@/lib/panServices";
+import { NON_CORE_APOSTILLE_SERVICES } from "@/lib/apostilleServices";
+import { VISA_SERVICES } from "@/lib/visaServices";
+import { VOTER_SERVICES } from "@/lib/voterServices";
+import { GAZETTE_SERVICES } from "@/lib/gazetteServices";
+import { MSME_SERVICES } from "@/lib/msmeServices";
+import { LOC_SERVICES } from "@/lib/locServices";
 
 const DEDICATED_RESOURCE_ROUTES = [
   { path: "/about", priority: 0.9 },
@@ -90,6 +98,62 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]);
 
+  const passportServiceRoutes = NON_CORE_PASSPORT_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
+  const panServiceRoutes = PAN_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
+  const apostilleServiceRoutes = NON_CORE_APOSTILLE_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
+  const visaServiceRoutes = VISA_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
+  const voterServiceRoutes = VOTER_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
+  const gazetteServiceRoutes = GAZETTE_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
+  const msmeServiceRoutes = MSME_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
+  const locServiceRoutes = LOC_SERVICES.map((service) => ({
+    url: `${baseUrl}${service.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly" as const,
+    priority: service.priority === "P1" ? 0.9 : 0.85,
+  }));
+
   return [
     {
       url: baseUrl,
@@ -98,6 +162,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     ...resourceRoutes,
+    ...passportServiceRoutes,
+    ...panServiceRoutes,
+    ...apostilleServiceRoutes,
+    ...visaServiceRoutes,
+    ...voterServiceRoutes,
+    ...gazetteServiceRoutes,
+    ...msmeServiceRoutes,
+    ...locServiceRoutes,
     ...actRuleRoutes,
     ...stateRoutes,
     ...cityRoutes,

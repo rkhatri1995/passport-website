@@ -5,9 +5,12 @@ import Link from "next/link";
 import { CheckCircle2, FileCheck2, ArrowRight, Globe } from "lucide-react";
 import ResourcePageShell from "@/components/ResourcePageShell";
 import CheckOutFaqsLink from "@/components/CheckOutFaqsLink";
+import SeparatedFeeStrip from "@/components/SeparatedFeeStrip";
+import { getPassportServiceBySlug } from "@/lib/passportServices";
 import type { ServicePillarData } from "@/data/servicePillars";
 
 export default function ServicePillarClient({ data }: { data: ServicePillarData }) {
+  const catalogEntry = getPassportServiceBySlug(`/${data.slug}`);
   return (
     <ResourcePageShell
       breadcrumbs={[
@@ -23,6 +26,16 @@ export default function ServicePillarClient({ data }: { data: ServicePillarData 
     >
       {(actions) => (
         <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 space-y-10">
+          {/* Separated Official Govt Fee & Consultancy Service Charge */}
+          {catalogEntry && (
+            <SeparatedFeeStrip
+              govtFee={catalogEntry.govtFeeFull}
+              serviceCharge={catalogEntry.serviceCharge}
+              feeChartUrl={catalogEntry.govtFeeLink}
+              feeChartLabel={catalogEntry.govtFeeLinkLabel || "Official Fee Chart"}
+            />
+          )}
+
           {/* Key Highlights & Fee Transparency */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 rounded-3xl bg-white border border-[#CBD5E1] p-6 sm:p-8 shadow-sm space-y-4">

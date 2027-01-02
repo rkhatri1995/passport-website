@@ -1,0 +1,1172 @@
+[
+  {
+    "sno": 128,
+    "name": "Notary Services",
+    "slug": "/notary-services",
+    "excelSlug": "/notary-services",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Notary & Legal",
+    "priority": "P2",
+    "shortDescription": "Notary attestation for affidavits, Power of Attorney, declarations & true copies before state or MEA filing.",
+    "govtFeeShort": "As per State Notary Rules",
+    "govtFeeFull": "Notary fee varies by document type and state rules (stamp paper charges separate — confirm case-wise before execution).",
+    "govtFeeLink": "https://legalaffairs.gov.in",
+    "govtFeeLinkLabel": "Official Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need Notary Services and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original document to be notarised, valid Government Photo ID proof (Aadhaar/Passport/Driving Licence/Voter ID) of the executant/signer, physical presence of the signer, and witness ID proof where legally required.",
+    "notAccepted": "Unsigned or blank documents, notarisation without valid ID proof, signing on behalf of another person without a valid Power of Attorney, or tampered/altered original papers.",
+    "whatToCarry": "Original document, valid Government Photo ID, passport-size photos (if applicable), and witness with ID proof where required. Confirm exact stamp paper value on WhatsApp before visiting.",
+    "annexureInfo": "No passport annexure required. Confirm document format, stamp paper value, and witness requirement before notarisation.",
+    "importantNote": "Confirm issuing-state jurisdiction and destination country requirements before submitting originals. Never laminate certificates.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Notary Services — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "Notary Services: Official Govt Fee (As per State Notary Rules), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "notary services, notary services india, notary services online, notary services documents required, notary services govt fees charges, notary services kaise karein, notary services ke liye kya document chahiye, notary services near me, notary services agent sonipat, notary services pan india service, notary services process, notary services status check, notary attestation, affidavit notary",
+      "hindiKeywords": "notary services kaise karein, notary services ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/apostille-services-india",
+        "/mea-apostille-educational-documents",
+        "/mea-apostille-personal-documents",
+        "/mea-apostille-commercial-documents"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Notary Services and who should apply for it?",
+        "answer": "Notary attestation for affidavits, Power of Attorney, declarations & true copies before state or MEA filing. Applicants who need Notary Services and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Notary Services step by step?",
+        "answer": "Prepare the draft document on the appropriate stamp paper (if required), verify all names and dates against your ID proof, appear before an authorised Notary Public with original ID proof (and witnesses where required), execute the signature, and obtain the Notary's official seal, registration number, and signature."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Notary Services?",
+        "answer": "Required documents for Notary Services: Original document to be notarised, valid Government Photo ID proof (Aadhaar/Passport/Driving Licence/Voter ID) of the executant/signer, physical presence of the signer, and witness ID proof where legally required. Avoid: Unsigned or blank documents, notarisation without valid ID proof, signing on behalf of another person without a valid Power of Attorney, or tampered/altered original papers."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for Notary Services?",
+        "answer": "Official government/channel fees: Notary fee varies by document type and state rules (stamp paper charges separate — confirm case-wise before execution). Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://legalaffairs.gov.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Notary Services take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for Notary Services?",
+        "answer": "Keep ready: Original document, valid Government Photo ID, passport-size photos (if applicable), and witness with ID proof where required. Confirm exact stamp paper value on WhatsApp before visiting. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of Notary Services?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for Notary Services?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for Notary Services?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Notary Services?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 129,
+    "name": "MEA Apostille Services India",
+    "slug": "/apostille-services-india",
+    "excelSlug": "/mea-apostille",
+    "isExistingCoreRoute": true,
+    "relatedGuideUrl": null,
+    "subCategory": "MEA Apostille (Hague)",
+    "priority": "P1",
+    "shortDescription": "Single Hague Convention MEA Apostille sticker valid across 125+ member countries without Embassy legalisation.",
+    "govtFeeShort": "₹50 MEA + ₹84 OSP · e-Sanad ₹106",
+    "govtFeeFull": "MEA Apostille fee: ₹50 per document + OSP service charge ₹84/document + scanning ₹3/page. Online e-Sanad: ₹50 + ₹56 Speed Post (₹106/doc). State/Chamber pre-authentication fees are separate.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need MEA Apostille and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original document (unlaminated), clear copy of applicant's passport (first & last page), supporting photocopies, and mandatory prior pre-authentication by the issuing authority/State (Educational: State HRD/Education; Personal: State Home/GAD/SDM; Commercial: Chamber of Commerce).",
+    "notAccepted": "Direct walk-in submission to MEA by individuals (must go via authorised OSP or e-Sanad), skipping State/Chamber pre-authentication, laminated certificates, plain photocopies without originals, or mismatched names/dates across passport and certificate.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MEA Apostille Services India — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "MEA Apostille Services India: Official Govt Fee (₹50 MEA + ₹84 OSP · e-Sanad ₹106), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "mea apostille, mea apostille india, mea apostille online, mea apostille documents required, mea apostille govt fees charges, mea apostille kaise karein, mea apostille ke liye kya document chahiye, mea apostille near me, mea apostille agent sonipat, mea apostille pan india service, mea apostille process, mea apostille status check, apostille kya hai, apostille attestation india, mea apostille fees, hague countries list",
+      "hindiKeywords": "mea apostille kaise karein, mea apostille ke liye kya document chahiye, apostille kya hai",
+      "internalLinkSlugs": [
+        "/mea-apostille-educational-documents",
+        "/mea-apostille-personal-documents",
+        "/mea-apostille-pcc-police-clearance",
+        "/mea-apostille-commercial-documents"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MEA Apostille and who should apply for it?",
+        "answer": "Single Hague Convention MEA Apostille sticker valid across 125+ member countries without Embassy legalisation. Applicants who need MEA Apostille and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for MEA Apostille step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for MEA Apostille?",
+        "answer": "Required documents for MEA Apostille Services India: Original document (unlaminated), clear copy of applicant's passport (first & last page), supporting photocopies, and mandatory prior pre-authentication by the issuing authority/State (Educational: State HRD/Education; Personal: State Home/GAD/SDM; Commercial: Chamber of Commerce). Avoid: Direct walk-in submission to MEA by individuals (must go via authorised OSP or e-Sanad), skipping State/Chamber pre-authentication, laminated certificates, plain photocopies without originals, or mismatched names/dates across passport and certificate."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for MEA Apostille?",
+        "answer": "Official government/channel fees: MEA Apostille fee: ₹50 per document + OSP service charge ₹84/document + scanning ₹3/page. Online e-Sanad: ₹50 + ₹56 Speed Post (₹106/doc). State/Chamber pre-authentication fees are separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MEA Apostille take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for MEA Apostille?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of MEA Apostille?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for MEA Apostille?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for MEA Apostille?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MEA Apostille?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 130,
+    "name": "MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)",
+    "slug": "/mea-apostille-educational-documents",
+    "excelSlug": "/mea-apostille---educational-documents--degree-diploma-marksheet",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "MEA Apostille (Hague)",
+    "priority": "P1",
+    "shortDescription": "MEA Apostille for degrees, diplomas, marksheets & transcripts with mandatory State HRD/SDM pre-authentication.",
+    "govtFeeShort": "₹50 MEA + ₹84 OSP · e-Sanad ₹106",
+    "govtFeeFull": "MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). State HRD / university verification charges are separate.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need MEA Apostille - Educational Documents (Degree/Diploma/Marksheet) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original Degree, Diploma, Marksheet, or Transcript (unlaminated), clear copy of applicant's passport, university/board verification support if requested, and State HRD / Education Department (or SDM where accepted by destination) pre-authentication prior to MEA.",
+    "notAccepted": "Laminated degrees/marksheets, provisional certificates where final degree is mandatory, routing educational degrees through Home Department instead of HRD/SDM, or unrecognised/fake institution certificates.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MEA Apostille - Educational Documents (Degree/Diploma/Marksheet) — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "MEA Apostille - Educational Documents (Degree/Diploma/Marksheet): Official Govt Fee (₹50 MEA + ₹84 OSP · e-Sanad ₹106), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "mea apostille - educational documents (degree/diploma/marksheet), mea apostille - educational documents (degree/diploma/marksheet) india, mea apostille - educational documents (degree/diploma/marksheet) online, mea apostille - educational documents (degree/diploma/marksheet) documents required, mea apostille - educational documents (degree/diploma/marksheet) govt fees charges, mea apostille - educational documents (degree/diploma/marksheet) kaise karein, mea apostille - educational documents (degree/diploma/marksheet) ke liye kya document chahiye, mea apostille - educational documents (degree/diploma/marksheet) near me, mea apostille - educational documents (degree/diploma/marksheet) agent sonipat, mea apostille - educational documents (degree/diploma/marksheet) pan india service, mea apostille - educational documents (degree/diploma/marksheet) process, mea apostille - educational documents (degree/diploma/marksheet) status check, degree apostille, diploma apostille, marksheet apostille, study abroad apostille, transcript apostille",
+      "hindiKeywords": "mea apostille - educational documents (degree/diploma/marksheet) kaise karein, mea apostille - educational documents (degree/diploma/marksheet) ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/mea-apostille-personal-documents",
+        "/mea-apostille-pcc-police-clearance",
+        "/mea-apostille-affidavit-poa",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MEA Apostille - Educational Documents (Degree/Diploma/Marksheet) and who should apply for it?",
+        "answer": "MEA Apostille for degrees, diplomas, marksheets & transcripts with mandatory State HRD/SDM pre-authentication. Applicants who need MEA Apostille - Educational Documents (Degree/Diploma/Marksheet) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for MEA Apostille - Educational Documents (Degree/Diploma/Marksheet) step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)?",
+        "answer": "Required documents for MEA Apostille - Educational Documents (Degree/Diploma/Marksheet): Original Degree, Diploma, Marksheet, or Transcript (unlaminated), clear copy of applicant's passport, university/board verification support if requested, and State HRD / Education Department (or SDM where accepted by destination) pre-authentication prior to MEA. Avoid: Laminated degrees/marksheets, provisional certificates where final degree is mandatory, routing educational degrees through Home Department instead of HRD/SDM, or unrecognised/fake institution certificates."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)?",
+        "answer": "Official government/channel fees: MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). State HRD / university verification charges are separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MEA Apostille - Educational Documents (Degree/Diploma/Marksheet) take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MEA Apostille - Educational Documents (Degree/Diploma/Marksheet)?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 131,
+    "name": "MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)",
+    "slug": "/mea-apostille-personal-documents",
+    "excelSlug": "/mea-apostille---personal-documents--birth-marriage-death-certificate",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "MEA Apostille (Hague)",
+    "priority": "P1",
+    "shortDescription": "MEA Apostille for Birth, Marriage, Death certificates & single-status affidavits via State Home/SDM & MEA.",
+    "govtFeeShort": "₹50 MEA + ₹84 OSP · e-Sanad ₹106",
+    "govtFeeFull": "MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). State Home Department / SDM pre-authentication fees are separate.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original Birth, Marriage, Death, or Single-Status Certificate (unlaminated), clear passport copy of the applicant (and spouse/parents where relevant), supporting ID proof, and State Home Department / GAD / SDM pre-authentication before MEA submission.",
+    "notAccepted": "Laminated certificates, hospital discharge slips instead of Registrar-issued Birth Certificates, photocopies without original certificates, or submitting directly to MEA without State/SDM authentication.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate) — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate): Official Govt Fee (₹50 MEA + ₹84 OSP · e-Sanad ₹106), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "mea apostille - personal documents (birth/marriage/death certificate), mea apostille - personal documents (birth/marriage/death certificate) india, mea apostille - personal documents (birth/marriage/death certificate) online, mea apostille - personal documents (birth/marriage/death certificate) documents required, mea apostille - personal documents (birth/marriage/death certificate) govt fees charges, mea apostille - personal documents (birth/marriage/death certificate) kaise karein, mea apostille - personal documents (birth/marriage/death certificate) ke liye kya document chahiye, mea apostille - personal documents (birth/marriage/death certificate) near me, mea apostille - personal documents (birth/marriage/death certificate) agent sonipat, mea apostille - personal documents (birth/marriage/death certificate) pan india service, mea apostille - personal documents (birth/marriage/death certificate) process, mea apostille - personal documents (birth/marriage/death certificate) status check, birth certificate apostille, marriage certificate apostille, death certificate apostille",
+      "hindiKeywords": "mea apostille - personal documents (birth/marriage/death certificate) kaise karein, mea apostille - personal documents (birth/marriage/death certificate) ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/mea-apostille-pcc-police-clearance",
+        "/mea-apostille-affidavit-poa",
+        "/mea-apostille-commercial-documents",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate) and who should apply for it?",
+        "answer": "MEA Apostille for Birth, Marriage, Death certificates & single-status affidavits via State Home/SDM & MEA. Applicants who need MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate) step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)?",
+        "answer": "Required documents for MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate): Original Birth, Marriage, Death, or Single-Status Certificate (unlaminated), clear passport copy of the applicant (and spouse/parents where relevant), supporting ID proof, and State Home Department / GAD / SDM pre-authentication before MEA submission. Avoid: Laminated certificates, hospital discharge slips instead of Registrar-issued Birth Certificates, photocopies without original certificates, or submitting directly to MEA without State/SDM authentication."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)?",
+        "answer": "Official government/channel fees: MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). State Home Department / SDM pre-authentication fees are separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate) take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MEA Apostille - Personal Documents (Birth/Marriage/Death Certificate)?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 132,
+    "name": "MEA Apostille - PCC / Police Clearance Apostille",
+    "slug": "/mea-apostille-pcc-police-clearance",
+    "excelSlug": "/mea-apostille---pcc---police-clearance-apostille",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "MEA Apostille (Hague)",
+    "priority": "P1",
+    "shortDescription": "MEA Apostille for Passport Seva Police Clearance Certificate (PCC) required for work, PR & study abroad.",
+    "govtFeeShort": "₹50 MEA + ₹84 OSP · e-Sanad ₹106",
+    "govtFeeFull": "MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). Passport Seva PCC issuance fee (₹750) is separate.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need MEA Apostille - PCC / Police Clearance Apostille and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original Passport Seva Police Clearance Certificate (PCC) or colour printout with official Passport Seva verification/status report, clear copy of valid Indian passport, and applicable Home Department / SDM authentication where required.",
+    "notAccepted": "Expired PCC (most countries require PCC issued within 3–6 months), local police station character letters where Passport Seva PCC is required, or laminated PCC certificates.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MEA Apostille - PCC / Police Clearance Apostille — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "MEA Apostille - PCC / Police Clearance Apostille: Official Govt Fee (₹50 MEA + ₹84 OSP · e-Sanad ₹106), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "mea apostille - pcc / police clearance apostille, mea apostille - pcc / police clearance apostille india, mea apostille - pcc / police clearance apostille online, mea apostille - pcc / police clearance apostille documents required, mea apostille - pcc / police clearance apostille govt fees charges, mea apostille - pcc / police clearance apostille kaise karein, mea apostille - pcc / police clearance apostille ke liye kya document chahiye, mea apostille - pcc / police clearance apostille near me, mea apostille - pcc / police clearance apostille agent sonipat, mea apostille - pcc / police clearance apostille pan india service, mea apostille - pcc / police clearance apostille process, mea apostille - pcc / police clearance apostille status check, pcc apostille, police clearance apostille, character certificate apostille",
+      "hindiKeywords": "mea apostille - pcc / police clearance apostille kaise karein, mea apostille - pcc / police clearance apostille ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/police-clearance-certificate-pcc",
+        "/mea-apostille-affidavit-poa",
+        "/mea-apostille-commercial-documents",
+        "/mea-normal-attestation"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MEA Apostille - PCC / Police Clearance Apostille and who should apply for it?",
+        "answer": "MEA Apostille for Passport Seva Police Clearance Certificate (PCC) required for work, PR & study abroad. Applicants who need MEA Apostille - PCC / Police Clearance Apostille and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for MEA Apostille - PCC / Police Clearance Apostille step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for MEA Apostille - PCC / Police Clearance Apostille?",
+        "answer": "Required documents for MEA Apostille - PCC / Police Clearance Apostille: Original Passport Seva Police Clearance Certificate (PCC) or colour printout with official Passport Seva verification/status report, clear copy of valid Indian passport, and applicable Home Department / SDM authentication where required. Avoid: Expired PCC (most countries require PCC issued within 3–6 months), local police station character letters where Passport Seva PCC is required, or laminated PCC certificates."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for MEA Apostille - PCC / Police Clearance Apostille?",
+        "answer": "Official government/channel fees: MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). Passport Seva PCC issuance fee (₹750) is separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MEA Apostille - PCC / Police Clearance Apostille take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for MEA Apostille - PCC / Police Clearance Apostille?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of MEA Apostille - PCC / Police Clearance Apostille?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for MEA Apostille - PCC / Police Clearance Apostille?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for MEA Apostille - PCC / Police Clearance Apostille?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MEA Apostille - PCC / Police Clearance Apostille?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 133,
+    "name": "MEA Apostille - Affidavit / Power of Attorney / Declaration",
+    "slug": "/mea-apostille-affidavit-poa",
+    "excelSlug": "/mea-apostille---affidavit---power-of-attorney---declaration",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "MEA Apostille (Hague)",
+    "priority": "P1",
+    "shortDescription": "MEA Apostille for notarised Affidavits, Power of Attorney (POA), sponsorship letters & declarations.",
+    "govtFeeShort": "₹50 MEA + ₹84 OSP · e-Sanad ₹106",
+    "govtFeeFull": "MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). Notary, stamp paper & SDM/Home Dept charges are separate.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need MEA Apostille - Affidavit / Power of Attorney / Declaration and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original notarised Affidavit, Power of Attorney (POA), Sponsorship Letter, or Declaration executed on proper stamp paper, clear passport copy & ID proof of the executant, followed by State Home Department / SDM pre-authentication prior to MEA Apostille.",
+    "notAccepted": "Un-notarised plain-paper affidavits, missing executant ID/witness signatures, or skipping SDM/Home Department authentication before MEA.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MEA Apostille - Affidavit / Power of Attorney / Declaration — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "MEA Apostille - Affidavit / Power of Attorney / Declaration: Official Govt Fee (₹50 MEA + ₹84 OSP · e-Sanad ₹106), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "mea apostille - affidavit / power of attorney / declaration, mea apostille - affidavit / power of attorney / declaration india, mea apostille - affidavit / power of attorney / declaration online, mea apostille - affidavit / power of attorney / declaration documents required, mea apostille - affidavit / power of attorney / declaration govt fees charges, mea apostille - affidavit / power of attorney / declaration kaise karein, mea apostille - affidavit / power of attorney / declaration ke liye kya document chahiye, mea apostille - affidavit / power of attorney / declaration near me, mea apostille - affidavit / power of attorney / declaration agent sonipat, mea apostille - affidavit / power of attorney / declaration pan india service, mea apostille - affidavit / power of attorney / declaration process, mea apostille - affidavit / power of attorney / declaration status check, affidavit apostille, power of attorney apostille, poa apostille",
+      "hindiKeywords": "mea apostille - affidavit / power of attorney / declaration kaise karein, mea apostille - affidavit / power of attorney / declaration ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/mea-apostille-commercial-documents",
+        "/mea-normal-attestation",
+        "/e-sanad-online-apostille-attestation",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MEA Apostille - Affidavit / Power of Attorney / Declaration and who should apply for it?",
+        "answer": "MEA Apostille for notarised Affidavits, Power of Attorney (POA), sponsorship letters & declarations. Applicants who need MEA Apostille - Affidavit / Power of Attorney / Declaration and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for MEA Apostille - Affidavit / Power of Attorney / Declaration step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for MEA Apostille - Affidavit / Power of Attorney / Declaration?",
+        "answer": "Required documents for MEA Apostille - Affidavit / Power of Attorney / Declaration: Original notarised Affidavit, Power of Attorney (POA), Sponsorship Letter, or Declaration executed on proper stamp paper, clear passport copy & ID proof of the executant, followed by State Home Department / SDM pre-authentication prior to MEA Apostille. Avoid: Un-notarised plain-paper affidavits, missing executant ID/witness signatures, or skipping SDM/Home Department authentication before MEA."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for MEA Apostille - Affidavit / Power of Attorney / Declaration?",
+        "answer": "Official government/channel fees: MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page (e-Sanad ₹106/doc). Notary, stamp paper & SDM/Home Dept charges are separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MEA Apostille - Affidavit / Power of Attorney / Declaration take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for MEA Apostille - Affidavit / Power of Attorney / Declaration?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of MEA Apostille - Affidavit / Power of Attorney / Declaration?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for MEA Apostille - Affidavit / Power of Attorney / Declaration?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for MEA Apostille - Affidavit / Power of Attorney / Declaration?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MEA Apostille - Affidavit / Power of Attorney / Declaration?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 134,
+    "name": "MEA Apostille - Commercial Documents (Chamber of Commerce Route)",
+    "slug": "/mea-apostille-commercial-documents",
+    "excelSlug": "/mea-apostille---commercial-documents--chamber-of-commerce-route",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "MEA Apostille (Hague)",
+    "priority": "P1",
+    "shortDescription": "MEA Apostille for commercial invoices, Board Resolutions & export documents via Chamber of Commerce.",
+    "govtFeeShort": "₹50 MEA + ₹84 OSP · e-Sanad ₹106",
+    "govtFeeFull": "MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page. Chamber of Commerce pre-authentication fee is separate.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need MEA Apostille - Commercial Documents (Chamber of Commerce Route) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original commercial document (Certificate of Origin, Commercial Invoice, Power of Attorney, Board Resolution, MOA/AOA, Packing List), company authorisation letter, director/signatory passport copy, and mandatory Chamber of Commerce pre-authentication prior to MEA.",
+    "notAccepted": "Submitting commercial papers via HRD or Home Department instead of Chamber of Commerce, unsigned invoices/resolutions, or photocopies without original Chamber stamp.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MEA Apostille - Commercial Documents (Chamber of Commerce Route) — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "MEA Apostille - Commercial Documents (Chamber of Commerce Route): Official Govt Fee (₹50 MEA + ₹84 OSP · e-Sanad ₹106), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "mea apostille - commercial documents (chamber of commerce route), mea apostille - commercial documents (chamber of commerce route) india, mea apostille - commercial documents (chamber of commerce route) online, mea apostille - commercial documents (chamber of commerce route) documents required, mea apostille - commercial documents (chamber of commerce route) govt fees charges, mea apostille - commercial documents (chamber of commerce route) kaise karein, mea apostille - commercial documents (chamber of commerce route) ke liye kya document chahiye, mea apostille - commercial documents (chamber of commerce route) near me, mea apostille - commercial documents (chamber of commerce route) agent sonipat, mea apostille - commercial documents (chamber of commerce route) pan india service, mea apostille - commercial documents (chamber of commerce route) process, mea apostille - commercial documents (chamber of commerce route) status check, commercial apostille, company document apostille, invoice apostille",
+      "hindiKeywords": "mea apostille - commercial documents (chamber of commerce route) kaise karein, mea apostille - commercial documents (chamber of commerce route) ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/mea-normal-attestation",
+        "/e-sanad-online-apostille-attestation",
+        "/state-hrd-home-department-pre-authentication",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MEA Apostille - Commercial Documents (Chamber of Commerce Route) and who should apply for it?",
+        "answer": "MEA Apostille for commercial invoices, Board Resolutions & export documents via Chamber of Commerce. Applicants who need MEA Apostille - Commercial Documents (Chamber of Commerce Route) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for MEA Apostille - Commercial Documents (Chamber of Commerce Route) step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for MEA Apostille - Commercial Documents (Chamber of Commerce Route)?",
+        "answer": "Required documents for MEA Apostille - Commercial Documents (Chamber of Commerce Route): Original commercial document (Certificate of Origin, Commercial Invoice, Power of Attorney, Board Resolution, MOA/AOA, Packing List), company authorisation letter, director/signatory passport copy, and mandatory Chamber of Commerce pre-authentication prior to MEA. Avoid: Submitting commercial papers via HRD or Home Department instead of Chamber of Commerce, unsigned invoices/resolutions, or photocopies without original Chamber stamp."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for MEA Apostille - Commercial Documents (Chamber of Commerce Route)?",
+        "answer": "Official government/channel fees: MEA Apostille fee: ₹50 per document + OSP ₹84/document + scanning ₹3/page. Chamber of Commerce pre-authentication fee is separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MEA Apostille - Commercial Documents (Chamber of Commerce Route) take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for MEA Apostille - Commercial Documents (Chamber of Commerce Route)?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of MEA Apostille - Commercial Documents (Chamber of Commerce Route)?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for MEA Apostille - Commercial Documents (Chamber of Commerce Route)?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for MEA Apostille - Commercial Documents (Chamber of Commerce Route)?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MEA Apostille - Commercial Documents (Chamber of Commerce Route)?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 135,
+    "name": "MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)",
+    "slug": "/mea-normal-attestation",
+    "excelSlug": "/mea-normal-attestation--non-hague---uae-qatar-kuwait",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Non-Hague & Embassy",
+    "priority": "P2",
+    "shortDescription": "MEA Normal Attestation for non-Hague countries (UAE, Qatar, Kuwait, Saudi Arabia, Thailand, Vietnam).",
+    "govtFeeShort": "Free MEA + ₹84 OSP · e-Sanad ₹56",
+    "govtFeeFull": "MEA Normal Attestation is FREE (+ OSP ₹84/document + scanning ₹3/page; e-Sanad Speed Post ₹56/doc). Destination Embassy & MOFA fees (e.g., UAE MOFA approx. AED 150/doc) are country-wise and separate.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original document (unlaminated), passport copy, destination country confirmation (UAE, Qatar, Kuwait, Saudi Arabia, Vietnam, Thailand, etc.), plus prior State HRD / Home Dept / Chamber of Commerce authentication before MEA Normal Attestation and Embassy stamping.",
+    "notAccepted": "Using a Hague Apostille sticker alone for non-Hague countries (UAE, Qatar, Kuwait, Saudi Arabia) — these countries require MEA Normal Attestation followed by Destination Embassy & MOFA stamping.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Confirm issuing-state jurisdiction and destination country requirements before submitting originals. Never laminate certificates.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait) — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait): Official Govt Fee (Free MEA + ₹84 OSP · e-Sanad ₹56), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "mea normal attestation (non-hague - uae/qatar/kuwait), mea normal attestation (non-hague - uae/qatar/kuwait) india, mea normal attestation (non-hague - uae/qatar/kuwait) online, mea normal attestation (non-hague - uae/qatar/kuwait) documents required, mea normal attestation (non-hague - uae/qatar/kuwait) govt fees charges, mea normal attestation (non-hague - uae/qatar/kuwait) kaise karein, mea normal attestation (non-hague - uae/qatar/kuwait) ke liye kya document chahiye, mea normal attestation (non-hague - uae/qatar/kuwait) near me, mea normal attestation (non-hague - uae/qatar/kuwait) agent sonipat, mea normal attestation (non-hague - uae/qatar/kuwait) pan india service, mea normal attestation (non-hague - uae/qatar/kuwait) process, mea normal attestation (non-hague - uae/qatar/kuwait) status check, mea attestation, normal attestation, uae attestation, embassy legalisation",
+      "hindiKeywords": "mea normal attestation (non-hague - uae/qatar/kuwait) kaise karein, mea normal attestation (non-hague - uae/qatar/kuwait) ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/e-sanad-online-apostille-attestation",
+        "/state-hrd-home-department-pre-authentication",
+        "/embassy-consulate-attestation",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait) and who should apply for it?",
+        "answer": "MEA Normal Attestation for non-Hague countries (UAE, Qatar, Kuwait, Saudi Arabia, Thailand, Vietnam). Applicants who need MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait) step by step?",
+        "answer": "Confirm your destination country's exact attestation chain first (non-Hague countries like UAE, Qatar, Kuwait, Saudi Arabia require State pre-authentication → MEA Normal Attestation → Destination Embassy/Consulate stamping → MOFA legalisation abroad). Submit originals without lamination through authorised channels and keep the receipt to track each stage."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)?",
+        "answer": "Required documents for MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait): Original document (unlaminated), passport copy, destination country confirmation (UAE, Qatar, Kuwait, Saudi Arabia, Vietnam, Thailand, etc.), plus prior State HRD / Home Dept / Chamber of Commerce authentication before MEA Normal Attestation and Embassy stamping. Avoid: Using a Hague Apostille sticker alone for non-Hague countries (UAE, Qatar, Kuwait, Saudi Arabia) — these countries require MEA Normal Attestation followed by Destination Embassy & MOFA stamping."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)?",
+        "answer": "Official government/channel fees: MEA Normal Attestation is FREE (+ OSP ₹84/document + scanning ₹3/page; e-Sanad Speed Post ₹56/doc). Destination Embassy & MOFA fees (e.g., UAE MOFA approx. AED 150/doc) are country-wise and separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait) take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MEA Normal Attestation (Non-Hague - UAE/Qatar/Kuwait)?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 136,
+    "name": "e-Sanad Online Apostille / Attestation",
+    "slug": "/e-sanad-online-apostille-attestation",
+    "excelSlug": "/e-sanad-online-apostille---attestation",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "MEA Apostille (Hague)",
+    "priority": "P2",
+    "shortDescription": "Paperless online MEA Apostille & Attestation through the official e-Sanad portal for digitally verified documents.",
+    "govtFeeShort": "₹50 MEA + ₹56 Speed Post (e-Sanad)",
+    "govtFeeFull": "e-Sanad Online Apostille: ₹50 MEA fee + ₹56 Speed Post (₹106/doc). e-Sanad Normal Attestation: ₹0 MEA fee + ₹56 Speed Post. Issuing-authority digital verification fee (if any) is separate.",
+    "govtFeeLink": "https://esanad.nic.in",
+    "govtFeeLinkLabel": "Official e-Sanad Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need e-Sanad Online Apostille / Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Digitally verifiable document available in DigiLocker / university / issuing-authority digital repository, applicant's passport copy & Aadhaar/mobile details, and online submission via esanad.nic.in (with Speed Post return address if physical sticker is required).",
+    "notAccepted": "Documents from universities/authorities not integrated with e-Sanad digital repositories (those must use the standard offline State + OSP route), or blurred/incomplete uploads.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "e-Sanad Online Apostille / Attestation — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "e-Sanad Online Apostille / Attestation: Official Govt Fee (₹50 MEA + ₹56 Speed Post (e-Sanad)), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "e-sanad online apostille / attestation, e-sanad online apostille / attestation india, e-sanad online apostille / attestation online, e-sanad online apostille / attestation documents required, e-sanad online apostille / attestation govt fees charges, e-sanad online apostille / attestation kaise karein, e-sanad online apostille / attestation ke liye kya document chahiye, e-sanad online apostille / attestation near me, e-sanad online apostille / attestation agent sonipat, e-sanad online apostille / attestation pan india service, e-sanad online apostille / attestation process, e-sanad online apostille / attestation status check, e-sanad apostille, esanad attestation, online apostille india",
+      "hindiKeywords": "e-sanad online apostille / attestation kaise karein, e-sanad online apostille / attestation ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/state-hrd-home-department-pre-authentication",
+        "/embassy-consulate-attestation",
+        "/home-department-attestation",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is e-Sanad Online Apostille / Attestation and who should apply for it?",
+        "answer": "Paperless online MEA Apostille & Attestation through the official e-Sanad portal for digitally verified documents. Applicants who need e-Sanad Online Apostille / Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for e-Sanad Online Apostille / Attestation step by step?",
+        "answer": "Register on the official e-Sanad portal (https://esanad.nic.in), verify whether your document's issuing authority is digitally integrated, upload/fetch the record, pay the applicable MEA + Speed Post fee online, and track digital verification and MEA Apostille/Attestation dispatch."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for e-Sanad Online Apostille / Attestation?",
+        "answer": "Required documents for e-Sanad Online Apostille / Attestation: Digitally verifiable document available in DigiLocker / university / issuing-authority digital repository, applicant's passport copy & Aadhaar/mobile details, and online submission via esanad.nic.in (with Speed Post return address if physical sticker is required). Avoid: Documents from universities/authorities not integrated with e-Sanad digital repositories (those must use the standard offline State + OSP route), or blurred/incomplete uploads."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for e-Sanad Online Apostille / Attestation?",
+        "answer": "Official government/channel fees: e-Sanad Online Apostille: ₹50 MEA fee + ₹56 Speed Post (₹106/doc). e-Sanad Normal Attestation: ₹0 MEA fee + ₹56 Speed Post. Issuing-authority digital verification fee (if any) is separate. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://esanad.nic.in."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does e-Sanad Online Apostille / Attestation take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for e-Sanad Online Apostille / Attestation?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of e-Sanad Online Apostille / Attestation?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for e-Sanad Online Apostille / Attestation?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for e-Sanad Online Apostille / Attestation?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with e-Sanad Online Apostille / Attestation?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 137,
+    "name": "State HRD / Home Department Pre-Authentication (Before Apostille)",
+    "slug": "/state-hrd-home-department-pre-authentication",
+    "excelSlug": "/state-hrd---home-department-pre-authentication--apostille-from-first",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "State HRD & Home Dept",
+    "priority": "P2",
+    "shortDescription": "Mandatory State HRD (educational) and Home Department/GAD (personal) pre-authentication prior to MEA Apostille.",
+    "govtFeeShort": "State Fee Separate + ₹50 MEA",
+    "govtFeeFull": "State HRD / Home Department / GAD pre-authentication fees vary by issuing state and university; subsequent MEA Apostille is ₹50/doc (Normal MEA Attestation is Free) + OSP ₹84/doc.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need State HRD / Home Department Pre-Authentication (Before Apostille) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original educational or personal certificate (unlaminated), passport copy, supporting transcripts/ID proofs, and issuing-state jurisdiction details (State HRD/Education Dept for degrees; State Home Dept/GAD for birth/marriage/personal certificates).",
+    "notAccepted": "Routing educational documents to Home Department or personal documents to HRD, applying in the wrong state (must be the issuing state, not just current residential state), or laminated originals.",
+    "whatToCarry": "Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Confirm issuing-state jurisdiction and destination country requirements before submitting originals. Never laminate certificates.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "State HRD / Home Department Pre-Authentication (Before Apostille) — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "State HRD / Home Department Pre-Authentication (Before Apostille): Official Govt Fee (State Fee Separate + ₹50 MEA), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "state hrd / home department pre-authentication (apostille se pehle), state hrd / home department pre-authentication (apostille se pehle) india, state hrd / home department pre-authentication (apostille se pehle) online, state hrd / home department pre-authentication (apostille se pehle) documents required, state hrd / home department pre-authentication (apostille se pehle) govt fees charges, state hrd / home department pre-authentication (apostille se pehle) kaise karein, state hrd / home department pre-authentication (apostille se pehle) ke liye kya document chahiye, state hrd / home department pre-authentication (apostille se pehle) near me, state hrd / home department pre-authentication (apostille se pehle) agent sonipat, state hrd / home department pre-authentication (apostille se pehle) pan india service, state hrd / home department pre-authentication (apostille se pehle) process, state hrd / home department pre-authentication (apostille se pehle) status check, hrd attestation, home attestation, state authentication",
+      "hindiKeywords": "state hrd / home department pre-authentication (apostille se pehle) kaise karein, state hrd / home department pre-authentication (apostille se pehle) ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/embassy-consulate-attestation",
+        "/home-department-attestation",
+        "/state-hrd-attestation",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is State HRD / Home Department Pre-Authentication (Before Apostille) and who should apply for it?",
+        "answer": "Mandatory State HRD (educational) and Home Department/GAD (personal) pre-authentication prior to MEA Apostille. Applicants who need State HRD / Home Department Pre-Authentication (Before Apostille) and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for State HRD / Home Department Pre-Authentication (Before Apostille) step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for State HRD / Home Department Pre-Authentication (Before Apostille)?",
+        "answer": "Required documents for State HRD / Home Department Pre-Authentication (Before Apostille): Original educational or personal certificate (unlaminated), passport copy, supporting transcripts/ID proofs, and issuing-state jurisdiction details (State HRD/Education Dept for degrees; State Home Dept/GAD for birth/marriage/personal certificates). Avoid: Routing educational documents to Home Department or personal documents to HRD, applying in the wrong state (must be the issuing state, not just current residential state), or laminated originals."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for State HRD / Home Department Pre-Authentication (Before Apostille)?",
+        "answer": "Official government/channel fees: State HRD / Home Department / GAD pre-authentication fees vary by issuing state and university; subsequent MEA Apostille is ₹50/doc (Normal MEA Attestation is Free) + OSP ₹84/doc. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does State HRD / Home Department Pre-Authentication (Before Apostille) take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for State HRD / Home Department Pre-Authentication (Before Apostille)?",
+        "answer": "Keep ready: Original unlaminated document, clear passport copy (first & last pages), supporting photocopies, and destination country confirmation. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of State HRD / Home Department Pre-Authentication (Before Apostille)?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for State HRD / Home Department Pre-Authentication (Before Apostille)?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for State HRD / Home Department Pre-Authentication (Before Apostille)?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with State HRD / Home Department Pre-Authentication (Before Apostille)?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 139,
+    "name": "Home Department Attestation",
+    "slug": "/home-department-attestation",
+    "excelSlug": "/home-department-attestation",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "State HRD & Home Dept",
+    "priority": "P2",
+    "shortDescription": "State Home Department / GAD attestation for personal certificates (Birth, Marriage, Death, PCC, Affidavits).",
+    "govtFeeShort": "State Home/GAD Fee + ₹50 MEA",
+    "govtFeeFull": "State Home Department / GAD fee varies by issuing state; subsequent MEA Apostille is ₹50/doc (Normal Attestation Free) + OSP ₹84/doc.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need Home Department Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original personal certificate (Birth, Marriage, Death, PCC, Affidavit — unlaminated), clear passport copy, valid address/ID proof, submitted to the Home Department / GAD of the state where the document was issued.",
+    "notAccepted": "Educational documents (degrees/marksheets must go via State HRD, not Home Department), laminated certificates, or documents issued outside the Home Department's state jurisdiction.",
+    "whatToCarry": "Original personal certificate (unlaminated), passport copy, and self-attested ID proof. Confirm issuing-state Home Department requirements on WhatsApp before dispatching.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Confirm issuing-state jurisdiction and destination country requirements before submitting originals. Never laminate certificates.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Home Department Attestation — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "Home Department Attestation: Official Govt Fee (State Home/GAD Fee + ₹50 MEA), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "home department attestation, home department attestation india, home department attestation online, home department attestation documents required, home department attestation govt fees charges, home department attestation kaise karein, home department attestation ke liye kya document chahiye, home department attestation near me, home department attestation agent sonipat, home department attestation pan india service, home department attestation process, home department attestation status check, home department attestation, gad attestation",
+      "hindiKeywords": "home department attestation kaise karein, home department attestation ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/state-hrd-attestation",
+        "/embassy-consulate-attestation",
+        "/notary-services",
+        "/apostille-services-india"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Home Department Attestation and who should apply for it?",
+        "answer": "State Home Department / GAD attestation for personal certificates (Birth, Marriage, Death, PCC, Affidavits). Applicants who need Home Department Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Home Department Attestation step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Home Department Attestation?",
+        "answer": "Required documents for Home Department Attestation: Original personal certificate (Birth, Marriage, Death, PCC, Affidavit — unlaminated), clear passport copy, valid address/ID proof, submitted to the Home Department / GAD of the state where the document was issued. Avoid: Educational documents (degrees/marksheets must go via State HRD, not Home Department), laminated certificates, or documents issued outside the Home Department's state jurisdiction."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for Home Department Attestation?",
+        "answer": "Official government/channel fees: State Home Department / GAD fee varies by issuing state; subsequent MEA Apostille is ₹50/doc (Normal Attestation Free) + OSP ₹84/doc. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Home Department Attestation take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for Home Department Attestation?",
+        "answer": "Keep ready: Original personal certificate (unlaminated), passport copy, and self-attested ID proof. Confirm issuing-state Home Department requirements on WhatsApp before dispatching. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of Home Department Attestation?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for Home Department Attestation?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for Home Department Attestation?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Home Department Attestation?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 140,
+    "name": "State HRD Attestation",
+    "slug": "/state-hrd-attestation",
+    "excelSlug": "/state-hrd-attestation",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "State HRD & Home Dept",
+    "priority": "P2",
+    "shortDescription": "State HRD / Education Department verification & attestation for Indian university degrees, diplomas & marksheets.",
+    "govtFeeShort": "State HRD/Univ Fee + ₹50 MEA",
+    "govtFeeFull": "State HRD / Education Department & university verification fees vary by state/university; subsequent MEA Apostille is ₹50/doc (Normal Attestation Free) + OSP ₹84/doc.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need State HRD Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original Degree/Diploma/Marksheet (unlaminated), consolidated marksheet/transcript, copy of passport, and university verification fee/application as required by the issuing state's Higher Education / HRD Department.",
+    "notAccepted": "Personal documents (Birth/Marriage certificates must go via Home Department, not HRD), laminated degrees, or degrees from unverified/non-recognised institutions.",
+    "whatToCarry": "Original degree/marksheet (unlaminated), copy of all semester marksheets, and passport copy. Confirm university verification requirements on WhatsApp first.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Confirm issuing-state jurisdiction and destination country requirements before submitting originals. Never laminate certificates.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "State HRD Attestation — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "State HRD Attestation: Official Govt Fee (State HRD/Univ Fee + ₹50 MEA), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "state hrd attestation, state hrd attestation india, state hrd attestation online, state hrd attestation documents required, state hrd attestation govt fees charges, state hrd attestation kaise karein, state hrd attestation ke liye kya document chahiye, state hrd attestation near me, state hrd attestation agent sonipat, state hrd attestation pan india service, state hrd attestation process, state hrd attestation status check, hrd attestation, degree attestation",
+      "hindiKeywords": "state hrd attestation kaise karein, state hrd attestation ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/embassy-consulate-attestation",
+        "/notary-services",
+        "/apostille-services-india",
+        "/mea-apostille-personal-documents"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is State HRD Attestation and who should apply for it?",
+        "answer": "State HRD / Education Department verification & attestation for Indian university degrees, diplomas & marksheets. Applicants who need State HRD Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for State HRD Attestation step by step?",
+        "answer": "1) Confirm your destination country is a Hague Convention member (and check any special country objection rules such as Germany/China). 2) Complete mandatory pre-authentication (HRD for degrees, Home Dept/SDM for personal documents, Chamber of Commerce for commercial papers). 3) Submit originals with passport copy via an MEA-authorised Outsourced Service Provider (OSP) or e-Sanad. 4) Receive the MEA Apostille sticker."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for State HRD Attestation?",
+        "answer": "Required documents for State HRD Attestation: Original Degree/Diploma/Marksheet (unlaminated), consolidated marksheet/transcript, copy of passport, and university verification fee/application as required by the issuing state's Higher Education / HRD Department. Avoid: Personal documents (Birth/Marriage certificates must go via Home Department, not HRD), laminated degrees, or degrees from unverified/non-recognised institutions."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for State HRD Attestation?",
+        "answer": "Official government/channel fees: State HRD / Education Department & university verification fees vary by state/university; subsequent MEA Apostille is ₹50/doc (Normal Attestation Free) + OSP ₹84/doc. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does State HRD Attestation take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for State HRD Attestation?",
+        "answer": "Keep ready: Original degree/marksheet (unlaminated), copy of all semester marksheets, and passport copy. Confirm university verification requirements on WhatsApp first. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of State HRD Attestation?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for State HRD Attestation?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for State HRD Attestation?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with State HRD Attestation?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  },
+  {
+    "sno": 141,
+    "name": "Embassy / Consulate Attestation & Legalization",
+    "slug": "/embassy-consulate-attestation",
+    "excelSlug": "/consulate---embassy-attestation",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Non-Hague & Embassy",
+    "priority": "P2",
+    "shortDescription": "Destination Embassy, Consulate & MOFA attestation/legalization after State & MEA normal attestation chain.",
+    "govtFeeShort": "Country-Wise Embassy / MOFA Fee",
+    "govtFeeFull": "Embassy, Consulate & MOFA legalisation fees vary by destination country and document type (e.g., UAE MOFA approx. AED 150/doc). Prerequisite State + MEA attestation (MEA Normal FREE / Apostille ₹50 + OSP ₹84/doc) applies first.",
+    "govtFeeLink": "https://www.mea.gov.in/apostille-menu",
+    "govtFeeLinkLabel": "Official MEA Guide",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline is case-wise and depends on the issuing authority/embassy/verification; confirm the current expected timeline before applying. No fixed completion date is promised.",
+    "eligibility": "Applicants who need Consulate / Embassy Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Original document already attested by State HRD/Home Dept/Chamber of Commerce AND MEA (Normal Attestation or Apostille as required by destination), applicant's passport copy, visa/offer/admission copy if requested by the Embassy, and country-specific translation where mandated.",
+    "notAccepted": "Direct Embassy/Consulate submission without completing prerequisite State + MEA attestation (in most cases), laminated originals, or missing sworn translation where required by the Embassy (e.g., Germany/China/GCC special rules).",
+    "whatToCarry": "Original MEA-attested document, passport copy, destination country & purpose (work/study/family visa), and any Embassy-specific translation or cover form.",
+    "annexureInfo": "No passport annexure required. Mandatory prerequisite chain: Educational → State HRD/Education (or SDM where accepted); Personal → State Home Dept/GAD/SDM; Commercial → Chamber of Commerce; followed by MEA (and Destination Embassy for non-Hague countries).",
+    "importantNote": "Important: For Germany and China, confirm current Embassy legalisation/objection requirements before applying. Never laminate original documents.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Embassy / Consulate Attestation & Legalization — Fees, Process & Documents | The Passports Experts",
+      "metaDescription": "Embassy / Consulate Attestation & Legalization: Official Govt Fee (Country-Wise Embassy / MOFA Fee), Service Charge (Depends on Case), step-by-step State/MEA/Embassy process & pan-India assistance. Pay After Work.",
+      "keywords": "consulate / embassy attestation, consulate / embassy attestation india, consulate / embassy attestation online, consulate / embassy attestation documents required, consulate / embassy attestation govt fees charges, consulate / embassy attestation kaise karein, consulate / embassy attestation ke liye kya document chahiye, consulate / embassy attestation near me, consulate / embassy attestation agent sonipat, consulate / embassy attestation pan india service, consulate / embassy attestation process, consulate / embassy attestation status check, embassy attestation, consulate attestation, mofa, embassy / consulate legalisation (non-hague / apostille ke baad), embassy / consulate legalisation (non-hague / apostille ke baad) india, embassy / consulate legalisation (non-hague / apostille ke baad) online, embassy / consulate legalisation (non-hague / apostille ke baad) documents required, embassy / consulate legalisation (non-hague / apostille ke baad) govt fees charges, embassy / consulate legalisation (non-hague / apostille ke baad) kaise karein, embassy / consulate legalisation (non-hague / apostille ke baad) ke liye kya document chahiye, embassy / consulate legalisation (non-hague / apostille ke baad) near me, embassy / consulate legalisation (non-hague / apostille ke baad) agent sonipat, embassy / consulate legalisation (non-hague / apostille ke baad) pan india service, embassy / consulate legalisation (non-hague / apostille ke baad) process, embassy / consulate legalisation (non-hague / apostille ke baad) status check, embassy attestation, consulate legalisation, mofa uae",
+      "hindiKeywords": "consulate / embassy attestation kaise karein, consulate / embassy attestation ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/notary-services",
+        "/apostille-services-india",
+        "/mea-apostille-educational-documents",
+        "/mea-apostille-personal-documents"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Embassy / Consulate Attestation & Legalization and who should apply for it?",
+        "answer": "Destination Embassy, Consulate & MOFA attestation/legalization after State & MEA normal attestation chain. Applicants who need Consulate / Embassy Attestation and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to apply for Embassy / Consulate Attestation & Legalization step by step?",
+        "answer": "Confirm your destination country's exact attestation chain first (non-Hague countries like UAE, Qatar, Kuwait, Saudi Arabia require State pre-authentication → MEA Normal Attestation → Destination Embassy/Consulate stamping → MOFA legalisation abroad). Submit originals without lamination through authorised channels and keep the receipt to track each stage."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents are required for Embassy / Consulate Attestation & Legalization?",
+        "answer": "Required documents for Embassy / Consulate Attestation & Legalization: Original document already attested by State HRD/Home Dept/Chamber of Commerce AND MEA (Normal Attestation or Apostille as required by destination), applicant's passport copy, visa/offer/admission copy if requested by the Embassy, and country-specific translation where mandated. Avoid: Direct Embassy/Consulate submission without completing prerequisite State + MEA attestation (in most cases), laminated originals, or missing sworn translation where required by the Embassy (e.g., Germany/China/GCC special rules)."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the government fee for Embassy / Consulate Attestation & Legalization?",
+        "answer": "Official government/channel fees: Embassy, Consulate & MOFA legalisation fees vary by destination country and document type (e.g., UAE MOFA approx. AED 150/doc). Prerequisite State + MEA attestation (MEA Normal FREE / Apostille ₹50 + OSP ₹84/doc) applies first. Our consultancy service charge depends on the document type, issuing state, and destination country — confirmed clearly on WhatsApp or call before starting (Pay After Work applies). Verify official MEA charges anytime at https://www.mea.gov.in/apostille-menu."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Embassy / Consulate Attestation & Legalization take?",
+        "answer": "Processing time depends on the document category, issuing state's HRD/Home Department or university verification speed, and MEA/Embassy workload. Standard SDM + MEA Apostille typically moves faster than full State HRD + Embassy legalisation. Confirm expected timelines for your issuing state before booking travel."
+      },
+      {
+        "intent": "What to carry",
+        "question": "What should I carry for Embassy / Consulate Attestation & Legalization?",
+        "answer": "Keep ready: Original MEA-attested document, passport copy, destination country & purpose (work/study/family visa), and any Embassy-specific translation or cover form. Never laminate original certificates before Apostille or Embassy attestation, as stickers and stamps must be affixed directly to the reverse of the original document."
+      },
+      {
+        "intent": "Status tracking",
+        "question": "How can I check the status of Embassy / Consulate Attestation & Legalization?",
+        "answer": "Track e-Sanad applications online at https://esanad.nic.in using your Application/ARD number and Speed Post tracking ID. For offline OSP / State HRD / Embassy filings, track each stage using the official OSP receipt number and MEA Apostille sticker verification code on mea.gov.in."
+      },
+      {
+        "intent": "Urgent option",
+        "question": "Is there an urgent or fast-track option for Embassy / Consulate Attestation & Legalization?",
+        "answer": "There is no official government 'Tatkaal' fee for MEA Apostille (the published MEA fee remains ₹50 per Apostille sticker / Free for Normal Attestation). Where destination authorities accept it, e-Sanad (for digitally verified records) or SDM pre-authentication can be faster than full university/HRD verification — always confirm destination acceptance first."
+      },
+      {
+        "intent": "Refund / reschedule",
+        "question": "What is the refund, cancellation or rescheduling rule for Embassy / Consulate Attestation & Legalization?",
+        "answer": "Official MEA, OSP, e-Sanad, State HRD, and Embassy fees are generally non-refundable once submitted. Always verify whether your destination country needs a Hague Apostille or Normal Attestation + Embassy Legalisation before paying any government fee."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Embassy / Consulate Attestation & Legalization?",
+        "answer": "We check your destination country's exact legalisation rule, pre-audit documents for name/date mismatches or lamination issues, coordinate the required State/Chamber/MEA/Embassy chain, and provide pan-India pickup/guidance. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with MEA, e-Sanad, or any Embassy."
+      }
+    ]
+  }
+]

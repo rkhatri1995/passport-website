@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 import {
   MapPin,
   Phone,
@@ -209,10 +210,17 @@ export default function StatePageTemplate({ state }: StatePageTemplateProps) {
 
                   {/* Trust Indicators */}
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                    <div className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs">
+                    <a
+                      href={GOOGLE_WRITE_REVIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Leave a Google Review"
+                      aria-label="Write a Google Review for The Passports Experts"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs cursor-pointer hover:opacity-85 transition-opacity"
+                    >
                       <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
                       <span>4.8★ (506+ Reviews)</span>
-                    </div>
+                    </a>
                     <div className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white border border-neutral-300 text-xs font-bold text-black shadow-xs">
                       <Building2 className="w-3.5 h-3.5 text-black shrink-0" />
                       <span>

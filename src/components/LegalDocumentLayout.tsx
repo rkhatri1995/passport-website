@@ -43,7 +43,7 @@ export default function LegalDocumentLayout({
         <>
           <main className="home-uidai flex-1 bg-[#FFFFFF] text-[#333333]">
             {/* Calm Header Band */}
-            <section className="w-full bg-[#F5F6F8] border-b border-[#E2E8F0] py-8 sm:py-10">
+            <section className="hero-mesh-bg w-full overflow-x-clip py-8 sm:py-10">
               <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-2.5">
                 <div className="text-xs font-semibold text-[#555555]">
                   <Link href="/" className="hover:text-[#0B3A75] hover:underline">

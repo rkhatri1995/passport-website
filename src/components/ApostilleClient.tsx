@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   Clock,
@@ -11,9 +12,16 @@ import {
 } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
 import CheckOutFaqsLink from "./CheckOutFaqsLink";
+import SeparatedFeeStrip from "./SeparatedFeeStrip";
 import { APOSTILLE_DATA } from "@/data/knowledgeHub";
+import {
+  getApostilleServiceBySlug,
+  NON_CORE_APOSTILLE_SERVICES,
+  OFFICIAL_MEA_APOSTILLE_URL,
+} from "@/lib/apostilleServices";
 
 export default function ApostilleClient() {
+  const coreApostille = getApostilleServiceBySlug("/apostille-services-india");
   return (
     <ResourcePageShell
       breadcrumbs={[
@@ -29,6 +37,23 @@ export default function ApostilleClient() {
     >
       {({ openWizard }) => (
         <>
+          {/* 0. Separated Official Govt Fee & Service Charge Strip (Entry #129) */}
+          <section className="pt-4 pb-2 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <SeparatedFeeStrip
+              govtFee={
+                coreApostille?.govtFeeShort ||
+                "₹50 MEA + ₹84 OSP · e-Sanad ₹106"
+              }
+              serviceCharge={coreApostille?.serviceCharge || "Depends on Case"}
+              feeChartUrl={
+                coreApostille?.govtFeeLink || OFFICIAL_MEA_APOSTILLE_URL
+              }
+              feeChartLabel={
+                coreApostille?.govtFeeLinkLabel || "Official MEA Guide"
+              }
+            />
+          </section>
+
           {/* 1. Hague Apostille vs Embassy Attestation Highlight */}
           <section className="py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -153,6 +178,59 @@ export default function ApostilleClient() {
                     {s.desc}
                   </p>
                 </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 3.5 All 12 Dedicated Apostille & Attestation Sub-Services */}
+          <section className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-black text-black tracking-tight">
+                  Dedicated Apostille &amp; Attestation Services ({NON_CORE_APOSTILLE_SERVICES.length})
+                </h2>
+                <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+                  Open any service below for exact document requirements, State/MEA/Embassy chain, fees &amp; FAQs.
+                </p>
+              </div>
+              <Link
+                href="/services#all-apostille-services"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0B3A75] hover:underline shrink-0"
+              >
+                <span>Browse Directory on /services</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {NON_CORE_APOSTILLE_SERVICES.map((svc) => (
+                <Link
+                  key={svc.slug}
+                  href={svc.slug}
+                  className="group rounded-2xl bg-white border border-neutral-200 hover:border-[#0B3A75] p-4 flex flex-col justify-between gap-3 transition-colors shadow-xs"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-mono font-bold uppercase text-[#0B3A75] bg-[#FAF7F2] border border-[#D4AF37]/50 px-2 py-0.5 rounded">
+                        {svc.subCategory}
+                      </span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#0B3A75] shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="text-sm font-extrabold text-black group-hover:text-[#0B3A75] group-hover:underline">
+                      {svc.name}
+                    </h3>
+                    <p className="text-xs text-neutral-600 line-clamp-2">
+                      {svc.shortDescription}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-200 text-[11px] font-bold">
+                    <span className="text-neutral-700">Govt: {svc.govtFeeShort}</span>
+                    <span className="text-[#0B3A75]">{svc.serviceCharge}</span>
+                  </div>
+                </Link>
               ))}
             </div>
           </section>

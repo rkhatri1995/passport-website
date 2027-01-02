@@ -13,9 +13,12 @@ import {
 } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
 import CheckOutFaqsLink from "./CheckOutFaqsLink";
+import SeparatedFeeStrip from "./SeparatedFeeStrip";
+import { getPassportServiceBySlug } from "@/lib/passportServices";
 import { ANNEXURE_J_DATA } from "@/data/knowledgeHub";
 
 export default function AnnexureJClient() {
+  const catalogEntry = getPassportServiceBySlug("/passport-annexure-j");
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
 
   const toggleItem = (id: string) => {
@@ -42,6 +45,18 @@ export default function AnnexureJClient() {
     >
       {({ openWizard }) => (
         <>
+          {/* Separated Fee Strip */}
+          {catalogEntry && (
+            <section className="pt-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+              <SeparatedFeeStrip
+                govtFee={catalogEntry.govtFeeFull}
+                serviceCharge={catalogEntry.serviceCharge}
+                feeChartUrl={catalogEntry.govtFeeLink}
+                feeChartLabel={catalogEntry.govtFeeLinkLabel || "Official Fee Chart"}
+              />
+            </section>
+          )}
+
           {/* 1. Who Needs Annexure J & Required Supporting Documents */}
           <section className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
