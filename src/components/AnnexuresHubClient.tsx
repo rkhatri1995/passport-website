@@ -41,8 +41,8 @@ export default function AnnexuresHubClient() {
         { name: "Home", href: "/" },
         { name: "Passport Annexures" },
       ]}
-      title="Indian Passport Annexures & Declarations Hub (C to J)"
-      subtitle="Clear, plain-English explanations of official MEA Passport Seva annexures—including Annexure J for spouses, Annexure D/C for minors, Annexure F for lost passports, and NOC formats for government staff."
+      title="Indian Passport Annexures & Declarations Hub (A to J)"
+      subtitle="Clear, plain-English explanations of official MEA Passport Seva annexures—including Annexure A (Govt/PSU Identity Certificate), Annexure I (Surrogacy), Annexure J (Spouses), Annexure D/C (Minors), Annexure F (Lost), and NOC G/H."
       whatsappText="Hello The Passports Experts, I need help preparing the right passport Annexure/Affidavit for my application."
       wizardService="Fresh Passport"
       primaryCtaLabel="Get Affidavit Drafting Help"
@@ -66,7 +66,7 @@ export default function AnnexuresHubClient() {
                           : "bg-white text-neutral-900 border-neutral-300 hover:border-black"
                       }`}
                     >
-                      {cat === "ALL" ? "All Annexures (7)" : cat}
+                      {cat === "ALL" ? `All Annexures (${ANNEXURES_CATALOG.length})` : cat}
                     </button>
                   );
                 })}

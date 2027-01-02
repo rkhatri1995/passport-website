@@ -4,9 +4,12 @@ import React from "react";
 import { ShieldCheck, CheckCircle2, Search } from "lucide-react";
 import ResourcePageShell from "./ResourcePageShell";
 import CheckOutFaqsLink from "./CheckOutFaqsLink";
+import SeparatedFeeStrip from "./SeparatedFeeStrip";
+import { getPassportServiceBySlug } from "@/lib/passportServices";
 import { POLICE_VERIFICATION_DATA } from "@/data/knowledgeHub";
 
 export default function PoliceVerificationClient() {
+  const catalogEntry = getPassportServiceBySlug("/passport-police-verification-guide");
   return (
     <ResourcePageShell
       breadcrumbs={[
@@ -22,6 +25,18 @@ export default function PoliceVerificationClient() {
     >
       {() => (
         <>
+          {/* Separated Fee Strip */}
+          {catalogEntry && (
+            <section className="pt-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+              <SeparatedFeeStrip
+                govtFee={catalogEntry.govtFeeFull}
+                serviceCharge={catalogEntry.serviceCharge}
+                feeChartUrl={catalogEntry.govtFeeLink}
+                feeChartLabel={catalogEntry.govtFeeLinkLabel || "Official Fee Chart"}
+              />
+            </section>
+          )}
+
           {/* 1. Pre-PV vs Post-PV vs No-PV */}
           <section className="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="mb-6">

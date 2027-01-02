@@ -25,9 +25,14 @@ interface PortalWelcomeBandProps {
 export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isChecklistOpen, setIsChecklistOpen] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const isExpanded = isHovered || isFocused || query.trim().length > 0;
 
   const allRoutes = useMemo(() => getAllSearchRoutes(), []);
   const matchingRoutes = useMemo(
@@ -39,11 +44,18 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
     const handleClickOutside = (e: MouseEvent) => {
       if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
         setIsSearchOpen(false);
+        setIsFocused(false);
+        setIsHovered(false);
+        searchInputRef.current?.blur();
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        setQuery("");
         setIsSearchOpen(false);
+        setIsFocused(false);
+        setIsHovered(false);
+        searchInputRef.current?.blur();
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -54,8 +66,20 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
     };
   }, []);
 
+  const expandAndFocus = () => {
+    setIsFocused(true);
+    setIsSearchOpen(true);
+    window.setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 60);
+  };
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isExpanded) {
+      expandAndFocus();
+      return;
+    }
     setIsSearchOpen(false);
     if (matchingRoutes.length > 0) {
       router.push(matchingRoutes[0].href);
@@ -67,7 +91,7 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
   return (
     <section
       aria-labelledby="welcome-portal-heading"
-      className="w-full bg-[#F5F6F8] border-y border-[#E2E8F0] py-8 sm:py-10"
+      className="hero-mesh-bg w-full overflow-x-clip py-8 sm:py-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
         {/* 1. Centered Headline + Subtext + Rounded Search Bar */}
@@ -80,61 +104,146 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
               id="welcome-portal-heading"
               className="text-2xl sm:text-3xl font-extrabold text-[#0B3A75] tracking-tight"
             >
-              Welcome to thepassportsexperts
+              Welcome to <span className="notranslate">thepassportsexperts</span>
             </h2>
             <p className="text-sm sm:text-base font-medium text-[#555555]">
               What do you want to do today?
             </p>
           </div>
 
-          <div ref={searchBoxRef} className="relative w-full text-left pt-1">
+          <div
+            ref={searchBoxRef}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => {
+              setIsHovered(false);
+              if (!isFocused && query.trim() === "") {
+                setIsSearchOpen(false);
+              }
+            }}
+            className="relative w-full pt-1 h-14 flex items-center justify-center"
+          >
             <form
               onSubmit={handleSearchSubmit}
               role="search"
-              className="flex items-center w-full rounded-full bg-[#FFFFFF] border border-[#E2E8F0] focus-within:border-[#0B3A75] focus-within:ring-2 focus-within:ring-[#0B3A75]/15 shadow-sm p-1.5 pl-4 transition-all"
+              onClick={() => {
+                if (!isExpanded) expandAndFocus();
+              }}
+              className={`relative flex items-center h-14 rounded-full transition-[width,max-width,background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isExpanded
+                  ? "w-full max-w-[640px] bg-[#FFFFFF] border border-[#0B2C5D]/15 shadow-lg shadow-[#0B2C5D]/10 px-2"
+                  : "w-14 bg-[#0B2C5D] border border-[#0B2C5D] shadow-md shadow-[#0B2C5D]/20 hover:ring-2 hover:ring-[#D4A037]/30 justify-center cursor-pointer"
+              }`}
             >
-              <Search
-                className="w-4 h-4 text-[#555555] shrink-0 mr-2.5"
-                aria-hidden="true"
-              />
-              <input
-                type="text"
-                inputMode="search"
-                value={query}
-                onFocus={() => setIsSearchOpen(true)}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setIsSearchOpen(true);
-                }}
-                placeholder="Search services (e.g. Tatkaal, Renewal, PCC, Marriage Certificate, Fee)"
-                aria-label="Search services"
-                className="flex-1 min-w-0 bg-transparent text-sm text-[#333333] placeholder:text-[#555555]/80 focus:outline-none py-1.5"
-              />
-              {query && (
+              {/* Collapsed centered trigger icon */}
+              {!isExpanded && (
                 <button
                   type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search query"
-                  className="p-1.5 mr-1 rounded-full text-[#555555] hover:text-[#0B3A75] cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    expandAndFocus();
+                  }}
+                  aria-label="Open service search"
+                  className="w-14 h-14 rounded-full flex items-center justify-center text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A037]"
                 >
-                  <X className="w-4 h-4" aria-hidden="true" />
+                  <Search className="w-5 h-5" aria-hidden="true" />
                 </button>
               )}
-              <button
-                type="submit"
-                aria-label="Search services"
-                className="min-h-[40px] px-4 sm:px-5 rounded-full bg-[#0B3A75] hover:bg-[#082B57] text-[#FFFFFF] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+
+              {/* Expanded inner controls */}
+              <div
+                className={`flex items-center w-full min-w-0 transition-opacity duration-300 ${
+                  isExpanded
+                    ? "opacity-100 pointer-events-auto"
+                    : "opacity-0 pointer-events-none absolute inset-0 overflow-hidden"
+                }`}
               >
-                <Search className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Search</span>
-              </button>
+                <Search
+                  className="w-4 h-4 text-[#0B2C5D] shrink-0 ml-2.5 mr-2.5"
+                  aria-hidden="true"
+                />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  inputMode="search"
+                  tabIndex={isExpanded ? 0 : -1}
+                  value={query}
+                  onFocus={() => {
+                    setIsFocused(true);
+                    setIsSearchOpen(true);
+                  }}
+                  onBlur={() => {
+                    window.setTimeout(() => {
+                      const active = document.activeElement;
+                      if (!searchBoxRef.current?.contains(active)) {
+                        setIsFocused(false);
+                        if (query.trim() === "") {
+                          setIsSearchOpen(false);
+                        }
+                      }
+                    }, 120);
+                  }}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setIsSearchOpen(true);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setQuery("");
+                      setIsSearchOpen(false);
+                      setIsFocused(false);
+                      setIsHovered(false);
+                      searchInputRef.current?.blur();
+                    }
+                  }}
+                  placeholder="Search services (e.g. Tatkaal, Renewal, PCC, Marriage Certificate, Fee)"
+                  aria-label="Search services"
+                  className="flex-1 min-w-0 bg-transparent text-sm text-[#333333] placeholder:text-[#555555]/80 focus:outline-none py-1.5"
+                />
+                {(query || isFocused) && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (query) {
+                        setQuery("");
+                        searchInputRef.current?.focus();
+                      } else {
+                        setIsFocused(false);
+                        setIsHovered(false);
+                        setIsSearchOpen(false);
+                        searchInputRef.current?.blur();
+                      }
+                    }}
+                    aria-label={query ? "Clear search query" : "Close search"}
+                    className={`p-1.5 mr-1 rounded-full text-[#555555] hover:text-[#0B2C5D] cursor-pointer ${
+                      query ? "inline-flex" : "inline-flex sm:hidden"
+                    }`}
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  tabIndex={isExpanded ? 0 : -1}
+                  aria-label="Search services"
+                  className="h-10 px-4 rounded-full bg-[#0B2C5D] hover:bg-[#082147] text-white text-sm font-medium inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-all"
+                >
+                  <Search
+                    className="w-3.5 h-3.5 text-[#F5D061]"
+                    aria-hidden="true"
+                  />
+                  <span>Search</span>
+                </button>
+              </div>
             </form>
 
-            {isSearchOpen && (
+            {isSearchOpen && isExpanded && (
               <div
                 role="listbox"
                 aria-label="Filtered passport and civil document services"
-                className="absolute left-0 right-0 mt-2 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-2xl p-2 z-50 max-h-72 overflow-y-auto space-y-1"
+                className="absolute top-full left-1/2 -translate-x-1/2 w-full max-w-[640px] mt-2 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-2xl p-2 z-50 max-h-72 overflow-y-auto space-y-1 text-left"
               >
                 <div className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#555555]">
                   {query.trim() ? "Matching Services & Routes" : "Popular Services"}
@@ -185,10 +294,10 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
         >
           {/* Tile 1: Free Document Checklist (Interactive Inline Toggle) */}
           <div
-            className={`rounded-2xl bg-[#FFFFFF] border p-4 shadow-xs transition-all flex flex-col justify-between gap-3 ${
+            className={`group rounded-2xl bg-[#FFFFFF] border p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3 ${
               isChecklistOpen
                 ? "border-[#0B3A75] ring-2 ring-[#0B3A75]/15"
-                : "border-[#E2E8F0] hover:border-[#0B3A75]"
+                : "border-[#E2E8F0]/80 hover:border-[#0B3A75]"
             }`}
           >
             <button
@@ -198,7 +307,7 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
               className="w-full text-left flex flex-col gap-2.5 cursor-pointer focus:outline-none"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="w-9 h-9 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] flex items-center justify-center text-[#0B3A75] shrink-0">
+                <span className="service-icon-mesh w-9 h-9 rounded-xl flex items-center justify-center text-[#0B2C5D] shrink-0 group-hover:border-[#D4A037]/50 transition-colors">
                   <FileCheck2 className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <ChevronDown
@@ -233,10 +342,10 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
           </div>
 
           {/* Tile 2: Fresh & Re-issue */}
-          <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] p-4 shadow-xs transition-all flex flex-col justify-between gap-3">
+          <div className="group rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0]/80 hover:border-[#0B3A75] p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
             <Link href="/fresh-passport-india" className="flex flex-col gap-2.5 group">
               <div className="flex items-center justify-between gap-2">
-                <span className="w-9 h-9 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] flex items-center justify-center text-[#0B3A75] shrink-0">
+                <span className="service-icon-mesh w-9 h-9 rounded-xl flex items-center justify-center text-[#0B2C5D] shrink-0 group-hover:border-[#D4A037]/50 transition-colors">
                   <BookOpen className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <ArrowRight
@@ -270,10 +379,10 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
           </div>
 
           {/* Tile 3: Tatkaal & PCC */}
-          <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] p-4 shadow-xs transition-all flex flex-col justify-between gap-3">
+          <div className="group rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0]/80 hover:border-[#0B3A75] p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
             <Link href="/tatkaal-passport-assistance" className="flex flex-col gap-2.5 group">
               <div className="flex items-center justify-between gap-2">
-                <span className="w-9 h-9 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] flex items-center justify-center text-[#0B3A75] shrink-0">
+                <span className="service-icon-mesh w-9 h-9 rounded-xl flex items-center justify-center text-[#0B2C5D] shrink-0 group-hover:border-[#D4A037]/50 transition-colors">
                   <Zap className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <ArrowRight
@@ -303,10 +412,10 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
           </div>
 
           {/* Tile 4: Apostille & Annexures */}
-          <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] p-4 shadow-xs transition-all flex flex-col justify-between gap-3">
+          <div className="group rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0]/80 hover:border-[#0B3A75] p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3">
             <Link href="/apostille-services-india" className="flex flex-col gap-2.5 group">
               <div className="flex items-center justify-between gap-2">
-                <span className="w-9 h-9 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] flex items-center justify-center text-[#0B3A75] shrink-0">
+                <span className="service-icon-mesh w-9 h-9 rounded-xl flex items-center justify-center text-[#0B2C5D] shrink-0 group-hover:border-[#D4A037]/50 transition-colors">
                   <FileBadge className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <ArrowRight
@@ -342,11 +451,11 @@ export default function PortalWelcomeBand({ onOpenWizard }: PortalWelcomeBandPro
           {/* Tile 5: Fee */}
           <Link
             href="/charges"
-            className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] p-4 shadow-xs transition-all flex flex-col justify-between gap-3 group"
+            className="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0]/80 hover:border-[#0B3A75] p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-3 group"
           >
             <div className="flex flex-col gap-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="w-9 h-9 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] flex items-center justify-center text-[#0B3A75] shrink-0">
+                <span className="service-icon-mesh w-9 h-9 rounded-xl flex items-center justify-center text-[#0B2C5D] shrink-0 group-hover:border-[#D4A037]/50 transition-colors">
                   <IndianRupee className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <ArrowRight

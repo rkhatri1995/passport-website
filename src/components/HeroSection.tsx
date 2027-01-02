@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 import dynamic from "next/dynamic";
 import UrgentCallbackModal from "./UrgentCallbackModal";
 import { Zap, ArrowRight, ChevronDown, Check, Info, ShieldCheck } from "lucide-react";
@@ -162,16 +163,12 @@ export default function HeroSection({
             className="portal-rise relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3"
           >
             <a
-              href="#why-us"
-              onClick={(e) => {
-                const el = document.getElementById("why-us");
-                if (el) {
-                  e.preventDefault();
-                  el.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] text-[11px] sm:text-xs font-semibold text-[#0B3A75] shadow-xs transition-colors flex items-center justify-center gap-1.5 min-w-0 cursor-pointer"
-              title="View Google Reviews & Rating"
+              href={GOOGLE_WRITE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0B3A75] text-[11px] sm:text-xs font-semibold text-[#0B3A75] shadow-xs transition-opacity hover:opacity-85 flex items-center justify-center gap-1.5 min-w-0 cursor-pointer"
+              title="Leave a Google Review"
+              aria-label="Write a Google Review for The Passports Experts"
             >
               <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

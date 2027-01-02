@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { FOUNDER_PHOTO } from "@/lib/founderPhoto";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 
 const SOCIALS = [
   { label: "Instagram @passportsexperts", href: "https://www.instagram.com/passportsexperts/" },
@@ -35,10 +36,12 @@ export default function TrustCorner() {
             </p>
             <p className="text-sm font-semibold text-amber-200">
               <a
-                href="https://maps.app.goo.gl/2HPLLq5uEwEEz75s9"
+                href={GOOGLE_WRITE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-amber-300/60 underline-offset-2 hover:text-amber-100"
+                title="Leave a Google Review"
+                aria-label="Write a Google Review for The Passports Experts"
+                className="underline decoration-amber-300/60 underline-offset-2 hover:text-amber-100 cursor-pointer hover:opacity-85 transition-opacity"
               >
                 4.8★ (506+ Reviews) — Read on Google
               </a>
@@ -153,6 +156,8 @@ export default function TrustCorner() {
           <div className="flex flex-wrap gap-3">
             <a
               href="https://wa.me/917082942901?text=Hello%2C%20I%20need%20information%20about%20a%20passport"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-green-600 px-6 py-3 font-black text-white shadow hover:bg-green-700"
             >
               WhatsApp: 7082942901

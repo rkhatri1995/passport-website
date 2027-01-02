@@ -1,0 +1,812 @@
+[
+  {
+    "sno": 126,
+    "name": "MSME (Udyam) Registration",
+    "slug": "/msme-udyam-registration",
+    "excelSlug": "/msme--udyam--registration",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Registration & UAP",
+    "priority": "P1",
+    "shortDescription": "Paperless lifetime Udyam Registration Number (URN) & QR certificate with accurate NIC code selection and PAN/GST validation.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamregistration.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamregistration.gov.in",
+    "govtFeeLinkLabel": "Official Udyam Portal",
+    "serviceCharge": "₹499",
+    "timeRequired": "Online submission completes the same day; Udyam Registration Certificate with QR code is typically generated within 1–3 days after PAN/ITR/GST portal verification.",
+    "eligibility": "Applicants who need MSME (Udyam) Registration and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "Aadhaar number of the proprietor/managing partner/karta/authorised signatory (linked with active mobile for OTP), PAN of the enterprise/proprietor, GSTIN (if GST registration is mandatory for the business), official business & plant/unit address, bank account number + IFSC code, and exact NIC 2/4/5-digit activity codes.",
+    "notAccepted": "PAN–Aadhaar name/DOB mismatches, registering through look-alike private paid websites claiming to be government portals, choosing the wrong manufacturing/services/trading NIC code, or filing duplicate Udyam registrations under the same PAN.",
+    "whatToCarry": "100% online paperless self-declaration — no document upload or physical office visit is required. Keep your Aadhaar-linked mobile number, PAN, GSTIN (if applicable), and bank IFSC details ready.",
+    "annexureInfo": "Official Udyam Registration Online Form on udyamregistration.gov.in (no document upload, no renewal required; permanent lifetime URN).",
+    "importantNote": "Warning: Official Udyam registration on udyamregistration.gov.in is 100% FREE and voluntary (reaffirmed under the MSMED Amendment Act, 2026). Beware of unofficial paid websites. Revised MSME limits (w.e.f. 1 Apr 2025): Micro ≤ ₹2.5 Cr investment / ₹10 Cr turnover; Small ≤ ₹25 Cr / ₹100 Cr; Medium ≤ ₹125 Cr / ₹500 Cr (exports excluded).",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MSME (Udyam) Registration in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "MSME (Udyam) Registration: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (₹499), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "msme (udyam) registration, msme (udyam) registration india, msme (udyam) registration online, msme (udyam) registration documents required, msme (udyam) registration govt fees charges, msme (udyam) registration kaise karein, msme (udyam) registration ke liye kya document chahiye, msme (udyam) registration near me, msme (udyam) registration agent sonipat, msme (udyam) registration pan india service, msme (udyam) registration process, msme (udyam) registration status check, msme registration, udyam registration",
+      "hindiKeywords": "msme (udyam) registration kaise karein, msme (udyam) registration ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-certificate-reprint",
+        "/msme-udyam-update-correction",
+        "/msme-annual-update-and-classification-check",
+        "/udyam-assist-platform-uap-registration-informal-micro-enterprise"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MSME (Udyam) Registration and who should apply for it?",
+        "answer": "Paperless lifetime Udyam Registration Number (URN) & QR certificate with accurate NIC code selection and PAN/GST validation. Warning: Official Udyam registration on udyamregistration.gov.in is 100% FREE and voluntary (reaffirmed under the MSMED Amendment Act, 2026). Beware of unofficial paid websites. Revised MSME limits (w.e.f. 1 Apr 2025): Micro ≤ ₹2.5 Cr investment / ₹10 Cr turnover; Small ≤ ₹25 Cr / ₹100 Cr; Medium ≤ ₹125 Cr / ₹500 Cr (exports excluded)."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete MSME (Udyam) Registration step by step?",
+        "answer": "Visit the official government portal (https://udyamregistration.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official Udyam Registration Online Form on udyamregistration.gov.in (no document upload, no renewal required; permanent lifetime URN).), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for MSME (Udyam) Registration?",
+        "answer": "Required details for MSME (Udyam) Registration: Aadhaar number of the proprietor/managing partner/karta/authorised signatory (linked with active mobile for OTP), PAN of the enterprise/proprietor, GSTIN (if GST registration is mandatory for the business), official business & plant/unit address, bank account number + IFSC code, and exact NIC 2/4/5-digit activity codes. Avoid: PAN–Aadhaar name/DOB mismatches, registering through look-alike private paid websites claiming to be government portals, choosing the wrong manufacturing/services/trading NIC code, or filing duplicate Udyam registrations under the same PAN."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for MSME (Udyam) Registration?",
+        "answer": "Official Government of India fee on https://udyamregistration.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge is ₹499 (billed separately; Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MSME (Udyam) Registration take?",
+        "answer": "Online submission completes the same day; Udyam Registration Certificate with QR code is typically generated within 1–3 days after PAN/ITR/GST portal verification. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for MSME (Udyam) Registration?",
+        "answer": "100% online paperless self-declaration — no document upload or physical office visit is required. Keep your Aadhaar-linked mobile number, PAN, GSTIN (if applicable), and bank IFSC details ready. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in MSME (Udyam) Registration?",
+        "answer": "Avoid: PAN–Aadhaar name/DOB mismatches, registering through look-alike private paid websites claiming to be government portals, choosing the wrong manufacturing/services/trading NIC code, or filing duplicate Udyam registrations under the same PAN. Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MSME (Udyam) Registration?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 127,
+    "name": "MSME Certificate Reprint",
+    "slug": "/msme-certificate-reprint",
+    "excelSlug": "/msme-certificate-reprint",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Updates, Reprint & Recovery",
+    "priority": "P2",
+    "shortDescription": "Retrieve and download your official QR-verified Udyam Registration Certificate PDF instantly via OTP.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamregistration.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamregistration.gov.in",
+    "govtFeeLinkLabel": "Official Udyam Portal",
+    "serviceCharge": "₹199",
+    "timeRequired": "Instant PDF download once OTP verification succeeds on the official Udyam portal.",
+    "eligibility": "Applicants who need MSME Certificate Reprint and meet the official eligibility/document requirements for this service. Pan-India assistance; official submission/visit rules of the concerned authority still apply.",
+    "documentsRequired": "19-character Udyam Registration Number (UDYAM-XX-00-0000000) and the registered mobile number or email ID linked to your Udyam profile for OTP verification.",
+    "notAccepted": "Using unofficial paid reprint portals, requesting reprints with an inactive mobile/email without OTP access, or editing PDFs manually (banks/tenders verify live via QR code).",
+    "whatToCarry": "100% online on udyamregistration.gov.in — keep your Udyam Registration Number and active registered mobile/email ready for OTP.",
+    "annexureInfo": "Official 'Print Udyam Certificate' facility on udyamregistration.gov.in (dynamic QR-coded PDF).",
+    "importantNote": "Always download a fresh copy after every ITR/GST financial-year cycle so your certificate displays the latest Micro/Small/Medium classification under the revised 2025/2026 ceilings.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MSME Certificate Reprint in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "MSME Certificate Reprint: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (₹199), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "msme certificate reprint, msme certificate reprint india, msme certificate reprint online, msme certificate reprint documents required, msme certificate reprint govt fees charges, msme certificate reprint kaise karein, msme certificate reprint ke liye kya document chahiye, msme certificate reprint near me, msme certificate reprint agent sonipat, msme certificate reprint pan india service, msme certificate reprint process, msme certificate reprint status check, msme reprint, udyam download",
+      "hindiKeywords": "msme certificate reprint kaise karein, msme certificate reprint ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-udyam-registration",
+        "/forgot-udyam-number-recovery",
+        "/msme-udyam-certificate-verification",
+        "/msme-udyam-update-correction"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MSME Certificate Reprint and who should apply for it?",
+        "answer": "Retrieve and download your official QR-verified Udyam Registration Certificate PDF instantly via OTP. Always download a fresh copy after every ITR/GST financial-year cycle so your certificate displays the latest Micro/Small/Medium classification under the revised 2025/2026 ceilings."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete MSME Certificate Reprint step by step?",
+        "answer": "Visit the official government portal (https://udyamregistration.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official 'Print Udyam Certificate' facility on udyamregistration.gov.in (dynamic QR-coded PDF).), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for MSME Certificate Reprint?",
+        "answer": "Required details for MSME Certificate Reprint: 19-character Udyam Registration Number (UDYAM-XX-00-0000000) and the registered mobile number or email ID linked to your Udyam profile for OTP verification. Avoid: Using unofficial paid reprint portals, requesting reprints with an inactive mobile/email without OTP access, or editing PDFs manually (banks/tenders verify live via QR code)."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for MSME Certificate Reprint?",
+        "answer": "Official Government of India fee on https://udyamregistration.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge is ₹199 (billed separately; Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MSME Certificate Reprint take?",
+        "answer": "Instant PDF download once OTP verification succeeds on the official Udyam portal. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for MSME Certificate Reprint?",
+        "answer": "100% online on udyamregistration.gov.in — keep your Udyam Registration Number and active registered mobile/email ready for OTP. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in MSME Certificate Reprint?",
+        "answer": "Avoid: Using unofficial paid reprint portals, requesting reprints with an inactive mobile/email without OTP access, or editing PDFs manually (banks/tenders verify live via QR code). Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MSME Certificate Reprint?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 274,
+    "name": "MSME (Udyam) Update / Correction",
+    "slug": "/msme-udyam-update-correction",
+    "excelSlug": "/msme-udyam-update-correction",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Updates, Reprint & Recovery",
+    "priority": "P2",
+    "shortDescription": "Update business address, bank account, NIC activity codes, email/mobile, or additional unit/plant locations on your Udyam profile.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamregistration.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamregistration.gov.in",
+    "govtFeeLinkLabel": "Official Udyam Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Online update completes the same day after OTP login; updated certificate is available to print immediately/upon portal sync.",
+    "eligibility": "MSME/Udyam registered or eligible enterprises needing MSME (Udyam) Update / Correction; pan-India online assistance, official portal rules apply.",
+    "documentsRequired": "Existing Udyam Registration Number (URN), registered mobile/email OTP, and accurate updated details (new address, bank account/IFSC, additional plant/unit details, or corrected NIC activity codes). PAN and Aadhaar details must match.",
+    "notAccepted": "Attempting to change the entity's PAN via an update (a change in constitution/PAN requires cancelling the old Udyam and filing a fresh registration), using another person's OTP, or paying fake look-alike portals.",
+    "whatToCarry": "100% online on udyamregistration.gov.in — no physical visit required. Keep your URN, registered OTP mobile/email, and updated business details handy.",
+    "annexureInfo": "Official 'Update / Cancel Udyam Registration' online form on udyamregistration.gov.in.",
+    "importantNote": "Do NOT cancel your Udyam certificate just to change your address, bank account, or business activity — use the online Update route so your original registration date and URN stay intact.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MSME (Udyam) Update / Correction in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "MSME (Udyam) Update / Correction: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (Depends on Case), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "msme update, udyam correction, udyam address change, udyam bank update, nic code change, msme (udyam) update / correction india, msme (udyam) update / correction online, msme (udyam) update / correction documents required, msme (udyam) update / correction government fees, msme (udyam) update / correction kaise karein, msme (udyam) update / correction near me, msme (udyam) update / correction sonipat, pan india msme service",
+      "hindiKeywords": "msme (udyam) update / correction kaise karein, msme (udyam) update / correction ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-udyam-registration",
+        "/msme-certificate-reprint",
+        "/msme-annual-update-and-classification-check",
+        "/msme-udyam-cancellation-surrender"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MSME (Udyam) Update / Correction and who should apply for it?",
+        "answer": "Update business address, bank account, NIC activity codes, email/mobile, or additional unit/plant locations on your Udyam profile. Do NOT cancel your Udyam certificate just to change your address, bank account, or business activity — use the online Update route so your original registration date and URN stay intact."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete MSME (Udyam) Update / Correction step by step?",
+        "answer": "Visit the official government portal (https://udyamregistration.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official 'Update / Cancel Udyam Registration' online form on udyamregistration.gov.in.), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for MSME (Udyam) Update / Correction?",
+        "answer": "Required details for MSME (Udyam) Update / Correction: Existing Udyam Registration Number (URN), registered mobile/email OTP, and accurate updated details (new address, bank account/IFSC, additional plant/unit details, or corrected NIC activity codes). PAN and Aadhaar details must match. Avoid: Attempting to change the entity's PAN via an update (a change in constitution/PAN requires cancelling the old Udyam and filing a fresh registration), using another person's OTP, or paying fake look-alike portals."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for MSME (Udyam) Update / Correction?",
+        "answer": "Official Government of India fee on https://udyamregistration.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge depends on the case and is confirmed transparently on WhatsApp or call before we start (Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MSME (Udyam) Update / Correction take?",
+        "answer": "Online update completes the same day after OTP login; updated certificate is available to print immediately/upon portal sync. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for MSME (Udyam) Update / Correction?",
+        "answer": "100% online on udyamregistration.gov.in — no physical visit required. Keep your URN, registered OTP mobile/email, and updated business details handy. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in MSME (Udyam) Update / Correction?",
+        "answer": "Avoid: Attempting to change the entity's PAN via an update (a change in constitution/PAN requires cancelling the old Udyam and filing a fresh registration), using another person's OTP, or paying fake look-alike portals. Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MSME (Udyam) Update / Correction?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 275,
+    "name": "MSME (Udyam) Cancellation / Surrender",
+    "slug": "/msme-udyam-cancellation-surrender",
+    "excelSlug": "/msme-udyam-cancellation-surrender",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Updates, Reprint & Recovery",
+    "priority": "P2",
+    "shortDescription": "Properly cancel or surrender an Udyam Registration in cases of business closure, duplicate registration, or entity/PAN change.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamregistration.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamregistration.gov.in",
+    "govtFeeLinkLabel": "Official Udyam Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Online cancellation request is submitted immediately upon OTP confirmation; status reflects as per official Udyam portal processing.",
+    "eligibility": "MSME/Udyam registered or eligible enterprises needing MSME (Udyam) Cancellation / Surrender; pan-India online assistance, official portal rules apply.",
+    "documentsRequired": "Existing Udyam Registration Number (URN), registered mobile/email OTP, and valid cancellation reason (business closed, duplicate entry, or change in legal constitution/new PAN).",
+    "notAccepted": "Cancelling Udyam merely for an address, bank, or NIC code change (use Udyam Update instead), or submitting cancellation requests through unofficial paid websites.",
+    "whatToCarry": "100% online on udyamregistration.gov.in — keep your URN and active registered mobile/email ready for OTP.",
+    "annexureInfo": "Official 'Update / Cancel Udyam Registration' online cancellation form on udyamregistration.gov.in.",
+    "importantNote": "Caution: Cancellation is permanent — verify first whether an online Update solves your need before surrendering your Udyam Registration Number.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MSME (Udyam) Cancellation / Surrender in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "MSME (Udyam) Cancellation / Surrender: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (Depends on Case), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "msme cancellation, udyam cancel, msme surrender, udyam registration cancel online, msme (udyam) cancellation / surrender india, msme (udyam) cancellation / surrender online, msme (udyam) cancellation / surrender documents required, msme (udyam) cancellation / surrender government fees, msme (udyam) cancellation / surrender kaise karein, msme (udyam) cancellation / surrender near me, msme (udyam) cancellation / surrender sonipat, pan india msme service",
+      "hindiKeywords": "msme (udyam) cancellation / surrender kaise karein, msme (udyam) cancellation / surrender ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-udyam-update-correction",
+        "/msme-udyam-registration",
+        "/msme-certificate-reprint",
+        "/forgot-udyam-number-recovery"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MSME (Udyam) Cancellation / Surrender and who should apply for it?",
+        "answer": "Properly cancel or surrender an Udyam Registration in cases of business closure, duplicate registration, or entity/PAN change. Caution: Cancellation is permanent — verify first whether an online Update solves your need before surrendering your Udyam Registration Number."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete MSME (Udyam) Cancellation / Surrender step by step?",
+        "answer": "Visit the official government portal (https://udyamregistration.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official 'Update / Cancel Udyam Registration' online cancellation form on udyamregistration.gov.in.), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for MSME (Udyam) Cancellation / Surrender?",
+        "answer": "Required details for MSME (Udyam) Cancellation / Surrender: Existing Udyam Registration Number (URN), registered mobile/email OTP, and valid cancellation reason (business closed, duplicate entry, or change in legal constitution/new PAN). Avoid: Cancelling Udyam merely for an address, bank, or NIC code change (use Udyam Update instead), or submitting cancellation requests through unofficial paid websites."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for MSME (Udyam) Cancellation / Surrender?",
+        "answer": "Official Government of India fee on https://udyamregistration.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge depends on the case and is confirmed transparently on WhatsApp or call before we start (Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MSME (Udyam) Cancellation / Surrender take?",
+        "answer": "Online cancellation request is submitted immediately upon OTP confirmation; status reflects as per official Udyam portal processing. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for MSME (Udyam) Cancellation / Surrender?",
+        "answer": "100% online on udyamregistration.gov.in — keep your URN and active registered mobile/email ready for OTP. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in MSME (Udyam) Cancellation / Surrender?",
+        "answer": "Avoid: Cancelling Udyam merely for an address, bank, or NIC code change (use Udyam Update instead), or submitting cancellation requests through unofficial paid websites. Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MSME (Udyam) Cancellation / Surrender?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 276,
+    "name": "Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise",
+    "slug": "/udyam-assist-platform-uap-registration-informal-micro-enterprise",
+    "excelSlug": "/udyam-assist-platform-uap-registration-informal-micro-enterprise",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Registration & UAP",
+    "priority": "P2",
+    "shortDescription": "Registration guidance on the Udyam Assist Platform (UAP) for Informal Micro Enterprises (IMEs) without mandatory GST/PAN.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamassist.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamassist.gov.in",
+    "govtFeeLinkLabel": "Official UAP Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Timeline depends on verification and onboarding by the authorised Designated Agency / UAP platform.",
+    "eligibility": "MSME/Udyam registered or eligible enterprises needing Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise; pan-India online assistance, official portal rules apply.",
+    "documentsRequired": "Aadhaar of the micro-enterprise owner, PAN (if available — not mandatory for eligible GST-exempt informal micro units), enterprise activity details, residential/business address, and active bank account details submitted via an authorised Designated Agency (bank/NBFC/MFI/CSC).",
+    "notAccepted": "Unauthorised private websites charging government fees for UAP certificates, or enterprises that are already GST-registered (GST-registered units must apply directly on udyamregistration.gov.in).",
+    "whatToCarry": "Processed through authorised UAP Designated Agencies (banks, MFIs, CSCs) — keep Aadhaar, active OTP mobile, and bank passbook/IFSC ready.",
+    "annexureInfo": "Official Udyam Assist Certificate (UAC) issued under the Ministry of MSME & SIDBI Udyam Assist Platform (treated at par with Micro Enterprise for Priority Sector Lending).",
+    "importantNote": "UAP brings informal micro enterprises into the formal Priority Sector Lending (PSL) fold — official government registration is completely FREE.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (Depends on Case), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "udyam assist platform, uap registration, informal micro enterprise registration, msme uap, udyam assist platform (uap) registration - informal micro enterprise india, udyam assist platform (uap) registration - informal micro enterprise online, udyam assist platform (uap) registration - informal micro enterprise documents required, udyam assist platform (uap) registration - informal micro enterprise government fees, udyam assist platform (uap) registration - informal micro enterprise kaise karein, udyam assist platform (uap) registration - informal micro enterprise near me, udyam assist platform (uap) registration - informal micro enterprise sonipat, pan india msme service",
+      "hindiKeywords": "udyam assist platform (uap) registration - informal micro enterprise kaise karein, udyam assist platform (uap) registration - informal micro enterprise ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-udyam-registration",
+        "/msme-certificate-reprint",
+        "/msme-udyam-certificate-verification",
+        "/msme-annual-update-and-classification-check"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise and who should apply for it?",
+        "answer": "Registration guidance on the Udyam Assist Platform (UAP) for Informal Micro Enterprises (IMEs) without mandatory GST/PAN. UAP brings informal micro enterprises into the formal Priority Sector Lending (PSL) fold — official government registration is completely FREE."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise step by step?",
+        "answer": "Visit the official government portal (https://udyamassist.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official Udyam Assist Certificate (UAC) issued under the Ministry of MSME & SIDBI Udyam Assist Platform (treated at par with Micro Enterprise for Priority Sector Lending).), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise?",
+        "answer": "Required details for Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise: Aadhaar of the micro-enterprise owner, PAN (if available — not mandatory for eligible GST-exempt informal micro units), enterprise activity details, residential/business address, and active bank account details submitted via an authorised Designated Agency (bank/NBFC/MFI/CSC). Avoid: Unauthorised private websites charging government fees for UAP certificates, or enterprises that are already GST-registered (GST-registered units must apply directly on udyamregistration.gov.in)."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise?",
+        "answer": "Official Government of India fee on https://udyamassist.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge depends on the case and is confirmed transparently on WhatsApp or call before we start (Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise take?",
+        "answer": "Timeline depends on verification and onboarding by the authorised Designated Agency / UAP platform. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise?",
+        "answer": "Processed through authorised UAP Designated Agencies (banks, MFIs, CSCs) — keep Aadhaar, active OTP mobile, and bank passbook/IFSC ready. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise?",
+        "answer": "Avoid: Unauthorised private websites charging government fees for UAP certificates, or enterprises that are already GST-registered (GST-registered units must apply directly on udyamregistration.gov.in). Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Udyam Assist Platform (UAP) Registration - Informal Micro Enterprise?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 277,
+    "name": "MSME (Udyam) Certificate Verification",
+    "slug": "/msme-udyam-certificate-verification",
+    "excelSlug": "/msme-udyam-certificate-verification",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Verification & Samadhaan",
+    "priority": "P2",
+    "shortDescription": "Instant official verification of any Udyam Registration Number (URN) or certificate QR code for bank loans, GeM & tenders.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamregistration.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamregistration.gov.in",
+    "govtFeeLinkLabel": "Official Udyam Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Instant live verification on the official portal.",
+    "eligibility": "MSME/Udyam registered or eligible enterprises needing MSME (Udyam) Certificate Verification; pan-India online assistance, official portal rules apply.",
+    "documentsRequired": "19-character Udyam Registration Number (UDYAM-XX-00-0000000) or the printed/digital QR code on the Udyam Certificate.",
+    "notAccepted": "Relying on manually edited PDFs or screenshots without checking live status on udyamregistration.gov.in.",
+    "whatToCarry": "100% online — no documents or office visit required.",
+    "annexureInfo": "Official 'Verify Udyam Registration Number' tool on udyamregistration.gov.in.",
+    "importantNote": "Banks, government buyers (GeM), and corporate clients always verify Udyam status directly via the official portal or certificate QR code.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MSME (Udyam) Certificate Verification in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "MSME (Udyam) Certificate Verification: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (Depends on Case), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "msme certificate verification, udyam verify, udyam qr verify, msme number check, msme (udyam) certificate verification india, msme (udyam) certificate verification online, msme (udyam) certificate verification documents required, msme (udyam) certificate verification government fees, msme (udyam) certificate verification kaise karein, msme (udyam) certificate verification near me, msme (udyam) certificate verification sonipat, pan india msme service",
+      "hindiKeywords": "msme (udyam) certificate verification kaise karein, msme (udyam) certificate verification ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-udyam-registration",
+        "/msme-certificate-reprint",
+        "/msme-annual-update-and-classification-check",
+        "/msme-samadhaan-delayed-payment-complaint-guidance"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MSME (Udyam) Certificate Verification and who should apply for it?",
+        "answer": "Instant official verification of any Udyam Registration Number (URN) or certificate QR code for bank loans, GeM & tenders. Banks, government buyers (GeM), and corporate clients always verify Udyam status directly via the official portal or certificate QR code."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete MSME (Udyam) Certificate Verification step by step?",
+        "answer": "Visit the official government portal (https://udyamregistration.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official 'Verify Udyam Registration Number' tool on udyamregistration.gov.in.), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for MSME (Udyam) Certificate Verification?",
+        "answer": "Required details for MSME (Udyam) Certificate Verification: 19-character Udyam Registration Number (UDYAM-XX-00-0000000) or the printed/digital QR code on the Udyam Certificate. Avoid: Relying on manually edited PDFs or screenshots without checking live status on udyamregistration.gov.in."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for MSME (Udyam) Certificate Verification?",
+        "answer": "Official Government of India fee on https://udyamregistration.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge depends on the case and is confirmed transparently on WhatsApp or call before we start (Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MSME (Udyam) Certificate Verification take?",
+        "answer": "Instant live verification on the official portal. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for MSME (Udyam) Certificate Verification?",
+        "answer": "100% online — no documents or office visit required. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in MSME (Udyam) Certificate Verification?",
+        "answer": "Avoid: Relying on manually edited PDFs or screenshots without checking live status on udyamregistration.gov.in. Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MSME (Udyam) Certificate Verification?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 278,
+    "name": "Forgot Udyam Number Recovery",
+    "slug": "/forgot-udyam-number-recovery",
+    "excelSlug": "/forgot-udyam-number-recovery",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Updates, Reprint & Recovery",
+    "priority": "P2",
+    "shortDescription": "Recover a lost or forgotten 19-character Udyam Registration Number (URN) securely via registered mobile or email OTP.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamregistration.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamregistration.gov.in",
+    "govtFeeLinkLabel": "Official Udyam Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Instant online recovery once OTP is verified on the official portal.",
+    "eligibility": "MSME/Udyam registered or eligible enterprises needing Forgot Udyam Number Recovery; pan-India online assistance, official portal rules apply.",
+    "documentsRequired": "Registered mobile number or registered email ID used during your original Udyam registration, plus active access to receive OTP.",
+    "notAccepted": "Attempting recovery via unofficial paid websites, or creating a brand-new duplicate Udyam registration on the same PAN just because you forgot the old number.",
+    "whatToCarry": "100% online on udyamregistration.gov.in — keep your registered mobile or email inbox open for OTP.",
+    "annexureInfo": "Official 'Forgot Udyam / UAM Registration Number' recovery facility on udyamregistration.gov.in.",
+    "importantNote": "If your old registered mobile number is permanently closed, confirm your recovery/DIC assistance route before filing anything new.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "Forgot Udyam Number Recovery in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "Forgot Udyam Number Recovery: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (Depends on Case), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "forgot udyam number, udyam number recovery, msme number bhool gaya, forgot udyam number recovery india, forgot udyam number recovery online, forgot udyam number recovery documents required, forgot udyam number recovery government fees, forgot udyam number recovery kaise karein, forgot udyam number recovery near me, forgot udyam number recovery sonipat, pan india msme service",
+      "hindiKeywords": "forgot udyam number recovery kaise karein, forgot udyam number recovery ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-certificate-reprint",
+        "/msme-udyam-update-correction",
+        "/msme-udyam-registration",
+        "/msme-udyam-certificate-verification"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is Forgot Udyam Number Recovery and who should apply for it?",
+        "answer": "Recover a lost or forgotten 19-character Udyam Registration Number (URN) securely via registered mobile or email OTP. If your old registered mobile number is permanently closed, confirm your recovery/DIC assistance route before filing anything new."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete Forgot Udyam Number Recovery step by step?",
+        "answer": "Visit the official government portal (https://udyamregistration.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official 'Forgot Udyam / UAM Registration Number' recovery facility on udyamregistration.gov.in.), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for Forgot Udyam Number Recovery?",
+        "answer": "Required details for Forgot Udyam Number Recovery: Registered mobile number or registered email ID used during your original Udyam registration, plus active access to receive OTP. Avoid: Attempting recovery via unofficial paid websites, or creating a brand-new duplicate Udyam registration on the same PAN just because you forgot the old number."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for Forgot Udyam Number Recovery?",
+        "answer": "Official Government of India fee on https://udyamregistration.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge depends on the case and is confirmed transparently on WhatsApp or call before we start (Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does Forgot Udyam Number Recovery take?",
+        "answer": "Instant online recovery once OTP is verified on the official portal. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for Forgot Udyam Number Recovery?",
+        "answer": "100% online on udyamregistration.gov.in — keep your registered mobile or email inbox open for OTP. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in Forgot Udyam Number Recovery?",
+        "answer": "Avoid: Attempting recovery via unofficial paid websites, or creating a brand-new duplicate Udyam registration on the same PAN just because you forgot the old number. Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with Forgot Udyam Number Recovery?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 279,
+    "name": "MSME Samadhaan - Delayed Payment Complaint Guidance",
+    "slug": "/msme-samadhaan-delayed-payment-complaint-guidance",
+    "excelSlug": "/msme-samadhaan-delayed-payment-complaint-guidance",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Verification & Samadhaan",
+    "priority": "P2",
+    "shortDescription": "Filing & documentation guidance on MSME Samadhaan for Micro & Small suppliers pursuing overdue buyer payments beyond 45 days.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://samadhaan.msme.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://samadhaan.msme.gov.in",
+    "govtFeeLinkLabel": "Official Samadhaan Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Online application files the same day; buyer notice (15-day window), MSEFC conciliation, and arbitration timelines are case-wise.",
+    "eligibility": "MSME/Udyam registered or eligible enterprises needing MSME Samadhaan - Delayed Payment Complaint Guidance; pan-India online assistance, official portal rules apply.",
+    "documentsRequired": "Valid Udyam Registration Certificate (Micro or Small enterprise — registered BEFORE the date of supply/invoice), complete buyer name/address/GSTIN/email, tax invoices, purchase/work order or contract, delivery challan/proof of delivery, payment due statement, and written follow-up correspondence.",
+    "notAccepted": "Filing for Medium enterprises or pure retail/wholesale traders (45-day payment protection under MSMED Act applies to Micro & Small manufacturing/service suppliers only), invoices dated prior to Udyam registration, or expecting guaranteed recovery.",
+    "whatToCarry": "100% online filing on samadhaan.msme.gov.in (linked with MSEFC / ODR conciliation & arbitration) — keep clean PDF scans of invoices, work orders, and delivery proofs ready.",
+    "annexureInfo": "Official MSME Samadhaan Delayed Payment Application (with Udyam OTP login and invoice/work-order PDF uploads).",
+    "importantNote": "Important: We provide documentation preparation and portal filing guidance only — NOT legal representation or guaranteed recovery. Final adjudication rests with the jurisdictional MSEFC / ODR body.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MSME Samadhaan - Delayed Payment Complaint Guidance in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "MSME Samadhaan - Delayed Payment Complaint Guidance: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (Depends on Case), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "msme samadhaan, delayed payment complaint msme, msefc complaint, msme payment nahi mila, msme samadhaan - delayed payment complaint guidance india, msme samadhaan - delayed payment complaint guidance online, msme samadhaan - delayed payment complaint guidance documents required, msme samadhaan - delayed payment complaint guidance government fees, msme samadhaan - delayed payment complaint guidance kaise karein, msme samadhaan - delayed payment complaint guidance near me, msme samadhaan - delayed payment complaint guidance sonipat, pan india msme service",
+      "hindiKeywords": "msme samadhaan - delayed payment complaint guidance kaise karein, msme samadhaan - delayed payment complaint guidance ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-udyam-registration",
+        "/msme-udyam-certificate-verification",
+        "/msme-annual-update-and-classification-check",
+        "/msme-certificate-reprint"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MSME Samadhaan - Delayed Payment Complaint Guidance and who should apply for it?",
+        "answer": "Filing & documentation guidance on MSME Samadhaan for Micro & Small suppliers pursuing overdue buyer payments beyond 45 days. Important: We provide documentation preparation and portal filing guidance only — NOT legal representation or guaranteed recovery. Final adjudication rests with the jurisdictional MSEFC / ODR body."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete MSME Samadhaan - Delayed Payment Complaint Guidance step by step?",
+        "answer": "Visit the official government portal (https://samadhaan.msme.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official MSME Samadhaan Delayed Payment Application (with Udyam OTP login and invoice/work-order PDF uploads).), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for MSME Samadhaan - Delayed Payment Complaint Guidance?",
+        "answer": "Required details for MSME Samadhaan - Delayed Payment Complaint Guidance: Valid Udyam Registration Certificate (Micro or Small enterprise — registered BEFORE the date of supply/invoice), complete buyer name/address/GSTIN/email, tax invoices, purchase/work order or contract, delivery challan/proof of delivery, payment due statement, and written follow-up correspondence. Avoid: Filing for Medium enterprises or pure retail/wholesale traders (45-day payment protection under MSMED Act applies to Micro & Small manufacturing/service suppliers only), invoices dated prior to Udyam registration, or expecting guaranteed recovery."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for MSME Samadhaan - Delayed Payment Complaint Guidance?",
+        "answer": "Official Government of India fee on https://samadhaan.msme.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge depends on the case and is confirmed transparently on WhatsApp or call before we start (Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MSME Samadhaan - Delayed Payment Complaint Guidance take?",
+        "answer": "Online application files the same day; buyer notice (15-day window), MSEFC conciliation, and arbitration timelines are case-wise. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for MSME Samadhaan - Delayed Payment Complaint Guidance?",
+        "answer": "100% online filing on samadhaan.msme.gov.in (linked with MSEFC / ODR conciliation & arbitration) — keep clean PDF scans of invoices, work orders, and delivery proofs ready. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in MSME Samadhaan - Delayed Payment Complaint Guidance?",
+        "answer": "Avoid: Filing for Medium enterprises or pure retail/wholesale traders (45-day payment protection under MSMED Act applies to Micro & Small manufacturing/service suppliers only), invoices dated prior to Udyam registration, or expecting guaranteed recovery. Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MSME Samadhaan - Delayed Payment Complaint Guidance?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  },
+  {
+    "sno": 280,
+    "name": "MSME Annual Update and Classification Check",
+    "slug": "/msme-annual-update-and-classification-check",
+    "excelSlug": "/msme-annual-update-and-classification-check",
+    "isExistingCoreRoute": false,
+    "relatedGuideUrl": null,
+    "subCategory": "Verification & Samadhaan",
+    "priority": "P2",
+    "shortDescription": "Annual Udyam profile review, ITR/GST auto-classification audit & updated Micro/Small/Medium status check under revised ceilings.",
+    "govtFeeShort": "₹0 (Free)",
+    "govtFeeFull": "₹0 (100% FREE on https://udyamregistration.gov.in — Ministry of MSME charges no government fee for registration, reprint, update, cancellation, UAP, verification, or Samadhaan filing. Beware of fake paid websites.)",
+    "govtFeeLink": "https://udyamregistration.gov.in",
+    "govtFeeLinkLabel": "Official Udyam Portal",
+    "serviceCharge": "Depends on Case",
+    "timeRequired": "Annual review & certificate re-download complete the same day; PAN/ITR/GST figures auto-sync per official Ministry of MSME schedule.",
+    "eligibility": "MSME/Udyam registered or eligible enterprises needing MSME Annual Update and Classification Check; pan-India online assistance, official portal rules apply.",
+    "documentsRequired": "Existing Udyam Registration Number (URN), registered mobile/email OTP, latest filed Income Tax Return (ITR) & GST return summary, and any updated unit/turnover/employee information.",
+    "notAccepted": "Declaring false investment or turnover figures (under the MSMED Amendment Act 2026, furnishing false data attracts statutory warning and monetary penalties) or skipping ITR/GST filing.",
+    "whatToCarry": "100% online on udyamregistration.gov.in — keep your URN, OTP mobile, and latest ITR/GST figures handy.",
+    "annexureInfo": "Official Udyam Online Update & Classification Check (linked dynamically with CBDT ITR & GSTN data).",
+    "importantNote": "Revised MSME thresholds (w.e.f. 1 Apr 2025, confirmed in 2026): Micro ≤ ₹2.5 Cr investment & ₹10 Cr turnover; Small ≤ ₹25 Cr & ₹100 Cr; Medium ≤ ₹125 Cr & ₹500 Cr (export turnover excluded). Upward-reclassified units retain non-tax benefits for 3 years.",
+    "scope": "All India",
+    "lastVerified": "30 Dec 2026",
+    "seo": {
+      "metaTitle": "MSME Annual Update and Classification Check in India — Free Official Udyam Process & Documents | The Passports Experts",
+      "metaDescription": "MSME Annual Update and Classification Check: Official Govt Fee (₹0 Free on udyamregistration.gov.in), Service Charge (Depends on Case), updated MSME limits, documents & pan-India online assistance. Pay After Work.",
+      "keywords": "msme annual update, udyam yearly update, msme category change, micro small medium classification, msme annual update and classification check india, msme annual update and classification check online, msme annual update and classification check documents required, msme annual update and classification check government fees, msme annual update and classification check kaise karein, msme annual update and classification check near me, msme annual update and classification check sonipat, pan india msme service",
+      "hindiKeywords": "msme annual update and classification check kaise karein, msme annual update and classification check ke liye kya document chahiye",
+      "internalLinkSlugs": [
+        "/msme-udyam-registration",
+        "/msme-udyam-update-correction",
+        "/msme-certificate-reprint",
+        "/msme-samadhaan-delayed-payment-complaint-guidance"
+      ],
+      "schemaType": "Service + FAQPage + BreadcrumbList"
+    },
+    "faqs": [
+      {
+        "intent": "What / Who needs it",
+        "question": "What is MSME Annual Update and Classification Check and who should apply for it?",
+        "answer": "Annual Udyam profile review, ITR/GST auto-classification audit & updated Micro/Small/Medium status check under revised ceilings. Revised MSME thresholds (w.e.f. 1 Apr 2025, confirmed in 2026): Micro ≤ ₹2.5 Cr investment & ₹10 Cr turnover; Small ≤ ₹25 Cr & ₹100 Cr; Medium ≤ ₹125 Cr & ₹500 Cr (export turnover excluded). Upward-reclassified units retain non-tax benefits for 3 years."
+      },
+      {
+        "intent": "How to apply",
+        "question": "How to complete MSME Annual Update and Classification Check step by step?",
+        "answer": "Visit the official government portal (https://udyamregistration.gov.in), authenticate with Aadhaar/Udyam OTP, enter or verify enterprise details accurately (Official Udyam Online Update & Classification Check (linked dynamically with CBDT ITR & GSTN data).), and download your official confirmation or QR-coded certificate. Always verify the URL ends in .gov.in and avoid look-alike paid sites."
+      },
+      {
+        "intent": "Documents required",
+        "question": "What documents or details are required for MSME Annual Update and Classification Check?",
+        "answer": "Required details for MSME Annual Update and Classification Check: Existing Udyam Registration Number (URN), registered mobile/email OTP, latest filed Income Tax Return (ITR) & GST return summary, and any updated unit/turnover/employee information. Avoid: Declaring false investment or turnover figures (under the MSMED Amendment Act 2026, furnishing false data attracts statutory warning and monetary penalties) or skipping ITR/GST filing."
+      },
+      {
+        "intent": "Government fee",
+        "question": "What is the official government fee and service charge for MSME Annual Update and Classification Check?",
+        "answer": "Official Government of India fee on https://udyamregistration.gov.in is ₹0 (100% FREE — Ministry of MSME charges no registration, reprint, update, cancellation, or Samadhaan portal fee). Our consultancy assistance charge depends on the case and is confirmed transparently on WhatsApp or call before we start (Pay After Work applies). Beware of unofficial websites charging fake 'government fees'."
+      },
+      {
+        "intent": "MSME classification limits",
+        "question": "What are the current MSME Micro, Small, and Medium limits in India?",
+        "answer": "Under Notification S.O. 1364(E) effective 1 April 2025 (current in 2026): Micro Enterprise = investment up to ₹2.5 crore AND turnover up to ₹10 crore; Small Enterprise = investment up to ₹25 crore AND turnover up to ₹100 crore; Medium Enterprise = investment up to ₹125 crore AND turnover up to ₹500 crore. Export turnover is excluded from turnover calculations, and all units under one PAN are combined."
+      },
+      {
+        "intent": "Processing time",
+        "question": "How long does MSME Annual Update and Classification Check take?",
+        "answer": "Annual review & certificate re-download complete the same day; PAN/ITR/GST figures auto-sync per official Ministry of MSME schedule. Final portal sync and verification depend on official Ministry of MSME, CBDT, GSTN, or MSEFC processing."
+      },
+      {
+        "intent": "Office visit & preparation",
+        "question": "Is any office visit required for MSME Annual Update and Classification Check?",
+        "answer": "100% online on udyamregistration.gov.in — keep your URN, OTP mobile, and latest ITR/GST figures handy. Keep your Aadhaar-linked mobile number, PAN, and enterprise records consistent so OTP verification works smoothly."
+      },
+      {
+        "intent": "Renewal & validity",
+        "question": "Does Udyam Registration expire or need paid annual renewal?",
+        "answer": "No. Your Udyam Registration Number (URN) is permanent and never expires — there is no renewal fee. However, you should keep your address, bank, NIC codes, and annual ITR/GST details updated so your classification stays accurate."
+      },
+      {
+        "intent": "Common mistakes",
+        "question": "What mistakes should I avoid in MSME Annual Update and Classification Check?",
+        "answer": "Avoid: Declaring false investment or turnover figures (under the MSMED Amendment Act 2026, furnishing false data attracts statutory warning and monetary penalties) or skipping ITR/GST filing. Always confirm your official portal URL ends in .gov.in before entering OTPs or PAN details."
+      },
+      {
+        "intent": "Assistance / next step",
+        "question": "How can The Passports Experts help with MSME Annual Update and Classification Check?",
+        "answer": "We check your PAN/Aadhaar/GST alignment, help pick the right NIC activity codes, assist with clean online filing/updates/reprints/Samadhaan documentation, and verify your final QR certificate across India. WhatsApp 7082942901 or book a free first call (Pay After Work applies). Note: We are a private consultancy, not affiliated with the Ministry of MSME, Udyam Registration Portal, SIDBI, or MSEFC."
+      }
+    ]
+  }
+]

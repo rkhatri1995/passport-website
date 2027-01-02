@@ -35,7 +35,9 @@ export default function MsmeBadge({
 
   const trimmedUrn = urn?.trim();
   const isExternal =
-    resolvedUrl.startsWith("https://") || resolvedUrl.startsWith("http://");
+    resolvedUrl.startsWith("https://") ||
+    resolvedUrl.startsWith("http://") ||
+    resolvedUrl.toLowerCase().endsWith(".pdf");
 
   const badgeContent = (
     <div

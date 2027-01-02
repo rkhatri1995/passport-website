@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import TurnstileWidget from "./TurnstileWidget";
 import Link from "next/link";
+import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/businessConfig";
 import {
   ArrowLeft,
   ArrowRight,
@@ -321,69 +322,81 @@ export default function BookCallPageClient() {
       {({ openWizard, openTatkaalChecker, openAI }) => (
         <>
           <main className="flex-1 min-w-0 w-full">
-            <section className="pt-6 sm:pt-10 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full min-w-0 space-y-6">
+            <section className="hero-mesh-bg w-full overflow-x-clip">
+              <div className="pt-6 sm:pt-10 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full min-w-0 space-y-6">
               {/* Top Nav Row */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Link
                   href="/"
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F213E] border border-[rgba(212,175,55,0.28)] hover:border-[#F5D061] text-[#F8FAFC] font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-full bg-white border border-[#0B2C5D]/25 hover:bg-[#F3F6FB] text-[#0B2C5D] font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors shadow-xs"
                 >
-                  <ArrowLeft className="w-4 h-4 shrink-0 text-[#F5D061]" aria-hidden="true" />
+                  <ArrowLeft className="w-4 h-4 shrink-0 text-[#0B2C5D]" aria-hidden="true" />
                   <span>Back to Homepage</span>
                 </Link>
 
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(212,175,55,0.10)] border border-[rgba(212,175,55,0.35)] text-[#F3D078] text-xs font-semibold tracking-wider uppercase">
-                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF6EE] border border-[#D4A037]/45 text-[#0B2C5D] text-xs font-semibold tracking-wider uppercase">
+                  <Clock className="w-3.5 h-3.5 shrink-0 text-[#C5922B]" aria-hidden="true" />
                   <span>10:00 AM – 7:00 PM IST</span>
                 </div>
               </div>
 
               {/* Main Booking Card */}
-              <div className="rounded-3xl bg-[#0F213E] border border-[rgba(212,175,55,0.3)] shadow-2xl overflow-hidden">
+              <div className="rounded-3xl bg-[#0F213E] border border-[#D4A037]/35 shadow-xl overflow-hidden">
                 {/* Header */}
-                <div className="p-6 sm:p-8 border-b border-[rgba(212,175,55,0.22)] bg-[#081428] space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(212,175,55,0.10)] border border-[rgba(212,175,55,0.40)] text-[#F3D078] text-[11px] font-mono font-bold uppercase tracking-[0.08em]">
-                    <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <div className="p-6 sm:p-8 border-b border-[#E2E8F0] bg-[#FFFFFF] space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6EE] border border-[#D4A037]/45 text-[#0B2C5D] text-[11px] font-mono font-bold uppercase tracking-[0.08em]">
+                    <CalendarClock className="w-3.5 h-3.5 shrink-0 text-[#C5922B]" aria-hidden="true" />
                     <span>30-Minute Google Meet Consultation</span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-4xl font-black text-[#F8FAFC] tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-4xl font-black text-[#0B2C5D] tracking-tight leading-tight">
                     Book a 30-Minute Specialist Consultation
                   </h1>
 
-                  <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#475569] max-w-2xl leading-relaxed">
                     Confused about passport, PCC, correction, Tatkaal or any documentation? Talk directly to The Passports Experts — simple, honest guidance, no pressure.
                   </p>
 
                   {/* Pricing highlights */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="rounded-2xl bg-[#DC2626] p-4 text-white shadow-lg">
-                      <div className="text-xl sm:text-2xl font-black tracking-tight">🔴 FIRST CALL IS FREE</div>
-                      <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed">
+                    <div className="rounded-2xl bg-[#0B2C5D] p-4 text-white shadow-sm">
+                      <div className="text-xl sm:text-2xl font-black tracking-tight text-[#F5D061]">FIRST CALL IS FREE</div>
+                      <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#E2E8F0]">
                         Ask us anything about passport or documentation. We will give you complete information on your first call.
                       </p>
                     </div>
-                    <div className="rounded-2xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.45)] p-4">
-                      <div className="text-xl sm:text-2xl font-black tracking-tight text-[#F5D061]">Next Calls: ₹100 Only</div>
-                      <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#CBD5E1]">
+                    <div className="rounded-2xl bg-[#FAF6EE] border border-[#D4A037]/45 p-4">
+                      <div className="text-xl sm:text-2xl font-black tracking-tight text-[#0B2C5D]">Next Calls: ₹100 Only</div>
+                      <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#475569]">
                         Second, third or any further call is just ₹100 for full 30 minutes. Pay online, then we talk.
                       </p>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border-2 border-[#DC2626] bg-[rgba(220,38,38,0.12)] p-4">
-                    <div className="animate-pulse text-xl sm:text-2xl font-black tracking-tight text-[#F87171]">
+                  <div className="rounded-2xl border border-[#D4A037]/45 bg-[#FAF6EE] p-4">
+                    <div className="text-xl sm:text-2xl font-black tracking-tight text-[#0B2C5D]">
                       ⚡ PAY AFTER WORK
                     </div>
-                    <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#FECACA]">
+                    <p className="mt-1 text-xs sm:text-sm font-semibold leading-relaxed text-[#334155]">
                       Pay our consultancy only after we fill your government form and your government payment is done. Work first, payment afterwards.
                     </p>
                   </div>
 
-                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold text-[#CBD5E1]">
-                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">✅ Since 2011 • MSME Registered</li>
-                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">⭐ 4.8★ (506+ Reviews)</li>
-                    <li className="rounded-xl bg-[#0B1D3A] border border-[rgba(212,175,55,0.25)] px-3 py-2.5">🇮🇳 Pan-India service • Easy 3-step booking</li>
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold text-[#0B2C5D]">
+                    <li className="rounded-xl bg-white border border-[#E2E8F0] px-3 py-2.5 shadow-xs">✅ Since 2011 • MSME Registered</li>
+                    <li className="rounded-xl bg-white border border-[#E2E8F0] px-3 py-2.5 shadow-xs">
+                      <a
+                        href={GOOGLE_WRITE_REVIEW_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Leave a Google Review"
+                        aria-label="Write a Google Review for The Passports Experts"
+                        className="cursor-pointer hover:opacity-85 transition-opacity inline-flex items-center gap-1"
+                      >
+                        ⭐ 4.8★ (506+ Reviews)
+                      </a>
+                    </li>
+                    <li className="rounded-xl bg-white border border-[#E2E8F0] px-3 py-2.5 shadow-xs">🇮🇳 Pan-India service • Easy 3-step booking</li>
                   </ul>
 
                   {/* 3-Step Indicator */}
@@ -882,6 +895,7 @@ export default function BookCallPageClient() {
                     Mon–Sun • 10:00 AM – 7:00 PM IST
                   </span>
                 </div>
+              </div>
               </div>
             </section>
           </main>

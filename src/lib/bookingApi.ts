@@ -28,8 +28,7 @@ async function getSafeCloudflareEnv(): Promise<RuntimeCloudflareEnv | null> {
   }
 }
 
-function isWorkerRuntime(cfEnv: RuntimeCloudflareEnv | null): boolean {
-  if (cfEnv?.ASSETS) return true;
+function isWorkerRuntime(): boolean {
   return (
     typeof (globalThis as Record<string, unknown>).WebSocketPair !== "undefined"
   );
@@ -108,9 +107,9 @@ export async function handleBookingRoute<TBody = undefined>(
       return NextResponse.json(data, { status: 200 });
     }
 
-    if (isWorkerRuntime(cfEnv)) {
+    if (isWorkerRuntime()) {
       throw new BookingError(
-        "Booking backend is not configured on Cloudflare. Set BOOKING_WORKER_URL (or attach a D1 DB binding) in Worker environment settings.",
+        "Online slot booking is temporarily unavailable right now. Please message us on WhatsApp (+91-70829-42901) to book your consultation instantly.",
         503
       );
     }

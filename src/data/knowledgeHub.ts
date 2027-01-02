@@ -10,6 +10,18 @@ export interface AnnexureSummaryItem {
 
 export const ANNEXURES_CATALOG: AnnexureSummaryItem[] = [
   {
+    code: "Annexure A",
+    title: "Identity Certificate — Serving Government / PSU / Statutory Employees",
+    category: "Govt / PSU Employees",
+    usedFor:
+      "Allows serving Central/State Government, PSU, and statutory body employees (plus their spouses and minor children up to 18 years) to obtain a passport with No Police Verification (No PV).",
+    requiredBy:
+      "Serving Central/State Government, PSU, and statutory body employees, along with spouse and dependent children up to 18 years",
+    keyRequirement:
+      "Issued on original official employer stationery in DUPLICATE, signed and stamped by an authorised officer with half-stamp/signature across the photo.",
+    href: "/annexure-a-identity-certificate-assistance",
+  },
+  {
     code: "Annexure J",
     title: "Joint Declaration in Lieu of Marriage Certificate",
     category: "Marriage & Spouse",
@@ -79,6 +91,18 @@ export const ANNEXURES_CATALOG: AnnexureSummaryItem[] = [
     requiredBy: "Serving Government / PSU employees applying without full NOC (where permitted)",
     keyRequirement:
       "Copy acknowledged by the employee's controlling office; police verification is typically routed via employer/departmental rules.",
+  },
+  {
+    code: "Annexure I",
+    title: "Declaration of Applicant Parent(s) — Child Born Through Surrogacy",
+    category: "Minor Passports",
+    usedFor:
+      "Mandatory declaration by genetic/intending Indian parent(s) applying for a minor passport for a child born through surrogacy.",
+    requiredBy:
+      "Genetic/intending Indian parent(s) applying for a minor passport for a child born via surrogacy in India (with Annexure D)",
+    keyRequirement:
+      "Printed on plain paper (no stamp paper or notary required) confirming genetic parentage, exclusive physical custody since birth, and legal indemnification.",
+    href: "/annexure-i-surrogacy-declaration",
   },
 ];
 
